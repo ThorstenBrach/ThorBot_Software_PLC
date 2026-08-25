@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroParCmdResetRobot" Id="{9bbe9190-2791-4444-92f1-bed186a9d46a}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmdResetRobot :
+STRUCT
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="PeripheralRoot" Id="{64557933-21cc-4a39-8801-a774f65b7642}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK PeripheralRoot EXTENDS OpconPeripheralRoot
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[////<OES_CODE MergeId="Link peripherals to the calling task">{{{
+RETURN;
+
+
+// Ensure that non TwinCAT compilers are able to link all peripherals.
+// The code itself will never be called but is needed
+// to link the peripherals to the calling task.
+
+BinIo();
+
+Peripherals._Device2();
+Peripherals._Term1();
+Peripherals._Term2();
+Peripherals._Term3();
+Peripherals._Term4();
+Peripherals._Term5();
+Peripherals._Term6();
+Peripherals._Device1();
+Peripherals._Drive_L();
+Peripherals._Drive_R();
+Peripherals._Drive_Z();
+Peripherals._WaveshareServoBoard();
+Peripherals._AgilexNeroL();
+Peripherals._AgilexNeroR();
+
+////<END_OES_CODE>}}}
+
+
+]]></ST>
+    </Implementation>
+    <Method Name="OnApplyParameters" Id="{f5ed1096-8901-463c-a7db-9d0dbee3bc10}">
+      <Declaration><![CDATA[/// Set parameters of peripherals (automatically generated)
+METHOD PUBLIC OnApplyParameters
+////<OES_INFO Mode="Merge" Areas="4/4" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE Reason OF
+
+  OpconApplyParReason.STARTUP:
+    // executed once after PLC start
+    ////<OES_CODE MergeId="Startup">{{{
+
+
+    // initialize JMC iHSV (_Drive_L)
+    // init channel 1
+    Peripherals._Drive_L_Ch1.ParCfg.ScalingFactor   := 1;
+    Peripherals._Drive_L_Ch1.ParCfg.Unit            := AtmoDriveBaseUnits.mm;
+    Peripherals._Drive_L_Ch1.ParCfg.VeloUnit        := AtmoDriveBaseVeloUnits.mm_second;
+    Peripherals._Drive_L_Ch1.ParCfg.AccUnit         := AtmoDriveBaseAccUnits.mm_second;
+    Peripherals._Drive_L_Ch1.ParCfg.ForceUnit       := AtmoDriveForceBaseUnits.Newtonmeter;
+    Peripherals._Drive_L_Ch1.ParCfg.NoTurnOptimize  := FALSE;
+
+
+    Peripherals._Drive_L_Ch1.ParCfg.HomingMode      := AtmoDriveBaseHomingMode.AbsEnc;
+
+    // add channel to terminal 
+    Peripherals._Drive_L.AddChannel(Peripherals._Drive_L_Ch1);
+
+
+    // initialize JMC iHSV (_Drive_R)
+    // init channel 1
+    Peripherals._Drive_R_Ch1.ParCfg.ScalingFactor   := 1;
+    Peripherals._Drive_R_Ch1.ParCfg.Unit            := AtmoDriveBaseUnits.mm;
+    Peripherals._Drive_R_Ch1.ParCfg.VeloUnit        := AtmoDriveBaseVeloUnits.mm_second;
+    Peripherals._Drive_R_Ch1.ParCfg.AccUnit         := AtmoDriveBaseAccUnits.mm_second;
+    Peripherals._Drive_R_Ch1.ParCfg.ForceUnit       := AtmoDriveForceBaseUnits.Newtonmeter;
+    Peripherals._Drive_R_Ch1.ParCfg.NoTurnOptimize  := FALSE;
+
+
+    Peripherals._Drive_R_Ch1.ParCfg.HomingMode      := AtmoDriveBaseHomingMode.AbsEnc;
+
+    // add channel to terminal 
+    Peripherals._Drive_R.AddChannel(Peripherals._Drive_R_Ch1);
+
+
+    // initialize JMC iHSV (_Drive_Z)
+    // init channel 1
+    Peripherals._Drive_Z_Ch1.ParCfg.ScalingFactor   := 260;
+    Peripherals._Drive_Z_Ch1.ParCfg.Unit            := AtmoDriveBaseUnits.mm;
+    Peripherals._Drive_Z_Ch1.ParCfg.VeloUnit        := AtmoDriveBaseVeloUnits.mm_second;
+    Peripherals._Drive_Z_Ch1.ParCfg.AccUnit         := AtmoDriveBaseAccUnits.mm_second;
+    Peripherals._Drive_Z_Ch1.ParCfg.ForceUnit       := AtmoDriveForceBaseUnits.Newtonmeter;
+    Peripherals._Drive_Z_Ch1.ParCfg.NoTurnOptimize  := FALSE;
+
+
+    Peripherals._Drive_Z_Ch1.ParCfg.HomingMode      := AtmoDriveBaseHomingMode.AbsEnc;
+
+    // add channel to terminal 
+    Peripherals._Drive_Z.AddChannel(Peripherals._Drive_Z_Ch1);
+
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time the station changes to OPERATIONAL
+    ////<OES_CODE MergeId="Configuration">{{{
+
+    // initialize IP Data Stream (_WaveshareServoBoard)
+    Peripherals._WaveshareServoBoard.ParCfg.Hostname           := '127.0.0.1';
+    Peripherals._WaveshareServoBoard.ParCfg.PortNo             := 54600;
+    Peripherals._WaveshareServoBoard.ParCfg.CloseSocketOnReset := True;
+
+
+    // initialize Kniel Powersupply (_AgilexNeroL)
+    Peripherals._AgilexNeroL.ParCfg.Hostname        := '127.0.0.1';
+    Peripherals._AgilexNeroL.ParCfg.PortNo          := 56401;
+    Peripherals._AgilexNeroL.ParCfg.IntervalStatus  := T#500ms;
+
+
+    // initialize Kniel Powersupply (_AgilexNeroR)
+    Peripherals._AgilexNeroR.ParCfg.Hostname        := '127.0.0.1';
+    Peripherals._AgilexNeroR.ParCfg.PortNo          := 56402;
+    Peripherals._AgilexNeroR.ParCfg.IntervalStatus  := T#500ms;
+
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change (e.g. reinitialization of pointers and references)
+    ////<OES_CODE MergeId="OnlineChange">{{{
+    ////<END_OES_CODE>}}}
+
+END_CASE
+
+
+(*
+Peripherals._Box1.pRobotInData     := ADR(Peripherals._Module1.RobotInData);
+Peripherals._Box1.RobotInDataLen   := SIZEOF(Peripherals._Module1.RobotInData);
+
+Peripherals._Box1.pRobotOutData    := ADR(Peripherals._Module1.RobotOutData);
+Peripherals._Box1.RobotOutDataLen  := SIZEOF(Peripherals._Module1.RobotOutData);
+*)]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnInitHierarchy" Id="{6da0906c-a508-4904-a035-1152fac20406}">
+      <Declaration><![CDATA[/// Initialize peripherals hierarchy (automatically generated)
+METHOD PUBLIC OnInitHierarchy
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="Add peripherals">{{{
+
+// Add binary IO FB
+AddPeripheral(BinIo);
+
+// Add peripherals
+AddPeripheral(Peripherals._Device2);
+AddPeripheral(Peripherals._Device1);
+AddPeripheral(Peripherals._WaveshareServoBoard);
+AddPeripheral(Peripherals._AgilexNeroL);
+AddPeripheral(Peripherals._AgilexNeroR);
+
+////<END_OES_CODE>}}}
+
+// Add additional peripheral devices here
+// AddPeripheral(<Device>);
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

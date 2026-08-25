@@ -1,0 +1,68 @@
+﻿<* FunctionBlock name="<%=@this.Name%>" extends="<%=@this.BaseType%>" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+<* DeclarationEnd *>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnCommonManRelease" type="BOOL" accessSpecifier="PROTECTED" comment="Calculate a common release condition" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Currently active operation mode
+  ModeId : BYTE;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+// Set the release conditions for the active operation mode here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+OnCommonManRelease := FALSE;
+<% if (@ownerObject.ProjectModes.Count > 0) {%>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnModeChanged" type="VOID" accessSpecifier="PROTECTED" comment="Called once each time operation mode changes" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Currently active operation mode
+  ModeId : BYTE;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+<% if (@ownerObject.ProjectModes.Count > 0)%>
+CASE ModeId OF  
+
+<% foreach (var mode in @ownerObject.ProjectModes){%>
+    ////<OES_CODE MergeId="<%=mode.EnumItem.Name%>">{{{
+    <%=mode.EnumItem.FullName%>:////<END_OES_CODE>}}}
+    StopVisible  := FALSE;  
+    StartVisible := FALSE; 
+    StepVisible  := FALSE;
+
+<%}%>
+  ELSE
+    StopVisible  := FALSE;  
+    StartVisible := FALSE; 
+    StepVisible  := FALSE;
+END_CASE
+<%}%>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnModeRelease" type="BOOL" accessSpecifier="PROTECTED" comment="Calculate release conditions for each mode" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Currently active operation mode
+  ModeId : BYTE;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+// Set the release conditions for the active operation mode here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+<% if (@ownerObject.ProjectModes.Count > 0)%>
+
+CASE ModeId OF  
+<% foreach (var mode in @ownerObject.Modes){%>
+    ////<OES_CODE MergeId="<%=mode.EnumItem.Name%>">{{{
+    <%=mode.EnumItem.FullName%>:////<END_OES_CODE>}}}
+    OnModeRelease := FALSE;
+
+<% }%>
+  ELSE
+    OnModeRelease := FALSE;
+END_CASE
+<% }%>
+<% }%>

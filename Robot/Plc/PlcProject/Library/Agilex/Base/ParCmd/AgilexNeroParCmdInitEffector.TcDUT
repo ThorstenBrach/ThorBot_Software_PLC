@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroParCmdInitEffector" Id="{ad9702d3-1578-4ef5-af52-574e29a27698}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmdInitEffector :
+STRUCT
+  /// Effector name  'AGX_GRIPPER' OR 'REVO2'
+  Effector : STRING(32);
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

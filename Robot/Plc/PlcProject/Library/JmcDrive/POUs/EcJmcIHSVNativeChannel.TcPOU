@@ -1,0 +1,1805 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="EcJmcIHSVNativeChannel" Id="{6e12e273-2062-4f5d-9275-1e5597adec26}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK EcJmcIHSVNativeChannel IMPLEMENTS IAtmoDriveBase  
+                                          ,IAtmoDriveChannel
+                                        //,IAtmoDriveParaAccess
+                                          ,IAtmoDriveSpeed
+                                          ,IAtmoDriveTorque
+                                          ,IAtmoDriveQuickStop
+                                        //,IAtmoDriveBrake
+                                        //,IAtmoDriveSafeBrake
+                                        //,IAtmoDriveAbsEnc
+                                          ,IAtmoDrivePositioning
+                                        //,IAtmoDriveChgEncoder
+                                        //,IAtmoDriveStandStill
+                                        //,IAtmoDriveGearing; 
+
+VAR_INPUT
+  /// Inputs
+  Inputs  AT %I*   : EcJmcIHSVInputs;
+  /// Outputs
+  Outputs AT %Q*   : EcJmcIHSVOutputs;
+  /// Flag for Configuration is active
+  Configuration    : BOOL;
+  /// Flag for OnlineChange is active
+  Onlinechange     : BOOL;
+  /// Configuration Paramter
+  ParCfg           : EcJmcISHVParCfg;                 
+  /// Reference to terminal exchange 
+  rTerminal        : REFERENCE TO EcDriveV2;
+END_VAR
+
+VAR_OUTPUT
+  Info          : EcJmcIHSVInfo;                 // Infos from the drive
+END_VAR
+
+
+VAR
+  /// first flag
+ _first            : BOOL := TRUE;  
+  /// recv data
+ _recv             : EcJmcIHSVRecv;
+  /// send data
+ _send             : EcJmcIHSVSend;
+  /// internal copy of configuration parameter
+ _parCfg           : EcJmcISHVParCfg;
+  /// All data that is exchanged with the terminal
+ _termExchange     : AtmoDriveBaseExchange;
+  /// Exchange structures to/from bus terminal
+ _driveState       : AtmoDriveBaseState;
+ _driveControl     : AtmoDriveBaseControl;
+ _driveConfig      : AtmoDriveBaseConfig;
+ _processState     : AtmoDriveProcessParameter;
+  /// Reference switch
+ _refSwitch        : POINTER TO BOOL; 
+  /// last error  
+ _lastError        : OpconDeviceError; 
+  /// step counter for power on
+ _stepPowerOn      : DINT;
+  /// step counter for power off
+ _stepPowerOff     : DINT;
+  /// step counter for homing
+ _stepHoming       : DINT;
+  /// step counter for positioning
+ _stepPosAbs       : DINT;
+  /// step counter for qickstop
+ _stepQuickStop    : DINT;
+  /// step counter for qickstop off
+ _stepQuickStopOff : DINT;
+  /// step counter for speed on
+ _stepSpeedOn      : DINT;
+  /// step counter for Torque on
+ _stepTorqueOn     : DINT;
+  /// steo counter for reset
+ _stepReset        : DINT;
+  /// command timer
+ _cmdTimer         : TON;
+  /// command timeout
+ _cmdTimeout       : TIME := T#5S;
+  /// internal override value
+ _override         : REAL; 
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="_calculateActualPosition" Id="{087ff690-344f-4325-ba01-5aca14d2952d}">
+      <Declaration><![CDATA[METHOD _calculateActualPosition : LREAL
+VAR_INPUT
+  /// Actual NC Position
+  NcPosition   : LREAL;
+  /// Reference Offset
+  RefOffset    : LREAL;
+  /// Axis is Modulo axis
+  IsModulo     : BOOL;
+  /// Modulo factor
+  ModuloFactor : LREAL;
+END_VAR
+
+
+VAR
+  /// internal actual position
+  ActPos : LREAL;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF ( _parCfg.isModulo ) 
+THEN	
+
+  ActPos := NcPosition + RefOffset;
+  
+  WHILE ( ActPos < 0 ) 
+  DO
+    ActPos := ActPos + ModuloFactor;
+  END_WHILE
+  
+  WHILE ( ActPos > _parCfg.ModuloFactor ) 
+  DO
+    ActPos := ActPos - ModuloFactor;
+  END_WHILE
+  
+ELSE
+  ActPos := NcPosition + RefOffset;
+END_IF
+
+
+_calculateActualPosition := ActPos;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="_createAddTextWithErrorCode" Id="{914fa3c6-08d5-4736-b98d-1866e3c3a179}">
+      <Declaration><![CDATA[METHOD _createAddTextWithErrorCode : STRING
+VAR_INPUT
+  StepName  : STRING;
+  Step      : DINT;
+  ErrorCode : UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_createAddTextWithErrorCode := '';
+_createAddTextWithErrorCode := CONCAT( _createAddTextWithErrorCode, StepName);
+_createAddTextWithErrorCode := CONCAT( _createAddTextWithErrorCode, DINT_TO_STRING( Step ));
+_createAddTextWithErrorCode := CONCAT( _createAddTextWithErrorCode, ' ErrorCode = ');
+_createAddTextWithErrorCode := CONCAT( _createAddTextWithErrorCode, UINT_TO_STRING( ErrorCode ));
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ClearError" Id="{14d899b8-18fb-4afc-8ba9-76fd8036dc51}">
+      <Declaration><![CDATA[/// Clears error.
+METHOD ClearError : DINT
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ClearError := Reset();]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="DriveConfig" Id="{d2ccce63-5028-4b99-b1be-be25c6dd88e8}">
+      <Declaration><![CDATA[/// write drive configuration to axis | drive ==> axis
+/// -  axis type          
+/// -  unit          *)
+PROPERTY DriveConfig : AtmoDriveBaseConfig
+]]></Declaration>
+      <Get Name="Get" Id="{10585718-1e67-4d5f-9d33-6e76cfa27107}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[DriveConfig := _driveConfig; ]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{e4d9f49f-593d-4b8f-992f-829e977f22fd}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_driveConfig := DriveConfig;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="DriveControl" Id="{5e3fdaa9-13e8-4d3b-b067-58223a6c5b78}">
+      <Declaration><![CDATA[(* read drive control structure from axis
+ axis ==> drive
+ currently only used for override*)
+PROPERTY DriveControl : AtmoDriveBaseControl
+]]></Declaration>
+      <Set Name="Set" Id="{fbfd75d9-5eb5-4ee6-87df-0c6bb7a6075f}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_driveControl := DriveControl; ]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="DriveState" Id="{ec7160c4-4f99-4159-a22f-71ea665d3e1a}">
+      <Declaration><![CDATA[/// write drive status structure to axis | drive ==> axis
+/// - ActPos          
+/// - ActVel          
+/// - ActTorque       
+/// -	AxisInReference 
+/// -	StandStill      
+/// -	DriveConst      
+/// -	Accelerating    
+/// -	Decelerating 
+PROPERTY DriveState : AtmoDriveBaseState]]></Declaration>
+      <Get Name="Get" Id="{0c597a25-41a8-464b-bb47-8713e6620e32}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[DriveState := _driveState; ]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="HasError" Id="{b2398ecc-c9a4-457c-831a-bab17d630a30}">
+      <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{685dd3f9-715e-406b-9174-6de5eaabe539}">
+        <Declaration><![CDATA[
+VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasError := _lastError.Number < OK;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Homing" Id="{0bf190b4-b6e8-4620-8e7f-cbbb2fcbc56e}">
+      <Declaration><![CDATA[/// Homing
+METHOD Homing : DINT
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepHoming = ';  
+_rStep    REF=  _stepHoming;
+_rMethod  REF=   Homing;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: // Check ParCmd valid
+     IF( FALSE )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.StartOrder.OrderNo = ', DINT_TO_STRING( 0 )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+     END_IF
+
+     // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+      
+ 1:   IF( _retVal = OK )
+      THEN
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_HOMING, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+          RETURN;
+        END_IF
+			END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="InitChannel" Id="{1db77f3f-d5f6-49a1-9deb-e0777d19f898}">
+      <Declaration><![CDATA[/// initialize channel
+METHOD InitChannel : DINT
+VAR_INPUT
+	First	: BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[InitChannel := OK;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="ItemDesignator" Id="{2c502627-c5f8-4dd6-883a-4df07cd3d0d0}">
+      <Declaration><![CDATA[PROPERTY ItemDesignator : OCFBP_ITEMDESIGNATOR_T
+]]></Declaration>
+      <Get Name="Get" Id="{9eee949e-0820-4222-a8c5-af334f3fcc1e}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IF (_parCfg.PeripheralBMK = '') 
+THEN
+  ItemDesignator := _termExchange.Terminal2Channel.ItemDesignator;
+ELSE
+  ItemDesignator := _parCfg.PeripheralBMK;
+END_IF]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="LastError" Id="{2407308c-a3e2-40a4-9de3-11bc8b201f7c}">
+      <Declaration><![CDATA[/// Gets last error.
+PROPERTY LastError : OpconDeviceError
+]]></Declaration>
+      <Get Name="Get" Id="{5330fdb8-02b8-47c4-8c24-6ed56914719f}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[LastError := _lastError;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="OnApplyParameter" Id="{4597e986-c56d-4c2e-a772-d6b145439c52}">
+      <Declaration><![CDATA[METHOD OnApplyParameter
+VAR_INPUT
+  Reason : OpconApplyParReason;
+END_VAR
+VAR CONSTANT
+  /// Offset between the second-based units to the minute-based unit in the AtmoDriveBaseUnit Enum
+  ENUM_OFFSET_SEC_TO_MIN : INT := 7;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE Reason OF
+  
+  OpconApplyParReason.STARTUP :
+  
+    // reset first flag
+   _first := FALSE;
+    // apply supported modes
+    ParCfg.SupportedModes := SupportedModes;
+   
+    // apply configuration parameter
+   _parCfg := ParCfg;
+    
+    // Update Ref-Switch address
+    IF (( _parCfg.Homingmode    = AtmoDriveBaseHomingMode.RefSw ) AND
+        ( _parCfg.RefSwitchIdx <> XNULL                         ))  
+    THEN 	
+     _refSwitch := _parCfg.iBinIO.GetAddress(_parCfg.RefSwitchIdx); 
+    END_IF
+
+   _termExchange.Terminal2Channel.IsInitialized := TRUE;
+   _termExchange.Channel2Terminal.ReqInitialize := FALSE;
+
+  
+  OpconApplyParReason.CONFIGURATION :
+
+    // apply configuration parameter
+   _parCfg := ParCfg;
+   
+    // Update Ref-Switch address
+    IF (( _parCfg.Homingmode    = AtmoDriveBaseHomingMode.RefSw ) AND
+        ( _parCfg.RefSwitchIdx <> XNULL                         ))  
+    THEN 	
+     _refSwitch := _parCfg.iBinIO.GetAddress(_parCfg.RefSwitchIdx); 
+    END_IF
+
+  OpconApplyParReason.ONLINE_CHANGE :
+
+    // apply configuration parameter
+   _parCfg := ParCfg;
+    
+    // Update Ref-Switch address
+    IF (( _parCfg.Homingmode    = AtmoDriveBaseHomingMode.RefSw ) AND
+        ( _parCfg.RefSwitchIdx <> XNULL                         ))  
+    THEN 	
+     _refSwitch := _parCfg.iBinIO.GetAddress(_parCfg.RefSwitchIdx); 
+    END_IF
+   
+
+  OpconApplyParReason.IMMEDIATELY :
+    
+
+  IF ( __ISVALIDREF(rTerminal) )
+  THEN
+    // reset control flags in case of bus error 
+    IF (( rTerminal.FbpState <> OpconFbpState.ONLINE ) OR
+        ( rTerminal.BusComm   = FALSE                ))
+    THEN
+     _send.ControlWord.EnableMove := FALSE;
+     _send.ControlWord.PowerOn    := FALSE;
+     _send.ControlWord.Start      := FALSE;
+     _send.ControlWord.Apply      := FALSE;
+     _send.OpMode                 := EcJmcIHSVOpMode.UNKOWN;
+     _send.ProfileVelocity        := 0;
+     _send.TargetVelocity         := 0;
+		END_IF    
+  END_IF  
+   
+
+    // config to axis interface
+   _driveConfig.IsNc         :=  TRUE;
+   _driveConfig.IsModulo     := _parCfg.isModulo;
+   _driveConfig.HomingMode   := _parCfg.HomingMode;
+
+    CASE _parCfg.TimeUnit
+    OF
+      EcJmcIHSVChannelTimeUnit.SECOND_BASED :
+    
+       _driveConfig.Unit       := _parCfg.Unit;
+       _driveConfig.VeloUnit   := _parCfg.VeloUnit;
+       _driveConfig.AccUnit    := _parCfg.AccUnit;
+       _driveConfig.ForceUnit  := _parCfg.ForceUnit;
+    
+      EcJmcIHSVChannelTimeUnit.MINUTE_BASED :
+    
+       _driveConfig.Unit       := _parCfg.Unit;
+       _driveConfig.VeloUnit   := _parCfg.VeloUnit + ENUM_OFFSET_SEC_TO_MIN;
+       _driveConfig.AccUnit    := _parCfg.AccUnit  + ENUM_OFFSET_SEC_TO_MIN;   
+       _driveConfig.ForceUnit  := _parCfg.ForceUnit;
+    
+    END_CASE
+
+    // hide Homing
+   _driveConfig.HmiHideFlags.0 := (( _parCfg.HomingMode = AtmoDriveBaseHomingMode.AbsEnc        ) OR
+                                   ( _parCfg.HomingMode = AtmoDriveBaseHomingMode.RelSingleTurn ));
+    // hide DiagNo
+   _driveConfig.HmiHideFlags.3  := TRUE;    
+    // Update Drive config
+   _driveConfig.HmiHideFlags.31 := TRUE;
+    
+    // Update Drive State
+   _driveState.ActVel                    := DINT_TO_LREAL(_recv.ActualVelocity) / _parCfg.ScalingFactor;
+   _driveState.ActTorque                 := 0;
+   _driveState.AxisInReference           := TRUE; 
+   _driveState.StandStill                :=  (( _recv.OpModeDisplay = EcJmcIHSVOpMode.UNKOWN                                                            )) OR
+                                             (( _recv.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_POSITION_MODE ) AND( NOT _recv.StatusWord.ExecutingPosCmd )) OR
+                                             (( _recv.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_SPEED         ) AND(     _recv.StatusWord.ExecutingPosCmd )); 
+                                             
+   _driveState.Accelerating              := FALSE; 
+   _driveState.Decelerating              := FALSE;
+   _driveState.DriveConst                := FALSE;
+   _driveState.Class1Diag                := _recv.StatusWord.FaultState;
+   _driveState.DriveEnabled              := _recv.StatusWord.MoveEnabled;
+   _driveState.DriveReadyForOp           := _recv.StatusWord.CanStart;
+   _driveState.DriveReadyForMovement     := _recv.StatusWord.MoveEnabled;
+   _driveState.DiagNo                    := _recv.ErrorCode;
+   _driveState.Coupled                   := FALSE;
+   _driveState.BrakeState.BrakeReleaseOK := FALSE;
+   _driveState.BrakeState.CheckStatus    := FALSE;
+   _driveState.BrakeState.HoldingBrakeOK := FALSE;
+
+   _driveState.ActPos                  := _calculateActualPosition ( NcPosition   :=  DINT_TO_LREAL(Inputs.ActualPosition ) / _parCfg.ScalingFactor,
+                                                                     RefOffset    := _parCfg.RefOffset,
+                                                                     IsModulo     := _parCfg.isModulo,
+                                                                     ModuloFactor := _parCfg.ModuloFactor);
+    
+    IF (( NOT _driveState.Accelerating ) AND
+        ( NOT _driveState.Decelerating )) 
+    THEN 
+      IF ( _stepHoming > 0 )
+      THEN
+       _override := 100;	
+      ELSE	
+       _override := _driveControl.Override; 
+      END_IF
+    END_IF
+    
+   // Update process state    
+  _processState.VelocityIsRunning := ( _recv.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_SPEED);
+   // Update Info structure
+   Info.DiagNo        := _recv.ErrorCode;
+   Info.PeripheralBMK := ItemDesignator;
+
+
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{1188a2d7-17df-4727-8929-5d2c588abbbd}">
+      <Declaration><![CDATA[METHOD OnCall
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="PosAbs" Id="{49e37ac4-cddf-4308-b9ab-e0a473881d6d}">
+      <Declaration><![CDATA[/// switch drive power on
+METHOD PosAbs : DINT
+VAR_INPUT
+	/// Speed of the movement [drive units]
+	Speed	    : LREAL;
+	/// Target position of the movement [drive units]
+	TargetPos	: LREAL;
+	/// Acceleration of the movement [drive units]
+	Acc     	: LREAL;
+	/// Deceleration of the movement [drive units]
+	Dec	      : LREAL;
+	/// Type of movement (absl. rel.)
+	Mode	    : AtmoDriveBasePosMode;
+END_VAR
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR  
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepPosAbs = ';  
+_rStep    REF=  _stepPosAbs;
+_rMethod  REF=   PosAbs;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// apply values during execution ( cahnges viw Unit.ParImm )
+IF ( _rStep > 0 )
+THEN
+  // set target position
+ _send.TargetPosition      := LREAL_TO_DINT(TargetPos * _parCfg.ScalingFactor);
+  // set target velocity
+ _send.TargetVelocity      := LREAL_TO_DINT(Speed     * _parCfg.ScalingFactor);
+  // set profile acceleration
+ _send.ProfileAcceleration := LREAL_TO_UDINT(Acc      * _parCfg.ScalingFactor);
+  // set profile velocity
+ _send.ProfileVelocity     := LREAL_TO_UDINT(Speed    * _parCfg.ScalingFactor);
+  // set profile decceleration
+ _send.ProfileDeceleration := LREAL_TO_UDINT(Dec      * _parCfg.ScalingFactor);
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: // Check ParCmd valid
+     IF ( Speed = 0 )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.PosAbs.Speed = ', LREAL_TO_STRING( Speed )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+
+     IF ( Acc = 0 )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.PosAbs.Acc = ', LREAL_TO_STRING( Acc )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+
+     IF ( Dec = 0 )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.PosAbs.Dec = ', LREAL_TO_STRING( Dec )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+
+     IF ( NOT _recv.StatusWord.MoveEnabled )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_MOVE_NOT_ENABLED, 
+                                      AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+     
+     
+     IF ( _recv.ActualPosition <> TargetPos * _parCfg.ScalingFactor )
+     THEN
+       // set position mode
+      _send.OpMode := EcJmcIHSVOpMode.CONTOUR_POSITION_MODE;
+       // Set timeout
+       OpconSetTimeout( _rTimeout, _rTimer );
+       // Increase step counter
+      _rStep := _rStep + 1;
+     ELSE
+       // finished OK
+      _rMethod := OK;
+       // reset step counter   
+      _rStep := 0;    
+		 END_IF
+
+
+ 1:   IF ( _recv.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_POSITION_MODE ) 
+      THEN
+        // set relative positioning if needed
+       _send.ControlWord.RelativePositioning := ( Mode = AtmoDriveBasePosMode.RELATIVE);
+        // apply values 
+       _send.ControlWord.Apply := TRUE;
+        // Update values immediately 
+       _send.ControlWord.UpdateImmediately := TRUE;
+        // Set timeout
+        OpconSetTimeout( _rTimeout, _rTimer );
+        // Increase step counter
+       _rStep := _rStep + 1;
+      ELSE  
+        // Check for error
+        IF ( _recv.StatusWord.FaultState ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                         AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                         NativeErrCode := _recv.ErrorCode,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+        
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_POS_ABS, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+			END_IF
+
+
+      
+ 2:   IF ( _recv.StatusWord.ExecutingPosCmd ) 
+      THEN
+        // Set timeout
+        OpconSetTimeout( _rTimeout, _rTimer );
+        // Increase step counter
+       _rStep := _rStep + 1;
+      ELSE  
+        // Check for error
+        IF ( _recv.StatusWord.FaultState ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                         AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                         NativeErrCode := _recv.ErrorCode,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+        
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_POS_ABS, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+			END_IF
+
+ 3:   IF ( _recv.StatusWord.TargedReached ) 
+      THEN
+        // Reset apply values 
+       _send.ControlWord.Apply := FALSE;
+        // Reset Update values immediately 
+       _send.ControlWord.UpdateImmediately := FALSE;
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check for error
+        IF ( _recv.StatusWord.FaultState ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                         AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                         NativeErrCode := _recv.ErrorCode,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) AND ( FALSE ) // No timeout for reaching the end position ( Override zero or very low speed ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_POS_ABS, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+			END_IF
+
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="PowerOff" Id="{0e8c46d6-e830-48db-b481-8e9653fca62d}">
+      <Declaration><![CDATA[/// switch drive power off
+METHOD PowerOff : DINT
+VAR_INPUT
+	/// Feedback value for power state
+ _powerIsOn	: REFERENCE TO BOOL;
+END_VAR
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepPowerOff = ';  
+_rStep    REF=  _stepPowerOff;
+_rMethod  REF=   PowerOff;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0:  // abort current operation mode -> stop movement 
+     _send.OpMode := EcJmcIHSVOpMode.UNKOWN;
+      // reset control flags
+     _send.ControlWord.Apply             := FALSE;
+     _send.ControlWord.UpdateImmediately := FALSE;
+     _send.ControlWord.PowerOn           := FALSE;
+     _send.ControlWord.Start             := FALSE;
+     _send.ControlWord.EnableMove        := FALSE;
+
+     // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+
+
+      
+ 1:   IF (( NOT _recv.StatusWord.ReadyToStart ) AND
+          ( NOT _recv.StatusWord.CanStart     ) AND
+          ( NOT _recv.StatusWord.MoveEnabled  ))
+      THEN
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check for error
+        IF ( _recv.StatusWord.FaultState ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                         AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                         NativeErrCode := _recv.ErrorCode,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_POWER_OFF, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+
+        
+			END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="PowerOn" Id="{ef369c80-6e90-4c13-b39b-f864eb284839}">
+      <Declaration><![CDATA[/// switch drive power on
+METHOD PowerOn : DINT
+VAR_INPUT
+	/// Feedback value for power state
+ _powerIsOn	: REFERENCE TO BOOL;
+END_VAR
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepPowerOn = ';  
+_rStep    REF=  _stepPowerOn;
+_rMethod  REF=   PowerOn;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: _send.ControlWord.PowerOn   := TRUE;
+     _send.ControlWord.QuickStop := TRUE; // Low active
+     // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+
+      
+  1:  IF (( _recv.StatusWord.PowerOn      ) AND
+          ( _recv.StatusWord.QuickStop    ) AND
+          ( _recv.StatusWord.Operational  ) AND
+          ( _recv.StatusWord.ReadyToStart ))
+      THEN
+        // set start
+       _send.ControlWord.Start := TRUE;
+        // Set timeout
+        OpconSetTimeout( _rTimeout, _rTimer );
+        // Increase step counter
+       _rStep := _rStep + 1;
+      ELSE  
+        // Check for error
+        IF ( _recv.StatusWord.FaultState ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                         AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                         NativeErrCode := _recv.ErrorCode,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+        
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_POWER_ON, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+			END_IF
+
+
+  2: IF (( _recv.StatusWord.PowerOn      ) AND
+         ( _recv.StatusWord.QuickStop    ) AND
+         ( _recv.StatusWord.Operational  ) AND
+         ( _recv.StatusWord.ReadyToStart ) AND
+         ( _recv.StatusWord.CanStart     ))
+     THEN
+       // set start
+      _send.ControlWord.EnableMove := TRUE;
+       // Set timeout
+       OpconSetTimeout( _rTimeout, _rTimer );
+       // Increase step counter
+      _rStep := _rStep + 1;
+     ELSE  
+       // Check for error
+       IF ( _recv.StatusWord.FaultState ) 
+       THEN
+        _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                        Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                        AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                        NativeErrCode := _recv.ErrorCode,
+                                        EventStdFlags := 0 );    
+                                        RETURN;
+       END_IF
+       
+       // Check if time is elapsed
+       IF( OpconCheckTimeout( _rTimer ) = OK ) 
+       THEN
+        _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                        Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_POWER_ON, 
+                                        AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                        NativeErrCode := 0,
+                                        EventStdFlags := 0 );    
+                                        RETURN;
+       END_IF
+		 END_IF
+
+
+  3: IF (( _recv.StatusWord.PowerOn      ) AND
+         ( _recv.StatusWord.QuickStop    ) AND
+         ( _recv.StatusWord.Operational  ) AND
+         ( _recv.StatusWord.ReadyToStart ) AND
+         ( _recv.StatusWord.CanStart     ) AND
+         ( _recv.StatusWord.MoveEnabled  ))
+      THEN
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check for error
+        IF ( _recv.StatusWord.FaultState ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                         AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                         NativeErrCode := _recv.ErrorCode,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_POWER_ON, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+			END_IF
+
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="ProcessState" Id="{cdcb717f-ce95-4f8a-a834-86d32e7a044d}">
+      <Declaration><![CDATA[/// write command status structure to axis | drive ==> axis
+PROPERTY ProcessState : AtmoDriveProcessParameter
+]]></Declaration>
+      <Get Name="Get" Id="{05eeeca6-0333-423e-a355-840a605afc01}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ProcessState := _processState;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="QuickStop" Id="{76e0ed1d-1a5a-4784-957e-6ab5a1e7e196}">
+      <Declaration><![CDATA[/// switch drive power on
+METHOD QuickStop : DINT
+VAR_INPUT
+  /// Feedback value FOR quick stop state*)
+ _inStop	: REFERENCE TO BOOL;
+END_VAR
+
+VAR
+  /// return value
+ _retVal   : DINT;  
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepQuickStop = ';  
+_rStep    REF=  _stepQuickStop;
+_rMethod  REF=   QuickStop;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: 
+     // reset Quickstopp flag ( low active ) 
+    _send.ControlWord.QuickStop := FALSE;
+     // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+
+
+      
+ 1:   IF ( NOT _recv.StatusWord.QuickStop )
+      THEN
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_QUICK_STOP_ON, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+          RETURN;
+        END_IF
+			END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="QuickStopOff" Id="{a0e2bb8a-6821-4a6b-bd94-e6266e35c1f5}">
+      <Declaration><![CDATA[/// switch drive power on
+METHOD QuickStopOff : DINT
+VAR_INPUT
+	/// Feedback value for quick stop state*)
+ _inStop	: REFERENCE TO BOOL;
+END_VAR
+
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_send.ControlWord.QuickStop := TRUE;
+
+
+// Set internal references
+_stepName   := '_stepQuickStopOff = ';  
+_rStep    REF=  _stepQuickStopOff;
+_rMethod  REF=   QuickStopOff;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: // Check ParCmd valid
+     IF( FALSE )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.StartOrder.OrderNo = ', DINT_TO_STRING( 0 )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+     END_IF
+
+     // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+
+
+      
+ 1:   IF( _retVal = OK )
+      THEN
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_QUICK_STOP_OFF, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+          RETURN;
+        END_IF
+			END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{15427b25-2b68-4909-9731-85c34c08ba97}">
+      <Declaration><![CDATA[/// Resets all internal data.
+METHOD Reset : DINT
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR
+
+
+VAR
+  // empty error for reset
+ _emptyError : OpconDeviceError;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName := '_stepReset = ';  
+_rStep    REF= _stepReset;
+_rMethod  REF= Reset;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+// Set status to running
+_rMethod := RUNNING;
+
+// Execute command 
+CASE _rStep
+OF
+    
+  00:  // Reset step counter
+      _stepPowerOn      := 0;      
+      _stepPowerOff     := 0;      
+      _stepHoming       := 0;      
+      _stepPosAbs       := 0;     
+      _stepQuickStop    := 0;      
+      _stepQuickStopOff := 0;      
+      _stepSpeedOn      := 0;      
+      _stepTorqueOn     := 0;
+       // reset error
+      _lastError := _emptyError;
+
+       // abort current operation mode -> stop movement 
+      _send.OpMode := EcJmcIHSVOpMode.UNKOWN;
+      _send.ProfileAcceleration := 0;
+      _send.ProfileVelocity     := 0;
+      _send.ProfileDeceleration := 0;
+      
+
+       // reset control flags
+      _send.ControlWord.Apply             := FALSE;
+      _send.ControlWord.UpdateImmediately := FALSE;
+      
+       // Set timeout
+       OpconSetTimeout( _rTimeout, _rTimer );
+       // Increase step counter
+      _rStep := _rStep + 1;
+
+      
+  01: // reset error(s)
+     _send.ControlWord.FaulReset := TRUE;
+  
+      IF (( NOT _recv.StatusWord.FaultState     ) AND
+          ( NOT _recv.StatusWord.FollowingError ) AND
+          ( NOT _recv.StatusWord.HomingError    ))
+      THEN
+        // reset faul reset flag
+       _send.ControlWord.FaulReset := FALSE;
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_RESET, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+          RETURN;
+        END_IF
+			END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE
+
+
+IF ( _rMethod <> RUNNING )
+THEN
+  // Reset step counter
+ _rStep := 0;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetDeviceErrorDint" Id="{566b71e3-d80c-4860-ab40-6f876f765c0f}">
+      <Declaration><![CDATA[METHOD SetDeviceErrorDint : DINT
+VAR_INPUT
+   /// Object ID
+   ObjectID      : OOID_T;
+   /// Event Number
+   Number        : DINT;
+   /// Additional text
+   AddText       : EVENTADDLTEXT_T;
+   /// Native error code
+   NativeErrCode : LINT;
+   /// Event standard flags
+   EventStdFlags : DWORD;
+ END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_lastError.ObjectID      := ObjectID;
+_lastError.Number        := Number;
+_lastError.AddText       := AddText;
+_lastError.NativeErrCode := NativeErrCode;
+_lastError.EventStdFlags := EventStdFlags;
+
+
+SetDeviceErrorDint := _lastError.Number;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SpeedOn" Id="{94ec7ce1-3bbd-4121-b63a-9df371dbe65d}">
+      <Declaration><![CDATA[/// drive speed mode on
+METHOD SpeedOn : DINT
+VAR_INPUT
+	/// Speed of the movement [drive units]
+	Speed	   : LREAL;
+	/// Acceleration of the movement [drive units]
+	Acc	     : LREAL;
+	/// Deceleration of the movement [drive units]
+	Dec	     : LREAL;
+	/// Stop movement
+	SpeedOff : BOOL;
+END_VAR
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepSpeedOn = ';  
+_rStep    REF=  _stepSpeedOn;
+_rMethod  REF=   SpeedOn;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+
+// stop speed mode
+IF ( SpeedOff )
+THEN
+  // abort speed mode
+ _send.OpMode := EcJmcIHSVOpMode.UNKOWN;
+  // apply values 
+ _send.ControlWord.Apply := FALSE;
+  // Update values immediately 
+ _send.ControlWord.UpdateImmediately := FALSE;
+  // reset step counter
+ _rStep := 0;
+  // finished okay
+ _rMethod := OK;
+  // return
+  RETURN;
+END_IF
+
+
+// apply values during execution ( cahnges viw Unit.ParImm )
+IF ( _rStep > 0 )
+THEN
+  // set target position
+ _send.TargetPosition      := 0;
+  // set target velocity
+ _send.TargetVelocity      := LREAL_TO_DINT(Speed  * _parCfg.ScalingFactor);
+  // set profile acceleration
+ _send.ProfileAcceleration := LREAL_TO_UDINT(Acc   * _parCfg.ScalingFactor);
+  // set profile velocity
+ _send.ProfileVelocity     := LREAL_TO_UDINT(Speed * _parCfg.ScalingFactor);
+  // set profile decceleration
+ _send.ProfileDeceleration := LREAL_TO_UDINT(Dec   * _parCfg.ScalingFactor);
+END_IF
+
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: IF ( Speed = 0 ) AND FALSE
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.SpeedOn.Speed = ', LREAL_TO_STRING( Speed )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+
+     IF ( Acc = 0 )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.SpeedOn.Acc = ', LREAL_TO_STRING( Acc )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+
+     IF ( Dec = 0 )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.SpeedOn.Dec = ', LREAL_TO_STRING( Dec )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+
+     IF ( NOT _recv.StatusWord.MoveEnabled )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_MOVE_NOT_ENABLED, 
+                                      AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+                                      RETURN;
+     END_IF
+     
+
+     // set position mode
+    _send.OpMode := EcJmcIHSVOpMode.CONTOUR_SPEED;
+     // set relative positioning if needed
+    _send.ControlWord.RelativePositioning := FALSE;
+     // apply values 
+    _send.ControlWord.Apply := TRUE;
+     // Update values immediately 
+    _send.ControlWord.UpdateImmediately := TRUE;
+     // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+
+      
+ 1:   IF ( _recv.StatusWord.TargedReached )
+      THEN
+        // Set timeout
+        OpconSetTimeout( _rTimeout, _rTimer );
+        // Increase step counter
+       _rStep := _rStep + 1;
+      ELSE  
+        // Check for error
+        IF ( _recv.StatusWord.FaultState ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_DEVICE_FAULT, 
+                                         AddText       := _createAddTextWithErrorCode( _stepName, _rStep, _recv.ErrorCode),
+                                         NativeErrCode := _recv.ErrorCode,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) AND ( FALSE ) // No timeout for reaching the end position ( Override zero or very low acc ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_SPEED_ON, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+                                         RETURN;
+        END_IF
+			END_IF
+
+
+  2 : IF ( SpeedOff )
+      THEN
+        // abort speed mode
+       _send.OpMode := EcJmcIHSVOpMode.UNKOWN;
+        // apply values 
+       _send.ControlWord.Apply := FALSE;
+        // Update values immediately 
+       _send.ControlWord.UpdateImmediately := FALSE;
+        // reset step counter
+       _rStep := 0;
+        // finished okay
+       _rMethod := OK;
+	    END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="SupportedModes" Id="{5367254e-56a4-41be-88b1-882d34219ea8}">
+      <Declaration><![CDATA[PROPERTY SupportedModes : ARRAY [1..16] OF BOOL
+]]></Declaration>
+      <Get Name="Get" Id="{8d74a5ec-d207-4262-8b82-41d1b88a305f}">
+        <Declaration><![CDATA[VAR
+  /// supported modes
+ _supportedModes     : ARRAY[1..16] OF BOOL;
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_supportedModes[01] := TRUE;  // [1]  Positioning mode            
+_supportedModes[02] := TRUE;  // [2]  Velocity mode               
+_supportedModes[03] := TRUE;  // [3]  Torque mode                 
+_supportedModes[04] := FALSE; // [4]  Parameter access            
+_supportedModes[05] := TRUE;  // [5]  Fixed abs. position handling
+_supportedModes[06] := FALSE; // [6]  Abs. encoder handling       
+_supportedModes[07] := TRUE;  // [7]  Brake handling              
+_supportedModes[08] := TRUE;  // [8]  Quick stop                  
+_supportedModes[09] := FALSE; // [9]  ChangeEncoder               
+_supportedModes[10] := FALSE; // [10] SetStandStill               
+
+SupportedModes := _supportedModes;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="TorqueOn" Id="{4bec1735-fcf5-48cc-8465-e22121dd38bd}">
+      <Declaration><![CDATA[/// switch drive torque mode on
+METHOD TorqueOn : DINT
+VAR_INPUT
+	/// Torque [drive units]
+	Torque	        : LREAL;
+	/// Replaces the PT1 filter; no effect if already in torque 
+	TorqueRampTime	: LREAL;
+	/// Replaces the PT1 filter; no effect if already in torque
+	TorqueRamp	    : LREAL;
+	/// maximum velocity in torque mode; default value = base velocity
+	TorqueVeloLimit	: LREAL;
+	/// Acceleration of the movement [drive units]
+	Acc	            : LREAL;
+	/// Deceleration of the movement [drive units]
+	Dec	            : LREAL;
+	/// Stop movement
+	ExitTorq	      : BOOL;
+	/// Switch from speed to torque mode, if speed mode is currently active
+	VeloSwitch	    : BOOL;
+END_VAR
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepTorqueOn = ';  
+_rStep    REF=  _stepTorqueOn;
+_rMethod  REF=   TorqueOn;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: // Check ParCmd valid
+     IF( FALSE )
+     THEN
+      _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                      Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_PAR_CMD, 
+                                      AddText       := CONCAT( 'ParCmd.StartOrder.OrderNo = ', DINT_TO_STRING( 0 )),
+                                      NativeErrCode := 0,
+                                      EventStdFlags := 0 );
+     END_IF
+
+     // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+
+
+      
+ 1:   IF( _retVal = OK )
+      THEN
+        // finished OK
+       _rMethod := OK;
+        // reset step counter   
+       _rStep := 0;    
+      ELSE  
+        // Check if time is elapsed
+        IF( OpconCheckTimeout( _rTimer ) = OK ) 
+        THEN
+         _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                         Number        := EcJmcIHSVEvents.ERR_PROGRAM_TIMEOUT_CMD_TORQUE_ON, 
+                                         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                         NativeErrCode := 0,
+                                         EventStdFlags := 0 );    
+          RETURN;
+        END_IF
+			END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := EcJmcIHSVConstants.OOID,  
+                                 Number        := EcJmcIHSVEvents.ERR_PROGRAM_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateInputs" Id="{5546a9c4-81fc-4463-8b88-183f17493f37}">
+      <Declaration><![CDATA[/// get inputs of channel
+METHOD PUBLIC UpdateInputs
+VAR_INPUT
+  /// Channel exchange struct
+  NewExchangeData : AtmoDriveBaseExchangeToChannel; 
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Map status bits and terminal exchange structure
+_termExchange.Terminal2Channel := NewExchangeData;
+
+_recv.StatusWord.ReadyToStart    := Inputs.StatusWord.0;
+_recv.StatusWord.CanStart        := Inputs.StatusWord.1;
+_recv.StatusWord.MoveEnabled     := Inputs.StatusWord.2;
+_recv.StatusWord.FaultState      := Inputs.StatusWord.3;
+_recv.StatusWord.PowerOn         := Inputs.StatusWord.4;
+_recv.StatusWord.QuickStop       := Inputs.StatusWord.5;
+_recv.StatusWord.Operational     := NOT Inputs.StatusWord.6; // inverted for better understanding in StatusWord
+_recv.StatusWord.Caveat          := Inputs.StatusWord.7;
+_recv.StatusWord.Bit08           := Inputs.StatusWord.8;
+_recv.StatusWord.RemoteControl   := Inputs.StatusWord.9;
+_recv.StatusWord.TargedReached   := Inputs.StatusWord.10;
+_recv.StatusWord.SoftwareLimit   := Inputs.StatusWord.11 AND (( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CYCLE_SYNCHRONOUS_POSITION_MODE ) OR // CSP
+                                                              ( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_POSITION_MODE           ));  // PP
+
+  /// Bit 12 : CSP,CSV,PP,PV : Drive is executing a position command  
+_recv.StatusWord.ExecutingPosCmd := Inputs.StatusWord.12 AND (( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CYCLE_SYNCHRONOUS_POSITION_MODE ) OR // CSP
+                                                              ( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CYCLE_SYNCHRONOUS_SPEED_MODE    ) OR // CSV
+                                                              ( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_POSITION_MODE           ) OR // PP
+                                                              ( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_SPEED                   ));  // PV  
+
+  /// Bit 12 : HM : Homing is completed  
+_recv.StatusWord.HomingCompleted := Inputs.StatusWord.12 AND Inputs.OpModeDisplay = EcJmcIHSVOpMode.RETURN_TO_ZERO; // HM
+
+  /// Bit 13 :  CSP,CSV,PP,PV
+_recv.StatusWord.FollowingError  := Inputs.StatusWord.13 AND (( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CYCLE_SYNCHRONOUS_POSITION_MODE ) OR // CSP
+                                                              ( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CYCLE_SYNCHRONOUS_SPEED_MODE    ) OR // CSV
+                                                              ( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_POSITION_MODE           ) OR // PP
+                                                              ( Inputs.OpModeDisplay = EcJmcIHSVOpMode.CONTOUR_SPEED                   ));  // PV
+  /// Bit 13 : HM
+_recv.StatusWord.HomingError     := Inputs.StatusWord.13 AND Inputs.OpModeDisplay = EcJmcIHSVOpMode.RETURN_TO_ZERO; // HM
+
+
+_recv.StatusWord.Bit14           := Inputs.StatusWord.14;
+_recv.StatusWord.Bit15           := Inputs.StatusWord.15;
+
+_recv.ErrorCode                  := Inputs.ErrorCode;
+_recv.OpModeDisplay              := Inputs.OpModeDisplay;
+_recv.ActualPosition             := Inputs.ActualPosition;
+_recv.ActualVelocity             := Inputs.ActualVelocity;
+_recv.TouchProbeStatus           := Inputs.TouchProbeStatus;
+_recv.TouchProbePos1PosValue     := Inputs.TouchProbePos1PosValue;
+_recv.TouchProbePos2PosValue     := Inputs.TouchProbePos2PosValue;
+_recv.DigitalInputs              := Inputs.DigitalInputs;
+
+IF ( _first )
+THEN
+  OnApplyParameter( Reason := OpconApplyParReason.STARTUP);
+END_IF
+
+IF ( Configuration )
+THEN
+  Configuration := FALSE;
+  OnApplyParameter( Reason := OpconApplyParReason.CONFIGURATION);
+END_IF
+
+IF ( OnlineChange )
+THEN
+  OnlineChange := FALSE;
+  OnApplyParameter( Reason := OpconApplyParReason.ONLINE_CHANGE);
+END_IF
+
+IF ( TRUE )
+THEN
+  OnApplyParameter( Reason := OpconApplyParReason.IMMEDIATELY);
+END_IF
+
+
+// call cyclic operation
+OnCall();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateOutputs" Id="{d77d3dfa-0c45-45a2-bcdf-17c9358799f7}">
+      <Declaration><![CDATA[/// set outputs of channel
+METHOD PUBLIC UpdateOutputs : AtmoDriveBaseExchangeToTerminal]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Outputs.ControlWord.0        :=  _send.ControlWord.Start;
+Outputs.ControlWord.1        :=  _send.ControlWord.PowerOn;
+Outputs.ControlWord.2        :=  _send.ControlWord.QuickStop;
+Outputs.ControlWord.3        :=  _send.ControlWord.EnableMove;
+Outputs.ControlWord.4        :=  _send.ControlWord.Apply;
+Outputs.ControlWord.5        :=  _send.ControlWord.UpdateImmediately;
+Outputs.ControlWord.6        :=  _send.ControlWord.RelativePositioning;
+Outputs.ControlWord.7        :=  _send.ControlWord.FaulReset;
+Outputs.ControlWord.8        :=  _send.ControlWord.Suspend;
+Outputs.ControlWord.9        :=  _send.ControlWord.Bit09;
+Outputs.ControlWord.10       :=  _send.ControlWord.Bit10;
+Outputs.ControlWord.11       :=  _send.ControlWord.Bit11;
+Outputs.ControlWord.12       :=  _send.ControlWord.Bit12;
+Outputs.ControlWord.13       :=  _send.ControlWord.Bit13;
+Outputs.ControlWord.14       :=  _send.ControlWord.Bit14;
+Outputs.ControlWord.15       :=  _send.ControlWord.Bit15;
+
+Outputs.OpMode               := _send.OpMode;
+Outputs.TargetPosition       := _send.TargetPosition;
+Outputs.TargetTorque         := _send.TargetTorque;        // 1500 max. 
+Outputs.TargetVelocity       := LREAL_TO_DINT( DINT_TO_LREAL(_send.TargetVelocity) * _override / 100);
+Outputs.ProfileAcceleration  := _send.ProfileAcceleration; // 100000
+Outputs.ProfileVelocity      := _send.ProfileVelocity;     // 14400
+Outputs.ProfileDeceleration  := _send.ProfileDeceleration; // 100000
+Outputs.ProfileAcceleration  := LREAL_TO_UDINT( UDINT_TO_LREAL(_send.ProfileAcceleration) * _override / 100);
+Outputs.ProfileVelocity      := LREAL_TO_UDINT( UDINT_TO_LREAL(_send.ProfileVelocity) * _override / 100);
+Outputs.ProfileDeceleration  := LREAL_TO_UDINT( UDINT_TO_LREAL(_send.ProfileDeceleration) * _override / 100);
+
+
+
+// Return terminal exchange structure
+UpdateOutputs := _termExchange.Channel2Terminal;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

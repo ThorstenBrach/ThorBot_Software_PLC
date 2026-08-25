@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrSubString" Id="{7dd60a71-2d24-46c5-867b-7da1ca23bd9e}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns a substring of the given string
+FUNCTION StrSubString : STRING(255)
+VAR_INPUT
+  /// content string
+  Str    : STRING(255);
+  /// Start position
+  Pos    : INT;
+  /// Length of the sub string. if length <= 0 then return the complete rest of the string  
+  Length : INT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF (Length <= 0)
+THEN
+  StrSubString := MID(Str, LEN(Str) - Pos + 1, Pos);
+ELSE
+  StrSubString := MID(Str, Length, Pos);  
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

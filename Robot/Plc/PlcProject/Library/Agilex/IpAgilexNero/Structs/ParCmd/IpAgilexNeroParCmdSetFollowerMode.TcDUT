@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdSetFollowerMode" Id="{0d514852-79c4-40b4-84af-929a671dde3f}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdSetFollowerMode :
+STRUCT
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

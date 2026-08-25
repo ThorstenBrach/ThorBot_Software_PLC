@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdInitEffector" Id="{10afe5dc-1ff0-4416-b0d1-402bebc7f818}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdInitEffector :
+STRUCT
+  /// Effector name
+  Effector : STRING(32);
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdSetJointAccLimits" Id="{b43640cb-fdd8-42fb-9633-78420a5f452a}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdSetJointAccLimits :
+STRUCT
+  /// Applied flag
+  Applied : BOOL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

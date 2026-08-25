@@ -1,0 +1,102 @@
+<%para 916BBDC8-A1AA-417F-B544-14D81C93F60C; WizardArea %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label3" TextAlign="TopLeft" Font="Bosch Sans Regular, 12pt" Location="95, 328" Size="437, 72" TabIndex="2466">
+        <property.LocalizedText TextPrefix="DescriptionCyclic" TextGroup="ProgrammableRobot" Text="DescriptionCyclic" TextOn="DescriptionCyclic" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepEditCommon.PriorityCyclic" PropertyName="Visible" />
+          </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" TextAlign="TopLeft" Font="Bosch Sans Regular, 12pt" Location="95, 328" Size="437, 72" TabIndex="2465">
+        <property.LocalizedText TextPrefix="DescriptionSequential" TextGroup="ProgrammableRobot" Text="DescriptionSequential" TextOn="DescriptionSequential" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepEditCommon.PrioritySequential" PropertyName="Visible" />
+          </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox3" ImageSizeMode="StretchImage" Location="600, 298" Size="280, 230" TabIndex="2464">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeRefSystem" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="StretchImage" Location="600, 298" Size="280, 230" TabIndex="2463">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeInPos" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="600, 298" Size="280, 230" TabIndex="2462">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeTcp" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_Button wfml:ID="Mod_Button4" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="314, 264" Size="230, 56" TabIndex="2457">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemMonitor Name="<%=WizardArea.HmiFullName%>._stepEditCommon.PriorityCyclic" />
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditCommon.PriorityCyclic" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Cyclic" TextGroup="ProgrammableRobot" Text="Cyclic" TextOn="Cyclic" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button5" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="86, 264" Size="230, 56" TabIndex="2456">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemMonitor Name="<%=WizardArea.HmiFullName%>._stepEditCommon.PrioritySequential" />
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditCommon.PrioritySequential" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Sequential" TextGroup="ProgrammableRobot" Text="Sequential" TextOn="Sequential" />
+      </Mod_Button>
+      <Mod_Label wfml:ID="Mod_Label6" Font="Bosch Sans Bold, 12pt" Location="4, 94" Size="224, 32" TabIndex="2455">
+        <property.LocalizedText TextPrefix="TypeAreaCheck" TextGroup="ProgrammableRobot" Text="TypeAreaCheck" TextOn="TypeAreaCheck" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button1" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="542, 134" Size="230, 72" TabIndex="2454">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemMonitor Name="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeInPos" />
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeInPos" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="AreaCheckInPos" TextGroup="ProgrammableRobot" Text="AreaCheckInPos" TextOn="AreaCheckInPos" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button2" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="314, 134" Size="230, 72" TabIndex="2453">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemMonitor Name="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeRefSystem" />
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeRefSystem" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="AreaCheckRefSystem" TextGroup="ProgrammableRobot" Text="AreaCheckRefSystem" TextOn="AreaCheckRefSystem" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button3" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="86, 134" Size="230, 72" TabIndex="2452">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemMonitor Name="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeTcp" />
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditCommon.CheckTypeTcp" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="AreaCheckTcp" TextGroup="ProgrammableRobot" Text="AreaCheckTcp" TextOn="AreaCheckTcp" />
+      </Mod_Button>
+      <Mod_Label wfml:ID="Mod_Label4" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="872, 32" TabIndex="2450">
+        <property.LocalizedText TextPrefix="CommonParameters" TextGroup="ProgrammableRobot" Text="CommonParameters" TextOn="CommonParameters" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" TextAlign="TopLeft" Font="Bosch Sans Regular, 12pt" Location="0, 48" Size="872, 61" TabIndex="2451">
+        <property.LocalizedText TextPrefix="AreaCommonParametersDescription" TextGroup="ProgrammableRobot" Text="AreaCommonParametersDescription" TextOn="AreaCommonParametersDescription" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Bold, 12pt" Location="4, 222" Size="224, 32" TabIndex="4">
+        <property.LocalizedText TextPrefix="IntervalCall" TextGroup="ProgrammableRobot" Text="IntervalCall" TextOn="IntervalCall" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Switch wfml:ID="Mod_Switch1" Font="Bosch Sans Bold, 12pt" TextAlign="MiddleLeft" Location="4, 446" Size="302, 56" TabIndex="0">
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditCommon.Active" />
+        <property.LocalizedText TextPrefix="SetAreaCheckActive" TextGroup="ProgrammableRobot" Text="SetAreaCheckActive" TextOn="SetAreaCheckActive" />
+      </Mod_Switch>
+    </property.Controls>
+  </SmartControl>
+</wfml>

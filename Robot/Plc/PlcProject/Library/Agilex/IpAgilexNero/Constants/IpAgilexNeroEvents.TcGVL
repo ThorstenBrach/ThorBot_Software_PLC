@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="IpAgilexNeroEvents" Id="{6d02add9-843f-47e0-8a43-5880006c4e0c}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+  /// Program fault: invalid step
+  /// Parameter fault : invalid configuration parameter
+  ERR_PARAMETER_PAR_CFG                                   : DINT := -1;
+  /// Program fault   : invalid step
+  ERR_PROGRAM_INVALID_STEP                                : DINT := -2;
+  /// Program fault : invalid step
+  ERR_PROGRAM_INVALID_DEVICE_CMD                          : DINT := -3;
+  /// Program fault : invalid step
+  ERR_PROGRAM_INVALID_PROTOCOL                            : DINT := -4;
+  /// Device fault : common error
+  ERR_DEVICE_COMMON_ERROR                                 : DINT := -10;
+  /// Device fault : Syntax error
+  ERR_DEVICE_SYNTAX_ERROR                                 : DINT := -11;
+  /// Device fault : Invalud instruction
+  ERR_DEVICE_INSTRUCTION_ERROR                            : DINT := -12;
+
+  /// Device fault : Wrong device mode
+  ERR_DEVICE_MODE_ERROR                                   : DINT := -13;
+  /// Device fault : Invalid parameter
+  ERR_DEVICE_PARAMETER_ERROR                              : DINT := -14;
+  /// Device fault : Buffer overflow
+  ERR_DEVICE_BUFFER_OVERFLOW                              : DINT := -18;
+  /// Program fault : Timeout for command LockKeyboard
+  ERR_PROGRAM_TIMEOUT_EXAMPLE_CMD                         : DINT := -101;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

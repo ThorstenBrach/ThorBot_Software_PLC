@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdRevo2PositionCtrl" Id="{1fb19166-5c9b-4dbd-8ff2-23d2f3efb54d}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdRevo2PositionCtrl :
+STRUCT
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

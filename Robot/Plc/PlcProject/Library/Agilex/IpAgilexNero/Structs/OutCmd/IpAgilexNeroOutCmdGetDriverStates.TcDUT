@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetDriverStates" Id="{a3052afd-254a-4677-a41a-e1b94fc003f1}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetDriverStates :
+STRUCT
+  /// Driver voltage
+  drv_vol         : LREAL;
+  /// Driver FOC temperature
+  drv_foc_temp    : LREAL;
+  /// Driver motor temperature
+  drv_motor_temp  : LREAL;
+  /// Driver bus current
+  drv_bus_current : LREAL;
+  /// Feedback rate in hertz
+  Hz              : LREAL;
+  /// Message timestamp
+  MsgTs           : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

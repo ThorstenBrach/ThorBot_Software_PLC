@@ -1,0 +1,300 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.LanguageSwitching;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="928, 584" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+	  <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost2" Location="8, 209" Size="168, 267" TabIndex="148" >
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="Ch1.L1.Drive_R.Extension.SCrlHostMoveView" PropertyName="SmartControlName" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Label wfml:ID="Mod_Label2" Location="586, 291" Size="335, 32" TabIndex="0">
+        <property.LocalizedText TextPrefix="statusOfDrive" TextGroup="AtmoAxis.BaseBox" Text="statusOfDrive" TextOn="statusOfDrive" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.31&gt;" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="584, 291" Size="335, 32">
+        <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.DiagNo" />
+        <property.Unit SizeRatio="0.22" TextAlign="Left">
+          <property.Text Text=" " />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Text Text="DiagTxt" TextGroup="AtmoAxis" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.3&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+	  <Mod_VarOut wfml:ID="Mod_VarOut11" NumericFormat="{0:X}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="584, 291" Size="335, 32">
+        <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.DiagNo" />
+        <property.Unit SizeRatio="0.22" TextAlign="Left">
+          <property.Text Text=" " />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Text Text="DiagTxt" TextGroup="AtmoAxis" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.11&gt;" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+   
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="_Drive_R_Ch1ErrorEnum" Location="586, 323" Size="333, 42" TabIndex="138">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.31&gt;" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey4" ManualFunctionName="Activate" TextMode="Custom" HardwareKeyId="3" Location="8, 16" Size="168, 56" TabIndex="170">
+        <property.CustomText Text="DriveOn" TextGroup="AtmoAxis.Base" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="Ch1.L1.Drive_R.Extension._powerStateString" PropertyName="CustomText.Text" />
+        </property.PropertyBindings>
+      </Mod_ManualFunctionKey>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="Homing" TextMode="Custom" HardwareKeyId="5" Font="Bosch Sans Regular, 12pt" Location="8, 145" Size="168, 56" TabIndex="128">
+        <property.CustomText Text="GoHome" TextGroup="AtmoAxis.Base" />
+        <property.VWItemEnabled Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.30&gt;" />
+        <property.VWItemVisible Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.0&gt;" />
+      </Mod_ManualFunctionKey>
+	
+      <Mod_Button wfml:ID="Mod_Button2" HardwareKeyId="4" Font="Bosch Sans Regular, 12pt" Location="8, 80" Size="168, 56" TabIndex="129">
+        <property.VWItemEnabled Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.DriveEnabled" />
+        <property.VWItemStateText Mode="Masked" />
+        <property.VWItemMonitor Name="Ch1.L1.Drive_R.Extension.ParImm.QuickStop" />
+        <property.VWItem Name="Ch1.L1.Drive_R.Extension.ParImm.QuickStop" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.13&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.LocalizedText TextPrefix="QuickStop" TextGroup="AtmoAxis.Base" Text="QuickStop" TextOn="restart" />
+      </Mod_Button>
+      <GroupBox wfml:ID="GroupBox2" Font="Bosch Sans Bold, 12pt" Location="586, 6" Size="335, 235" TabIndex="118">
+        <property.Border Style="GroupBox" />
+        <property.LocalizedText Text="status" TextGroup="AtmoAxis.BaseBox" />
+        <property.Controls>
+          <Mod_Led wfml:ID="Mod_Led2" Font="Bosch Sans Regular, 12pt" Location="12, 194" Size="147, 32" TabIndex="126">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.AxisInReference" />
+            <property.LocalizedText Text="Homed" TextGroup="AtmoAxis" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.16&gt;" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_Led>
+          <Mod_Led wfml:ID="Mod_Led5" Font="Bosch Sans Regular, 12pt" Location="12, 154" Size="301, 32" TabIndex="42">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.ProcessState.VelocityIsRunning" />
+            <property.LocalizedText Text="VelocityIsRunning" TextGroup="AtmoAxis" />
+          </Mod_Led>
+          <Mod_Led wfml:ID="Mod_Led3" LedColor="10" BoschStyleLedColor="Red" Font="Bosch Sans Regular, 12pt" Location="12, 34" Size="157, 32" TabIndex="40">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.Class1Diag" />
+            <property.LocalizedText Text="Class1Diag" TextGroup="AtmoAxis" />
+          </Mod_Led>
+          <Mod_Led wfml:ID="Mod_Led6" Font="Bosch Sans Regular, 12pt" Location="175, 34" Size="157, 32" TabIndex="57">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.DriveEnabled" />
+            <property.LocalizedText Text="DriveOn" TextGroup="AtmoAxis.Base" />
+          </Mod_Led>
+          <Mod_Led wfml:ID="Mod_Led7" Font="Bosch Sans Regular, 12pt" Location="12, 114" Size="157, 32" TabIndex="39">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.DriveConst" />
+            <property.LocalizedText Text="ContantDrive" TextGroup="AtmoAxis" />
+          </Mod_Led>
+          <Mod_Led wfml:ID="Mod_Led8" Font="Bosch Sans Regular, 12pt" Location="175, 114" Size="157, 32" TabIndex="38">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.Decelerating" />
+            <property.LocalizedText Text="Decelerating" TextGroup="AtmoAxis" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.2&gt;" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_Led>
+          <Mod_Led wfml:ID="Mod_Led10" Font="Bosch Sans Regular, 12pt" Location="12, 74" Size="122, 32" TabIndex="36">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.StandStill" />
+            <property.LocalizedText Text="StandStill" TextGroup="AtmoAxis" />
+          </Mod_Led>
+          <Mod_Led wfml:ID="Mod_Led9" Font="Bosch Sans Regular, 12pt" Location="175, 74" Size="157, 32" TabIndex="37">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.Accelerating" />
+            <property.LocalizedText Text="Accelerating" TextGroup="AtmoAxis" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.1&gt;" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_Led>
+        </property.Controls>
+      </GroupBox>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" NumericFormat="{0:F2}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="586, 249" Size="333, 34">
+        <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiOut.AxisState.ActVel" />
+        <property.Unit SizeRatio="0.22" TextAlign="Left">
+          <property.Text Text="notdef" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Text Text="ActVelo" TextGroup="AtmoAxis" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <TextBinding PropertyName="Unit.Text.Text">
+            <property.VWItem Mode="Value" Range="18" Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.VeloUnit" />
+            <property.Texts>
+              <LocalizedText Text="notdef" />
+              <LocalizedText Text="m/s" />
+              <LocalizedText Text="cm/s" />
+              <LocalizedText Text="mm/s" />
+              <LocalizedText Text="µm/s" />
+              <LocalizedText Text="in/s" />
+              <LocalizedText Text="rps" />
+              <LocalizedText Text="°/s" />
+              <LocalizedText Text="m/min" />
+              <LocalizedText Text="cm/min" />
+              <LocalizedText Text="mm/min" />
+              <LocalizedText Text="µm/min" />
+              <LocalizedText Text="in/min" />
+              <LocalizedText Text="rpm" />
+              <LocalizedText Text="°/min" />
+			  <LocalizedText Text="Inc/s" />
+			  <LocalizedText Text="Inc/min" />
+			  <LocalizedText Text="rad/s" />
+			  <LocalizedText Text="rad/min" />
+            </property.Texts>
+          </TextBinding>
+        </property.PropertyBindings>
+      </Mod_VarOut>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="776, 498" Size="145, 56" TabIndex="154">
+        <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiIn.Override" />
+		<property.LimitMax Value="100" />
+        <property.Unit SizeRatio="0.13" TextAlign="Left">
+          <property.Text Text="%" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.56" TextAlign="Left">
+          <property.Text Text="Override" TextGroup="AtmoAxis" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.5&gt;" PropertyName="Visible" />
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.EnableOverride" PropertyName="Enabled" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_ExtendedSlider wfml:ID="Mod_ExtendedSlider1" SliderSize="50" Direction="Horizontal" Location="8, 487" Size="762, 79" TabIndex="153">
+        <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiIn.Override" />
+        <property.Border Style="None" />
+        <property.Label SizeRatio="0.2" ForeColor="Black">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Scale Font="Bosch Sans Regular, 12pt">
+          <property.Unit SizeRatio="0.2">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.AutoAlignment Enabled="True" />
+        </property.Scale>
+        <property.MaxValue Value="100" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.EnableOverride" PropertyName="Enabled" />
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.5&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_ExtendedSlider>
+      <GroupBox wfml:ID="GroupBox3" Font="Bosch Sans Bold, 12pt" Location="184, 6" Size="395, 216" TabIndex="0">
+        <property.Border Style="GroupBox" />
+        <property.LocalizedText Text="Parameter" TextGroup="AtmoAxis.BaseBox" />
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button5" Font="Bosch Sans Regular, 12pt" Location="153, 150" Size="112, 56" TabIndex="93">
+            <property.VWItemVisible Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.VeloOrTorqModeIsRunning" />
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiIn.Adjust" />
+            <property.LocalizedText TextPrefix="adjust" TextGroup="AtmoAxis.Base" Text="adjust" TextOn="adjust" />
+          </Mod_Button>
+          <Mod_VarIn wfml:ID="Mod_VarIn2" Font="Bosch Sans Regular, 12pt" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="12, 22" Size="373, 56" TabIndex="92">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiIn.ParCmd.Acc" />
+			<property.LimitMax VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.ActiveDefaultPara.Acc" />
+            <property.Unit SizeRatio="0.255" TextAlign="Left">
+              <property.Text Text="notdef" />
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.47" TextAlign="Left">
+              <property.Text Text="Acceleration" TextGroup="AtmoAxis" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <TextBinding PropertyName="Unit.Text.Text">
+                <property.VWItem Mode="Value" Range="21" Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.AccUnit" />
+                <property.Texts>
+                  <LocalizedText Text="notdef" />
+                  <LocalizedText Text="m/s²" />
+                  <LocalizedText Text="cm/s²" />
+                  <LocalizedText Text="mm/s²" />
+                  <LocalizedText Text="µm/s²" />
+                  <LocalizedText Text="in/s²" />
+                  <LocalizedText Text="rad/s²" />
+                  <LocalizedText Text="°/s²" />
+                  <LocalizedText Text="m/min²" />
+                  <LocalizedText Text="cm/min²" />
+                  <LocalizedText Text="mm/min²" />
+                  <LocalizedText Text="µm/min²" />
+                  <LocalizedText Text="in/min²" />
+                  <LocalizedText Text="rad/min²" />
+                  <LocalizedText Text="°/min²" />
+                  <LocalizedText Text="Inc/s²" />
+                  <LocalizedText Text="Inc/min²" />
+                  <LocalizedText Text="U/s²" />
+                  <LocalizedText Text="U/min²" />
+                  <LocalizedText Text="mm" />
+                  <LocalizedText Text="°" />
+                  <LocalizedText Text="Inc" />
+                </property.Texts>
+              </TextBinding>
+              <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.4&gt;" PropertyName="Enabled" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey5" ManualFunctionName="ExitMode" TextMode="Custom" HardwareKeyId="2" Font="Bosch Sans Regular, 12pt" Location="273, 150" Size="112, 56" TabIndex="82">
+            <property.VWItemEnabled Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.VeloOrTorqModeIsRunning" />
+			<property.CustomText Text="stop" TextGroup="AtmoAxis.Base" />
+          </Mod_ManualFunctionKey>
+          <Mod_VarIn wfml:ID="Mod_VarIn3" Font="Bosch Sans Regular, 12pt" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="12, 86" Size="373, 56" TabIndex="81">
+            <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiIn.ParCmd.Speed" />
+			<property.LimitMax VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.ActiveVelocityLimit" />
+			<property.LimitMin VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.ActiveVelocityLimitNeg" />
+            <property.Unit SizeRatio="0.255" TextAlign="Left">
+              <property.Text Text="notdef" />
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.47" TextAlign="Left">
+              <property.Text Text="Geschwindigkeit" TextGroup="AtmoAxis" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <TextBinding PropertyName="Unit.Text.Text">
+                <property.VWItem Mode="Value" Range="18" Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.VeloUnit" />
+                <property.Texts>
+                  <LocalizedText Text="notdef" />
+                  <LocalizedText Text="m/s" />
+                  <LocalizedText Text="cm/s" />
+                  <LocalizedText Text="mm/s" />
+                  <LocalizedText Text="µm/s" />
+                  <LocalizedText Text="in/s" />
+                  <LocalizedText Text="rps" />
+                  <LocalizedText Text="°/s" />
+                  <LocalizedText Text="m/min" />
+                  <LocalizedText Text="cm/min" />
+                  <LocalizedText Text="mm/min" />
+                  <LocalizedText Text="µm/min" />
+                  <LocalizedText Text="in/min" />
+                  <LocalizedText Text="rpm" />
+                  <LocalizedText Text="°/min" />
+			      <LocalizedText Text="Inc/s" />
+			      <LocalizedText Text="Inc/min" />
+			      <LocalizedText Text="rad/s" />
+			      <LocalizedText Text="rad/min" />
+                </property.Texts>
+              </TextBinding>
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey3" ManualFunctionName="SetVelo" TextMode="Custom" HardwareKeyId="1" Font="Bosch Sans Regular, 12pt" Location="153, 150" Size="112, 56" TabIndex="76">
+            <property.CustomText Text="Start" TextGroup="AtmoAxis.Base" />
+            <property.VWItemEnabled Name="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.30&gt;" />
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

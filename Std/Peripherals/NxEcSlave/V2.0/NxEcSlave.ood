@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Peripheral objectName="Ec Slave" refId="A467FB8F-013E-11E1-8619-000423132FC8" version="2.0.14.0" formatVersion="1" toolVersions="4.3" type="Slave" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodPeripheralSchema_V4_3.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="EtherCAT"/>
+    <Description textEn="Nexeed EtherCAT slave" textDe="Nexeed EtherCAT Slave" />
+    <SupportedPlcTypes>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxFbpEcBase" refLink="A467FB8E-013E-11E1-8619-000423132FC8" version="2.0"/>
+    </BaseRefIds>
+    <UseAs>
+      <Peripheral refLink="250A1454-6D63-47A6-90F4-3DC5CB7B46DC"/>
+    </UseAs>
+    <Documentation link="Documentation\Fieldbus_TechnicalManual_EN.chm" linkDe="Documentation\Fieldbus_TechnicalManual_DE.chm"/>
+  </Common>
+  <Content>
+    <Variables>
+      <Variable name=""  structRef="OpconEcSlave" refId="250A1454-6D63-47A6-90F4-3DC5CB7B46DC" />
+    </Variables>
+  </Content>
+  <IoLinks>
+    <!-- Linking variables for Beckhoff TwinCAT. Explicitely set cxChannelName because otherwise ctrlX would use tcIoName as fallback. -->
+    <IoLink plcName="_status.State"       tcIoName="InfoData^State"      cxChannelName="" />
+    <IoLink plcName="_status.InputToggle" tcIoName="WcState^InputToggle" cxChannelName="" optional="True" />
+    <IoLink plcName="_status.WcState"     tcIoName="WcState^WcState"     cxChannelName="" optional="True" />
+    <IoLink plcName="_status.WcStateIn"   tcIoName="WcState^WcStateIn"   cxChannelName="" optional="True" />
+    <IoLink plcName="_status.WcStateOut"  tcIoName="WcState^WcStateOut"  cxChannelName="" optional="True" />
+
+    <!-- Linking variables for Rexroth IndraLogic -->
+    <IwIoLink plcName="_status.PdStatus"  iwChannelId="PdStatus"  optional="True" />
+  </IoLinks>
+</Peripheral>

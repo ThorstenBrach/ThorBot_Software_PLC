@@ -1,0 +1,2292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A46802ED-013E-11E1-8619-000423132FC8">
+      <!-- Error messages for Object AtmoEcStaubliCS9uniValPlc -->
+      <!--Program Faults-->
+      <EventText id="1">
+        <Text lcid="1031" value="Programmfehler: ungültiger Schritt" />
+        <Text lcid="1033" value="Programfault: invalid step" />
+        <Text lcid="1029" value="Chyba programu: neplatný krok" />
+      </EventText>
+      <EventText id="2">
+        <Text lcid="1031" value="Programmfehler: Timeout für Execute  abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for execution exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro spuštění" />
+      </EventText>
+      <EventText id="3">
+        <Text lcid="1031" value="Programmfehler: Timeout für Armleistung ein abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for arm power on exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro zapnutí napájení ramene" />
+      </EventText>
+      <EventText id="4">
+        <Text lcid="1031" value="Programmfehler: Timeout für StopRobot abgelaufen"/>
+        <Text lcid="1033" value="Programfault: Timeout for StopRobot exceeded"/>
+        <Text lcid="1029" value="Chyba programu: Překročení času pro StopRobot" />
+      </EventText>
+      <EventText id="5">
+        <Text lcid="1031" value="Programmfehler: Timeout für Betriebsmodus wechseln abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for mode switch exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro přepnutí režimu" />
+      </EventText>
+      <EventText id="6">
+        <Text lcid="1031" value="Programmfehler: Timeout für Reset abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for reset exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro reset" />
+      </EventText>
+      <EventText id="7">
+        <Text lcid="1031" value="Programmfehler: Timeout für Initialisierung abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for initialize exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro inicializaci" />
+      </EventText>
+      <EventText id="8">
+        <Text lcid="1031" value="Programmfehler: Timeout für Set Override abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for set override exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro nastavení override" />
+      </EventText>
+      <EventText id="9">
+        <Text lcid="1031" value="Programmfehler: Timeout für Execute Move abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for execute move exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro spuštění pohybu" />
+      </EventText>
+      <EventText id="10">
+        <Text lcid="1031" value="Programmfehler: Timeout für Set Immediate Pause abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for set immediate pause move exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro okamžité pozastavení pohybu" />
+      </EventText>
+      <EventText id="11">
+        <Text lcid="1031" value="Programmfehler: Timeout für Set Immediate Resume abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for set immediate resume exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro okamžité pokračování pohybu" />
+      </EventText>
+      <EventText id="12">
+        <Text lcid="1031" value="Programmfehler: Timeout für Execute Continuous Cartesian abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for execute continuous cartesian exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro souvislý kartézský pohyb" />
+      </EventText>
+      <EventText id="13">
+        <Text lcid="1031" value="Programmfehler: Timeout für Read Tool abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for read tool exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro čtení nástroje" />
+      </EventText>
+      <EventText id="14">
+        <Text lcid="1031" value="Programmfehler: Timeout für Write Tool abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for write tool exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro zápis nástroje" />
+      </EventText>
+      <EventText id="15">
+        <Text lcid="1031" value="Programmfehler: Timeout für Set Tool abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for set tool exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro nastavení nástroje" />
+      </EventText>
+      <EventText id="16">
+        <Text lcid="1031" value="Programmfehler: Timeout für SetRobotControllerWorkingMode abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for SetRobotControllerWorkingMode exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro SerRobotControllerWorking mode" />
+      </EventText>
+      <EventText id="17">
+        <Text lcid="1031" value="Programmfehler: Timeout für GetForwardKinematics abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for GetForwardKinematics exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro GetForwardKinematics" />
+      </EventText>
+      <EventText id="18">
+        <Text lcid="1031" value="Programmfehler: Timeout für GetInverseKinematics abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for GetInverseKinematics exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro GetInverseKinematics" />
+      </EventText>
+      <EventText id="19">
+        <Text lcid="1031" value="Programmfehler: Timeout für GetTouchUp abgelaufen" />
+        <Text lcid="1033" value="Programfault: Timeout for GetTouchUp exceeded" />
+        <Text lcid="1029" value="Chyba programu: Překročení času pro GetTouchUp" />
+      </EventText>
+      <EventText id="20">
+        <Text lcid="1031" value="Programmfehler: Fehler beim Aufruf der Move Bausteine" />
+        <Text lcid="1033" value="Programfault: Error when calling the move commands" />
+        <Text lcid="1029" value="Chyba programu: Chyba při volání povelů pro pohyb" />
+      </EventText>
+      <EventText id="21">
+        <Text lcid="1031" value="Programmfehler: Methode nicht implementiert" />
+        <Text lcid="1033" value="Programfault: Method not implemented" />
+        <Text lcid="1029" value="Chyba programu: Metoda není implementována" />
+      </EventText>
+      <EventText id="22">
+        <Text lcid="1031" value="Programmfehler: Angeforderte Betriebsart nicht implementiert" />
+        <Text lcid="1033" value="Programfault: Commanded working mode not implemented" />
+        <Text lcid="1029" value="Chyba programu: Povelový provozní režim není implementován" />
+      </EventText>
+      <EventText id="23">
+        <Text lcid="1031" value="Programmfehler: Roboter-Betriebsart nicht über SPS editierbar (Kein Dummyplug an WMS-Stecker oder Dummyplug falsch konfiguriert)" />
+        <Text lcid="1033" value="Programfault: Working mode of robot not changeable via PLC (No dummyplug on WMS-plug or wrong dummyplug configuration)" />
+        <Text lcid="1029" value="Chyba programu: Provozní režim robota není možné měnit z PLC (Chybející Dummy zástrčka na WMS zásuvce nebo nesprávná konfigurace Dummy zástrčky)" />
+      </EventText>
+      <EventText id="24">
+        <Text lcid="1031" value="Programmfehler: Roboter-Betriebsart nicht für Bewegungsbefehle implementiert. Roboter-Betriebsart 'Manual' oder 'Auto Remote' wählen" />
+        <Text lcid="1033" value="Programfault: Working mode of robot not implemented for motion commands. Change working mode of robot to 'Manual' or 'Auto Remote'" />
+        <Text lcid="1029" value="Chyba programu: Provozní režim robota není implementován pro povely pohybu. Změňte provozní režim robota na 'Ruční' nebo 'Auto remote'." />
+      </EventText>
+      <EventText id="25">
+        <Text lcid="1031" value="Programmfehler: DoneMotionID ist höher als SendMotionID" />
+        <Text lcid="1033" value="Programfault: DoneMotionID is higher than SendMotionID" />
+        <Text lcid="1029" value="Chyba programu: DoneMotionID je větší než SendMotionID" />
+      </EventText>
+      <EventText id="26">
+        <Text lcid="1031" value="Programmfehler: Zu viele Punkte in SPS-Puffer - Verbindung zum Roboter kann Punkte nicht schnell genug abarbeiten"/>
+        <Text lcid="1033" value="Programfault: Too many points in plc buffer - connection to robot cannot follow"/>
+        <Text lcid="1029" value="Chyba programu: Příliš mnoho bodů ve vyrovnávací paměti plc - připojení k robotu nemůže následovat" />
+      </EventText>
+      <EventText id="27">
+        <Text lcid="1031" value="Programmfehler: Timeout für Execute Continuous Joints abgelaufen"/>
+        <Text lcid="1033" value="Programfault: Timeout for execute continuous joints exceeded"/>
+        <Text lcid="1029" value="Chyba programu: Překročení času pro ExecuteContinuousJoints" />
+      </EventText>
+      <EventText id="28">
+        <Text lcid="1031" value="Programmfehler: Tool in Robotercontroller nicht angelegt"/>
+        <Text lcid="1033" value="Programfault: Tool not known in robot controller"/>
+        <Text lcid="1029" value="Chyba programu: Nástroj není v řídicí jednotce robota znám" />
+      </EventText>
+
+      <!--Device Faults-->
+      <EventText id="30">
+        <Text lcid="1031" value="Gerätefehler: Kommunikation zum Roboter unterbrochen" />
+        <Text lcid="1033" value="Devicefault: Communication to robot lost" />
+        <Text lcid="1029" value="Chyba zařízení: Ztráta komunikace s robotem" />
+      </EventText>
+      <EventText id="31">
+        <Text lcid="1031" value="Gerätefehler: Benutztes Peripheral designed für CS8C-Controller. Bitte binden Sie das CS9 Peripheral ein." />
+        <Text lcid="1033" value="Devicefault: Used Peripheral designed for CS8C-Controller. Please use CS9 Peripheral." />
+        <Text lcid="1029" value="Chyba zařízení: Použitá periférie je navržena pro kontrolér CS8. Prosím použijte periférii pro CS9." />
+      </EventText>
+      <EventText id="32">
+        <Text lcid="1031" value="Gerätefehler: Bewegung nicht möglich, da Armleistung nicht eingeschaltet." />
+        <Text lcid="1033" value="Devicefault: Movement not possible as arm power is turned off." />
+        <Text lcid="1029" value="Chyba zařízení: Pohyb není možný, pokud je vypnuté napájení ramene." />
+      </EventText>
+      <EventText id="33">
+        <Text lcid="1031" value="Gerätefehler: SafeReference Position ist ungleich der SafeReference im controller." />
+        <Text lcid="1033" value="Devicefault: SafeReference position is not equal to safeReference in controller." />
+        <Text lcid="1029" value="Chyba zařízení: SafeReference pozice nesouhlasí se safeReference v kontroléru." />
+      </EventText>
+      <EventText id="34">
+        <Text lcid="1031" value="Gerätefehler: Server und client Versionen von uniVAL plc passen nicht zueinander." />
+        <Text lcid="1033" value="Devicefault: Server and client versions of uniVAL plc are not matching." />
+        <Text lcid="1029" value="Chyba zařízení: Serverové a klientské verze uniVAL plc se nehodí." />
+      </EventText>
+      <EventText id="35">
+        <Text lcid="1031" value="Gerätefehler: Temperatur Motor 1 konnte nicht erfasst werden" />
+        <Text lcid="1033" value="Devicefault: Temperature motor 1 could not be gathered." />
+        <Text lcid="1029" value="Chyba zařízení: Nepodařilo se získat teplotu motoru 1" />
+      </EventText>
+      <EventText id="36">
+        <Text lcid="1031" value="Gerätefehler: Temperatur Motor 2 konnte nicht erfasst werden" />
+        <Text lcid="1033" value="Devicefault: Temperature motor 2 could not be gathered." />
+        <Text lcid="1029" value="Chyba zařízení: Nepodařilo se získat teplotu motoru 2" />
+      </EventText>
+      <EventText id="37">
+        <Text lcid="1031" value="Gerätefehler: Temperatur Motor 3 konnte nicht erfasst werden" />
+        <Text lcid="1033" value="Devicefault: Temperature motor 3 could not be gathered." />
+        <Text lcid="1029" value="Chyba zařízení: Nepodařilo se získat teplotu motoru 3" />
+      </EventText>
+      <EventText id="38">
+        <Text lcid="1031" value="Gerätefehler: Temperatur Motor 4 konnte nicht erfasst werden" />
+        <Text lcid="1033" value="Devicefault: Temperature motor 4 could not be gathered." />
+        <Text lcid="1029" value="Chyba zařízení: Nepodařilo se získat teplotu motoru 4" />
+      </EventText>
+      <EventText id="39">
+        <Text lcid="1031" value="Gerätefehler: Temperatur Motor 5 konnte nicht erfasst werden" />
+        <Text lcid="1033" value="Devicefault: Temperature motor 5 could not be gathered." />
+        <Text lcid="1029" value="Chyba zařízení: Nepodařilo se získat teplotu motoru 5" />
+      </EventText>
+      <EventText id="40">
+        <Text lcid="1031" value="Gerätefehler: Temperatur Motor 6 konnte nicht erfasst werden" />
+        <Text lcid="1033" value="Devicefault: Temperature motor 6 could not be gathered." />
+        <Text lcid="1029" value="Chyba zařízení: Nepodařilo se získat teplotu motoru 6" />
+      </EventText>
+      <EventText id="41">
+        <Text lcid="1031" value="Gerätefehler: Temperatur Motor konnte nicht erfasst werden" />
+        <Text lcid="1033" value="Devicefault: Temperature motor could not be gathered." />
+        <Text lcid="1029" value="Chyba zařízení: Nepodařilo se získat teplotu motoru" />
+      </EventText>
+      <EventText id="42">
+        <Text lcid="1031" value="Gerätefehler: Option schnelle Eingänge auf Stäubli Controller nicht aktiv" />
+        <Text lcid="1033" value="Devicefault: Fast input option not active on Staubli robot controller" />
+        <Text lcid="1029" value="Devicefault: Volba rychlého vstupu není aktivní v Staubli kontroléru robota" />
+      </EventText>
+      <EventText id="43">
+        <Text lcid="1031" value="Gerätefehler: Fehler beim Ausführen eines Kommandos" />
+        <Text lcid="1033" value="Devicefault: Error while executing a command" />
+        <Text lcid="1029" value="Chyba zařízení: Chyba během provádění povelu" />
+      </EventText>
+      <EventText id="44">
+        <Text lcid="1031" value="Gerätefehler: MovementId Werte sind nicht konsistent!" />
+        <Text lcid="1033" value="Devicefault: MovementId values are not consistent!" />
+      </EventText>
+
+      <EventText id="50">
+        <Text lcid="1031" value="Gerätefehler: Timeout für ExecuteBrakeTest abgelaufen." />
+        <Text lcid="1033" value="Devicefault: Timeout for ExecuteBrakeTest exceeded." />
+        <Text lcid="1029" value="Chyba zařízení: Překročení času pro ExecuteBrakeTest." />
+      </EventText>
+      <EventText id="51">
+        <Text lcid="1031" value="Gerätefehler: Timeout für ReadSafeReference abgelaufen." />
+        <Text lcid="1033" value="Devicefault: Timeout for ReadSafeReference exceeded." />
+        <Text lcid="1029" value="Chyba zařízení: Překročení času pro ReadSafeReference." />
+      </EventText>
+      <EventText id="52">
+        <Text lcid="1031" value="Gerätefehler: Timeout für ExecuteSafeReference abgelaufen." />
+        <Text lcid="1033" value="Devicefault: Timeout for ExecuteSafeReference exceeded." />
+        <Text lcid="1029" value="Chyba zařízení: Překročení času pro ExecuteSafeReference." />
+      </EventText>
+      <EventText id="53">
+        <Text lcid="1031" value="Gerätefehler: Timeout für das Zurücksetzen der Safety abgelaufen." />
+        <Text lcid="1033" value="Devicefault: Timeout for reset safety exceeded." />
+        <Text lcid="1029" value="Chyba zařízení: Překročení času pro reset bezpečnosti." />
+      </EventText>
+      <EventText id="54">
+        <Text lcid="1031" value="Gerätefehler: Timeout für GetMotorTemperature abgelaufen." />
+        <Text lcid="1033" value="Devicefault: Timeout for GetMotorTemperature exceeded." />
+        <Text lcid="1029" value="Chyba zařízení: Překročení času pro GetMotorTemperature." />
+      </EventText>
+
+      <EventText id="55">
+        <Text lcid="1031" value="Gerätefehler: Timeout für SetFastInputAsync abgelaufen."/>
+        <Text lcid="1033" value="Devicefault: Timeout for SetFastInputAsync exceeded."/>
+        <Text lcid="1029" value="Chyba zařízení: Překročení času na SetFastInputAsync" />
+      </EventText>
+      <EventText id="56">
+        <Text lcid="1031" value="Gerätefehler: Timeout für GetFastInputInfo abgelaufen."/>
+        <Text lcid="1033" value="Devicefault: Timeout for GetFastInputInfo exceeded."/>
+        <Text lcid="1029" value="Chyba zařízení: Překročení času na GetFastInputInfo" />
+      </EventText>
+      
+      <EventText id="10001">
+        <Text lcid="1031" value="Gerätefehler: uniVAL plc Server Lizenz nicht installiert" />
+        <Text lcid="1033" value="Devicefault: uniVAL plc server license not installed" />
+        <Text lcid="1029" value="Chyba zařízení: Není nainstalována uniVAL plc licence pro server." />
+      </EventText>
+      <EventText id="10002">
+        <Text lcid="1031" value="Gerätefehler: uniVAL_plc Demo Lizenz abgelaufen. Neustart erforderlich" />
+        <Text lcid="1033" value="Devicefault: uniVAL plc server demo period has expired. Reboot is needed" />
+        <Text lcid="1029" value="Chyba zařízení: Demo perioda pro uniVAL server vypršela." />
+      </EventText>
+      <EventText id="10003">
+        <Text lcid="1031" value="Gerätefehler: Lifebit Error. The lifebit period seems to be not stable." />
+        <Text lcid="1033" value="Devicefault: Lifebit Fehler. Lifebit Periode nicht stabil" />
+        <Text lcid="1029" value="Chyba zařízení: Chyba Lifebitu. Perioda Lifebitu není stabilní." />
+      </EventText>
+      <EventText id="10005">
+        <Text lcid="1031" value="Gerätefehler: Server konnte nicht geladen werden (Benutzedefinierter Server nicht vorhanden)" />
+        <Text lcid="1033" value="Devicefault: Try to load a non-existing server." />
+        <Text lcid="1029" value="Chyba zařízení: Pokus o nahrání neexistujícího serveru." />
+      </EventText>
+      <EventText id="10006">
+        <Text lcid="1031" value="Gerätefehler: Benutzedefinierter Server fehlerhaft. Siehe Ereignisprotokoll von Stäubli Steuerung" />
+        <Text lcid="1033" value="Devicefault: Error while loading server. check event logger for more details" />
+        <Text lcid="1029" value="Chyba zařízení: Chyba během nahrávání serveru. Pro více detailů zkontrolujte Event logger." />
+      </EventText>
+      <EventText id="10007">
+        <Text lcid="1031" value="Gerätefehler: ArmIO Fehler. Keine Verbindung zum ArmIO Baugruppe (Nur bei SCARA Roboter)" />
+        <Text lcid="1033" value="Devicefault: ArmIO error: IO signal not responding" />
+        <Text lcid="1029" value="Chyba zařízení: ArmIO chyba: IO signál neodpovídá." />
+      </EventText>
+      <EventText id="10008">
+        <Text lcid="1031" value="Gerätefehler: Ein/Ausgänge der Steuerung fehlerhaft." />
+        <Text lcid="1033" value="Devicefault: Controller IO error: IO signal not responding (UsrIn, Valves, Fout, Fin)" />
+        <Text lcid="1029" value="Chyba zařízení: Controler IO chyba: IO signál neodpovídá (UsrIn, Valves, Fout, Fin)" />
+      </EventText>
+      <EventText id="10009">
+        <Text lcid="1031" value="Gerätefehler: Unbekannnte Server Kennung oder Server nicht bereit." />
+        <Text lcid="1033" value="Devicefault: Unknown server Key or server not ready" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatný klíč pro server nebo nepřipravenost serveru." />
+      </EventText>
+      <EventText id="10010">
+        <Text lcid="1031" value="Gerätefehler: Robotermodel konnte nicht erkannt werden. Siehe Ereignisprotokoll von Stäubli Steuerung" />
+        <Text lcid="1033" value="Devicefault: Robot model could not be identified. Check event logger for more information" />
+        <Text lcid="1029" value="Chyba zařízení: Model robota nemůže být identifikován. Pro více detailů zkontrolujte Event logger." />
+      </EventText>
+      <EventText id="10020">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Kennung der Serverfunktion (Benutzedefinierter Server)" />
+        <Text lcid="1033" value="Devicefault: Invalid function code" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatný kód funkce" />
+      </EventText>
+      <EventText id="10021">
+        <Text lcid="1031" value="Gerätefehler: BankID nicht gültig. Die SPS  versucht auf ein nicht existierendes Koordinatensystem zu zugreiffen" />
+        <Text lcid="1033" value="Devicefault: BankID not defined. Associated user-frame not available" />
+        <Text lcid="1029" value="Chyba zařízení: Nedefinované BankID. Přidružený uživatelský souřadný systém není k dispozici." />
+      </EventText>
+      <!-- CS9 - start -->
+      <EventText id="10022">
+        <Text lcid="1031" value="Gerätefehler: Kommando für diesen Controller nicht unterstützt" />
+        <Text lcid="1033" value="Devicefault: Command not supported for this controller" />
+        <Text lcid="1029" value="Chyba zařízení: Povel není podporován tímto typem kontroléru." />
+      </EventText>
+      <!-- CS9 - end -->
+      <EventText id="10023">
+        <Text lcid="1031" value="Gerätefehler: Tool nicht gültig. Die SPS  versucht auf ein nicht existierendes Tool zu zugreifen" />
+        <Text lcid="1033" value="Devicefault: TCP not defined" />
+        <Text lcid="1029" value="Chyba zařízení: Nedefinované TCP." />
+      </EventText>
+      <EventText id="10024">
+        <Text lcid="1031" value="Gerätefehler: Mdesc (Motion descriptor) nicht gültig. Die SPS  versucht auf ein nicht existierender Mdesc zu zugreiffen" />
+        <Text lcid="1033" value="Devicefault: Mdesc (Motion descriptor) not defined" />
+        <Text lcid="1029" value="Chyba zařízení: Nedefinovaný Mdesc (Motion descriptor)." />
+      </EventText>
+      <EventText id="10025">
+        <Text lcid="1031" value="Gerätefehler: Joint nicht gültig. Die SPS  versucht auf ein nicht existierender Joint zu zugreiffen" />
+        <Text lcid="1033" value="Devicefault: Joint not defined" />
+        <Text lcid="1029" value="Chyba zařízení: Joint poloha není definována." />
+      </EventText>
+      <EventText id="10026">
+        <Text lcid="1031" value="Gerätefehler: Point nicht gültig. Die SPS  versucht auf ein nicht existierender Point zu zugreiffen" />
+        <Text lcid="1033" value="Devicefault: Point not defined" />
+        <Text lcid="1029" value="Chyba zařízení: Bod není definován." />
+      </EventText>
+      <EventText id="10027">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für VEL (Motion descriptor)" />
+        <Text lcid="1033" value="Devicefault: Invalid value for VEL" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro VEL" />
+      </EventText>
+      <EventText id="10028">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für ACCEL (Motion descriptor)" />
+        <Text lcid="1033" value="Devicefault: Invalid value for ACCEL" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro ACCEL" />
+      </EventText>
+      <EventText id="10029">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für DECEL (Motion descriptor)" />
+        <Text lcid="1033" value="Devicefault: Invalid value for DECEL" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro DECEL" />
+      </EventText>
+      <EventText id="10030">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für TVEL (Motion descriptor)" />
+        <Text lcid="1033" value="Devicefault: Invalid value for TVEL" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro TVEL" />
+      </EventText>
+      <EventText id="10031">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für RVEL (Motion descriptor)" />
+        <Text lcid="1033" value="Devicefault: Invalid value for RVEL" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro RVEL" />
+      </EventText>
+      <EventText id="10032">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für LEAVE (Motion descriptor)" />
+        <Text lcid="1033" value="Devicefault: Invalid value for LEAVE" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro LEAVE" />
+      </EventText>
+      <EventText id="10033">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für REACH (Motion descriptor)" />
+        <Text lcid="1033" value="Devicefault: Invalid value for REACH" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro REACH" />
+      </EventText>
+      <EventText id="10034">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Wert für BLEND (Motion descriptor).  Gültige Werte : 1=Kein Blending ; 2=Joint Blending ; 3=Kartesiches Blending" />
+        <Text lcid="1033" value="Devicefault: Invalid value for BLEND. Range is [1..3]" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná hodnota pro BLEND. Rozsah je [1..3]." />
+      </EventText>
+      <EventText id="10035">
+        <Text lcid="1031" value="Gerätefehler: Koordinatensystem konnte nicht berechnet werden. Punkte zu nah bei einander." />
+        <Text lcid="1033" value="Devicefault: Userframe cannot be computed: Points are too close to each other" />
+        <Text lcid="1029" value="Chyba zařízení: Uživatelský rámec nemůže být spočítán. Body jsou příliš blízko sebe." />
+      </EventText>
+      <EventText id="10036">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Punktnummer in der Berechnug des Koordinatensystems" />
+        <Text lcid="1033" value="Devicefault: Invalid point index for Userframe computation range is: [1..3]" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatný index bodu pro výpočet souřadného systému. Rozsah je [1..3]." />
+      </EventText>
+      <EventText id="10037">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Konfiguration für den Kartesischen Punkt." />
+        <Text lcid="1033" value="Devicefault: Invalid configuration for a point" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná konfigurace bodu." />
+      </EventText>
+      <EventText id="10038">
+        <Text lcid="1031" value="Gerätefehler: Zugriff auf ungültigen Datentyp (1=Point ; 2=Joint ; 3=TCP ; 4=Mdesc)" />
+        <Text lcid="1033" value="Devicefault: Try to access a datatype that does not exist. (1=Point; 2=Joint; 3=TCP; 4=Mdesc)" />
+        <Text lcid="1029" value="Chyba zařízení: Pokus o přístup k neexistujícímu datovému typu. (1=Point; 2=Joint; 3=TCP; 4=Mdesc)" />
+      </EventText>
+      <EventText id="10039">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Grösse für die Bank." />
+        <Text lcid="1033" value="Devicefault: Invalid size for a bank" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatná velikost banky." />
+      </EventText>
+      <EventText id="10040">
+        <Text lcid="1031" value="Gerätefehler: Position ausserhalb des gegebenenfalls reduzierten Arbeitsbereiches (Softwaregrenzen)" />
+        <Text lcid="1033" value="Devicefault: Position not reachable (soft limits)" />
+        <Text lcid="1029" value="Chyba zařízení: Pozice není dosažitelná (softwarové limity)" />
+      </EventText>
+      <EventText id="10041">
+        <Text lcid="1031" value="Gerätefehler: Interner Fehler. (Motion stack verriegelt. Vorheriger Fahrbefehlt fehlerhaft)" />
+        <Text lcid="1033" value="Devicefault: Motion stack is locked because a previous motion has failed." />
+        <Text lcid="1029" value="Chyba zařízení: Zásobník pohybů je zamčený, protože předchozí pohyb selhal." />
+      </EventText>
+      <EventText id="10042">
+        <Text lcid="1031" value="Gerätefehler: Bewegungsbefehl nicht ausführbar (Singularität)" />
+        <Text lcid="1033" value="Devicefault: Move command not executeable (singularity)" />
+        <Text lcid="1029" value="Chyba zařízení: Povel pro pohyb není proveditelný (singularita)." />
+      </EventText>
+      <EventText id="10043">
+        <Text lcid="1031" value="Gerätefehler: Konfigurationswechsel entdeckt  (Schulter)" />
+        <Text lcid="1033" value="Devicefault: Change in configuration detected - Shoulder" />
+        <Text lcid="1029" value="Chyba zařízení: Detekována změna v konfiguraci (Shoulder)" />
+      </EventText>
+      <EventText id="10044">
+        <Text lcid="1031" value="Gerätefehler: Konfigurationswechsel entdeckt  (Ellbogen)" />
+        <Text lcid="1033" value="Devicefault: Change in configuration detected - Elbow" />
+        <Text lcid="1029" value="Chyba zařízení: Detekována změna v konfiguraci (Elbow)" />
+      </EventText>
+      <EventText id="10045">
+        <Text lcid="1031" value="Gerätefehler: Konfigurationswechsel entdeckt  (Schulter)" />
+        <Text lcid="1033" value="Devicefault: Change in configuration detected - Wrist" />
+        <Text lcid="1029" value="Chyba zařízení: Detekována změna v konfiguraci (Wrist)" />
+      </EventText>
+      <EventText id="10046">
+        <Text lcid="1031" value="Gerätefehler: Ein/Ausschalten der Armleistung gescheitert. Erneut versuchen." />
+        <Text lcid="1033" value="Devicefault: Robot powering ON/OFF sequence has failed." />
+        <Text lcid="1029" value="Chyba zařízení: Sekvence ON/OFF napájení robota selhala." />
+      </EventText>
+      
+      <EventText id="10048">
+        <Text lcid="1031" value="Gerätefehler: Bewegungsbefehl nicht ausführbar. Eine Datenbank muss vorher geladen werden." />
+        <Text lcid="1033" value="Devicefault: Cannot execute movement, no database has been loaded." />
+        <Text lcid="1029" value="Chyba zařízení: Není možné spustit pohyb, protože nebyla nahrána databáze." />
+      </EventText>
+      <EventText id="10050">
+        <Text lcid="1031" value="Gerätefehler: Monitorgeschwindigkeit (Override) konnte nicht geändert werden. Betriebsart nicht remote." />
+        <Text lcid="1033" value="Devicefault: Cannot change monitor speed. Robot not in ‘Remote’ working mode." />
+        <Text lcid="1029" value="Chyba zařízení: Není možné změnit rychlost. Robot není v provozním režimu 'Remote'." />
+      </EventText>
+      <EventText id="10051">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Nummer für ein Koordinatensystem. [0..31]" />
+        <Text lcid="1033" value="Devicefault: Invalid frame number [0..31]" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatné číslo souřadného systému [0..31]." />
+      </EventText>
+      <EventText id="10052">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Nummer für ein Tool [0..31]" />
+        <Text lcid="1033" value="Devicefault: Invalid Tool number [0..31]" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatné číslo nástroje [0..31]." />
+      </EventText>
+      <EventText id="10060">
+        <Text lcid="1031" value="Gerätefehler: Fehler bei der Initialisierung der UniVAL_plc Bibliothek" />
+        <Text lcid="1033" value="Devicefault: uniVALplc client library initialization failed" />
+        <Text lcid="1029" value="Chyba zařízení: Selhala inicializace uniVALplc knihovny pro klienta." />
+      </EventText>
+      <EventText id="10061">
+        <Text lcid="1031" value="Gerätefehler: AxesGroup Parameter nicht gültig" />
+        <Text lcid="1033" value="Devicefault: AxesGroup parameter not in range" />
+        <Text lcid="1029" value="Chyba zařízení: Parametr AxesGroup není v povoleném rozsahu." />
+      </EventText>
+      <EventText id="10062">
+        <Text lcid="1031" value="Gerätefehler: Index Parameter nicht gültig" />
+        <Text lcid="1033" value="Devicefault: Index parameter not in range" />
+        <Text lcid="1029" value="Chyba zařízení: Index parametru není v povoleném rozsahu." />
+      </EventText>
+      <EventText id="10063">
+        <Text lcid="1031" value="Gerätefehler: BufferMode Parameter nicht gültig (0='Aborted' ; 1='Buferred' ; 6='Blending Joint' ; 7='Blending Kartesisch')" />
+        <Text lcid="1033" value="Devicefault: Invalid Buffer mode (0='Aborted' ; 1='Buferred' ; 6='Blending Joint' ; 7='Blending Cartesian')" />
+        <Text lcid="1029" value="Chyby zařízení: Neplatný buffer režim (0='Přerušeno' ; 1='Bufferováno' ; 6='Prolínaný úhlový' ; 7='Prolínaný kartézský')" />
+      </EventText>
+      <EventText id="10064">
+        <Text lcid="1031" value="Gerätefehler: TransitionMode Parameter nicht gültig. (0=’None’ ; 3=’Corner distance’ ; 10=’Blending distances)" />
+        <Text lcid="1033" value="Devicefault: Invalid Transition Mode (0=’None’ ; 3=’Corner distance’ ; 10=’Blending distances)" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatný režim přechodu (0=’None’ ; 3=’Rohová vzdálenost’ ; 10=’Vzdálenost prolínání)" />
+      </EventText>
+      <EventText id="10065">
+        <Text lcid="1031" value="Gerätefehler: Kommunication mit den Server wurde zurückgesetzt" />
+        <Text lcid="1033" value="Devicefault: Communication reset during transaction. (Communication protocol aborted)" />
+        <Text lcid="1029" value="Chyba zařízení: Reset komunikace během provádění přenosu. (Komunikační protokol přerušen)" />
+      </EventText>
+      <EventText id="10066">
+        <Text lcid="1031" value="Gerätefehler: Daten des Profinet-Moduls können nicht an der spezifizierten Adresse gelesen werden" />
+        <Text lcid="1033" value="Devicefault: Data of the profinet module cannot be read at specified address" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohou být vyčtena data na specifické adrese Profinet modulu." />
+      </EventText>
+      <EventText id="10067">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Eingangs-/Ausgangssignalnummer" />
+        <Text lcid="1033" value="Devicefault: Invalid input/output signal number" />
+        <Text lcid="1029" value="Chyba zařízení: Neplatné číslo vstupního / výstupního signálu." />
+      </EventText>
+      <EventText id="10068">
+        <Text lcid="1031" value="Gerätefehler: Operation timeout. Server acknowledgment missed" />
+        <Text lcid="1033" value="Devicefault: Timeout der Operation. Server-Acknowledgment fehlt" />
+        <Text lcid="1029" value="Chyba zařízení: Časový limit provozu. Potvrzení serveru chybí." />
+      </EventText>
+      
+      <EventText id="10070">
+        <Text lcid="1031" value="Gerätefehler: Lizenz für Conveyor Tracking nicht installiert oder Demo-Periode abgelaufen"/>
+        <Text lcid="1033" value="Devicefault: Licence for conveyor tracking not installed or demo period expired"/>
+				<Text lcid="1029" value="Chyba zařízení: Chybějící licence pro sledování dopracvníku nebo vypršení demo období"/>
+      </EventText>
+      <EventText id="10071">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Förderernummer. Soll in Reichweite sein [20..22]"/>
+        <Text lcid="1033" value="Devicefault: Invalid conveyor number. Shall be in range [20..22]"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatné číslo dopravníku. Mělo by být v rozashu [20..22]"/>
+      </EventText>
+      <EventText id="10090">
+        <Text lcid="1031" value="Gerätefehler: RemoteMcp Mode nicht aktiv. Kein Dummystecker J110 gesteckt" />
+        <Text lcid="1033" value="Devicefault: RemoteMCP mode not activated. Dummy plug not detected. Check that dummy plug is installed on J110" />
+        <Text lcid="1029" value="Chyba zařízení: RemoteMCP režim nebyl aktivován. Nebyla detekována Dummy zástrčka. Zkontrolujte, zda je zástrčka v konektoru J110." />
+      </EventText>
+      <EventText id="10092">
+        <Text lcid="1031" value="Gerätefehler: JogModus nicht gültig. (1=Joint ; 2=Frame ; 3=Tool)" />
+        <Text lcid="1033" value="Devicefault: Invalid Jog mode selected. (1=Joint ; 2=Frame ; 3=Tool)" />
+				<Text lcid="1029" value="Chyba zařízení: Zvolen neplatný Jog režim (1=Joint ; 2=Frame ; 3=Tool)"/>
+      </EventText>
+      <EventText id="10093">
+        <Text lcid="1031" value="Gerätefehler: Manuelle Bewegung nicht möglich. Handmodus benötigt" />
+        <Text lcid="1033" value="Devicefault: Cannot jog: Manual mode requested" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohu provést Jog. je vyžadován režim Ruční." />
+      </EventText>
+      <EventText id="10094">
+        <Text lcid="1031" value="Gerätefehler: Manuelle Bewegung nicht möglich. Armleistung ist ausgeschaltet" />
+        <Text lcid="1033" value="Devicefault: Cannot jog: Robot power is OFF" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohu provést Jog. Napájení robota je vypnuté." />
+      </EventText>
+      <EventText id="10110">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 10. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #10 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #10 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10111">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 11. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #11 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #11 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10112">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 12. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #12 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #12 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10113">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 13. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #13 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #13 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10114">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 14. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #15 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #15 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10120">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 20. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #20 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #20 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10121">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 21. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #21 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #21 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10122">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 22. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #22 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #22 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10123">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 23. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #23 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #23 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10130">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 30. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #30 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #30 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10131">
+        <Text lcid="1031" value="Gerätefehler: Interne Fehler 31. Bitte kontaktieren sie Ihre lokale Stäubli Niederlassung" />
+        <Text lcid="1033" value="Devicefault: Internal error #31 while loading a data base. Please contact your local Stäubli business unit" />
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba #31 během nahrávání databáze. Prosím kontaktujte podporu Stäubli." />
+      </EventText>
+      <EventText id="10132">
+        <Text lcid="1031" value="Gerätefehler: Datenbank konnte nicht geladen werden- treiber Meldung: Gerät nicht gefunden" />
+        <Text lcid="1033" value="Devicefault: Cannot load database, Device not found" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohu nahrát databázi. Zařízení nebylo nalezeno." />
+      </EventText>
+      <EventText id="10133">
+        <Text lcid="1031" value="Gerätefehler: Datenbank konnte nicht geladen werden- treiber Meldung: Gerätfehler" />
+        <Text lcid="1033" value="Devicefault: Cannot load database, Device not ready" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohu nahrát databázi. Zařízení není připraveno." />
+      </EventText>
+      <EventText id="10134">
+        <Text lcid="1031" value="Gerätefehler: Datenbank konnte nicht geladen werden- treiber Meldung: Gerät timeout" />
+        <Text lcid="1033" value="Devicefault: Cannot load database, Device timeout" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohu nahrát databázi. Překročení času na komunikaci se zařízením." />
+      </EventText>
+      <EventText id="10139">
+        <Text lcid="1031" value="Gerätefehler: Datenbank nicht gefunden" />
+        <Text lcid="1033" value="Devicefault: Cannot load database, File not found" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohu nahrát databázi. Soubor nebyl nalezen." />
+      </EventText>
+      <EventText id="10142">
+        <Text lcid="1031" value="Gerätefehler: Datenbank nicht geladen: FTP server antwortet nicht" />
+        <Text lcid="1033" value="Devicefault: Cannot load database, No answer from FTP server" />
+        <Text lcid="1029" value="Chyba zařízení: Nemohu nahrát databázi. Nepřišla odpověď z FTP serveru." />
+      </EventText>
+      <EventText id="10199">
+        <Text lcid="1031" value="Gerätefehler: Keine Antwort vom RSI-Board"/>
+        <Text lcid="1033" value="Devicefault: No response from RSI board"/>
+        <Text lcid="1029" value="Chyba zařízení: Není odpověď z desky RSI." />
+      </EventText>
+      <EventText id="10200">
+        <Text lcid="1031" value="Gerätefehler: Schleppfehler" />
+        <Text lcid="1033" value="Devicefault: Enveloppe error" />
+        <Text lcid="1029" value="Chyba zařízení: Chyba obálky." />
+      </EventText>
+      <!-- CS9 differs from CS8C - start -->
+      <EventText id="10201">
+        <Text lcid="1031" value="Gerätefehler: Interner Spannungsfehler der DSI-Karte"/>
+        <Text lcid="1033" value="Devicefault: Internal DSI board voltage error"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba interního napájení DSI karty"/>
+      </EventText>
+      <EventText id="10202">
+        <Text lcid="1031" value="Gerätefehler: Redundanzprüfungsfehler in der DSI-Karte"/>
+        <Text lcid="1033" value="Devicefault: Redundancy check error in DSI board"/>
+        <Text lcid="1029" value="Chyba zařízení: Kontrola redundance na kartě DSI" />
+      </EventText>
+      <EventText id="10203">
+        <Text lcid="1031" value="Gerätefehler: Interner DSI Fehler"/>
+        <Text lcid="1033" value="Devicefault: Internal DSI error"/>
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba DSI" />
+      </EventText>
+      <EventText id="10204">
+        <Text lcid="1031" value="Gerätefehler: Kommunikationsfehler mit einem Encoder"/>
+        <Text lcid="1033" value="Devicefault: Communication error with one encoder"/>
+        <Text lcid="1029" value="Chyba zařízení: Chyba komunikace s jedním z enkodérů" />
+      </EventText>
+      <EventText id="10205">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Enable1 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal enable1 (J1204)"/>
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu enable1 (J1204)" />
+      </EventText>
+      <EventText id="10206">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Enable2 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal enable2 (J1204)"/>
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu enable2 (J1204)" />
+      </EventText>
+      <EventText id="10207">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Mode1 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal mode1 (J1204)" />
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu mode1 (J1204)" />
+      </EventText>
+      <!-- CS9 differs from CS8C - end -->
+
+      <!-- CS9 - start -->
+      <EventText id="10208">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Mode2 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal mode2 (J1204)"/>
+				<Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu Mode2 (J1204)"/>
+      </EventText>
+      <EventText id="10209">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Select1 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal select1 (J1204)"/>
+				<Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu select1 (J1204)"/>
+      </EventText>
+      <EventText id="10210">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Select2 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal select2 (J1204)"/>
+				<Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu select2 (J1204)"/>
+      </EventText>
+      <EventText id="10211">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Select3 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal select3 (J1204)"/>
+				<Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu select3 (J1204)"/>
+      </EventText>
+      <EventText id="10212">
+        <Text lcid="1031" value="Gerätefehler: Kurschluss auf RBR Signal Select4 (J1204)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on RBR signal select4 (J1204)"/>
+				<Text lcid="1029" value="Chyba zařízení: Zkrat na RBR signálu select4 (J1204)"/>
+      </EventText>
+      <EventText id="10213">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Spannung auf RBR Eingang"/>
+        <Text lcid="1033" value="Devicefault: Invalid voltage on a RBR input"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatné napětí na RBR vstupu"/>
+      </EventText>
+      <EventText id="10214">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch an Bremse 1"/>
+        <Text lcid="1033" value="Devicefault: Open wire on brake 1"/>
+				<Text lcid="1029" value="Chyba zařízení: Rozpojené vedení na brzdě 1"/>
+      </EventText>
+      <EventText id="10215">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch an Bremse 2"/>
+        <Text lcid="1033" value="Devicefault: Open wire on brake 2"/>
+				<Text lcid="1029" value="Chyba zařízení: Rozpojené vedení na brzdě 2"/>
+      </EventText>
+      <EventText id="10216">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch an Bremse 3"/>
+        <Text lcid="1033" value="Devicefault: Open wire on brake 3"/>
+				<Text lcid="1029" value="Chyba zařízení: Rozpojené vedení na brzdě 3"/>
+      </EventText>
+      <EventText id="10217">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch an Bremse 4"/>
+        <Text lcid="1033" value="Devicefault: Open wire on brake 4"/>
+				<Text lcid="1029" value="Chyba zařízení: Rozpojené vedení na brzdě 4"/>
+      </EventText>
+      <EventText id="10218">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch an Bremse 5"/>
+        <Text lcid="1033" value="Devicefault: Open wire on brake 5"/>
+				<Text lcid="1029" value="Chyba zařízení: Rozpojené vedení na brzdě 5"/>
+      </EventText>
+      <EventText id="10219">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch an Bremse 6"/>
+        <Text lcid="1033" value="Devicefault: Open wire on brake 6"/>
+				<Text lcid="1029" value="Chyba zařízení: Rozpojené vedení na brzdě 6"/>
+      </EventText>
+
+      <EventText id="10220">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 1 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 1 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 1 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10221">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 1 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 1 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 1 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10222">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 2 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 2 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 2 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10223">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 2 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 2 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 2 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10224">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 3 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 3 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 3 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10225">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 3 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 3 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 3 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10226">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 4 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 4 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 4 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10227">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 4 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 4 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 4 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10228">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 5 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 5 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 5 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10229">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 5 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 5 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 5 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10230">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 6 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 6 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 6 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10231">
+        <Text lcid="1031" value="Gerätefehler: DSI-Board-Alarm: unerwartete Geberrückführung auf Achse 6 (Inkonsistenz oder Position, Geschwindigkeit oder Beschleunigung außerhalb des Bereichs)"/>
+        <Text lcid="1033" value="Devicefault: DSI board alarm: unexpected encoder feedback on axis 6 (inconsistency, or out of range position, speed or acceleration)"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm z desky DSI: neočekávaná zpětná vazba z enkodéru na ose 6 (nekonzistence, nebo mimo rozsah pozice, rychlosti či akcelerace)"/>
+      </EventText>
+      <EventText id="10232">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Signal Valve A1"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on valve A1"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na ventilu A1"/>
+      </EventText>
+      <EventText id="10233">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Signal Valve A2"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on valve A2"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na ventilu A2"/>
+      </EventText>
+      <EventText id="10234">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Signal Valve B1"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on valve B1"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na ventilu B1"/>
+      </EventText>
+      <EventText id="10235">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Signal Valve B2"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on valve B2"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na ventilu B2"/>
+      </EventText>
+      <EventText id="10236">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Bremse 1"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on brake 1"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na brzdě 1"/>
+      </EventText>
+      <EventText id="10237">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Bremse 2"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on brake 2"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na brzdě 2"/>
+      </EventText>
+      <EventText id="10238">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Bremse 3"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on brake 3"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na brzdě 3"/>
+      </EventText>
+      <EventText id="10238">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Bremse 4"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on brake 4"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na brzdě 4"/>
+      </EventText>
+      <EventText id="10240">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Bremse 5"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on brake 5"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na brzdě 5"/>
+      </EventText>
+      <EventText id="10241">
+        <Text lcid="1031" value="Gerätefehler: Drahtbruch, Signalunterbrechung oder Kurschluss auf Bremse 6"/>
+        <Text lcid="1033" value="Devicefault: Cut wire, disconnected or shortcut on brake 6"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušený, odpojený nebo zkratovaný vodič na brzdě 6"/>
+      </EventText>
+      <EventText id="10242">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf Valve-Signal"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on a valve signal"/>
+				<Text lcid="1029" value="Chyba zařízení: zkrat na signálu z ventilu"/>
+      </EventText>
+      <EventText id="10243">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf Bremsen-Signal"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on a brake signal"/>
+				<Text lcid="1029" value="Chyba zařízení: zkrat na signálu z brzd"/>
+      </EventText>
+      <EventText id="10244">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf RBR-Signal"/>
+        <Text lcid="1033" value="Devicefault: Shortcut on a RBR signal"/>
+				<Text lcid="1029" value="Chyba zařízení: zkrat na RBR signálu"/>
+      </EventText>
+      <EventText id="10245">
+        <Text lcid="1031" value="Gerätefehler: DSI-Temperatur zu hoch"/>
+        <Text lcid="1033" value="Devicefault: DSI temperature is too high"/>
+				<Text lcid="1029" value="Chyba zařízení: Příliš vysoká teplota desky DSI"/>
+      </EventText>
+      <EventText id="10246">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Bremsenstromversorgung"/>
+        <Text lcid="1033" value="Devicefault: Invalid brake power supply"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatné napájení brzd"/>
+      </EventText>
+      <EventText id="10247">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete Spannung an Geber 1 Spannungsversorgung"/>
+        <Text lcid="1033" value="Devicefault: Unexpected voltage on encoder 1 power supply"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávané napětí na zdroji enkodéru 1"/>
+      </EventText>
+      <EventText id="10248">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete Spannung an Geber 2 Spannungsversorgung"/>
+        <Text lcid="1033" value="Devicefault: Unexpected voltage on encoder 2 power supply"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávané napětí na zdroji enkodéru 2"/>
+      </EventText>
+      <EventText id="10249">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete Spannung an Geber 3 Spannungsversorgung"/>
+        <Text lcid="1033" value="Devicefault: Unexpected voltage on encoder 3 power supply"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávané napětí na zdroji enkodéru 3"/>
+      </EventText>
+      <EventText id="10249">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete Spannung an Geber 4 Spannungsversorgung"/>
+        <Text lcid="1033" value="Devicefault: Unexpected voltage on encoder 4 power supply"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávané napětí na zdroji enkodéru 4"/>
+      </EventText>
+      <EventText id="10251">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete Spannung an Geber 5 Spannungsversorgung"/>
+        <Text lcid="1033" value="Devicefault: Unexpected voltage on encoder 5 power supply"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávané napětí na zdroji enkodéru 5"/>
+      </EventText>
+      <EventText id="10252">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete Spannung an Geber 6 Spannungsversorgung"/>
+        <Text lcid="1033" value="Devicefault: Unexpected voltage on encoder 6 power supply"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávané napětí na zdroji enkodéru 6"/>
+      </EventText>
+
+      <EventText id="10253">
+        <Text lcid="1031" value="Gerätefehler: DSI im Standalone-Modus: Bitte überprüfen Sie, ob RBR nicht aktiviert ist oder drücken Sie die Aktualisierungs-Taste"/>
+        <Text lcid="1033" value="Devicefault: DSI in standalone mode: please check if RBR is not activated or press update button"/>
+				<Text lcid="1029" value="Chyba zařízení: DSI v standalone režimu: prosím zkontrolujte zda nebylo aktivováno RBR, nebo stiskněte tlačítkou Update"/>
+      </EventText>
+      <EventText id="10254">
+        <Text lcid="1031" value="Gerätefehler: Eine Encoderänderung wurde erkannt. Ein Validierungsverfahren für das Messgerät ist erforderlich (Kalibrierungsseite)"/>
+        <Text lcid="1033" value="Devicefault: An encoder change detected. Encoder validation procedure is required (calibration page)"/>
+				<Text lcid="1029" value="Chyba zařízení: detekována výměna enkodéru. Je vyžadována procedura validace enkodéru (na stránce kalibrace)"/>
+      </EventText>
+      <EventText id="10255">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsalarm: Ein Neustart ist nach Überprüfung des fehlerhaften Sicherheitssignals erforderlich"/>
+        <Text lcid="1033" value="Devicefault: Safety alarm: reboot is required after validation of the faulty safety signal"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm bezpečnosti: je vyžadován restart kontroléru po kontrole bezpečnostního signálu."/>
+      </EventText>
+      <EventText id="10256">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete STO-Feedback von den Laufwerken: STO1 AUS"/>
+        <Text lcid="1033" value="Devicefault: Unexpected STO feedback from the drives: STO1 OFF"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávaná zpětná vazba STO z pohonů: STO1 VYP"/>
+      </EventText>
+      <EventText id="10257">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete STO-Feedback von den Laufwerken: STO1 AN"/>
+        <Text lcid="1033" value="Devicefault: Unexpected STO feedback from the drives: STO1 ON"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávaná zpětná vazba STO z pohonů: STO1 ZAP"/>
+      </EventText>
+      <EventText id="10258">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete STO-Feedback von den Laufwerken: STO2 AUS"/>
+        <Text lcid="1033" value="Devicefault: Unexpected STO feedback from the drives: STO2 OFF"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávaná zpětná vazba STO z pohonů: STO2 VYP"/>
+      </EventText>
+      <EventText id="10259">
+        <Text lcid="1031" value="Gerätefehler: Unerwartete STO-Feedback von den Laufwerken: STO2 AN"/>
+        <Text lcid="1033" value="Devicefault: Unexpected STO feedback from the drives: STO2 ON"/>
+				<Text lcid="1029" value="Chyba zařízení: neočekávaná zpětná vazba STO z pohonů: STO2 ZAP"/>
+      </EventText>
+      <EventText id="10260">
+        <Text lcid="1031" value="Gerätefehler: Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+				<Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu"/>
+      </EventText>
+      <EventText id="10261">
+        <Text lcid="1031" value="Gerätefehler: Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+				<Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu"/>
+      </EventText>
+      <EventText id="10262">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom MCP (MCPES1 aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from the MCP (MCPES1 off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z MCP (MCPES1 vyp)"/>
+      </EventText>
+      <EventText id="10263">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom MCP (MCPES2 aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from the MCP (MCPES2 off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z MCP (MCPES2 vyp)"/>
+      </EventText>
+      <EventText id="10264">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Benutzerstopp USIA (USIA1 (J100-1, J101-7) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USIA (USIA1 (J100-1, J101-7) off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USIA (USIA1 (J100-1, J101-7) vyp)"/>
+      </EventText>
+      <EventText id="10265">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Benutzerstopp USIA (USIA2 (J100-2, J101-8) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USIA (USIA2 (J100-2, J101-8) aus)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USIA (USIA2 (J100-2, J101-8) vyp)"/>
+      </EventText>
+      <EventText id="10266">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Anwenderstopp USIB (USIB1 (J100-5) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USIB (USIB1 (J100-5) off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USIB (USIB1 (J100-5) off)"/>
+      </EventText>
+      <EventText id="10267">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Anwenderstopp USIB (USIB2 (J100-6) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USIB (USIB2 (J100-6) off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USIB (USIB2 (J100-6) off)"/>
+      </EventText>
+      <EventText id="10268">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Anwenderstopp USIC (USIC1 (J100-9) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USIC (USIC1 (J100-9) off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USIC (USIC1 (J100-9) off)"/>
+      </EventText>
+      <EventText id="10269">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Anwenderstopp USIC (USIC2 (J100-10) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USIC (USIC2 (J100-10) off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USIC (USIC2 (J100-10) off)"/>
+      </EventText>
+      <EventText id="10270">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Anwenderstopp USID (USID1 (J100-13) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USID (USID1 (J100-13) off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USID (USID1 (J100-13) off)"/>
+      </EventText>
+      <EventText id="10271">
+        <Text lcid="1031" value="Gerätefehler: Inkonsistentes Sicherheitsstoppsignal vom Anwenderstopp USID (USID2 (J100-14) aus)"/>
+        <Text lcid="1033" value="Devicefault: Inconsistent safety stop signal from user stop USID (USID2 (J100-14) off)"/>
+				<Text lcid="1029" value="Chyba zařízení: Nekonzistentní signál bezpečného zastavení z uživatelského zastavení USID (USID2 (J100-14) off)"/>
+      </EventText>
+      <EventText id="10272">
+        <Text lcid="1031" value="Gerätefehler: Kommunikationsverlust zwischen CPU und Sicherheitskarte"/>
+        <Text lcid="1033" value="Devicefault: Communication lost between the CPU and the safety board"/>
+				<Text lcid="1029" value="Chyba zařízení: Ztráta komunikace mezi CPU a kartou bezpečnosti"/>
+      </EventText>
+      <EventText id="10273">
+        <Text lcid="1031" value="Gerätefehler: Antriebsfehler"/>
+        <Text lcid="1033" value="Devicefault: Drive error"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba pohonu"/>
+      </EventText>
+      <EventText id="10274">
+        <Text lcid="1031" value="Gerätefehler: Unterbrechung oder zu große Verzögerung in der Kommunikation zwischen dem MCP und der Sicherheitskarte"/>
+        <Text lcid="1033" value="Devicefault: Interruption or too much delay in the communication between the MCP and the safety board"/>
+				<Text lcid="1029" value="Chyba zařízení: Přerušení nebo příliš dlouhá prodleva pro komunikaci mezi MCP a kartou bezpečnosti."/>
+      </EventText>
+      <EventText id="10275">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsstoppanforderung von MCP"/>
+        <Text lcid="1033" value="Devicefault: Safety stop request from MCP"/>
+				<Text lcid="1029" value="Chyba zařízení: Požadavek na bezpečné zstavení z MCP"/>
+      </EventText>
+      <EventText id="10276">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsstoppanforderung von MCP"/>
+        <Text lcid="1033" value="Devicefault: Safety stop request from MCP"/>
+				<Text lcid="1029" value="Chyba zařízení: Požadavek na bezpečné zstavení z MCP"/>
+      </EventText>
+      <EventText id="10277">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsstoppanforderung von MCP"/>
+        <Text lcid="1033" value="Devicefault: Safety stop request from MCP"/>
+				<Text lcid="1029" value="Chyba zařízení: Požadavek na bezpečné zstavení z MCP"/>
+      </EventText>
+      <EventText id="10278">
+        <Text lcid="1031" value="Gerätefehler: ESTOP bei WMS (J101 5-7,6-8) oder Sicherheitsstoppanforderung vom Benutzer USIA (J100 1-3,2-4)"/>
+        <Text lcid="1033" value="Devicefault: ESTOP on WMS (J101 5-7,6-8) or safety stop request from user USIA (J100 1-3,2-4)"/>
+				<Text lcid="1029" value="Chyba zařízení: ESTOP na WMS (J101 5-7,6-8) or požadavek na bezpečné zstavení z uživatelského vstupu USIA (J100 1-3,2-4)"/>
+      </EventText>
+      <EventText id="10279">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIA1 (J100-1)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIA1 (J100-1)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIA1 (J100-1)"/>
+      </EventText>
+      <EventText id="10280">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIA2 (J100-2)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIA2 (J100-2)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIA2 (J100-2)"/>
+      </EventText>
+      <EventText id="10281">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIB (J100-5/6)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIB (J100-5/6)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIB (J100-5/6)"/>
+      </EventText>
+      <EventText id="10282">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIB1 (J100-5)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIB1 (J100-5)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIB1 (J100-5)"/>
+      </EventText>
+      <EventText id="10283">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIB2 (J100-6)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIB2 (J100-6)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIB2 (J100-6)"/>
+      </EventText>
+      <EventText id="10284">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIC (J100-9/10)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIC (J100-9/10)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIC (J100-9/10)"/>
+      </EventText>
+      <EventText id="10285">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIC1 (J100-9)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIC1 (J100-9)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIC1 (J100-9)"/>
+      </EventText>
+      <EventText id="10286">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USIC2 (J100-10)"/>
+        <Text lcid="1033" value="Devicefault: User stop USIC2 (J100-10)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USIC2 (J100-10)"/>
+      </EventText>
+      <EventText id="10287">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USID (J100-13/14)"/>
+        <Text lcid="1033" value="Devicefault: User stop USID (J100-13/14)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USID (J100-13/14)"/>
+      </EventText>
+      <EventText id="10288">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USID1 (J100-13)"/>
+        <Text lcid="1033" value="Devicefault: User stop USID1 (J100-13)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USID1 (J100-13"/>
+      </EventText>
+      <EventText id="10289">
+        <Text lcid="1031" value="Gerätefehler: Benutzerstop USID2 (J100-14)"/>
+        <Text lcid="1033" value="Devicefault: User stop USID2 (J100-14)"/>
+				<Text lcid="1029" value="Chyba zařízení: Uživatelské zstavení USID2 (J100-14)"/>
+      </EventText>
+      <EventText id="10290">
+        <Text lcid="1031" value="Gerätefehler: Keine Arbeitsmodusanforderung von der CPU (Sicherheit benötigt ein WMS und es ist kein WMS angeschlossen)"/>
+        <Text lcid="1033" value="Devicefault: No working mode request from the CPU (safety need a WMS and there is no WMS connected)"/>
+				<Text lcid="1029" value="Chyba zařízení: z CPU není požadavek na provozní režim (bezpečnost potřebuje WMS a ten není připojen)"/>
+      </EventText>
+      <EventText id="10291">
+        <Text lcid="1031" value="Gerätefehler: SS1 Sicherheitsstoppzustand von externer Sicherheits-SPS"/>
+        <Text lcid="1033" value="Devicefault: SS1 safety stop condition from external safety PLC"/>
+				<Text lcid="1029" value="Chyba zařízení: SS1 podmínka bezpečného zastavení z externího bezpečnostního PLC"/>
+      </EventText>
+      <EventText id="10292">
+        <Text lcid="1031" value="Gerätefehler: SS2 Sicherheitsstoppzustand von externer Sicherheits-SPS"/>
+        <Text lcid="1033" value="Devicefault: SS2 safety stop condition from external safety PLC"/>
+				<Text lcid="1029" value="Chyba zařízení: SS2 podmínka bezpečného zastavení z externího bezpečnostního PLC"/>
+      </EventText>
+      <EventText id="10293">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10294">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10295">
+        <Text lcid="1031" value="Gerätefehler: WMS-Stop (WMS-Signal WMS-Lokal (J101-1))"/>
+        <Text lcid="1033" value="Devicefault: WMS stop (WMS signal WMS-Local (J101-1))"/>
+				<Text lcid="1029" value="Chyba zařízení: WMS stop (WMS signál WMS-lokální (J101-1)"/>
+      </EventText>
+      <EventText id="10296">
+        <Text lcid="1031" value="Gerätefehler: WMS-Stop (WMS-Signal WMS-Lokal (J101-2))"/>
+        <Text lcid="1033" value="Devicefault: WMS stop (WMS signal WMS-Local (J101-2))"/>
+				<Text lcid="1029" value="Chyba zařízení: WMS stop (WMS signál WMS-lokální (J101-2)"/>
+      </EventText>
+      <EventText id="10297">
+        <Text lcid="1031" value="Gerätefehler: WMS-Stop (WMS-Signal WMS-Lokal (J101-3))"/>
+        <Text lcid="1033" value="Devicefault: WMS stop (WMS signal WMS-Local (J101-3))"/>
+				<Text lcid="1029" value="Chyba zařízení: WMS stop (WMS signál WMS-lokální (J101-3)"/>
+      </EventText>
+      <EventText id="10298">
+        <Text lcid="1031" value="Gerätefehler: Änderung der Betriebsart"/>
+        <Text lcid="1033" value="Devicefault: Working mode change"/>
+				<Text lcid="1029" value="Chyba zařízení: Změna provozního režimu"/>
+      </EventText>
+      <EventText id="10299">
+        <Text lcid="1031" value="Gerätefehler: Änderung der Betriebsart"/>
+        <Text lcid="1033" value="Devicefault: Working mode change"/>
+				<Text lcid="1029" value="Chyba zařízení: Změna provozního režimu"/>
+      </EventText>
+      <EventText id="10300">
+        <Text lcid="1031" value="Gerätefehler: Änderung der Betriebsart"/>
+        <Text lcid="1033" value="Devicefault: Working mode change"/>
+				<Text lcid="1029" value="Chyba zařízení: Změna provozního režimu"/>
+      </EventText>
+      <EventText id="10301">
+        <Text lcid="1031" value="Gerätefehler: Armleistung an ist nicht erlaubt während der die Bremsen gelöst werden"/>
+        <Text lcid="1033" value="Devicefault: Arm power is not allowed in brake release mod"/>
+				<Text lcid="1029" value="Chyba zařízení: Zapnutí napájení ramene není povoleno v režimu s uvolněnými brzdami"/>
+      </EventText>
+      <EventText id="10302">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10303">
+        <Text lcid="1031" value="Gerätefehler: Bremesentest Timeout"/>
+        <Text lcid="1033" value="Devicefault: Brake test timeout"/>
+				<Text lcid="1029" value="Chyba zařízení: Překročení času na test brzd"/>
+      </EventText>
+      <EventText id="10304">
+        <Text lcid="1031" value="Gerätefehler: Aktivierung des Bremstestmodus"/>
+        <Text lcid="1033" value="Devicefault: Activation of brake test mode"/>
+				<Text lcid="1029" value="Chyba zařízení: Aktivace režimu testu brzd"/>
+      </EventText>
+      <EventText id="10305">
+        <Text lcid="1031" value="Gerätefehler: Der MCP-Stecker wurde nicht rechtzeitig nach der MCP-Entfernungsanforderung platziert."/>
+        <Text lcid="1033" value="Devicefault: The MCP plug was not placed in time after the MCP removal request"/>
+				<Text lcid="1029" value="Chyba zařízení: Zásuvka MCP nebyla včas připojena po požadavku na MCP odpojení. "/>
+      </EventText>
+      <EventText id="10306">
+        <Text lcid="1031" value="Gerätefehler: Ein Safety-Restart ist nötig"/>
+        <Text lcid="1033" value="Devicefault: A safety restart is needed"/>
+				<Text lcid="1029" value="Chyba zařízení: Je vyžadován restart bezpečnosti"/>
+      </EventText>
+      <EventText id="10307">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsresetsignal aktiviert"/>
+        <Text lcid="1033" value="Devicefault: Safety reset signal activated"/>
+				<Text lcid="1029" value="Chyba zařízení: Aktivován signál resetu bezpečnosti"/>
+      </EventText>
+      <EventText id="10308">
+        <Text lcid="1031" value="Gerätefehler: Die Freigabevorrichtung wird freigegeben."/>
+        <Text lcid="1033" value="Devicefault: The enabling device is released"/>
+				<Text lcid="1029" value="Chyba zařízení: Bylo uvolněno povolovací tlačítko"/>
+      </EventText>
+      <EventText id="10309">
+        <Text lcid="1031" value="Gerätefehler: Freigabevorrichtung loslassen und erneut drücken"/>
+        <Text lcid="1033" value="Devicefault: Release the enabling device and press it again"/>
+				<Text lcid="1029" value="Chyba zařízení: Uvolněte povolovací tlačítko a opět jej stiskněte"/>
+      </EventText>
+      <EventText id="10310">
+        <Text lcid="1031" value="Gerätefehler: Sichere Geschwindigkeit erforderlich, aber deaktiviert"/>
+        <Text lcid="1033" value="Devicefault: Safe velocity required but disabled"/>
+				<Text lcid="1029" value="Chyba zařízení: Je vyžadován režim bezpečné rychlosti, ale je deaktivován."/>
+      </EventText>
+      <EventText id="10311">
+        <Text lcid="1031" value="Gerätefehler: Sichere Referenzierung erforderlich, aber nicht definiert"/>
+        <Text lcid="1033" value="Devicefault: Safe referencing required but not defined"/>
+				<Text lcid="1029" value="Chyba zařízení: Je vyžadováno bezpečné referencovíání, ale není definováno."/>
+      </EventText>
+      <EventText id="10312">
+        <Text lcid="1031" value="Gerätefehler: Überschreitung safety speed"/>
+        <Text lcid="1033" value="Devicefault: Safety overspeed"/>
+				<Text lcid="1029" value="Chyba zařízení: Překročení bezpečné rychlosti"/>
+      </EventText>
+      <EventText id="10313">
+        <Text lcid="1031" value="Gerätefehler: Sichere joint limits überschritten"/>
+        <Text lcid="1033" value="Devicefault: Safe joint limits overpassed"/>
+				<Text lcid="1029" value="Chyba zařízení: Překročeny bezpečné limity pro pohyb kloubů"/>
+      </EventText>
+      <EventText id="10314">
+        <Text lcid="1031" value="Gerätefehler: Bewegung im sicheren Betriebsstopp-Modus erkannt"/>
+        <Text lcid="1033" value="Devicefault: Movement detected in Safe Operating Stop mode"/>
+				<Text lcid="1029" value="Chyba zařízení: Byl detekován pohyb v provozním režimu bezpečného zastavení."/>
+      </EventText>
+      <EventText id="10315">
+        <Text lcid="1031" value="Gerätefehler: Die Freigabevorrichtung wurde 1s nach Aktivierung der Serviceautomatik nicht freigegeben."/>
+        <Text lcid="1033" value="Devicefault: The enabling device was not released 1s after activation of service auto"/>
+				<Text lcid="1029" value="Chyba zařízení: Povolovací tlačítko nebylo uvolněno 1s po aktivaci nebo po aktivaci automatiky"/>
+      </EventText>
+      <EventText id="10316">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsstoppanforderung von Zone1"/>
+        <Text lcid="1033" value="Devicefault: Safety stop request from Zone1"/>
+				<Text lcid="1029" value="Chyba zařízení: Požadavek na bezpečné zastavení ze zóny 1"/>
+      </EventText>
+      <EventText id="10317">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsstoppanforderung von Zone2"/>
+        <Text lcid="1033" value="Devicefault: Safety stop request from Zone2"/>
+				<Text lcid="1029" value="Chyba zařízení: Požadavek na bezpečné zastavení ze zóny 2"/>
+      </EventText>
+      <EventText id="10318">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10319">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10320">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10321">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10322">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10323">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10324">
+        <Text lcid="1031" value="Gerätefehler: Die Diagnose fehlt. Überprüfen Sie die I/O der Sicherheitskarte auf dem Bedienfeld"/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte bezpečnostní kartu I/O na ovládacím panelu" />
+      </EventText>
+      <EventText id="10325">
+        <Text lcid="1031" value="Gerätefehler: Manueller langsamer Arbeitsmodus erwartet"/>
+        <Text lcid="1033" value="Devicefault: Manual slow working mode expected"/>
+				<Text lcid="1029" value="Chyba zařízení: Očekáván ruční pomalý pracovní režim"/>
+      </EventText>
+      <EventText id="10326">
+        <Text lcid="1031" value="Gerätefehler: Bremsen Release modus erwartet Öffnung der Bremsen ohne Armleistung ein"/>
+        <Text lcid="1033" value="Devicefault: Brake release mode expected to open brakes without arm power"/>
+				<Text lcid="1029" value="Chyba zařízení: Očekáván režim uvolnění brzd pro uvolnění brzd bez napájení ramene"/>
+      </EventText>
+      <EventText id="10327">
+        <Text lcid="1031" value="Gerätefehler: Eine Bremse befindet sich noch in der Schließphase"/>
+        <Text lcid="1033" value="Devicefault: A brake is still in closing phase"/>
+				<Text lcid="1029" value="Chyba zařízení: Brzda se stále nachází ve fázi brždění"/>
+      </EventText>
+      <EventText id="10328">
+        <Text lcid="1031" value="Gerätefehler: Keine Bremse wurde ausgewählt"/>
+        <Text lcid="1033" value="Devicefault: No brake is selected"/>
+				<Text lcid="1029" value="Chyba zařízení: Není vybrána brzda"/>
+      </EventText>
+      <EventText id="10329">
+        <Text lcid="1031" value="Gerätefehler: Mehrere Bremsen wurden ausgewählt"/>
+        <Text lcid="1033" value="Devicefault: Several brakes are selected"/>
+				<Text lcid="1029" value="Chyba zařízení: Je vybráno více brzd"/>
+      </EventText>
+      <EventText id="10330">
+        <Text lcid="1031" value="Gerätefehler: Keine Kommunikation zwischen Staubli controller CPU und Safety-Board RSI9"/>
+        <Text lcid="1033" value="Devicefault: No communication between Stäubli Controller CPU and safety board RSI9"/>
+				<Text lcid="1029" value="Chyba zařízení: Žádná komunikace mezi CPU řadiče Staubli a bezpečnostní deskou RSI9"/>
+      </EventText>
+      
+      <EventText id="10331">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10332">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10333">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10334">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10335">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10336">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10337">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10338">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10339">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10340">
+        <Text lcid="1031" value="Gerätefehler: Temperatur außerhalb des zulässigen Bereichs"/>
+        <Text lcid="1033" value="Devicefault: Temperature out of range"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota mimo rozsah" />
+      </EventText>
+      <EventText id="10341">
+        <Text lcid="1031" value="Gerätefehler: Interne Spannung außerhalb des zulässigen Bereichs"/>
+        <Text lcid="1033" value="Devicefault: Internal voltage out of range"/>
+        <Text lcid="1029" value="Chyba zařízení: Interní napájení mimo rozsah" />
+      </EventText>
+      <EventText id="10342">
+        <Text lcid="1031" value="Gerätefehler: Interner Fehler"/>
+        <Text lcid="1033" value="Devicefault: Internal error"/>
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba" />
+      </EventText>
+      <EventText id="10343">
+        <Text lcid="1031" value="Gerätefehler: Das Stäubli-Safety-Programm enthält Fehler"/>
+        <Text lcid="1033" value="Devicefault: The safety application contains faults"/>
+        <Text lcid="1029" value="Chyba zařízení: Staubli bezpečnostní aplikace obsahuje chyby" />
+      </EventText>
+      <EventText id="10344">
+        <Text lcid="1031" value="Gerätefehler: Die Sicherheitskonfiguration ist fehlerhaft"/>
+        <Text lcid="1033" value="Devicefault: Safety configuration is corrupted"/>
+        <Text lcid="1029" value="Chyba zařízení: Bezpečnostní konfigurace je porušena" />
+      </EventText>
+      <EventText id="10345">
+        <Text lcid="1031" value="Gerätefehler: Keine Übereinstimmung zwischen der Safety-Konfiguration und dem Safety-Programm"/>
+        <Text lcid="1033" value="Devicefault: The safety configuration does not match the safety application"/>
+        <Text lcid="1029" value="Chyba zařízení: Konfigurace bezpečnosti neodpovídá bezpečnostní aplikaci" />
+      </EventText>
+      <EventText id="10346">
+        <Text lcid="1031" value="Gerätefehler: Das Format der SafetyKonfiguration wird nicht unterstützt"/>
+        <Text lcid="1033" value="Devicefault: The format of the safety configuration is not supported"/>
+        <Text lcid="1029" value="Chyba zařízení: Formát konfigurace bezpečnosti není podporován" />
+      </EventText>
+      <EventText id="10347">
+        <Text lcid="1031" value="Gerätefehler: Stäubli-interner Kommunikationsfehler"/>
+        <Text lcid="1033" value="Devicefault: Staubli internal communication error"/>
+        <Text lcid="1029" value="Chyba zařízení: Interní komunikační chyba Staubli" />
+      </EventText>
+      <EventText id="10348">
+        <Text lcid="1031" value="Gerätefehler: Fehler des Testausgangs"/>
+        <Text lcid="1033" value="Devicefault: Test output fault"/>
+        <Text lcid="1029" value="Chyba zařízení: Chyba testovacího výstupu" />
+      </EventText>
+      <EventText id="10349">
+        <Text lcid="1031" value="Gerätefehler: Eingangsdeaktivierungsfehler"/>
+        <Text lcid="1033" value="Devicefault: Input deactivation fault"/>
+        <Text lcid="1029" value="Chyba zařízení: Deaktivace vstupu selhala" />
+      </EventText>
+      <EventText id="10350">
+        <Text lcid="1031" value="Gerätefehler: Signal an USIA1 (J100-1) ist nicht das erwartete Testsignal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USIA1 (J100-1) is not the expected test signal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USIA1 (J100-1) není očekávaný testovací signál TDO0 (J100-3/8/11, J101-5, J103-7)" />
+      </EventText>
+      <EventText id="10351">
+        <Text lcid="1031" value="Gerätefehler: Signal an USIA2 (J100-2) ist nicht das erwartete Testsignal TDO1 (J100-4, J101-6, J103-12)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USIA2 (J100-2) is not the expected test signal TDO1 (J100-4, J101-6, J103-12)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USIA2 (J100-2) není očekávaný testovací signál TDO1 (J100-4, J101-6, J103-12)" />
+      </EventText>
+      <EventText id="10352">
+        <Text lcid="1031" value="Gerätefehler: Signal an USIB1 (J100-5) ist nicht das erwartete Testsignal TDO2 (J100-7/16, J103-5)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USIB1 (J100-5) is not the expected test signal TDO2 (J100-7/16, J103-5)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USIB1 (J100-5) není očekávaný testovací signál TDO2 (J100-7/16, J103-5)" />
+      </EventText>
+      <EventText id="10353">
+        <Text lcid="1031" value="Gerätefehler: Signal an USIB2 (J100-6) ist nicht das erwartete Testsignal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USIB2 (J100-6) is not the expected test signal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USIB2 (J100-6) není očekávaný testovací signál TDO0 (J100-3/8/11, J101-5, J103-7)" />
+      </EventText>
+      <EventText id="10354">
+        <Text lcid="1031" value="Gerätefehler: Signal an USIC1 (J100-9) ist nicht das erwartete Testsignal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USIC1 (J100-9) is not the expected test signal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USIC1 (J100-9) není očekávaný testovací signál TDO0 (J100-3/8/11, J101-5, J103-7)" />
+      </EventText>
+      <EventText id="10355">
+        <Text lcid="1031" value="Gerätefehler: Signal an USIC2 (J100-10) ist nicht das erwartete Testsignal TDO3 (J100-12/15, J103-3)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USIC2 (J100-10) is not the expected test signal TDO3 (J100-12/15, J103-3)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USIC2 (J100-10) není očekávaný testovací signál TDO3 (J100-12/15, J103-3)" />
+      </EventText>
+      <EventText id="10356">
+        <Text lcid="1031" value="Gerätefehler: Signal an USID1 (J100-13) ist nicht das erwartete Testsignal TDO3 (J100-12/15, J103-3)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USID1 (J100-13) is not the expected test signal TDO3 (J100-12/15, J103-3)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USID1 (J100-13) není očekávaný testovací signál TDO3 (J100-12/15, J103-3)" />
+      </EventText>
+      <EventText id="10357">
+        <Text lcid="1031" value="Gerätefehler: Signal an USID2 (J100-14) ist nicht das erwartete Testsignal TDO2 (J100-7/16, J103-5)"/>
+        <Text lcid="1033" value="Devicefault: Signal on USID2 (J100-14) is not the expected test signal TDO2 (J100-7/16, J103-5)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USID2 (J100-14) není očekávaný testovací signál TDO2 (J100-7/16, J103-5)" />
+      </EventText>
+      <EventText id="10358">
+        <Text lcid="1031" value="Gerätefehler: Signal an WMS-Local (J101-1) ist nicht das erwartete Testsignal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1033" value="Devicefault: Signal on WMS-Local (J101-1) is not the expected test signal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na WMS-Lokálně (J101-1) není očekávaný testovací signál TDO0 (J100-3/8/11, J101-5, J103-7)" />
+      </EventText>
+      <EventText id="10359">
+        <Text lcid="1031" value="Gerätefehler: Signal an WMS-Remote (J101-2) ist nicht das erwartete Testsignal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1033" value="Devicefault: Signal on WMS-Remote (J101-2) is not the expected test signal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na WMS-Vzdáleně (J101-2) není očekávaný testovací signál TDO0 (J100-3/8/11, J101-5, J103-7)" />
+      </EventText>
+      <EventText id="10360">
+        <Text lcid="1031" value="Gerätefehler: Signal an WMS-Manu (J101-3) ist nicht das erwartete Testsignal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1033" value="Devicefault: Signal on WMS-Manu (J101-3) is not the expected test signal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na WMS-Ruční (J101-3) není očekávaný testovací signál TDO0 (J100-3/8/11, J101-5, J103-7)" />
+      </EventText>
+      <EventText id="10361">
+        <Text lcid="1031" value="Gerätefehler: Signal an WMS-Reset (J101-4) ist nicht das erwartete Testsignal TDO1 (J100-4, J101-6, J103-12)"/>
+        <Text lcid="1033" value="Devicefault: Signal on WMS-Reset (J101-4) is not the expected test signal TDO1 (J100-4, J101-6, J103-12)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na WMS-Reset (J101-4) není očekávaný testovací signál TDO1 (J100-4, J101-6, J103-12)" />
+      </EventText>
+      <EventText id="10362">
+        <Text lcid="1031" value="Gerätefehler: Signal an Freigabe1 (J103-8) ist nicht das erwartete Testsignal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1033" value="Devicefault: Signal on Enabling1 (J103-8) is not the expected test signal TDO0 (J100-3/8/11, J101-5, J103-7)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na Enabling1 (J103-8) není očekávaný testovací signál TDO0 (J100-3/8/11, J101-5, J103-7)" />
+      </EventText>
+      <EventText id="10363">
+        <Text lcid="1031" value="Gerätefehler: Signal an Freigabe2 (J103-17) ist nicht das erwartete Testsignal TDO1 (J100-4, J101-6, J103-12)"/>
+        <Text lcid="1033" value="Devicefault: Signal on Enabling2 (J103-17) is not the expected test signal TDO1 (J100-4, J101-6, J103-12)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na Enabling2 (J103-17) není očekávaný testovací signál TDO1 (J100-4, J101-6, J103-12)" />
+      </EventText>
+      <EventText id="10364">
+        <Text lcid="1031" value="Gerätefehler: Signal an Estop1 (J103-6) ist nicht das erwartete Testsignal TDO2 (J100-7/16, J103-5)"/>
+        <Text lcid="1033" value="Devicefault: Signal on Estop1 (J103-6) is not the expected test signal TDO2 (J100-7/16, J103-5)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na Estop1 (J103-6) není očekávaný testovací signál TDO2 (J100-7/16, J103-5)" />
+      </EventText>
+      <EventText id="10365">
+        <Text lcid="1031" value="Gerätefehler: Signal an Estop2 (J103-4) ist nicht das erwartete Testsignal TDO3 (J100-12/15, J103-3)"/>
+        <Text lcid="1033" value="Devicefault: Signal on Estop2 (J103-4) is not the expected test signal TDO3 (J100-12/15, J103-3)"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na Estop2 (J103-4) není očekávaný testovací signál TDO3 (J100-12/15, J103-3)" />
+      </EventText>
+      <EventText id="10366">
+        <Text lcid="1031" value="Gerätefehler: Signal an USOA1 (J102-1) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Signal on USOA1 (J102-1) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USOA1 (J102-6) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10367">
+        <Text lcid="1031" value="Gerätefehler: Signal an USOA2 (J102-2) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Signal on USOA2 (J102-2) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USOA2 (J102-2) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10368">
+        <Text lcid="1031" value="Gerätefehler: Signal an USOB1 (J102-5) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Signal on USOB1 (J102-5) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USOB1 (J102-5) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10369">
+        <Text lcid="1031" value="Gerätefehler: Signal an USOB2 (J102-6) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Signal on USOB2 (J102-6) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USOB2 (J102-6) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10370">
+        <Text lcid="1031" value="Gerätefehler: Signal an USOC1 (J102-9) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Signal on USOC1 (J102-9) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USOC1 (J102-9) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10371">
+        <Text lcid="1031" value="Gerätefehler: Signal an USOC2 (J102-10) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Signal on USOC2 (J102-10) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na USOC2 (J102-10) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10372">
+        <Text lcid="1031" value="Gerätefehler: Internes Signal an STO1 (J222-10) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Internal signal on STO1 (J222-10) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na STO1 (J222-10) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10373">
+        <Text lcid="1031" value="Gerätefehler: Internes Signal an STO2 (J222-10) ist nicht wie erwartet"/>
+        <Text lcid="1033" value="Devicefault: Internal signal on STO2 (J222-10) is not as expected"/>
+        <Text lcid="1029" value="Chyba zařízení: Signál na STO2 (J222-10) neodpovídá očekávání" />
+      </EventText>
+      <EventText id="10374">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf 24V an USOA1 (J102-1) oder USOA2 (J102-2)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut to 24V on USOA1 (J102-1) or USOA2 (J102-2)"/>
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na 24V pro USOA1 (J102-1) nebo USOA2 (J102-2)" />
+      </EventText>
+      <EventText id="10375">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf 24V an USOB1 (J102-5) oder USOB2 (J102-6)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut to 24V on USOB1 (J102-5) or USOB2 (J102-6)"/>
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na 24V pro USOB1 (J102-5) nebo USOB2 (J102-6)" />
+      </EventText>
+      <EventText id="10376">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf 24V an USOC1 (J102-9) oder USOC2 (J102-10)"/>
+        <Text lcid="1033" value="Devicefault: Shortcut to 24V on USOC1 (J102-9) or USOC2 (J102-10)"/>
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na 24V pro USOC1 (J102-9) nebo USOC2 (J102-10)" />
+      </EventText>
+      <EventText id="10377">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf 24V bei STO1 oder STO2"/>
+        <Text lcid="1033" value="Devicefault: Shortcut to 24V on STO1 or STO2"/>
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na 24V pro STO1 nebo STO2" />
+      </EventText>
+      <EventText id="10378">
+        <Text lcid="1031" value="Gerätefehler: Kurzschluss auf 24V bei STO1 oder STO2"/>
+        <Text lcid="1033" value="Devicefault: Shortcut to 24V on STO1 or STO2"/>
+        <Text lcid="1029" value="Chyba zařízení: Zkrat na 24V pro STO1 nebo STO2" />
+      </EventText>
+      <EventText id="10379">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsüberschreitung. Reduzieren Sie die Anzahl/Typ der Überwachungspunkte"/>
+        <Text lcid="1033" value="Devicefault: Safety overrun. Reduce the number/type of monitoring points"/>
+        <Text lcid="1029" value="Chyba zařízení: Přetečení bezpečnosti: Zredukujte počet/typ monitorovacích bodů" />
+      </EventText>
+      <EventText id="10380">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10381">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10382">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10383">
+        <Text lcid="1031" value="Gerätefehler: Es fehlt die Diagnose. E/A des Safety boards am Staubli Bediengerät prüfen."/>
+        <Text lcid="1033" value="Devicefault: Diagnostic is missing. Check safety board I/O on Staubli control panel"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící diagnostika. Zkontrolujte stav I/O na desce bezpečnosti pomocí Staubli panelu" />
+      </EventText>
+      <EventText id="10384">
+        <Text lcid="1031" value="Gerätefehler: Nicht referenzierter Fehler auf DSI-Karte."/>
+        <Text lcid="1033" value="Devicefault: Unreferenced error on DSI board"/>
+        <Text lcid="1029" value="Chyba zařízení: Nepopsaná chyba na desce DSI" />
+      </EventText>
+      <EventText id="10385">
+        <Text lcid="1031" value="Gerätefehler: Safety-Lizenz fehlt oder ist überschritten"/>
+        <Text lcid="1033" value="Devicefault: Safety license missing or over"/>
+        <Text lcid="1029" value="Chyba zařízení: Chybějící Safety-licence nebo vypršená platnost" />
+      </EventText>
+      <EventText id="10386">
+        <Text lcid="1031" value="Gerätefehler: RSI-Temperatur überschreitet Schwellenwert"/>
+        <Text lcid="1033" value="Devicefault: RSI temperature exceeds threshold"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota RSI desky překračuje mezní hodnotu" />
+      </EventText>
+      <EventText id="10387">
+        <Text lcid="1031" value="Gerätefehler: Encoder an Achse1 überschreitet einen Temperaturschwellwert"/>
+        <Text lcid="1033" value="Devicefault: Encoder on Axis1 exceeds a temperature threshold"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota enkodéru osy 1 překročila mezní hodnotu" />
+      </EventText>
+      <EventText id="10388">
+        <Text lcid="1031" value="Gerätefehler: Encoder an Achse2 überschreitet einen Temperaturschwellwert"/>
+        <Text lcid="1033" value="Devicefault: Encoder on Axis2 exceeds a temperature threshold"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota enkodéru osy ě překročila mezní hodnotu" />
+      </EventText>
+      <EventText id="10389">
+        <Text lcid="1031" value="Gerätefehler: Encoder an Achse3 überschreitet einen Temperaturschwellwert"/>
+        <Text lcid="1033" value="Devicefault: Encoder on Axis3 exceeds a temperature threshold"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota enkodéru osy 3 překročila mezní hodnotu" />
+      </EventText>
+      <EventText id="10390">
+        <Text lcid="1031" value="Gerätefehler: Encoder an Achse4 überschreitet einen Temperaturschwellwert"/>
+        <Text lcid="1033" value="Devicefault: Encoder on Axis4 exceeds a temperature threshold"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota enkodéru osy 4 překročila mezní hodnotu" />
+      </EventText>
+      <EventText id="10391">
+        <Text lcid="1031" value="Gerätefehler: Encoder an Achse5 überschreitet einen Temperaturschwellwert"/>
+        <Text lcid="1033" value="Devicefault: Encoder on Axis5 exceeds a temperature threshold"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota enkodéru osy 5 překročila mezní hodnotu" />
+      </EventText>
+      <EventText id="10392">
+        <Text lcid="1031" value="Gerätefehler: Encoder an Achse6 überschreitet einen Temperaturschwellwert"/>
+        <Text lcid="1033" value="Devicefault: Encoder on Axis6 exceeds a temperature threshold"/>
+        <Text lcid="1029" value="Chyba zařízení: Teplota enkodéru osy 6 překročila mezní hodnotu" />
+      </EventText>
+
+      <EventText id="10398">
+        <Text lcid="1031" value="Gerätefehler: SS2 wird in der aktuellen Sicherheitsversion nicht unterstützt (von externer Sicherheits-SPS angefordert?)"/>
+        <Text lcid="1033" value="Devicefault: SS2 is unsupported in current safety version (requested from external safety PLC?)"/>
+        <Text lcid="1029" value="Chyba zařízení: SS2 není v aktuální bezpečnostní verzi podporováno (vyžádáno od externího bezpečnostního PLC?)"/>
+      </EventText>
+      <EventText id="10399">
+        <Text lcid="1031" value="Gerätefehler: Unzulässige Betriebsart. Aktion wird ausgeführt, die im aktuellen Arbeitsmodus nicht erlaubt ist"/>
+        <Text lcid="1033" value="Devicefault: Invalid working mode. Try to perform an action which is not allowed in the current working mode"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatný provozní režim. Pokus o provedení akce, která není povolena v aktuálním provozním režimu" />
+      </EventText>
+      <EventText id="10403">
+        <Text lcid="1031" value="Gerätefehler: Abschaltung der Armleistung: interner Stromfehler (24V_OK im ARPS-Modul)"/>
+        <Text lcid="1033" value="Devicefault: Arm power shutdown: internal power error (24V_OK in ARPS module)"/>
+        <Text lcid="1029" value="Chyba zařízení: Vypnutí napájení ramene: interní chyba napájení (24V_OK v modulu ARPS)" />
+      </EventText>
+      <EventText id="10404">
+        <Text lcid="1031" value="Gerätefehler: Abschaltung der Armleistung: Abschaltung der Stromversorgung des Controllers erkannt (Signal MAIN_POWER_OK)"/>
+        <Text lcid="1033" value="Devicefault: Arm power shutdown: controller power supply shutdown detected (MAIN_POWER_OK signal)"/>
+        <Text lcid="1029" value="Chyba zařízení: Vypnutí napájení ramene: detekováno vypnutí napájení řadiče (signál MAIN_POWER_OK)" />
+      </EventText>
+      <EventText id="10405">
+        <Text lcid="1031" value="Gerätefehler: Abschaltung der Armleistung: durch den VAL3-Funktionsaufruf prepareCpuShutdown"/>
+        <Text lcid="1033" value="Devicefault: Arm power shutdown: due to prepareCpuShutdown VAL3 function call"/>
+        <Text lcid="1029" value="Chyba zařízení: Vypnutí napájení ramene: kvůli volání VAL3 funkce prepareCpuShutdown" />
+      </EventText>
+      <EventText id="10406">
+        <Text lcid="1031" value="Gerätefehler: Armleistung kann nicht eingeschaltet werden: Controller noch nicht initialisiert"/>
+        <Text lcid="1033" value="Devicefault: Cannot apply arm power: controller not yet initialized"/>
+        <Text lcid="1029" value="Chyba zařízení: Nelze zapnout napájení ramene: kontrolér ještě není inicializován" />
+      </EventText>
+      <EventText id="10407">
+        <Text lcid="1031" value="Gerätefehler: Armleistung kann nicht eingeschaltet werden: gleichzeitige Ausschaltanforderung"/>
+        <Text lcid="1033" value="Devicefault: Cannot apply arm power: simultaneous power off request"/>
+        <Text lcid="1029" value="Chyba zařízení: Nelze zapnout napájení ramene: souběžný požadavek na vypnutí napájení" />
+      </EventText>
+      <EventText id="10408">
+        <Text lcid="1031" value="Gerätefehler: Armleistung kann nicht eingeschaltet werden: Armleistung noch in der Ausschaltphase"/>
+        <Text lcid="1033" value="Devicefault: Cannot apply arm power: arm power is still in disabling phase"/>
+        <Text lcid="1029" value="Chyba zařízení: Nelze zapnout napájení ramene: napájení ramene je stále ve fázi vypínání" />
+      </EventText>
+      
+      <EventText id="10409">
+        <Text lcid="1031" value="Gerätefehler: Joints Position außerhalb der Softwaregrenzen"/>
+        <Text lcid="1033" value="Devicefault: Joint position out of software limits"/>
+        <Text lcid="1029" value="Chyba zařízení: Posizice kloubů mimo softwarové limity" />
+      </EventText>
+      <EventText id="10410">
+        <Text lcid="1031" value="Gerätefehler: Geschwindigkeitsüberschreitung am Gelenk (0x0209)"/>
+        <Text lcid="1033" value="Devicefault: Overspeed on joint (0x0209)"/>
+				<Text lcid="1029" value="Chyba zařízení: Překročení rychlosti na kloubu (0x0209)"/>
+      </EventText>
+      <EventText id="10411">
+        <Text lcid="1031" value="Gerätefehler: Kann sich nicht bewegen: kann in diesem Fall die Singularität nicht überschreiten.(0x021c)"/>
+        <Text lcid="1033" value="Devicefault: Cannot move: cannot cross singularity in this case.(0x021c)"/>
+				<Text lcid="1029" value="Chyba zařízení: Pohyb nelze provést: v tomto případě nelze projet singularitou (0x021c)"/>
+      </EventText>
+      <EventText id="10412">
+        <Text lcid="1031" value="Gerätefehler: Translation oder Drehgeschwindigkeit zu hoch (0x021e) (0x021f)"/>
+        <Text lcid="1033" value="Devicefault: Translation or Rotational velocity too high (0x021e) (0x021f) "/>
+				<Text lcid="1029" value="Chyba zařízení: Příliš vysoká rotační nebo posuvná rychlost (0x021e) (0x021f)"/>
+      </EventText>
+      <EventText id="10413">
+        <Text lcid="1031" value="Gerätefehler: Kartesische Position mit der angegebenen Konfiguration nicht erreichbar (0x0215)"/>
+        <Text lcid="1033" value="Devicefault: Cartesian position unreachable with the specified configuration (0x0215)"/>
+				<Text lcid="1029" value="Chyba zařízení: Kartézská pozice není v této konfiguraci dosažitelná (0x0215)"/>
+      </EventText>
+      <EventText id="10414">
+        <Text lcid="1031" value="Gerätefehler: Der Jog-Modus kann nicht ausgewählt werden: zuerst die Armkraft aktivieren (0x3f15)"/>
+        <Text lcid="1033" value="Devicefault: Jog mode cannot be selected: first enable arm power.(0x3f15)"/>
+				<Text lcid="1029" value="Chyba zařízení: Režim Jog nemůže být zvolen. Nejdříve zapněte napájení ramene. (0x3f15)"/>
+      </EventText>
+      <EventText id="10415">
+        <Text lcid="1031" value="Gerätefehler: Der Jog-Modus kann nicht ausgewählt werden: zuerst den manuellen Arbeitsmodus wählen und dann die Armkraft aktivieren. (0x3f16)"/>
+        <Text lcid="1033" value="Devicefault: Jog mode cannot be selected: first select manual working mode, then enable arm power. (0x3f16)"/>
+				<Text lcid="1029" value="Chyba zařízení: Režim Jog nemůže být zvolen. Nejdříve aktivujte ruční režim. (0x3f16)"/>
+      </EventText>
+      <EventText id="10416">
+        <Text lcid="1031" value="Gerätefehler: Jog-Bewegung nicht möglich: Wählen Sie zuerst einen Jog-Modus aus"/>
+        <Text lcid="1033" value="Devicefault: Jog move impossible: first select a jog mode"/>
+				<Text lcid="1029" value="Chyba zařízení: Jog pohyb nemůže být proveden. Nejdříve zvolte režim Jog."/>
+      </EventText>
+      <EventText id="10417">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Verfahrachse oder -richtung. (0x3f1A)"/>
+        <Text lcid="1033" value="Devicefault: Invalid move axis or direction. (0x3f1A)"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatný pohyb osy nebo směr. (0x3f1A)"/>
+      </EventText>
+      <EventText id="10418">
+        <Text lcid="1031" value="Gerätefehler: Kann keine Armkraft anlegen: Den Anhänger auf der Halterung abstellen (0x3f22)"/>
+        <Text lcid="1033" value="Devicefault: Cannot apply arm power: park the pendant on the cradle.(0x3f22)"/>
+				<Text lcid="1029" value="Chyba zařízení: Není možné zapnout zapájení ramene. Zaparkujte panel do kolébky. (0x3f22)"/>
+      </EventText>
+      <EventText id="10420">
+        <Text lcid="1031" value="Gerätefehler: "/>
+        <Text lcid="1033" value="Devicefault: "/>
+				<Text lcid="1029" value="Chyba zařízení: "/>
+      </EventText>
+      <EventText id="10421">
+        <Text lcid="1031" value="Gerätefehler: "/>
+        <Text lcid="1033" value="Devicefault: "/>
+				<Text lcid="1029" value="Chyba zařízení: "/>
+      </EventText>
+      <EventText id="10438">
+        <Text lcid="1031" value="Gerätefehler: Kommunikationsfehler der Sicherheitskarte. Bitte überprüfen Sie den Ereignislogger der Stäubli-Steuerung"/>
+        <Text lcid="1033" value="Devicefault: Safety board communication error. Please check event logger of Stäubli controller"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba komunikace s kartou bezpečnosti. Prosím zkontrolujte záznamní událostí na Staubli kontroléru."/>
+      </EventText>
+      <EventText id="10440">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-BatteryOff. Der Akku des CPU-Boards ist nicht vorhanden oder leer"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-BatteryOff. CPU board battery is not present or dead"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-BatteryOff. Baterie CPU není přítomna, nebo je vybitá."/>
+      </EventText>
+      <EventText id="10441">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-Überstrom. Überstrom auf der CPU erkannt"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-Overcurrent. Overcurrent detected on CPU"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-Overcurrent. Na CPU bylo detekován nadproud."/>
+      </EventText>
+      <EventText id="10442">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-CpuReadingFailed. CPU-Temperaturmessung fehlgeschlagen"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-CpuReadingFailed. CPU temperature reading failed"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-CpuReadingFailde. Selhalo čtení teploty CPU"/>
+      </EventText>
+      <EventText id="10443">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-BBBReadingFailed. Temperaturmessung der Basiskarte fehlgeschlagen"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-BBReadingFailed. Baseboard temperature reading failed"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-BRReadingFailde. Selhalo čtení teploty základní desky."/>
+      </EventText>
+      <EventText id="10444">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-FanReadingFailed. CPU-Board Lüftergeschwindigkeit Lesefehler"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-FanReadingFailed. CPU board fan speed reading error"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-FanReadingFailed. Selhalo čtení rychlosti ventilátoru na desce CPU"/>
+      </EventText>
+      <EventText id="10445">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-BatterieReadingFailed. Batteriezustandsanzeige fehlgeschlagen"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-BatteryReadingFailed. Battery state reading failed"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-BatteryReadingFailed. Selhalo čtení stavu baterie"/>
+      </EventText>
+      <EventText id="10446">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-OvercurrentReadingFailed. Lesefehler beim Überstromstatus der CPU-Karte"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-OvercurrentReadingFailed. CPU board overcurrent state reading error"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-OvercurrentReadingFailed. Selhalo čtení nadproudu na desce CPU"/>
+      </EventText>
+      <EventText id="10447">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-CpuTemperatureLow. Die CPU-Temperatur liegt unter dem Mindestwert"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-CpuTemperatureLow. CPU temperature is lower than minimum threshold"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-CpuTemperatureLow. Teplota CPU je nižší než minimální hranice"/>
+      </EventText>
+      <EventText id="10448">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-CpuTemperatureWarnung. Die CPU-Temperatur hat den Warnschwellenwert überschritten"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-CpuTemperatureWarning. CPU temperature  exceeded the warning threshold"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-CpuTemperatureWarning. Teplota CPU přesáhla mez pro varování"/>
+      </EventText>
+      <EventText id="10449">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-CpuTemperatureLimit. Die CPU-Temperatur hat die Fehlerschwelle überschritten. Das Verhalten der CPU-Karte ist unsicher"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-CpuTemperatureLimit. CPU temperature  exceeded the error threshold. Behaviour of CPU board is uncertain"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-CpuTemperatureLimit. Teplota CPU přesáhla limit pro poruchu. Chování desky CPU je nepředvídatelné"/>
+      </EventText>
+      <EventText id="10450">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-BBTemperatureLow. Die Temperatur der Sockelleiste liegt unter dem Mindestwert"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-BBTemperatureLow. Baseboard temperature  is lower than minimum threshold"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-BBTemperatureLow. Teplota základní desky je nižší než minimální mez"/>
+      </EventText>
+      <EventText id="10451">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-BBTemperaturWarnung. Die Temperatur der Sockelleiste hat den Warnschwellenwert überschritten"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-BBTemperatureWarning. Baseboard temperature exceeded the warning threshold"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-BBTemperatureWarning. Teplota základní desky přesáhla mez pro varování"/>
+      </EventText>
+      <EventText id="10452">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-BBTemperatureLimit. Baseboard-Temperatur überschritten Fehlerschwelle Verhalten der CPU-Karte ist unsicher"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-BBTemperatureLimit. Baseboard temperature exceeded the error threshold Behaviour of CPU board is uncertain"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-BBTemperatureLimit. Teplota základní desky překročila limit pro poruchu. Chování desky CPU je nepředvídatelné"/>
+      </EventText>
+      <EventText id="10453">
+        <Text lcid="1031" value="Gerätefehler: "/>
+        <Text lcid="1033" value="Devicefault: "/>
+				<Text lcid="1029" value="Chyba zařízení:"/>
+      </EventText>
+      <EventText id="10454">
+        <Text lcid="1031" value="Gerätefehler: Systemereignis CPU-FanHigh. Die Lüftergeschwindigkeit des CPU-Boards ist höher als der Grenzwert"/>
+        <Text lcid="1033" value="Devicefault: System event CPU-FanHigh. CPU board fan speed is higher than limit"/>
+				<Text lcid="1029" value="Chyba zařízení: Systémová událost CPU-FanHigh. Rychlost ventilátoru na desce CPU je vyšší než povolený limit"/>
+      </EventText>
+      <EventText id="10455">
+        <Text lcid="1031" value="Gerätefehler: CPU-Lüfterregelung fehlgeschlagen"/>
+        <Text lcid="1033" value="Devicefault: CPU fan control failed"/>
+				<Text lcid="1029" value="Chyba zařízení: Selhalo ovládání ventilátoru CPU"/>
+      </EventText>
+      <EventText id="10456">
+        <Text lcid="1031" value="Gerätefehler: Fehler der Sicherheitskarte 'Nicht bereit nach einer Minute': Initialisierung fehlgeschlagen. Bitte starten Sie den Controller neu"/>
+        <Text lcid="1033" value="Devicefault: Safety board error 'Not ready after a minute': Failed to initialize. Please reboot the controller"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba na kartě bezpečnosti 'Nepřipraveno do 1 minuty': Selhání inicializace. Prosím restartujte kontrolér"/>
+      </EventText>
+      <EventText id="10457">
+        <Text lcid="1031" value="Gerätefehler: Fehler auf der Sicherheitskarte: Nicht mehr bereit"/>
+        <Text lcid="1033" value="Devicefault: Safety board error: Not ready anymore"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba na kartě bezpečnosti. Nebylo připraveno"/>
+      </EventText>
+      <EventText id="10458">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsalarm"/>
+        <Text lcid="1033" value="Devicefault: Safety alarm"/>
+				<Text lcid="1029" value="Chyba zařízení: Alarm bezpečnosti"/>
+      </EventText>
+      <EventText id="10459">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsfehler . Ein Neustart ist erforderlich."/>
+        <Text lcid="1033" value="Devicefault: Safety error . A reboot is required"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba bazpečnosti. Je vyžadován restart."/>
+      </EventText>
+      <EventText id="10460">
+        <Text lcid="1031" value="Gerätefehler: Fehler der Sicherheitskarte Kommunikationsfehler.  Bitte überprüfen Sie den Ereignislogger der Stäubli Steuerung und des Staubli Support Service."/>
+        <Text lcid="1033" value="Devicefault: Safety board error communication error.  Please check event logger of Stäubli controller and Staubli support service"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba komunikace s kartou bezpečnosti. Prosím zkontroljte záznamní událostí v Staubli kontroléru"/>
+      </EventText>
+      <EventText id="10461">
+        <Text lcid="1031" value="Gerätefehler: "/>
+        <Text lcid="1033" value="Devicefault: "/>
+        <Text lcid="1029" value="Chyba zařízení: " />
+      </EventText>
+      <EventText id="10470">
+        <Text lcid="1031" value="Gerätefehler: Ungültige sichere Referenzposition"/>
+        <Text lcid="1033" value="Devicefault: Invalid safe referencing position"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatná bezpečnostní referenční pozice." />
+      </EventText>
+      <EventText id="10471">
+        <Text lcid="1031" value="Gerätefehler: Sicherheitsneustart fehlgeschlagen während des sicheren Referenzierungsverfahrens"/>
+        <Text lcid="1033" value="Devicefault: Safety restart failed during safe referencing procedure"/>
+        <Text lcid="1029" value="Chyba zařízení: Restart bezpečnosti selhal během bezpečností referovací procedury." />
+      </EventText>
+      <EventText id="10472">
+        <Text lcid="1031" value="Gerätefehler: Die Nummer der sicheren Referenzposition stimmt nicht mit dem Status des sicheren Referenzierungsverfahrens überein."/>
+        <Text lcid="1033" value="Devicefault: The number of the safe reference position does not match the status of safe referencing procedure"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatná referenční pozice. Číslo bezpečností referenční pozice neodpovídá stavu v bezpečnostní referovací proceduře. Například pohyb do 2. pozice během stavu=4 (Reset)." />
+      </EventText>
+      <EventText id="10473">
+        <Text lcid="1031" value="Gerätefehler: Die Referenzposition liegt außerhalb des Bereichs."/>
+        <Text lcid="1033" value="Devicefault: The reference position is out of range"/>
+        <Text lcid="1029" value="Chyba zařízení: Referenční pozice je mimo rozsah." />
+      </EventText>
+      <EventText id="10479">
+        <Text lcid="1031" value="Gerätefehler: Die Prüfung des Bremsvorgangs ist fehlgeschlagen."/>
+        <Text lcid="1033" value="Devicefault: The test brake procedure failed"/>
+        <Text lcid="1029" value="Chyba zařízení: Selhání testu funkce brzd" />
+      </EventText>
+      <EventText id="10480">
+        <Text lcid="1031" value="Gerätefehler: "/>
+        <Text lcid="1033" value="Devicefault: "/>
+				<Text lcid="1029" value="Chyba zařízení: "/>
+      </EventText>
+
+      <EventText id="10513">
+        <Text lcid="1031" value="Gerätefehler: Interner Fehler des Bewegungsgenerators"/>
+        <Text lcid="1033" value="Devicefault: Internal motion generator error"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba interního generátoru pohybu"/>
+      </EventText>
+      <EventText id="10514">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Parameterwert"/>
+        <Text lcid="1033" value="Devicefault: Invalid parameter value"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatná hodnota parametru"/>
+      </EventText>
+      <EventText id="10515">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Zustand des Bewegungsgenerators"/>
+        <Text lcid="1033" value="Devicefault: Invalid motion generator state"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatný stav generátoru pohybu"/>
+      </EventText>
+			
+      <EventText id="10520">
+        <Text lcid="1031" value="Gerätefehler: Joints Position außerhalb der Softwaregrenzen"/>
+        <Text lcid="1033" value="Devicefault: Joint position out of software limits"/>
+        <Text lcid="1029" value="Chyba zařízení: Posizice kloubů mimo softwarové limity" />
+      </EventText>
+      <EventText id="10521">
+        <Text lcid="1031" value="Gerätefehler: Position außerhalb der Softwaregrenzen an Gelenken"/>
+        <Text lcid="1033" value="Devicefault: Position out of software limits on joints"/>
+				<Text lcid="1029" value="Chyba zařízení: Pozice mimo softwarové limity kloubů."/>
+      </EventText>
+      <EventText id="10522">
+        <Text lcid="1031" value="Gerätefehler: Geschwindigkeitsüberschreitung der Achsen"/>
+        <Text lcid="1033" value="Devicefault: Overspeed on joint"/>
+				<Text lcid="1029" value="Chyba zařízení: Překročení rychlosti na kloubu"/>
+      </EventText>
+
+      <EventText id="10525">
+        <Text lcid="1031" value="Gerätefehler: Armstellung nicht erlaubt"/>
+        <Text lcid="1033" value="Devicefault: Arm position not allowed"/>
+				<Text lcid="1029" value="Chyba zařízení: Pozice remene není povolena"/>
+      </EventText>
+      <EventText id="10526">
+        <Text lcid="1031" value="Gerätefehler: Translationsgeschwindigkeit zu hoch"/>
+        <Text lcid="1033" value="Devicefault: Translation velocity too high"/>
+				<Text lcid="1029" value="Chyba zařízení: Posuvná rychlost je příliš vysoká"/>
+      </EventText>
+      <EventText id="10527">
+        <Text lcid="1031" value="Gerätefehler: Drehgeschwindigkeit zu hoch"/>
+        <Text lcid="1033" value="Devicefault: Rotation velocity too high"/>
+				<Text lcid="1029" value="Chyba zařízení: Rotační rychlost je příliš vysoká"/>
+      </EventText>
+
+      <EventText id="10530">
+        <Text lcid="1031" value="Gerätefehler: Keine gemeinsame Lösung gefunden (keine Konvergenz). Kartesische Position wahrscheinlich außerhalb der Reichweite"/>
+        <Text lcid="1033" value="Devicefault: No joint solution found (no convergence). Cartesian position probably out of reach"/>
+				<Text lcid="1029" value="Chyba zařízení: Nebylo nalezeno řešení pro klouby (konvergence). Kartézská pozice je pravděpodobně mimo rozsah"/>
+      </EventText>
+      <EventText id="10531">
+        <Text lcid="1031" value="Gerätefehler: Kartesische Position außerhalb der Gelenkgrenzen"/>
+        <Text lcid="1033" value="Devicefault: Cartesian position out of joint limits"/>
+				<Text lcid="1029" value="Chyba zařízení: Kartézská pozice mimo roszah kloubů"/>
+      </EventText>
+      <EventText id="10532">
+        <Text lcid="1031" value="Gerätefehler: Kartesische Position außerhalb des Arbeitsbereichs"/>
+        <Text lcid="1033" value="Devicefault: Cartesian position out of workspace"/>
+				<Text lcid="1029" value="Chyba zařízení: Kartézská pozice mimo pracovní prostor"/>
+      </EventText>
+      <EventText id="10533">
+        <Text lcid="1031" value="Gerätefehler: Kartesische Position nicht erreichbar mit der angegebenen Konfiguration"/>
+        <Text lcid="1033" value="Devicefault: Cartesian position unreachable with the specified configuration"/>
+				<Text lcid="1029" value="Chyba zařízení: Kartézská pozice není v této konfiguraci dosažitelná"/>
+      </EventText>
+      <EventText id="10534">
+        <Text lcid="1031" value="Gerätefehler: Mit diesem Arm unerreichbare Ausrichtung"/>
+        <Text lcid="1033" value="Devicefault: Orientation unreachable with this arm"/>
+				<Text lcid="1029" value="Chyba zařízení: Orientace je mimo rozsah kloubů"/>
+      </EventText>
+      <EventText id="10535">
+        <Text lcid="1031" value="Gerätefehler: Die gefundene Armhaltung befindet sich in einem verbotenen Bereich"/>
+        <Text lcid="1033" value="Devicefault: The arm position found is in a forbidden area"/>
+				<Text lcid="1029" value="Chyba zařízení: Pozice remene se nachází v zakázané oblasti"/>
+      </EventText>
+      <EventText id="10536">
+        <Text lcid="1031" value="Gerätefehler: Die gefundenen Armpositionen liegen entweder außerhalb der Gelenkgrenzen oder in verbotenen Bereichen"/>
+        <Text lcid="1033" value="Devicefault: The arm positions found are either outside joint limits or inside forbidden areas"/>
+				<Text lcid="1029" value="Chyba zařízení: Pozice ramene se nachází mimo rozsah kloubů, nebo v zakázané oblasti"/>
+      </EventText>
+
+      <EventText id="10540">
+        <Text lcid="1031" value="Gerätefehler: In diesem Fall kann die Singularität nicht überschritten werden"/>
+        <Text lcid="1033" value="Devicefault: Cannot cross singularity in this case"/>
+				<Text lcid="1029" value="Chyba zařízení: V tomto případě nelze projet singularitou."/>
+      </EventText>
+      <EventText id="10541">
+        <Text lcid="1031" value="Gerätefehler: Interner Fehler: Diskontinuität des kartesischen Pfades"/>
+        <Text lcid="1033" value="Devicefault: Internal error: Cartesian path discontinuity"/>
+				<Text lcid="1029" value="Chyba zařízení: Interní chyba: nespojitá kartézská dráha"/>
+      </EventText>
+      <EventText id="10542">
+        <Text lcid="1031" value="Gerätefehler: Konfigurationsdiskontinuität: Die erreichte Gelenkposition stimmt nicht mit der für die nächste Bewegung geforderten Armkonfiguration überein"/>
+        <Text lcid="1033" value="Devicefault: Configuration discontinuity: the joint position reached does not match the arm configuration requested for next movement"/>
+				<Text lcid="1029" value="Chyba zařízení: Nespojitost konfigurace: dosažená pozice kloubů neodpovídá konfiguraci ramene, vyžadované pro provedení dalšího pohybu."/>
+      </EventText>
+      <EventText id="10543">
+        <Text lcid="1031" value="Gerätefehler: Roboter nicht in Trajektorie-Startposition"/>
+        <Text lcid="1033" value="Devicefault: Robot not at trajectory start position"/>
+				<Text lcid="1029" value="Chyba zařízení: Robot není v startovací pozici trajektorie"/>
+      </EventText>
+      <EventText id="10544">
+        <Text lcid="1031" value="Gerätefehler: Der kartesische Weg führt zu einem mehrgängigen Gelenk außerhalb seines Sortiments"/>
+        <Text lcid="1033" value="Devicefault: The Cartesian path is leading a multi-turn joint out of its range"/>
+				<Text lcid="1029" value="Chyba zařízení: Kartézská dráha vede k víceotáčkovému pohybu kloubů, který je mimo rozsah."/>
+      </EventText>
+
+      <EventText id="10550">
+        <Text lcid="1031" value="Gerätefehler: Kreisbogen: Der Winkel zwischen Start- und Zwischenpunkt überschreitet 180 Grad"/>
+        <Text lcid="1033" value="Devicefault: Circular arc: the angle between start and intermediate points exceeds 180 deg"/>
+				<Text lcid="1029" value="Chyba zařízení: Kruhový oblouk: úhel mezi startem a průjezdními body je větší než 180 stupňů."/>
+      </EventText>
+      <EventText id="10551">
+        <Text lcid="1031" value="Gerätefehler: Kreisbogen: Der Winkel zwischen Zwischen- und Endpunkt beträgt mehr als 180 Grad"/>
+        <Text lcid="1033" value="Devicefault: Circular arc: the angle between intermediate and end points exceeds 180 deg"/>
+				<Text lcid="1029" value="Chyba zařízení: Kruhový oblouk: úhel mezi průjezdními body a koncovým bodem je větší než 180 stupňů."/>
+      </EventText>
+      <EventText id="10552">
+        <Text lcid="1031" value="Gerätefehler: Kreisbogen: Start-, Zwischen- und Endpunkt sind zu nah dran"/>
+        <Text lcid="1033" value="Devicefault: Circular arc: start, intermediate and end points are too close"/>
+				<Text lcid="1029" value="Chyba zařízení: Kruhový oblouk: body pro start, průjezd a konec jsou příliš blízko sobě"/>
+      </EventText>
+      <EventText id="10553">
+        <Text lcid="1031" value="Gerätefehler: Kreisbogen: Die Orientierungsänderung zwischen Start- und Zwischen- oder Zwischen- und Endpunkt beträgt genau 180 Grad. Die Richtung der Bewegung ist"/>
+        <Text lcid="1033" value="Devicefault: Circular arc: the orientation change between start and intermediate, or intermediate and end points is exactly 180 deg. The direction of the move is"/>
+				<Text lcid="1029" value="Chyba zařízení: Kruhový oblouk: změna orientace mezi startem, prpůjezdními a koncovým bodem je přesně 180 stupňů. Směr pohybu je"/>
+      </EventText>
+      <EventText id="10554">
+        <Text lcid="1031" value="Gerätefehler: Kartesische Überschleifung: Die Rotation ist zu groß. Bewegungsrichtung möglicherweise mehrdeutig"/>
+        <Text lcid="1033" value="Devicefault: Cartesian blending: the rotation is too large. Move direction maybe ambiguous"/>
+				<Text lcid="1029" value="Chyba zařízení: Kartézské prolínání: rotace je příliž velká. Směr pohyb bude nejednoznačný"/>
+      </EventText>
+
+      <EventText id="10560">
+        <Text lcid="1031" value="Gerätefehler: Keine Überschleifung unterstützt mit konformen Bewegungen"/>
+        <Text lcid="1033" value="Devicefault: No blending supported with compliant moves"/>
+				<Text lcid="1029" value="Chyba zařízení: Prolínání není podporováno pro souhlasné pohyby"/>
+      </EventText>
+      <EventText id="10561">
+        <Text lcid="1031" value="Gerätefehler: Keine Überschleifung unterstützt mit movejSync"/>
+        <Text lcid="1033" value="Devicefault: No blending supported with movejSync"/>
+				<Text lcid="1029" value="Chyba zařízení: Prolínání není podporováno pro movejSync"/>
+      </EventText>
+      <EventText id="10562">
+        <Text lcid="1031" value="Gerätefehler: 'Joint'-Überschleifen, die nicht von Tracking-Bewegungen unterstützt wird. Verwenden Sie stattdessen'kartesisch' "/>
+        <Text lcid="1033" value="Devicefault: 'joint' blending not supported with tracking movements. Use 'Cartesian' instead"/>
+				<Text lcid="1029" value="Chyba zařízení: 'joint' prolínání není podporováno pro sledovací pohyby. Použijte namísto toho kartézský režim."/>
+      </EventText>
+      <EventText id="10563">
+        <Text lcid="1031" value="Gerätefehler: Keine Überschleifung unterstützt bei trajMove"/>
+        <Text lcid="1033" value="Devicefault: No blending supported with trajMove"/>
+				<Text lcid="1029" value="Chyba zařízení: Prolínání není podporováno pro trajMove"/>
+      </EventText>
+      <EventText id="10564">
+        <Text lcid="1031" value="Gerätefehler: Keine Überschleifung unterstützt bei Splines"/>
+        <Text lcid="1033" value="Devicefault: No blending supported with splines"/>
+				<Text lcid="1029" value="Chyba zařízení: Prolínání není podporováno křivky (Splines)"/>
+      </EventText>
+      <EventText id="10565">
+        <Text lcid="1031" value="Gerätefehler: Ungültiges Blending in mdesc : 'Kartesisches' Blending ist nicht möglich, wenn zwischen {externen Achsen+Arm} und {Arm only} Kinematik gewechselt wird"/>
+        <Text lcid="1033" value="Devicefault: Invalid blending in mdesc : 'Cartesian' blending is not possible when switching between {external axes+arm} and {arm only} kinematics"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatné prolínání v mdesc: Kartézské prolínání není možné při přepínání mezi {external axes+arm} a {arm only} kinematice"/>
+      </EventText>
+
+
+      <EventText id="10570">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Daten für diesen Arm (falsche Anzahl von Gelenken oder falsche Kinematik)"/>
+        <Text lcid="1033" value="Devicefault: Invalid data for this arm (wrong number of joints or wrong kinematic)"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatná data pro rameno (neplatný počet kloubů nebo kinematika)"/>
+      </EventText>
+      <EventText id="10571">
+        <Text lcid="1031" value="Gerätefehler: Ungültiges kinematisches Teil in Kette"/>
+        <Text lcid="1033" value="Devicefault: Invalid kinematic chain part"/>
+				<Text lcid="1029" value="Chyba zařízení: Neplatná kinematická část v řetězci"/>
+      </EventText>
+      <EventText id="10572">
+        <Text lcid="1031" value="Gerätefehler: Fehler bei der Teilemontage: Eine resetMotion() ist erforderlich, um in den Trajektoriemodus für getragene Teile zu wechseln"/>
+        <Text lcid="1033" value="Devicefault: Part mounting error: a resetMotion() is required to switch to carried part trajectory mode"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba montáže dílu: Je vyžadován resetMotion() pro přepnutí režimu trajektorie neseného dílu"/>
+      </EventText>
+      <EventText id="10573">
+        <Text lcid="1031" value="Gerätefehler: Fehler bei der Teilemontage: Eine resetMotion() ist erforderlich, um in den Trajektoriemodus für getragene Werkzeuge zu wechseln"/>
+        <Text lcid="1033" value="Devicefault: Part mounting error: a resetMotion() is required to switch to carried tool trajectory mode"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba montáže dílu: Je vyžadován resetMotion() pro přepnutí režimu trajektorie neseného nástroje"/>
+      </EventText>
+      <EventText id="10574">
+        <Text lcid="1031" value="Gerätefehler: Fehler bei der Teilemontage: Der carried part Modus wird für diese Bewegung nicht unterstützt"/>
+        <Text lcid="1033" value="Devicefault: Part mounting error: carried part mode is not supported for this move"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba montáže dílu: režim neseného dílu není títmto pohybem podporován"/>
+      </EventText>
+
+      <EventText id="10580">
+        <Text lcid="1031" value="Gerätefehler: Eine 'trackOn'-Bewegung ist erforderlich, um eine Förderband-Verfolgungssequenz zu starten"/>
+        <Text lcid="1033" value="Devicefault: A 'trackOn' movement is required to start a conveyor tracking sequence"/>
+				<Text lcid="1029" value="Chyba zařízení: Je vyžadován 'trackOn' pohyb pro odstartování sekvence sledování dopravníku"/>
+      </EventText>
+      <EventText id="10581">
+        <Text lcid="1031" value="Gerätefehler: Eine 'trackOff'-Bewegung ist erforderlich, um eine Förderband-Verfolgungssequenz zu starten"/>
+        <Text lcid="1033" value="Devicefault: A 'trackOff' movement is required to end a conveyor tracking sequence"/>
+				<Text lcid="1029" value="Chyba zařízení: Je vyžadován 'trackOff' pohyb pro ukončení sekvence sledování dopravníku"/>
+      </EventText>
+      <EventText id="10582">
+        <Text lcid="1031" value="Gerätefehler: Der bewegliche Frame unterscheidet sich vom vorherigen. Verwenden Sie eine Trackon-Bewegung, um zwischen beweglichen Frames zu wechseln."/>
+        <Text lcid="1033" value="Devicefault: The moving frame is different from the previous one. Use a 'trackon' movement to switch between moving frames"/>
+				<Text lcid="1029" value="Chyba zařízení: Souřadný systém se liší od předchozího. Použijte 'trackOn' pohybu pro přepnutí mezi souřadnými systémy."/>
+      </EventText>
+      <EventText id="10583">
+        <Text lcid="1031" value="Gerätefehler: Die Tracking-Bewegungen wurden gestoppt."/>
+        <Text lcid="1033" value="Devicefault: The tracking movements stopped"/>
+				<Text lcid="1029" value="Chyba zařízení: Sledovací pohyby byly zastaveny."/>
+      </EventText>
+      <EventText id="10584">
+        <Text lcid="1031" value="Gerätefehler: Die Verfolgung der Iterationen ist fehlgeschlagen: Das Förderband kann außerhalb der Reichweite oder zu schnell sein."/>
+        <Text lcid="1033" value="Devicefault: Tracking iterations failed: the conveyor may be out of reach or too fast"/>
+				<Text lcid="1029" value="Chyba zařízení: Selhání sledovacích iterací: dopravník může být mimo dosah nebo je příliš rychlý"/>
+      </EventText>
+      <EventText id="10585">
+        <Text lcid="1031" value="Gerätefehler: Interner Tracking Fehler"/>
+        <Text lcid="1033" value="Devicefault: Internal tracking error"/>
+				<Text lcid="1029" value="Chyba zařízení: Chyba interního sledování"/>
+      </EventText>
+      <EventText id="10586">
+        <Text lcid="1031" value="Gerätefehler: Förderband zu schnell für Tracking"/>
+        <Text lcid="1033" value="Devicefault: Conveyor too fast to be tracked"/>
+				<Text lcid="1029" value="Chyba zařízení: Dopravník je příliš rychlý ke sledování"/>
+      </EventText>
+
+      <EventText id="10590">
+        <Text lcid="1031" value="Gerätefehler: Ändern: ungültiger Status, Befehl ignorieren"/>
+        <Text lcid="1033" value="Devicefault: Alter: invalid status, command ignore"/>
+				<Text lcid="1029" value="Chyba zařízení: Změna: neplatný stav, povel ignorován."/>
+      </EventText>
+      <EventText id="10591">
+        <Text lcid="1031" value="Gerätefehler: Ändern: Änderung des Weganfangs"/>
+        <Text lcid="1033" value="Devicefault: Alter: alteration of the path starting"/>
+				<Text lcid="1029" value="Chyba zařízení: Změna: změna na začátku dráhy."/>
+      </EventText>
+      <EventText id="10592">
+        <Text lcid="1031" value="Gerätefehler: Ändern: Änderung des Wegstopps"/>
+        <Text lcid="1033" value="Devicefault: Alter: alteration of the path stopping"/>
+				<Text lcid="1029" value="Chyba zařízení: Změna: změna na konci dráhy."/>
+      </EventText>
+
+      <EventText id="10800">
+        <Text lcid="1031" value="Gerätefehler: Unerwarteter Laufzeitfehler der Anwendung. Staubli Fehlerlogger prüfen"/>
+        <Text lcid="1033" value="Devicefault: Unexpected application runtime error. Check Staubli error logger"/>
+        <Text lcid="1029" value="Chyba zařízení: Neočekávaná chyba runtimu aplikace. Zkontroljte Staubli logger" />
+      </EventText>
+      <EventText id="10810">
+        <Text lcid="1031" value="Gerätefehler: Ungültige numerische Berechnung (Division durch Null)"/>
+        <Text lcid="1033" value="Devicefault: Invalid numerical calculation (division by zero)"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatná výpočetní operace (dělení nulou)" />
+      </EventText>
+      <EventText id="10811">
+        <Text lcid="1031" value="Gerätefehler: Ungültige numerische Berechnung (z.B.ln(-1))"/>
+        <Text lcid="1033" value="Devicefault: Invalid numerical calculation (e.g.ln(-1))"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatná výpočetní operace (např. ln(-1)" />
+      </EventText>
+      <EventText id="10820">
+        <Text lcid="1031" value="Gerätefehler: Zugriff auf ein Array mit einem Index, der größer ist als die Array-Größe"/>
+        <Text lcid="1033" value="Devicefault: Access to an array with an index that is larger than the array size"/>
+        <Text lcid="1029" value="Chyba zařízení: Přístup do pole pomocí indexu, který je větší než velikost pole." />
+      </EventText>
+      <EventText id="10821">
+        <Text lcid="1031" value="Gerätefehler: Zugriff auf ein Array mit negativem Index oder Resize auf Null"/>
+        <Text lcid="1033" value="Devicefault: Access to an array with negative index or resize to zero"/>
+        <Text lcid="1029" value="Chyba zařízení: Přístup do pole pomocí záporného indexu nebo nulová změna velikosti" />
+      </EventText>
+      <EventText id="10829">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Task-Name. Siehe Anweisung taskCreate()"/>
+        <Text lcid="1033" value="Devicefault: Invalid task name. See taskCreate() instruction"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatné jméno úlohy. Podívejte se na instrukce taskCreate()" />
+      </EventText>
+      <EventText id="10830">
+        <Text lcid="1031" value="Gerätefehler: Der angegebene Name entspricht keinem VAL 3-Task"/>
+        <Text lcid="1033" value="Devicefault: The specified name does not correspond to any VAL 3 task"/>
+        <Text lcid="1029" value="Chyba zařízení: Použité jméno neodpovídá žádné VAL3 úloze" />
+      </EventText>
+      <EventText id="10831">
+        <Text lcid="1031" value="Gerätefehler: Ein Task mit demselben Namen existiert bereits. Siehe Anweisung taskCreate"/>
+        <Text lcid="1033" value="Devicefault: A task with the same name already exists. See taskCreate instruction"/>
+        <Text lcid="1029" value="Chyba zařízení: Úloha s tímto jménem již existuje. Podívejte se na instrukce taskCreate()" />
+      </EventText>
+      <EventText id="10832">
+        <Text lcid="1031" value="Gerätefehler: Es werden nur 2 verschiedene Zeiträume für synchrone Aufgaben unterstützt. Zeitplanungsperiode ändern"/>
+        <Text lcid="1033" value="Devicefault: Only 2 different periods for synchronous tasks are supported. Change scheduling period"/>
+        <Text lcid="1029" value="Chyba zařízení: Podporovány jsou pouze 2 různé periody pro synchronní úlohy. Změňte plánovací periodu" />
+      </EventText>
+      <EventText id="10840">
+        <Text lcid="1031" value="Gerätefehler: Nicht genügend Speicherplatz vorhanden"/>
+        <Text lcid="1033" value="Devicefault: Not enough memory space available"/>
+        <Text lcid="1029" value="Chyba zařízení: Nedostatek dostupného paměťového prostoru" />
+      </EventText>
+      <EventText id="10841">
+        <Text lcid="1031" value="Gerätefehler: Nicht genügend Speicherplatz für die Ausführung der Task. Siehe die Größe des Laufspeichers"/>
+        <Text lcid="1033" value="Devicefault: Not enough memory space to run the task. See the run memory size"/>
+        <Text lcid="1029" value="Chyba zařízení: Nedostatek dostupného paměťového prostoru pro spuštění úlohy. Podívejte se na velikost paměti pro běh" />
+      </EventText>
+      <EventText id="10860">
+        <Text lcid="1031" value="Gerätefehler: Maximale Befehlslaufzeit überschritten"/>
+        <Text lcid="1033" value="Devicefault: Maximum instruction run time exceeded"/>
+        <Text lcid="1029" value="Chyba zařízení: Překročen maximální čas pro vyhonání instrukce" />
+      </EventText>
+      <EventText id="10861">
+        <Text lcid="1031" value="Gerätefehler: Interner VAL 3-Interpreter-Fehler"/>
+        <Text lcid="1033" value="Devicefault: Internal VAL 3 interpreter error"/>
+        <Text lcid="1029" value="Chyba zařízení: Interní chyba VAL3 interpreteru" />
+      </EventText>
+      <EventText id="10870">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Instruktionsparameter. Siehe die entsprechende Anweisung"/>
+        <Text lcid="1033" value="Devicefault: Invalid instruction parameter. See the corresponding instruction"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatný parametr instrukce. Zkontrolujte příslušnou instrukci" />
+      </EventText>
+      <EventText id="10880">
+        <Text lcid="1031" value="Gerätefehler: Verwendet Daten oder ein Programm aus einer nicht in den Speicher geladenen Bibliothek"/>
+        <Text lcid="1033" value="Devicefault: Uses data or a program from a library not loaded in the memory"/>
+        <Text lcid="1029" value="Chyba zařízení: Použití dat nebo programu z knihovny, která není zavedena v paměti" />
+      </EventText>
+      <EventText id="10881">
+        <Text lcid="1031" value="Gerätefehler: Inkompatible Kinematik: Verwendung eines Punktes/einer Verbindung/einer Konfiguration, die nicht mit der Armkinematik kompatibel ist."/>
+        <Text lcid="1033" value="Devicefault: Incompatible kinematic: Use of a point/joint/config that is not compatible with the arm kinematic"/>
+        <Text lcid="1029" value="Chyba zařízení: Nekompatibilní kinematika: Použití bodu/kloubu/konfigurace, která není kompatibilní s kinematikou ramene" />
+      </EventText>
+      <EventText id="10882">
+        <Text lcid="1031" value="Gerätefehler: Der Bezugsrahmen oder das Werkzeug einer Variablen gehört zu einer Bibliothek und ist nicht zugänglich"/>
+        <Text lcid="1033" value="Devicefault: The reference frame or tool of a variable belongs to a library and is not accessible"/>
+        <Text lcid="1029" value="Chyba zařízení: Referenční souřadný systém nebo nástroj proměnné patří do knihovny a není přístupný" />
+      </EventText>
+      <EventText id="10890">
+        <Text lcid="1031" value="Gerätefehler: Die Task kann nicht an der angegebenen Stelle fortgesetzt werden. Siehe Anweisung taskResume()"/>
+        <Text lcid="1033" value="Devicefault: The task cannot resume from the location specified. See taskResume() instruction"/>
+        <Text lcid="1029" value="Chyba zařízení: Úlohu nelze ze zadaného místa obnovit. Viz instrukce taskResume()" />
+      </EventText>
+      
+      <EventText id="10900">
+        <Text lcid="1031" value="Gerätefehler: Die im Bewegungsdeskriptor angegebene Geschwindigkeit ist ungültig (negativ oder zu groß)"/>
+        <Text lcid="1033" value="Devicefault: The speed specified in the motion descriptor is invalid (negative or too great)"/>
+        <Text lcid="1029" value="Chyba zařízení: Rychlost zadaná v deskriptoru pohybu je neplatná (záporná nebo příliš vysoká)" />
+      </EventText>
+      <EventText id="10901">
+        <Text lcid="1031" value="Gerätefehler: Die im Bewegungsdeskriptor angegebene Beschleunigung ist ungültig (negativ oder zu groß)"/>
+        <Text lcid="1033" value="Devicefault: The acceleration specified in the motion descriptor is invalid (negative or too great)"/>
+        <Text lcid="1029" value="Chyba zařízení: Zrychlení zadané v deskriptoru pohybu je neplatné (záporné nebo příliš vysoké)" />
+      </EventText>
+      <EventText id="10902">
+        <Text lcid="1031" value="Gerätefehler: Die im Bewegungsdeskriptor angegebene Verzögerung ist ungültig (negativ oder zu groß)"/>
+        <Text lcid="1033" value="Devicefault: The deceleration specified in the motion descriptor is invalid (negative or too great)"/>
+        <Text lcid="1029" value="Chyba zařízení: Zpomalení zadané v deskriptoru pohybu je neplatné (záporné nebo příliš vysoké)" />
+      </EventText>
+      <EventText id="10903">
+        <Text lcid="1031" value="Gerätefehler: Die im Bewegungsdeskriptor angegebene Translationsgeschwindigkeit ist ungültig (negativ oder zu groß)"/>
+        <Text lcid="1033" value="Devicefault: The translation velocity specified in the motion descriptor is invalid (negative or too great)"/>
+        <Text lcid="1029" value="Chyba zařízení: " />
+      </EventText>
+      <EventText id="10904">
+        <Text lcid="1031" value="Gerätefehler: Die im Bewegungsdeskriptor angegebene Rotationsgeschwindigkeit ist ungültig (negativ oder zu groß)"/>
+        <Text lcid="1033" value="Devicefault: The rotation velocity specified in the motion descriptor is invalid (negative or too great)"/>
+        <Text lcid="1029" value="Chyba zařízení: Rychlost posuvu zadaná v deskriptoru pohybu je neplatná (záporná nebo příliš vysoká)." />
+      </EventText>
+      <EventText id="10905">
+        <Text lcid="1031" value="Gerätefehler: Der im Bewegungsdeskriptor angegebene Reach-Parameter ist ungültig (negativ)"/>
+        <Text lcid="1033" value="Devicefault: The reach parameter specified in the movement descriptor is invalid (negative)"/>
+        <Text lcid="1029" value="Chyba zařízení: Parametr přiblížení uvedený v deskriptoru pohybu je neplatný (záporný)." />
+      </EventText>
+      <EventText id="10906">
+        <Text lcid="1031" value="Gerätefehler: Der im Bewegungsdeskriptor angegebene Leave-Parameter ist ungültig (negativ)"/>
+        <Text lcid="1033" value="Devicefault: The leave parameter specified in the movement descriptor is invalid (negative)"/>
+        <Text lcid="1029" value="Chyba zařízení: Parametr opuštění uvedený v deskriptoru pohybu je neplatný (záporný)." />
+      </EventText>
+      <EventText id="10922">
+        <Text lcid="1031" value="Gerätefehler: Versuch, einen Systemeingang zu schreiben"/>
+        <Text lcid="1033" value="Devicefault: Attempt to write in a system input"/>
+        <Text lcid="1029" value="Chyba zařízení: Pokus o zápis na systémový vstup" />
+      </EventText>
+      <EventText id="10923">
+        <Text lcid="1031" value="Gerätefehler: Verwendung eines Dio-, Aio- oder Sio-Eingangs/-Ausgangs, der nicht mit einem System-Eingang/-Ausgang verbunden ist"/>
+        <Text lcid="1033" value="Devicefault: Use of a dio, aio or sio input/output not connected to a system input/output"/>
+        <Text lcid="1029" value="Chyba zařízení: Použití dio, aio nebo sio vstupu/výstupu nepřipojeného na systémový vstup/výstup" />
+      </EventText>
+      <EventText id="10924">
+        <Text lcid="1031" value="Gerätefehler: Versuch, auf einen geschützten Systemeingang/-ausgang zuzugreifen"/>
+        <Text lcid="1033" value="Devicefault: Attempt to access a protected system input/output"/>
+        <Text lcid="1029" value="Chyba zařízení: Pokus o přístup na chráněný systémový vstup/výstup" />
+      </EventText>
+      <EventText id="10925">
+        <Text lcid="1031" value="Gerätefehler: Lese- oder Schreibfehler auf einem Dio, Aio oder Sio (Feldbusfehler)"/>
+        <Text lcid="1033" value="Devicefault: Read or write error on a dio, aio or sio (field bus error)"/>
+        <Text lcid="1029" value="Chyba zařízení: Chyba čtení nebo zápisu na dio, aio nebo sio (chyba sběrnice)" />
+      </EventText>
+      <EventText id="10950">
+        <Text lcid="1031" value="Gerätefehler: Cannot run this movement instruction: Eine vorherige Bewegungsanforderung konnte nicht abgeschlossen werden (Punkt außerhalb der Reichweite, Singularität, Konfigurationsproblem usw.)"/>
+        <Text lcid="1033" value="Devicefault: Cannot run this movement instruction: a previous movement request could not be completed (point out of reach, singularity, configuration problem, etc.)"/>
+        <Text lcid="1029" value="Chyba zařízení: Nelze spustit tuto instrukci pohybu: předchozí požadavek na pohyb nemohl být dokončen (bod mimo dosah, singularita, problém s konfigurací atd.)" />
+      </EventText>
+      <EventText id="10953">
+        <Text lcid="1031" value="Gerätefehler: Fahrbefehl nicht unterstützt"/>
+        <Text lcid="1033" value="Devicefault: Movement command not supported"/>
+        <Text lcid="1029" value="Chyba zařízení: Povel pro pohyb není podporován" />
+      </EventText>
+      <EventText id="10954">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Bewegungsinstruktion: Ziel außerhalb der Reichweite, oder überprüfen Sie den Bewegungsdeskriptor"/>
+        <Text lcid="1033" value="Devicefault: Invalid movement instruction: target out of reach, or check the movement descriptor"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatný pokyn k pohybu: cíl je mimo dosah nebo zkontrolujte deskriptor pohybu" />
+      </EventText>
+      <EventText id="10960">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Koordinaten des Flansches"/>
+        <Text lcid="1033" value="Devicefault: Invalid flange tool coordinates"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatné souřadnice příruby " />
+      </EventText>
+      <EventText id="10961">
+        <Text lcid="1031" value="Gerätefehler: Ungültige Welt-Werkzeug-Koordinaten"/>
+        <Text lcid="1033" value="Devicefault: Invalid world tool coordinates"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatné world souřadnice nástroje" />
+      </EventText>
+      <EventText id="10962">
+        <Text lcid="1031" value="Gerätefehler: Verwendung eines Punktes ohne Bezugsrahmen. Siehe Definition"/>
+        <Text lcid="1033" value="Devicefault: Use of a point without a reference frame. See Definition"/>
+        <Text lcid="1029" value="Chyba zařízení: Použití bodu bez vztažné soustavy. Podívejte se na definici" />
+      </EventText>
+      <EventText id="10963">
+        <Text lcid="1031" value="Gerätefehler: Verwendung eines Frames ohne Bezugs-Frame. Siehe Definition"/>
+        <Text lcid="1033" value="Devicefault: Use of a frame without a reference frame. See Definition"/>
+        <Text lcid="1029" value="Chyba zařízení: Použití vztažné soustavy bez referenční vztažné soustavy. Podívejte se na definici" />
+      </EventText>
+      <EventText id="10964">
+        <Text lcid="1031" value="Gerätefehler: Einsatz eines Werkzeugs ohne Referenzwerkzeug. Siehe Definition"/>
+        <Text lcid="1033" value="Devicefault: Use of a tool without reference tool. See Definition"/>
+        <Text lcid="1029" value="Chyba zařízení: Použití nástroje bez referenčního nástroje. Podívejte se na definici" />
+      </EventText>
+      <EventText id="10965">
+        <Text lcid="1031" value="Gerätefehler: Ungültiger Frame oder Referenzwerkzeug (globale Variable mit lokaler Variable verknüpft)"/>
+        <Text lcid="1033" value="Devicefault: Invalid frame or reference tool (global variable linked to a local variable)"/>
+        <Text lcid="1029" value="Chyba zařízení: Neplatná vztažná soustava nebo referenční nástroj (globální proměnná nalinkovaná na lokální promennou)" />
+      </EventText>
+      <!-- CS9 - end -->
+
+      <EventText id="10999">
+        <Text lcid="1031" value="Gerätefehler: Unerwarteter Fehler. Bitte überprüfen Sie den event logger des Stäubli controllers"/>
+        <Text lcid="1033" value="Devicefault: Unexpected error. Please check event logger of Stäubli controller"/>
+        <Text lcid="1029" value="Chyba zařízení: Neočekávaná chyba. Prosím zkontrolujte logger událostí ve Stäubli kontroleru." />
+      </EventText>
+
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

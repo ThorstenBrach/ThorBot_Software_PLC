@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdRevo2GetFingerPos" Id="{f941822d-558a-49a1-bd60-9a6c94df2b04}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdRevo2GetFingerPos :
+STRUCT
+  /// revo2 thumb tip
+  revo2_thumb_tip : DINT;
+  /// revo2 index
+  revo2_index     : DINT;
+  /// revo2 middle
+  revo2_middle    : DINT;
+  /// revo2 ring
+  revo2_ring      : DINT;
+  /// revo2 pinky
+  revo2_pinky     : DINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

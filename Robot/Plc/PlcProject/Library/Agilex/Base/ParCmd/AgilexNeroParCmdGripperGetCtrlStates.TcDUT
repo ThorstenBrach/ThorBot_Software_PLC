@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroParCmdGripperGetCtrlStates" Id="{bca1aeb3-f97c-4cec-9fb5-38978fca1b71}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmdGripperGetCtrlStates :
+STRUCT
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

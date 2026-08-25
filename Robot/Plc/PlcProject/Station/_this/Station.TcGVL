@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="Station" Id="{f7040017-1649-44e9-892e-7edc777a7b9d}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  Unit                 : StationUnit;
+  Extension            : StationExtension;
+  EventList            : EventListAddon;
+  SqM_Manual           : SqM_Station_Manual;
+  SqM_Auto             : SqM_Station_Auto;
+  SqM_Home             : SqM_Station_Home;
+  ViewRequest          : STRING;
+  DialogRequest        : STRING;
+  CreateEvent          : BOOL;
+  DoDialog             : BOOL;
+  EcMasterAddonDevice1 : OpconEcMasterAddon;
+  EcMasterAddonDevice2 : OpconEcMasterAddon;
+  GameController       : GameControllerAddon;
+END_VAR
+
+VAR_GLOBAL CONSTANT
+  /// Beispiel Ereignis
+  EVENT_DEMO : DINT := -1;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

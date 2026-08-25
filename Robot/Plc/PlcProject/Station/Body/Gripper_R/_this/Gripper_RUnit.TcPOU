@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="Gripper_RUnit" Id="{e12a68b2-0543-4a6f-b787-5f6ec0cc6f10}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK Gripper_RUnit EXTENDS OpconCmdHandler
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  ParCmd : Gripper_RParCmd;
+  ParCfg : Gripper_RParCfg;
+END_VAR
+VAR
+  OutImm : Gripper_ROutImm;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnApplyOutputs" Id="{83b5161c-37ae-4dce-a6f0-39501d7c53ea}">
+      <Declaration><![CDATA[/// Set output values of this handler
+METHOD PROTECTED OnApplyOutputs
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyOutputsReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE Reason
+OF
+  OpconApplyOutputsReason.EXECUTION_DONE:
+    // executed when a command finished (e.g. for OutCmd)
+
+  OpconApplyOutputsReason.IMMEDIATELY:
+    // executed every PLC cycle (e.g. for immediate outputs)
+
+    // condition for "location is in home position" (parsed)
+    IsInHomePosition := FALSE;
+
+    // condition for "location is empty" (parsed)
+    IsEmpty := FALSE;
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnApplyParameters" Id="{e89509ad-011e-4bcb-bc25-1b6a4a13c0d7}">
+      <Declaration><![CDATA[/// Set/copy parameters to internal symbols, children, chains and addons
+METHOD PROTECTED OnApplyParameters
+////<OES_INFO Mode="Merge" Areas="4/4" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnApplyParameters(Reason);
+
+CASE Reason
+OF
+  OpconApplyParReason.STARTUP:
+    // executed once in the first cycle after PLC start
+    ////<OES_CODE MergeId="Startup">{{{
+    Gripper_R.SqC_PowerOn.rUnit   REF= THIS^;
+    Gripper_R.SqC_PowerOff.rUnit  REF= THIS^;
+    Gripper_R.SqC_Open.rUnit      REF= THIS^;
+    Gripper_R.SqC_Close.rUnit     REF= THIS^;
+    Gripper_R.SqC_MoveToPos.rUnit REF= THIS^;
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time before the unit state changes from DISABLED to OPERATIONAL (e.g. for ParCfg)
+    ////<OES_CODE MergeId="Configuration">{{{
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.EXECUTION_STARTED:
+    // executed once every time execution of unit is started (e.g. for ParCmd)
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change, by default not in case of fast online change (e.g. for reinitialization of pointers and references)
+    ////<OES_CODE MergeId="OnlineChange">{{{
+    Gripper_R.SqC_PowerOn.rUnit   REF= THIS^;
+    Gripper_R.SqC_PowerOff.rUnit  REF= THIS^;
+    Gripper_R.SqC_Open.rUnit      REF= THIS^;
+    Gripper_R.SqC_Close.rUnit     REF= THIS^;
+    Gripper_R.SqC_MoveToPos.rUnit REF= THIS^;
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.IMMEDIATELY:
+    // executed every cycle (e.g. for ParImm). Occurs before OpconApplyParReason.STARTUP in the very first cycle.
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{3128fc30-d8ba-4091-9169-9a140e53fd6e}">
+      <Declaration><![CDATA[/// Cyclical actions beginning with first PLC cycle (i.e. data not yet loaded, parameters not yet applied)
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CyclicCall">{{{
+////<END_OES_CODE>}}}
+IF (( WaveShareBoard.Unit.OutCmd.ReadPresentPosition.ServoID = ParCfg.ServoID             ) AND
+    ( WaveShareBoard.Unit.OutCmd.ReadPresentPosition.Result  = WaveShareBoardCmdResult.OK ))
+THEN
+  OutImm.Position := WaveShareBoard.Unit.OutCmd.ReadPresentPosition.Position  - ParCfg.MinPos;
+END_IF
+
+IF (( WaveShareBoard.Unit.OutCmd.WriteTorqueEnable.ServoID = ParCfg.ServoID             ) AND
+    ( WaveShareBoard.Unit.OutCmd.WriteTorqueEnable.Result  = WaveShareBoardCmdResult.OK ))  
+THEN
+  OutImm.Power :=  WaveShareBoard.Unit.ParCmd.WriteTorqueEnable.Mode = WaveShareBoardTorqueMode.ON;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnInitHierarchy" Id="{389be25a-41a8-4f72-904d-d3f155ab1e30}">
+      <Declaration><![CDATA[/// Initialize hierarchy (automatically generated)
+METHOD PUBLIC OnInitHierarchy
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnInitHierarchy();
+
+////<OES_CODE MergeId="InitHierarchy">{{{
+
+// Set own object ID
+_stdObjectData.ObjectId := OpconObjectIdFromString('3EBB18CF-F56B-44A8-A8D1-4BA6C5C6200E');
+
+// Add commands
+AddCommand(Gripper_R.SqC_PowerOn,   Gripper_RCmd.POWER_ON);
+AddCommand(Gripper_R.SqC_PowerOff,  Gripper_RCmd.POWER_OFF);
+AddCommand(Gripper_R.SqC_Open,      Gripper_RCmd.OPEN);
+AddCommand(Gripper_R.SqC_Close,     Gripper_RCmd.CLOSE);
+AddCommand(Gripper_R.SqC_MoveToPos, Gripper_RCmd.MOVE_TO_POS);
+
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

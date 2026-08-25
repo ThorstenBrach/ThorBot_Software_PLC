@@ -1,0 +1,266 @@
+﻿VisiWinNET Compact V6.5.5.25 System Log
+
+> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >
+Memory Report
+Global: Max. Progr.: 2097151.99902344 kB, used percent: 65 %
+Application: Max. total: 2097024 kB, used: 304584 kB, free: 1792440 kB, managed: 703 kB
+Info in headers: (A:free in kB M:managed in kB)
+
+2026-08-16 16:05:02	(A:1792864kB M:655kB)	[Info]	<Project Handler>
+Starting project OpCon.HMI.Modulo! Project file: D:\Projects\OCP\OwnDevelopment\TROB\Station\Hmi\OpCon.HMI.Modulo.vwn
+
+
+2026-08-16 16:05:02	(A:1785916kB M:5489kB)	[Info]	<Data Access and OPC>
+Licensed for Robert Bosch GmbH.
+23 internal and 2514 external items defined in 1 channels.
+License contains 500000 external and 500000 internal items.
+
+2026-08-16 16:05:02	(A:1785404kB M:5497kB)	[Info]	<Language Switching>
+System started!
+
+2026-08-16 16:05:02	(A:1785364kB M:5513kB)	[Info]	<Data Access and OPC>
+The driver Beckhoff will be loaded from C:\Program Files (x86)\Common Files\Inosoft\VisiWinNET 2005\\Drivers\VisiWinNET\Beckhoff\2.0\VisiWinNET.Beckhoff.Drv.dll.
+
+2026-08-16 16:05:02	(A:1775960kB M:5549kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+System (Version: 2.0.5.31) started!
+
+2026-08-16 16:05:02	(A:1774400kB M:7149kB)	[Info]	<Data Access and OPC>
+System started!
+
+2026-08-16 16:05:02	(A:1772992kB M:7173kB)	[Info]	<Logging>
+System started!
+
+2026-08-16 16:05:02	(A:1772992kB M:7181kB)	[Info]	<Alarming System>
+System started!
+
+2026-08-16 16:05:02	(A:1772992kB M:7189kB)	[Info]	<Recipe System>
+System started!
+
+2026-08-16 16:05:02	(A:1772992kB M:7205kB)	[Info]	<User Management>
+System started!
+
+2026-08-16 16:05:02	(A:1771712kB M:7221kB)	[Info]	<Historical Trending>
+System started!
+
+2026-08-16 16:05:02	(A:1765680kB M:7244kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+Variable:TwinCAT_SystemInfoVarList._AppInfo.OnlineChangeCnt in line1 added for monitoring
+
+2026-08-16 16:05:02	(A:1765680kB M:7266kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+PLC: Run L1
+
+2026-08-16 16:05:02	(A:1765680kB M:7273kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+ADS full Connect L1
+
+2026-08-16 16:05:02	(A:1765612kB M:7359kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.ExecJog line:1
+
+2026-08-16 16:05:02	(A:1765612kB M:9854kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.ExecTimeJog line:1
+
+2026-08-16 16:05:02	(A:1765676kB M:10381kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J1_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:5501kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J1_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:5741kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J2_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:5981kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J2_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6229kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J3_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6469kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J3_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6709kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J4_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6949kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J4_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:7189kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J5_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:7429kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J5_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:7669kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J6_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:7917kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J6_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:8157kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J7_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:8397kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.J7_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:8637kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Rx_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:8877kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Rx_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:9117kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Ry_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:9365kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Ry_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:9605kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Rz_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:9845kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Rz_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:10085kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.StepJoint line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:10325kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.StepLinear line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:5445kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Stop line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:5685kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.X_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:5933kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.X_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6173kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Y_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6413kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Y_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6653kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Z_Minus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6893kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.JogCtrl.Z_Plus line:1
+
+2026-08-16 16:05:03	(A:1765676kB M:6941kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+new symbol change counter value:0 in line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:6949kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.CartesinPos.Rx line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:6988kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.CartesinPos.Ry line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7020kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.CartesinPos.Rz line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7052kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.CartesinPos.X line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7084kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.CartesinPos.Y line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7116kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.CartesinPos.Z line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7148kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.JointPosition.J1 line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7180kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.JointPosition.J2 line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7220kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.JointPosition.J3 line:1
+
+2026-08-16 16:05:03	(A:1792680kB M:7252kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.JointPosition.J4 line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:7284kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.JointPosition.J5 line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:7316kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.JointPosition.J6 line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:7348kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.OutImm.JointPosition.J7 line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:9318kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.ReleaseJog line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:6342kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_L.Extension.RunningJog line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:8982kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_R.Extension.ExecJog line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:7533kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_R.Extension.ExecTimeJog line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:9725kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_R.Extension.ReleaseJog line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:6750kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+No symbol information for variable Arm_R.Extension.RunningJog line:1
+
+2026-08-16 16:05:04	(A:1792680kB M:7895kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+Data length at variable Gripper_L.Extension.OutImm.Position does not match between PLC:(4) and VisiWin:(2)!
+
+2026-08-16 16:05:04	(A:1792680kB M:8007kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+Data length at variable Gripper_L.Extension.ParCmd.MoveToPos.Position does not match between PLC:(4) and VisiWin:(2)!
+
+2026-08-16 16:05:04	(A:1792680kB M:8815kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+Data length at variable Gripper_R.Extension.OutImm.Position does not match between PLC:(4) and VisiWin:(2)!
+
+2026-08-16 16:05:04	(A:1792680kB M:8919kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+Data length at variable Gripper_R.Extension.ParCmd.MoveToPos.Position does not match between PLC:(4) and VisiWin:(2)!
+
+2026-08-16 16:05:04	(A:1792680kB M:9263kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+Data length at variable WaveShareBoard.Extension.OutCmd.ReadPresentPosition.Position does not match between PLC:(4) and VisiWin:(2)!
+
+2026-08-16 16:05:04	(A:1792680kB M:9351kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+Data length at variable WaveShareBoard.Extension.ParCmd.WriteGoalPosition.Position does not match between PLC:(4) and VisiWin:(2)!
+
+2026-08-16 16:05:04	(A:1792680kB M:9879kB)	[Info]	<Data Access and OPC>
+Internal driver communication started.
+
+2026-08-16 16:05:08	(A:1748636kB M:9903kB)	[Info]	<Project Handler>
+Successfully initialized project!
+
++ + + + + + + + + + + + + + + + + +
+
+
+- - - - - - - - - - - - - - - - - -
+
+2026-08-16 16:05:13	(A:1635588kB M:13063kB)	[Info]	<Project Handler>
+Program termination requested!
+
+2026-08-16 16:05:13	(A:1635588kB M:13399kB)	[Info]	<Historical Trending>
+System stopped!
+
+2026-08-16 16:05:13	(A:1636868kB M:13407kB)	[Info]	<User Management>
+System stopped!
+
+2026-08-16 16:05:13	(A:1636868kB M:13415kB)	[Info]	<Recipe System>
+System stopped!
+
+2026-08-16 16:05:13	(A:1636868kB M:13431kB)	[Info]	<Alarming System>
+System stopped!
+
+2026-08-16 16:05:13	(A:1638148kB M:13447kB)	[Info]	<Logging>
+System stopped!
+
+2026-08-16 16:05:13	(A:1639428kB M:13453kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+Disconnect from PLC in line:1
+
+2026-08-16 16:05:13	(A:1644484kB M:13477kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+System shutdown!
+
+2026-08-16 16:05:13	(A:1644484kB M:13482kB)	[Info]	<Data Access and OPC>
+System stopped!
+
+2026-08-16 16:05:13	(A:1644484kB M:13498kB)	[Info]	<Language Switching>
+System stopped!
+
+< < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < <

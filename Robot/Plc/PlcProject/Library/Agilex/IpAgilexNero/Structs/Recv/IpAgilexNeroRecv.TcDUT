@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="IpAgilexNeroRecv" Id="{9e68f54f-bc8b-41ac-ae55-14b2474a2e3b}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroRecv :
+STRUCT
+  /// Respone string
+  Respone  : STRING(IpAgilexNeroConstants.MAX_RECV_DATA_LENGTH);
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

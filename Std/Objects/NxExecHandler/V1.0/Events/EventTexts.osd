@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB05-013E-11E1-8619-000423132FC8">
+      <EventText id="200">
+        <Text lcid="1031" value="Maximale Anzahl an Unterelementen (Child units) pro Handler überschritten. " />
+        <Text lcid="1033" value="Maximum count of child units per handler exceeded." />
+        <Text lcid="3082" value="Número máximo de unidades por manipulador superadas." />
+        <Text lcid="1029" value="Překročen maximální počet Child Units na handler." />
+        <Text lcid="1036" value="Nombre maximal de sous-éléments (Child units) par handler dépassé. " />
+        <Text lcid="1038" value="A maximális kezelőnkénti Child Unit-ok száma elérve." />
+        <Text lcid="2074" value="Prekoračen je maksimalni broj podelemenata (Child units) po rukovaocu. " />
+        <Text lcid="2052" value="子Unit的数量超过了Handler允许的最大数量" />
+        <Text lcid="2070" value="Excedido o número máximo de subelementos (Child units) por processador " />
+      </EventText>
+      <EventText id="201">
+        <Text lcid="1031" value="Der Methode AddUnit() wurde eine ungültige Unit übergeben (XNULL)." />
+        <Text lcid="1033" value="The method AddUnit() was called with an invalid Unit (XNULL)" />
+        <Text lcid="3082" value="El método AddUnit() fue llamado con una unidad inválida (XNULL)." />
+        <Text lcid="1029" value="Metoda AddUnit() byla zavolána s neplatnou jednotkou (XNULL)." />
+        <Text lcid="1036" value="Une unité non valide a été transmise à la méthode AddUnit() (XNULL)." />
+        <Text lcid="1038" value="Az AddUnit() metódus egy érvénytelen Unit-al lett meghívva (XNULL)." />
+        <Text lcid="2074" value="Metodi AddUnit() prenesena je nevažeća jedinica (XNULL)." />
+        <Text lcid="2052" value="方法AddUnit()被无效的Unit调用 (XNULL)" />
+        <Text lcid="2070" value="O método AddUnit() recebeu uma Unit inválida (XNULL)." />
+      </EventText>
+      <EventText id="202">
+        <Text lcid="1031" value="Der Methode AddSubchain() wurde eine ungültige Subchain übergeben (XNULL)." />
+        <Text lcid="1033" value="The method AddSubchain() was called with an invalid subchain (XNULL)" />
+        <Text lcid="3082" value="El método AddSubchain() fue llamado con un subcadena inválida (XNULL)." />
+        <Text lcid="1029" value="Metoda AddSubchain() byla zavolána s neplatným podřetězcem (XNULL)." />
+        <Text lcid="1036" value="Une sous-chaîne a été transmise à la méthode AddSubchain() (XNULL)." />
+        <Text lcid="1038" value="Az AddSubchain() metódus egy érvénytelen Subchain-el lett meghívva (XNULL)." />
+        <Text lcid="2074" value="Metodi AddSubchain() prenesen je nevažeći podlanac (XNULL)." />
+        <Text lcid="2052" value="方法AddSubChain()被无效的SubChain调用 (XNULL)" />
+        <Text lcid="2070" value="O método AddSubchain() recebeu uma Subchain inválida (XNULL)." />
+      </EventText>
+      <EventText id="203">
+        <Text lcid="1031" value="Maximale Anzahl an Subketten (Subchains) pro Handler überschritten." />
+        <Text lcid="1033" value="Maximum count of subchains per handler exceeded." />
+        <Text lcid="3082" value="Número máximo de subcadenas por manipulador superado." />
+        <Text lcid="1029" value="Překročen maximální počet subřetězců na handler." />
+        <Text lcid="1036" value="Nombre maximal de sous-chaînes (subchains) par gestionnaire dépassé." />
+        <Text lcid="1038" value="A maximális kezelőnkénti Subchain-ek száma elérve." />
+        <Text lcid="2074" value="Prekoračen je maksimalni broj podlanaca (Subchains) po rukovaocu." />
+        <Text lcid="2052" value="SubChain的数量超过了Handler允许的最大数量" />
+        <Text lcid="2070" value="Excedido o número máximo de subcadeias (Subchains) por processador." />
+      </EventText>
+      <EventText id="204">
+        <Text lcid="1031" value="Die Methode AddUnit() wurde nach dem Initialisieren des Objektbaums aufgerufen. Aufruf in OnInitHierarchy machen." />
+        <Text lcid="1033" value="The method AddUnit() was called after the initialization of the object tree. Call it inside OnInitHierarchy." />
+        <Text lcid="3082" value="El método AddUnit() fue llamado antes de la inicialización del árbol de objetos. Llame dentro de OnlnitHierarchy" />
+        <Text lcid="1029" value="Metoda AddUnit() byla zavolána po inicializaci objektového stromu. Zavolejte ji v OnInitHierarchy." />
+        <Text lcid="1036" value="La méthode AddUnit() a été appelée après l'initialisation de l'arbre d'objet. Appeler dans OnInitHierarchy." />
+        <Text lcid="1038" value="Az AddUnit() metódus az objektum fastruktúra inicializálása után lett meghívva. A hívás csak a OnInitHierarchy metódusból történhet." />
+        <Text lcid="2074" value="Metoda AddUnit() je pozvana posle inicijalizacije stabla objekata. Pozivanje obavite u OnInitHierarchy." />
+        <Text lcid="2052" value="方法AddUnit()在Object Tree初始化后被调用，需在OnInitialHierarchy里面调用" />
+        <Text lcid="2070" value="O método AddUnit() foi chamado após a inicialização da estrutura de objetos. Fazer chamada em OnInitHierarchy." />
+      </EventText>
+      <EventText id="205">
+        <Text lcid="1031" value="Maximale Anzahl an Add-ons pro Handler überschritten" />
+        <Text lcid="1033" value="Maximum count of add ons per handler exceeded." />
+        <Text lcid="3082" value="Número máximo de complementos por controlador superado." />
+        <Text lcid="1029" value="Překročen maximální počet doplňků na handler." />
+        <Text lcid="1036" value="Nombre maximal d’Add-ons par handler dépassé" />
+        <Text lcid="1038" value="A maximális kezelőnkénti Add-on - ok száma elérve." />
+        <Text lcid="2074" value="Prekoračen je maksimalni broj dodataka po rukovaocu" />
+        <Text lcid="2052" value="AddOn的数量超过了Handler允许的最大数量" />
+        <Text lcid="2070" value="Excedido o número máximo de Add-ons por processador" />
+      </EventText>
+      <EventText id="206">
+        <Text lcid="1031" value="Der Methode AddAddon() wurde ein ungültiges Add-on übergeben (XNULL)." />
+        <Text lcid="1033" value="The method AddAddon() was called with an invalid add on (XNULL)" />
+        <Text lcid="3082" value="El método AddAddon() fue llamado con un complemento inválido (XNULL)" />
+        <Text lcid="1029" value="Metoda AddAddon() byla zavolána s neplatným doplňkem (XNULL)." />
+        <Text lcid="1036" value="La méthode AddAddon() a réceptionné un Add-on non valide (XNULL)." />
+        <Text lcid="1038" value="Az AddAddon() metódus egy érvénytelen Add-on - al lett meghívva (XNULL)." />
+        <Text lcid="2074" value="Metodi AddAddon() prenesen je nevažeći dodatak (XNULL)." />
+        <Text lcid="2052" value="方法AddAddon()被无效的AddOn调用 (XNULL)" />
+        <Text lcid="2070" value="O método AddAddon() recebeu um Add-on inválido (XNULL)." />
+      </EventText>
+      <EventText id="207">
+        <Text lcid="1031" value="Der Methode AddCancelChain() wurde eine ungültige Kette übergeben (XNULL)." />
+        <Text lcid="1033" value="The method AddCancelChain() was called with an invalid chain (XNULL)" />
+        <Text lcid="3082" value="El método AddCancelChain() fue llamado con un cadena inválida (XNULL)" />
+        <Text lcid="1029" value="Metoda AddCancelChain() byla zavolána s neplatným řetězcem (XNULL)." />
+        <Text lcid="1036" value="Une chaîne non valide a été transmise à la méthode AddCancelChain() (XNULL)." />
+        <Text lcid="1038" value="Az AddCancelChain() metódus egy érvénytelen lánccal lett meghívva (XNULL)." />
+        <Text lcid="2074" value="Metodi AddCancelChain() prenesen je nevažeći lanac (XNULL)." />
+        <Text lcid="2052" value="方法AddCancelChain()被无效的步进链调用 (XNULL)" />
+        <Text lcid="2070" value="O método AddCancelChain() recebeu uma cadeia inválida (XNULL)." />
+      </EventText>
+      <EventText id="208">
+        <Text lcid="1031" value="Der Methode AddInitChain() wurde eine ungültige Kette übergeben (XNULL)." />
+        <Text lcid="1033" value="The method AddInitChain() was called with an invalid chain (XNULL)" />
+        <Text lcid="3082" value="El método AddCUnitChain() fue llamado con una cadena inválida (XNULL)" />
+        <Text lcid="1029" value="Metoda AddInitChain() byla zavolána s neplatným řetězcem (XNULL)." />
+        <Text lcid="1036" value="Une chaîne non valide a été transmise à la méthode AddInitChain (XNULL)." />
+        <Text lcid="1038" value="Az AddInitChain() metódus egy érvénytelen lánccal lett meghívva (XNULL)." />
+        <Text lcid="2074" value="Metodi AddInitChain() prenesen je nevažeći lanac (XNULL)." />
+        <Text lcid="2052" value="方法AddInitChain()被无效的步进链调用 (XNULL)" />
+        <Text lcid="2070" value="O método AddInitChain() recebeu uma cadeia inválida (XNULL)." />
+      </EventText>
+      <EventText id="209">
+        <Text lcid="1031" value="AddCancelChain() wurde zweimal aufgerufen. Pro Handler ist nur eine Cancel-Kette möglich." />
+        <Text lcid="1033" value="AddCancelChain() was called twice. Only one cancel chain per handler is possible." />
+        <Text lcid="3082" value="AddCancelChain() fue llamado dos veces. Solo es posible cancelar una cadena por controlador." />
+        <Text lcid="1029" value="Metoda AddCancelChain() byla zavolána dvakrát. Je povolen pouze jeden Cancel řetězec na handler." />
+        <Text lcid="1036" value="AddCancelChain() a été appelé deux fois. Une seule chaîne Cancel est possible par handler." />
+        <Text lcid="1038" value="Az AddCancelChain() kétszer lett meghívva. Kezelőnként csak egy Cancel lánc engedélyezett." />
+        <Text lcid="2074" value="AddCancelChain() pozvan je dvaput. Po rukovaocu je moguće imati samo jedan lanac otkazivanja." />
+        <Text lcid="2052" value="方法AddCancelChain()被重复调用，每个Handler只允许有一个cancel步进链" />
+        <Text lcid="2070" value="AddCancelChain() foi chamado duas vezes. É possível apenas uma cadeia Cancel por processador." />
+      </EventText>
+      <EventText id="210">
+        <Text lcid="1031" value="AddInitChain() wurde zweimal aufgerufen. Pro Handler ist nur eine Init-Kette möglich." />
+        <Text lcid="1033" value="AddInitChain() was called twice. Only one init chain per handler is possible." />
+        <Text lcid="3082" value="AddInitChain() fue llamado dos veces. Solo es posible iniciar una cadena por controlador." />
+        <Text lcid="1029" value="Metoda AddInitChain() byla zavolána dvakrát. Je povolen pouze jeden Init řetězec na handler." />
+        <Text lcid="1036" value="AddInitChain() a été appelé deux fois. Une seule chaîne Init ne doit être utilisée par gestionnaire." />
+        <Text lcid="1038" value="Az AddInitChain() kétszer lett meghívva. Kezelőnként csak egy Init lánc engedélyezett." />
+        <Text lcid="2074" value="AddInitChain() pozvan je dvaput. Po rukovaocu je moguće imati samo jedan inicijalizacioni lanac." />
+        <Text lcid="2052" value="方法AddInitChain()被重复调用，每个Handler只允许有一个Init步进链" />
+        <Text lcid="2070" value="AddInitChain() foi chamado duas vezes. É possível apenas uma cadeia Init por processador." />
+      </EventText>
+      <EventText id="211">
+        <Text lcid="1031" value="Maximal Anzahl Wiederholungen bei der Fehlerquittierung des gleichen Geräts erreicht. Abbruch des Ablaufs." />
+        <Text lcid="1033" value="Maximum number of retries of the same device after error clear. Sequence aborted." />
+        <Text lcid="3082" value="Número máximo de reintentos del mismo dispositivo antes del depurado. Secuencia abortada." />
+        <Text lcid="1029" value="Překročen maximální počet pokusů pro kvitaci chyby stejného zařízení. Sekvence byla přerušena." />
+        <Text lcid="1036" value="Nombre de répétitions maximal atteint lors de la confirmation d'erreur du même appareil. Interruption de fonctionnement." />
+        <Text lcid="1038" value="Az egy eszközre vonatkoztatott egymás utáni hiba nyugtázások maximális száma elérve. Folyamat megszakítva." />
+        <Text lcid="2074" value="Dostignut je maksimalni broj ponavljanja pri potvrdi grešaka za isti uređaj. Prekid toka." />
+        <Text lcid="2052" value="同一个设备在报警清除后的重试次数超过最大值，步进链执行被放弃" />
+        <Text lcid="2070" value="Foi alcançado o número máximo de repetições na confirmação de um erro do mesmo dispositivo. Cancelamento da sequência." />
+      </EventText>
+      <EventText id="212">
+        <Text lcid="1031" value="Betriebsartenkette des Objektes wurde mit einem Fehler beendet. Laufende Betriebsart muss beendet und neu gestartet werden." />
+        <Text lcid="1033" value="Operation mode chain of the object was terminated with an error. Current operation mode must be ended and restarted." />
+        <Text lcid="3082" value="La cadena de modos de operación del objeto ha terminado con error. El modo de operación actual se debe terminar y reiniciar." />
+        <Text lcid="1029" value="Řetězec provozního režimu objektu byl ukončen chybou. Aktuální provozní režim musí být ukončen a znovu spuštěn." />
+        <Text lcid="1036" value="La chaîne de mode d'opération de l'objet s'est terminée par une erreur. Le mode d'opération actuel doit être terminé et redémarré." />
+        <Text lcid="1038" value="Az objektum üzemmód lánca meg lett szakítva hiba miatt. Az aktuális üzemmódot be kell fejezni és újra kell indítani." />
+        <Text lcid="2074" value="Lanac režima rada objekta je prekinut sa greškom. Trenutni režim rada mora biti prekinut i ponovo pokrenut." />
+        <Text lcid="2052" value="对象的操作模式步进链出错后中止，当前操作模式必须停止后重新启动" />
+        <Text lcid="2070" value="A cadeia de tipos de modos de operação do objeto foi terminada com um erro. O modo de operação em funcionamento tem de ser terminado e reiniciado." />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

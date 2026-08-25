@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="SafetyExtension" Id="{42e1d62c-df0d-4b9a-8c22-1e16601b9d97}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for SafetyUnit
+FUNCTION_BLOCK SafetyExtension EXTENDS OpconCmdHandlerExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// Rising edge of any manual function of this unit
+  {attribute 'OPC.UA.DA' := '0'}
+  _manStartR : R_TRIG;
+  /// Reference to unit of this extension
+  {attribute 'OPC.UA.DA' := '0'}
+  _rUnit     : REFERENCE TO SafetyUnit;
+  /// Stepping variable for case chain of manual functions
+  {attribute 'OPC.UA.DA' := '0'}
+  _step      : DWORD;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnCall" Id="{0d943ba9-4d9d-466b-913e-4bfe637688a6}">
+      <Declaration><![CDATA[/// Cyclic actions
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO SafetyUnit;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit, CommonManRelease, ActiveToken, OnlineChange);
+////<END_OES_CODE>}}}
+
+// Place any application code here that shall be executed with every cycle of this extension
+// (note: the extension might not be called every PLC cycle!)
+;
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

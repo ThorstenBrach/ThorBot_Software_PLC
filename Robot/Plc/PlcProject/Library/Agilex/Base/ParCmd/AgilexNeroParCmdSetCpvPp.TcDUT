@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroParCmdSetCpvPp" Id="{59b8c4ba-2de8-4557-8540-ed7a51de04ea}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmdSetCpvPp :
+STRUCT
+  /// Joint index
+  JointIndex : DINT;
+  /// Generic value
+  Value      : LREAL;
+  /// Timeout in seconds
+  TimeoutSec : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

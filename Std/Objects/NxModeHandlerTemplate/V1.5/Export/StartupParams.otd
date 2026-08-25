@@ -1,0 +1,23 @@
+﻿<%para 94BDD183-B604-46A1-9F1F-99240D45C50F; StartupToken %>
+<%para C9FFF579-1FE8-4C3A-957C-4C791B4816F9; PanelTokenChangeDuration %>
+<% string textComment = (@this.Text == String.Empty) ? "" : "("+@this.Text+")"; %>
+<% if(@ownerObject.Parent == null) { // export in MAIN programm without comment and only 2 spaces %>
+  <%=@this.ExtensionInstance.FullName%>.TokenRequest <% *LineUp* %>:= <%=StartupToken.ValueAsString%>;
+<% if(PanelTokenChangeDuration.Value != 15) { // for better compatibility with old projects: only set value if it is not default value; <>15 also works for constants %>
+<% if(PanelTokenChangeDuration.Variable != null && PanelTokenChangeDuration.Variable.Type.ToUpper() != "DINT") { %>
+  <%=@this.ExtensionInstance.FullName%>.TokenChangeSetCountdown <% *LineUp* %>:= <%=PanelTokenChangeDuration.Variable.Type.ToUpper()%>_TO_DINT(<%=PanelTokenChangeDuration.ValueAsString%>);
+<% } else { %>
+  <%=@this.ExtensionInstance.FullName%>.TokenChangeSetCountdown <% *LineUp* %>:= <%=PanelTokenChangeDuration.ValueAsString%>;
+<% } %>
+<% } %>
+<% } else { // export in ModeForwarder.OnApplyParameters with 4 spaces %>
+    // <%=@this.Name%> <%=textComment%>
+    <%=@this.ExtensionInstance.FullName%>.TokenRequest <% *LineUp* %>:= <%=StartupToken.ValueAsString%>;
+<% if(PanelTokenChangeDuration.Value != 15) { // for better compatibility with old projects: only set value if it is not default value; <>15 also works for constants %>
+<% if(PanelTokenChangeDuration.Variable != null && PanelTokenChangeDuration.Variable.Type.ToUpper() != "DINT") { %>
+    <%=@this.ExtensionInstance.FullName%>.TokenChangeSetCountdown <% *LineUp* %>:= <%=PanelTokenChangeDuration.Variable.Type.ToUpper()%>_TO_DINT(<%=PanelTokenChangeDuration.ValueAsString%>);
+<% } else { %>
+    <%=@this.ExtensionInstance.FullName%>.TokenChangeSetCountdown <% *LineUp* %>:= <%=PanelTokenChangeDuration.ValueAsString%>;
+<% } %>
+<% } %>
+<% } %>

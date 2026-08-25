@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="IpAgilexNeroCmd" Id="{23df60d1-0283-49dd-89a3-e671dbe475ce}">
+    <Declaration><![CDATA[TYPE IpAgilexNeroCmd :
+(
+  UNDEFINED := 0,
+  /// Example Command
+  EXAMPLE_CMD := 9000,
+  /// Get Device Status
+  GET_STATUS := 9001,
+  /// Example Error Acknowledge
+  ERR_ACK := 9002,
+  /// Get Version
+  GET_VERSION := 1,
+  /// Init Communication
+  INIT_COM := 2,
+  /// Get Config
+  GET_CONFIG := 3,
+  /// Connect
+  CONNECT_ARM := 4,
+  /// Disconnect
+  DISCONNECT_ARM := 5,
+  /// Enable
+  ENABLE := 6,
+  /// Disable
+  DISABLE := 7,
+  /// E Stop
+  E_STOP := 8,
+  /// Reset
+  RESET_ROBOT := 9,
+  /// Set Speed Percent
+  SET_SPEED_PERCENT := 10,
+  /// Set Motion Mode
+  SET_MOTION_MODE := 11,
+  /// Move J
+  MOVE_J := 20,
+  /// Move Js
+  MOVE_JS := 21,
+  /// Move P
+  MOVE_P := 22,
+  /// Move L
+  MOVE_L := 23,
+  /// Move C
+  MOVE_C := 24,
+  /// Wait Motion Done
+  WAIT_MOTION_DONE := 25,
+  /// Get Command State
+  GET_COMMAND_STATE := 26,
+  /// Get Arm Status
+  GET_ARM_STATUS := 30,
+  /// Get Joint Angles
+  GET_JOINT_ANGLES := 31,
+  /// Get Flange Pose
+  GET_FLANGE_POSE := 32,
+  /// Set Tcp Offset
+  SET_TCP_OFFSET := 33,
+  /// Get Tcp Pose
+  GET_TCP_POSE := 34,
+  /// Get Firmware
+  GET_FIRMWARE := 35,
+  /// Get Joint Enable Status
+  GET_JOINT_ENABLE_STATUS := 36,
+  /// Get Joints Enable Status List
+  GET_JOINTS_ENABLE_STATUS_LIST := 37,
+  /// Get Fps
+  GET_FPS := 38,
+  /// Is Ok
+  IS_OK := 39,
+  /// Get Driver States
+  GET_DRIVER_STATES := 40,
+  /// Get Motor States
+  GET_MOTOR_STATES := 41,
+  /// Get Leader Joint Angles
+  GET_LEADER_JOINT_ANGLES := 42,
+  /// Get Flange2Tcp Pose
+  GET_FLANGE2TCP_POSE := 43,
+  /// Get Tcp2Flange Pose
+  GET_TCP2FLANGE_POSE := 44,
+  /// Fk
+  FK := 45,
+  /// Move Mit
+  MOVE_MIT := 46,
+  /// Set Auto Motion Mode
+  SET_AUTO_MOTION_MODE := 47,
+  /// Set Joint Limits Enabled
+  SET_JOINT_LIMITS_ENABLED := 48,
+  /// Set Normal Mode
+  SET_NORMAL_MODE := 49,
+  /// Set Leader Mode
+  SET_LEADER_MODE := 50,
+  /// Set Follower Mode
+  SET_FOLLOWER_MODE := 51,
+  /// Init Effector
+  INIT_EFFECTOR := 60,
+  /// Gripper Disable
+  GRIPPER_DISABLE := 61,
+  /// Gripper Calibrate
+  GRIPPER_CALIBRATE := 62,
+  /// Gripper Move M
+  GRIPPER_MOVE_M := 63,
+  /// Gripper Move Deg
+  GRIPPER_MOVE_DEG := 64,
+  /// Gripper Get Status
+  GRIPPER_GET_STATUS := 65,
+  /// Gripper Get Ctrl States
+  GRIPPER_GET_CTRL_STATES := 66,
+  /// Gripper Set Teaching Param
+  GRIPPER_SET_TEACHING_PARAM := 67,
+  /// Gripper Get Teaching Param
+  GRIPPER_GET_TEACHING_PARAM := 68,
+  /// Revo2 Position Ctrl
+  REVO2_POSITION_CTRL := 70,
+  /// Revo2 Position Time Ctrl
+  REVO2_POSITION_TIME_CTRL := 71,
+  /// Revo2 Get Hand Status
+  REVO2_GET_HAND_STATUS := 72,
+  /// Revo2 Get Finger Pos
+  REVO2_GET_FINGER_POS := 73,
+  /// Revo2 Get Finger Current
+  REVO2_GET_FINGER_CURRENT := 74,
+  /// Revo2 Get Finger Spd
+  REVO2_GET_FINGER_SPD := 75,
+  /// Move Cpv Pos
+  MOVE_CPV_POS := 80,
+  /// Move Cpv Vel
+  MOVE_CPV_VEL := 81,
+  /// Get Cpv Pos
+  GET_CPV_POS := 82,
+  /// Get Cpv Vel
+  GET_CPV_VEL := 83,
+  /// Get Cpv Acc
+  GET_CPV_ACC := 84,
+  /// Get Cpv Dcc
+  GET_CPV_DCC := 85,
+  /// Get Cpv Cv
+  GET_CPV_CV := 86,
+  /// Get Cpv Pp
+  GET_CPV_PP := 87,
+  /// Get Cpv Kp
+  GET_CPV_KP := 88,
+  /// Get Cpv Ki
+  GET_CPV_KI := 89,
+  /// Set Cpv Acc
+  SET_CPV_ACC := 90,
+  /// Set Cpv Dcc
+  SET_CPV_DCC := 91,
+  /// Set Cpv Cv
+  SET_CPV_CV := 92,
+  /// Set Cpv Pp
+  SET_CPV_PP := 93,
+  /// Set Cpv Kp
+  SET_CPV_KP := 94,
+  /// Set Cpv Ki
+  SET_CPV_KI := 95,
+  /// Get Joint Angle Vel Limits
+  GET_JOINT_ANGLE_VEL_LIMITS := 100,
+  /// Get Joint Acc Limits
+  GET_JOINT_ACC_LIMITS := 101,
+  /// Get Flange Vel Acc Limits
+  GET_FLANGE_VEL_ACC_LIMITS := 102,
+  /// Get Crash Protection Rating
+  GET_CRASH_PROTECTION_RATING := 103,
+  /// Calibrate Joint
+  CALIBRATE_JOINT := 104,
+  /// Clear Joint Error
+  CLEAR_JOINT_ERROR := 105,
+  /// Set Joint Angle Vel Limits
+  SET_JOINT_ANGLE_VEL_LIMITS := 106,
+  /// Set Joint Acc Limits
+  SET_JOINT_ACC_LIMITS := 107,
+  /// Set Flange Vel Acc Limits
+  SET_FLANGE_VEL_ACC_LIMITS := 108,
+  /// Set Crash Protection Rating
+  SET_CRASH_PROTECTION_RATING := 109,
+  /// Get complete robot state at once
+  GET_ROBOT_STATE := 110
+);
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroMitMode" Id="{1a1805d1-7cf7-4960-9abf-e00df063d334}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroMitMode :
+(
+  POS_VEL := 0,
+  MIT     := 173,
+  UNKNOWN := 255
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

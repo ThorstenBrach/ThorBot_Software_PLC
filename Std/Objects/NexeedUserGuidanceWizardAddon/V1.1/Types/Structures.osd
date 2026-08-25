@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+    <Structure name="UserGuidanceWizardAddOnParImm">
+      <Item name="StartAndRunWizard"                  varType="BOOL" />
+      <Item name="StartStep"                          varType="INT" />
+      <Item name="NextStep"                           varType="BOOL" />
+      <Item name="PreviousStep"                       varType="BOOL" />
+      <Item name="ResetFlag"                          varType="BOOL" />
+      <Item name="LeaveWizard"                        varType="BOOL" />
+      <Item name="AbortWizard"                        varType="BOOL" />
+      <Item name="StepAvailable"                      varType="BOOL" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="USER_GUIDANCE_WIZARD_TEMPLATE_MAX_NUMB_OF_STEPS" exportMembers="False"/>
+    </Structure>
+    
+    <Structure name="UserGuidanceWizaardAddonOutImm">
+      <Item name="State"                              enumType="UserGuidanceWizardAddonState" />
+      <Item name="StepLabelEnum"                      varType="INT" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="USER_GUIDANCE_WIZARD_TEMPLATE_MAX_NUMB_OF_STEPS" exportMembers="False"/>
+      <Item name="SelectedWizardStep"                 varType="INT" />
+      <Item name="SelectedWizardStepViewName"         varType="STRING" />
+      <Item name="StepLabelEnumAvailable"             varType="INT" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="USER_GUIDANCE_WIZARD_TEMPLATE_MAX_NUMB_OF_STEPS" exportMembers="False"/>
+      <Item name="SelectedAvailableWizardStep"        varType="INT" />
+      <Item name="NumberOfSteps"                      varType="INT" />
+    </Structure>
+	</TypesDef>
+</OpconStdDefinition>

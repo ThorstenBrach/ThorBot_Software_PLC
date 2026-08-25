@@ -1,0 +1,453 @@
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+	<Structure name="EcStaubliCS9UniValPlcOutImmSpecial">
+		<Properties>
+			<Property name="Label">
+				<Text lcid="1031" value="EcStaubliCS9UniValPlcOutImmSpecial" />
+				<Text lcid="1033" value="EcStaubliCS9UniValPlcOutImmSpecial" />
+        <Text lcid="1029" value="EcStaubliCS9UniValPlcOutImmSpecial" />
+			</Property>
+		</Properties>
+		<Item name="RobotInputs" structRef="EcStaubliCS9UniValPlcRobotInputs">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Signale Roboter zu SPS" />
+					<Text lcid="1033" value="Signals Robot to plc" />
+          <Text lcid="1029" value="Signály z robota do PLC" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="SafetyData" structRef="EcStaubliCS9UniValPlcOutImmSafetyStatus">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Safety Daten" />
+					<Text lcid="1033" value="Sayfety data" />
+					<Text lcid="1029" value="Safety data" />
+				</Property>
+			</Properties>
+		</Item>
+    <Item name="JointForces" structRef="EcStaubliCS9UniValPlcOutImmJointForces">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Achskräfte" />
+          <Text lcid="1033" value="Joint forces" />
+            <Text lcid="1029" value="Síly kloubů" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="MotorTemperatures" structRef="EcStaubliCS9UniValPlcOutImmMotorTemperatures">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Motortemperaturen" />
+          <Text lcid="1033" value="Motor temperatures" />
+            <Text lcid="1029" value="Teploty motorů" />
+        </Property>
+      </Properties>
+    </Item>
+		<Item name="Diagnosis" structRef="EcStaubliCS9UniValPlcOutImmDiagnosis">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Diagnose" />
+					<Text lcid="1033" value="Diagnosis" />
+          <Text lcid="1029" value="Diagnostika" />
+				</Property>
+			</Properties>
+		</Item>
+	</Structure>
+
+  <Structure name="EcStaubliCS9UniValPlcParImmSpecial">
+    <Properties>
+      <Property name="Label">
+        <Text lcid="1031" value="EcStaubliCS9UniValPlcParImmSpecial" />
+        <Text lcid="1033" value="EcStaubliCS9UniValPlcParImmSpecial" />
+        <Text lcid="1029" value="EcStaubliCS9UniValPlcParImmSpecial" />
+      </Property>
+    </Properties>
+    <Item name="SafetyCmd" structRef="EcStaubliCS9UniValPlcSafetyCmd">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Safety Data" />
+          <Text lcid="1033" value="Safety data" />
+          <Text lcid="1029" value="Safety data" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="EnableSafetyCmds" varType="BOOL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Aktivieren der Safety Kommandos in der HMI" />
+          <Text lcid="1033" value="Enable safety comands via HMI" />
+          <Text lcid="1029" value="Povolení povelů pro bezpečnost z HMI" />
+        </Property>
+      </Properties>
+    </Item>
+  </Structure>
+    
+	<Structure name="EcStaubliCS9UniValPlcParImmSpecialHMI">
+		<Properties>
+			<Property name="Label">
+				<Text lcid="1031" value="EcStaubliCS9UniValPlcParImmSpecialHMI" />
+				<Text lcid="1033" value="EcStaubliCS9UniValPlcParImmSpecialHMI" />
+        <Text lcid="1029" value="EcStaubliCS9UniValPlcParImmSpecialHMI" />
+			</Property>
+		</Properties>
+		<Item name="SafetyCmd" structRef="EcStaubliCS9UniValPlcSafetyCmd">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Safety Data" />
+					<Text lcid="1033" value="Safety data" />
+          <Text lcid="1029" value="Safety data" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="EnableSafetyCmds" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Aktivieren der Safety Kommandos in der HMI" />
+					<Text lcid="1033" value="Enable safety comands via HMI" />
+          <Text lcid="1029" value="Povolení povelů pro bezpečnost z HMI" />
+				</Property>
+			</Properties>
+		</Item>
+	</Structure>
+		
+    <Structure name="EcStaubliCS9UniValPlcRobotInputs">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Signale Roboter zu SPS" />
+          <Text lcid="1033" value="Signals Robot to plc" />
+          <Text lcid="1029" value="Signály z robota do PLC" />
+        </Property>
+      </Properties>
+        <Item name="UsrInput0" varType="BOOL"/>
+	    <Item name="UsrInput1" varType="BOOL"/>
+		<Item name="Fin0" varType="BOOL"/>
+		<Item name="Fin1" varType="BOOL"/>
+		<Item name="Din0" varType="BOOL"/>
+		<Item name="Din1" varType="BOOL"/>
+		<Item name="Din2" varType="BOOL"/>
+		<Item name="Din3" varType="BOOL"/>
+		<Item name="Din4" varType="BOOL"/>
+		<Item name="Din5" varType="BOOL"/>
+		<Item name="Din6" varType="BOOL"/>
+		<Item name="Din7" varType="BOOL"/>
+		<Item name="Ain0" varType="INT"/>
+		<Item name="Ain1" varType="INT"/>
+		<Item name="Ain2" varType="INT"/>
+		<Item name="Ain3" varType="INT"/>
+    </Structure>
+
+	<Structure name="EcStaubliCS9UniValPlcOutImmSafetyStatus">
+	   <Properties>
+	   	<Property name="Label">
+	   		<Text lcid="1031" value="Safety Daten" />
+	   		<Text lcid="1033" value="Safety data" />
+        <Text lcid="1029" value="Safety data" />
+	   	</Property>
+	   </Properties>
+	   <Item name="WaitForRestart" varType="BOOL">
+	   	<Properties>
+	   		<Property name="Label">
+	   			<Text lcid="1031" value="CS9 internes Sicherheits-SPS-Programm wartet auf einen Quittierung" />
+	   			<Text lcid="1033" value="CS9 internal safety PLC program is waiting for a safety restart" />
+          <Text lcid="1029" value="Interní program v CS9 čeká na restart bezpečnosti." />
+	   		</Property>
+	   	</Properties>
+	   </Item>
+	   <Item name="BrakeTestWarning" varType="BOOL">
+	   	<Properties>
+	   		<Property name="Label">
+	   			<Text lcid="1031" value="Warnungsintervall für Durchführung des Bremsentests abgelaufen" />
+	   			<Text lcid="1033" value="Warning interval for performing brake test is up" />
+          <Text lcid="1029" value="Interval výstrahy vypršel pro provedení testu brzd." />
+	   		</Property>
+	   	</Properties>
+	   </Item>
+    <Item name="BrakeTestTimeout" varType="BOOL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Zeitintervall für Durchführung des Bremsentests abgelaufen" />
+          <Text lcid="1033" value="Time interval for performing brake test is up" />
+          <Text lcid="1029" value="Vypršel časový interval pro provedení testu brzd." />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="SafeReferencingOK" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Sichere Referenz OK" />
+					<Text lcid="1033" value="Referencing OK" />
+					<Text lcid="1029" value="Reference OK" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="SafeReferencingStatus" enumRef="EcStaubliCS9UniValPlcSafeReferencingStatus">
+			<!--="0" maxLim_Dim1="7" exportMembers="False"/>-->
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="SafeReferencingStatus" />
+					<Text lcid="1033" value="SafeReferencingStatus" />
+          <Text lcid="1029" value="SafeReferencingStatus" />
+				</Property>
+			</Properties>
+		</Item>
+	</Structure>
+
+	<Structure name="EcStaubliCS9UniValPlcOutImmDiagnosis">
+		<Properties>
+			<Property name="Label">
+				<Text lcid="1031" value="Diagnosis" />
+				<Text lcid="1033" value="Diagnose" />
+        <Text lcid="1029" value="Diagnostika" />
+			</Property>
+		</Properties>
+		<Item name="InitializedDone" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Initialisierungsstatus des Roboters" />
+					<Text lcid="1033" value="Robot initialization status" />
+          <Text lcid="1029" value="Stav inicializace robota" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="Online" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Roboter-Controller ist online" />
+					<Text lcid="1033" value="Robot controller is online" />
+          <Text lcid="1029" value="Kontrolér robota je online" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="DummyPlug" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Staubli Teach Pendant ersetzt durch Dummy Plug" />
+					<Text lcid="1033" value="Staubli teach pendant replaced by dummy plug" />
+          <Text lcid="1029" value="Staubli ovládací panel je nahrazen dummy zásuvkou" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="ExternalMcp" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="RemoteMcp-Option ist roboterseitig korrekt konfiguriert" />
+					<Text lcid="1033" value="RemoteMcp option configured properly on robot side" />
+          <Text lcid="1029" value="Volba RemoteMcp úspěšně nakonfigurována na straně robota" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="ActualSpeed" varType="REAL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Aktuelle Geschwindigkeit" />
+					<Text lcid="1033" value="Cartesian speed of the current TCP" />
+          <Text lcid="1029" value="Kartézská rychlost aktuálního TCP" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="RobotStateMachine" enumRef="eStateMachine">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="State Machine des Roboters" />
+					<Text lcid="1033" value="State Machine of the robot" />
+          <Text lcid="1029" value="Stavový automat robota" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="MovementProgress" varType="INT">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Prozentsatz der tatsächlichen Bewegung, die abgeschlossen ist" />
+					<Text lcid="1033" value="Percentage of actual movement that has been completed" />
+          <Text lcid="1029" value="Procentuální část již provedeného pohybu." />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="Heartbeat" varType="UINT">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Heartbeat des Controllers" />
+					<Text lcid="1033" value="Heartbeat of Controller" />
+          <Text lcid="1029" value="Heartbeat kontroléru" />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="CS9Controller" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Controller ist CS9" />
+					<Text lcid="1033" value="Controller is CS9" />
+          <Text lcid="1029" value="Kontrolér je CS9" />
+				</Property>
+			</Properties>
+		</Item>
+	</Structure>
+
+	<Structure name="EcStaubliCS9UniValPlcSafetyCmd">
+		<Properties>
+			<Property name="Label">
+				<Text lcid="1031" value="Safety Data" />
+				<Text lcid="1033" value="Safety data" />
+        <Text lcid="1029" value="Safety data" />
+			</Property>
+		</Properties>
+		<Item name="RestartSafety" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Safetyquittung des internen CS9-Sicherheits-SPS-Programms. Sicherheitsquittierung kann roboterseitig deaktiviert werden, wenn Safety-Neustart im SPS-Programm vollständig implementiert ist" />
+					<Text lcid="1033" value="Command a safety restart/acknowledgment of the CS9 internal safety PLC program. Safety acknowledge can be disabled on the robot side, when restart control is fully implemented within an external PLC program" />
+          <Text lcid="1029" value="Povel pro restartování/potvrzení bezpečnosti v safety programu v kontroléru CS9. Potvrzování může být na straně robota dekativováno, pokud je restart plně implemnentován v externím PLC." />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="ResetReferencing" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Setzt das sichere Referenzierungsverfahren zurück. Es muss vollständig neu durchgeführt werden. Wirksam nach Controller-Neustart" />
+					<Text lcid="1033" value="Reset the safe referencing procedure. It shall be completely performed again. Effective when robot power is OFF" />
+          <Text lcid="1029" value="Reset procedury rererencování bezpečnosti. Poté je vyžadováno její kompletní znovuprovedení. Vhodné po restartu kontroléru robota." />
+				</Property>
+			</Properties>
+		</Item>
+		<Item name="ForceReferencingCheck" varType="BOOL">
+			<Properties>
+				<Property name="Label">
+					<Text lcid="1031" value="Erzwingt eine Referenzprüfung. In diesem Zustand bewegt sich der Roboter nur mit langsamer Geschwindigkeit. Eine Bewegung zur zweiten Referenzposition ist erforderlich" />
+					<Text lcid="1033" value="Forces a reference check. When set, robot moves at slow speed only. A movement to second referencing position is required" />
+          <Text lcid="1029" value="Vynucení kontroly reference. Pokud je nastavena, robot se pohybuje sníženou rychlostí. Je vyžadován pohyb do druhé referenční pozice." />
+				</Property>
+			</Properties>
+		</Item>
+	</Structure>
+
+  <Structure name="EcStaubliCS9UniValPlcOutImmJointForces">
+    <Properties>
+      <Property name="Label">
+        <Text lcid="1031" value="Achskräfte" />
+        <Text lcid="1033" value="Joint forces" />
+          <Text lcid="1029" value="Síly kloubů" />
+      </Property>
+    </Properties>
+    <Item name="Joint1" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Achskraft Joint 1" />
+          <Text lcid="1033" value="Force Joint 1" />
+            <Text lcid="1029" value="Síla kloub 1" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="Joint2" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Achskraft Joint 2" />
+          <Text lcid="1033" value="Force Joint 2" />
+            <Text lcid="1029" value="Síla kloub 2" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="Joint3" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Achskraft Joint 3" />
+          <Text lcid="1033" value="Force Joint 3" />
+            <Text lcid="1029" value="Síla kloub 3" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="Joint4" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Achskraft Joint 4" />
+          <Text lcid="1033" value="Force Joint 4" />
+            <Text lcid="1029" value="Síla kloub 4" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="Joint5" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Achskraft Joint 5" />
+          <Text lcid="1033" value="Force Joint 5" />
+            <Text lcid="1029" value="Síla kloub 5" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="Joint6" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Achskraft Joint 6" />
+          <Text lcid="1033" value="Force Joint 6" />
+            <Text lcid="1029" value="Síla kloub 6" />
+        </Property>
+      </Properties>
+    </Item>
+  </Structure>
+  
+  <Structure name="EcStaubliCS9UniValPlcOutImmMotorTemperatures">
+    <Properties>
+      <Property name="Label">
+        <Text lcid="1031" value="Motortemperaturen" />
+        <Text lcid="1033" value="Motor temperatures" />
+          <Text lcid="1029" value="Teploty motorů" />
+      </Property>
+    </Properties>
+    <Item name="TemperatureOfMotor1" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Temperatur Motor 1" />
+          <Text lcid="1033" value="Temperature of Motor 1" />
+            <Text lcid="1029" value="Teplota motoru 1" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="TemperatureOfMotor2" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Temperatur Motor 2" />
+          <Text lcid="1033" value="Temperature of Motor 2" />
+            <Text lcid="1029" value="Teplota motoru 2" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="TemperatureOfMotor3" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Temperatur Motor 3" />
+          <Text lcid="1033" value="Temperature of Motor 3" />
+            <Text lcid="1029" value="Teplota motoru 3" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="TemperatureOfMotor4" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Temperatur Motor 4" />
+          <Text lcid="1033" value="Temperature of Motor 4" />
+            <Text lcid="1029" value="Teplota motoru 4" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="TemperatureOfMotor5" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Temperatur Motor 5 - nicht anwendbar bei 4-Achs-Robotern" />
+          <Text lcid="1033" value="Temperature of Motor 5 - not applicable to 4 axis robots" />
+            <Text lcid="1029" value="Teplota motoru 5 - nepoužitelné u 4-osého robotu" />
+        </Property>
+      </Properties>
+    </Item>
+    <Item name="TemperatureOfMotor6" varType="REAL">
+      <Properties>
+        <Property name="Label">
+          <Text lcid="1031" value="Temperatur Motor 6 - nicht anwendbar bei 4-Achs-Robotern" />
+          <Text lcid="1033" value="Temperature of Motor 6 - not applicable to 4 axis robots" />
+            <Text lcid="1029" value="Teplota motoru 6 - nepoužitelné u 4-osého robotu" />
+        </Property>
+      </Properties>
+    </Item>
+  </Structure>
+  
+  </TypesDef>
+</OpconStdDefinition>

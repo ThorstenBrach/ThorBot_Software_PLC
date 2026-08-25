@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Addon EvHdl" refId="A467FB0A-013E-11E1-8619-000423132FC8" version="1.0.4.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="AddOn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="Add-on"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Add-On with event handling functionality" textDe="Add-on mit integriertem Event-Handling"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxAddOnBase" refLink="A467FB09-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+  </Common>
+</Object>

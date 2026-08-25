@@ -1,0 +1,19 @@
+<%para 593122EF-C416-496B-B0A8-79F806AEFB60; WizardTool %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1152, 656" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" BackColor="239, 239, 240" Location="0, 0" Size="56, 56" TabIndex="6">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepListVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_WizardFrameV2" Location="0, 0" Size="1152, 656" TabIndex="0" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

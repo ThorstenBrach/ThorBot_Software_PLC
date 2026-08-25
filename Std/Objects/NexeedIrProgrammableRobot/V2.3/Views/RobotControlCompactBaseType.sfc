@@ -1,0 +1,142 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;System.Drawing;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="223, 223, 224" Size="560, 450" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label4" Location="22, 243" Size="210, 5" TabIndex="2389">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="BackColor">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.RobotParameter.IsArmPowerOn" />
+            <property.Colors>
+              <Color wfml:argument="White" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="SetArmPower" TextMode="Custom" ImageBorderPadding="20" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_ManualFunctionKey1.Image" Location="16, 200" Size="221, 50" TabIndex="2388">
+        <property.CustomText Text="ArmPower" TextGroup="ProgrammableRobot" />
+      </Mod_ManualFunctionKey>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" Font="Bosch Sans Regular, 12pt" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="192, 4" Size="64, 56" TabIndex="2379">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.NewOverrideValue" />
+        <property.LimitMin Value="1" />
+        <property.LimitMax Value="100" VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MaxOverrideValue" />
+        <property.Unit SizeRatio="0.27" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="%" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" Location="265, 0" Size="290, 450" TabIndex="2373">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CurrentRobotControlViewName" PropertyName="SmartControlName" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Label wfml:ID="Mod_Label1" Location="56, 144" Size="180, 48" TabIndex="2384">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CurrentToolName" PropertyName="Text" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Location="56, 84" Size="180, 52" TabIndex="2383">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CurrentReferenceCoordinateSystemName" PropertyName="Text" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="CenterImage" Location="0, 144" Size="48, 48" TabIndex="2382">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="CenterImage" Location="0, 88" Size="48, 48" TabIndex="2381">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_ExtendedSlider wfml:ID="Mod_ExtendedSlider1" SliderSize="36" SliderStyle="Arrow" Direction="Horizontal" Font="Bosch Sans Regular, 12pt" Location="0, 4" Size="184, 73" TabIndex="2380">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.NewOverrideValue" />
+        <property.Border Style="None" />
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Override" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Scale>
+          <property.Unit SizeRatio="0.2">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.AutoAlignment Enabled="True" />
+        </property.Scale>
+        <property.MinValue Value="1" />
+        <property.MaxValue Value="100" VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MaxOverrideValue" />
+      </Mod_ExtendedSlider>
+      <Mod_Button wfml:ID="Mod_Button1" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" ImageAndTextAligned="True" ImageOn="@SFCRes:Mod_Button1.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" TextAlign="MiddleLeft" BackColor="White" Location="16, 258" Size="112, 56" TabIndex="2378">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewOptionSteppingVisible" />
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewOptionContinuousActive" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="ContinuousModeShort" TextGroup="ProgrammableRobot" Text="ContinuousModeShort" TextOn="ContinuousModeShort" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RequestControlViewOptionContinuous" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button2" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" ImageAndTextAligned="True" ImageBorderPadding="4" ImageOn="@SFCRes:Mod_Button2.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button2.Image" TextAlign="MiddleLeft" BackColor="White" Location="125, 258" Size="112, 56" TabIndex="2376">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewOptionSteppingVisible" />
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewOptionSteppingActive" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Stepping" TextGroup="ProgrammableRobot" Text="Stepping" TextOn="Stepping" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RequestControlViewOptionStepping" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" Font="Bosch Sans Regular, 12pt" TextAlign="Left" LimitCheck="OnInput" BackColor="Transparent" Location="125, 320" Size="94, 58" TabIndex="2375">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.StepIncrementAngular" />
+        <property.LimitMin Value="-180" />
+        <property.LimitMax Value="180" />
+        <property.Unit ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.35" ForeColor="Black" TextAlign="Left" Visibility="Always">
+          <property.Text Text="StepWidthAngular" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewOptionSteppingActive" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn3" Font="Bosch Sans Regular, 12pt" TextAlign="Left" LimitCheck="OnInput" BackColor="Transparent" Location="16, 320" Size="94, 58" TabIndex="2374">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.StepIncrementMetric" />
+        <property.LimitMin Value="-1000" />
+        <property.LimitMax Value="1000" />
+        <property.Unit ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.35" ForeColor="Black" TextAlign="Left" Visibility="Always">
+          <property.Text Text="StepWidthMetric" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewOptionSteppingActive" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+    </property.Controls>
+  </SmartControl>
+</wfml>

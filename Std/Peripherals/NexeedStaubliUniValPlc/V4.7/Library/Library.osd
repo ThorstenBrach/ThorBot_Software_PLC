@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition>
+	<PlcContentDef>
+    <Library version="4.7.0" file="uniVALplc_client_s4.7.0.compiled-library" name="uniVALplc client library" placeholder="Staeubli" vendor="Staeubli Faverges SAS" />
+  </PlcContentDef>
+</OpconStdDefinition>

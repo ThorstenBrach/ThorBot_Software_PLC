@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdMoveJ" Id="{09a1f306-b9b7-46fa-a5ab-cc9accd28979}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdMoveJ :
+STRUCT
+  /// J component 1
+  j1 : LREAL;
+  /// J component 2
+  j2 : LREAL;
+  /// J component 3
+  j3 : LREAL;
+  /// J component 4
+  j4 : LREAL;
+  /// J component 5
+  j5 : LREAL;
+  /// J component 6
+  j6 : LREAL;
+  /// J component 7
+  j7 : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

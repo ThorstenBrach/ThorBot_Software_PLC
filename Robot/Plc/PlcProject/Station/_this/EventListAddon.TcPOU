@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="EventListAddon" Id="{3610c422-7efa-4f71-832d-15b3767d6ff4}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK EventListAddon EXTENDS OpconEventList
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnGetDesignator" Id="{17276c8e-a9e3-419a-aeac-e3195651249b}">
+      <Declaration><![CDATA[/// Get the item designator for an instance ID
+METHOD PUBLIC OnGetDesignator : STRING(OPCON_PUBLIC_EVENTLIST_SOURCELENGTH)
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  InstanceId : DWORD;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE InstanceId OF
+  2:
+    OnGetDesignator := 'Drive_L';
+  8:
+    OnGetDesignator := 'Drive_R';
+  6:
+    OnGetDesignator := 'Drive_Z';
+  12:
+    OnGetDesignator := 'WaveshareServoBoard';
+  15:
+    OnGetDesignator := 'AgilexNeroL';
+  16:
+    OnGetDesignator := 'AgilexNeroR';
+  4:
+    OnGetDesignator := 'Device 1';
+  9:
+    OnGetDesignator := 'Device 2';
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

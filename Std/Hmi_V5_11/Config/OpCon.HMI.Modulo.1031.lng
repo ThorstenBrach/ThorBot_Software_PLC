@@ -1,0 +1,537 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="Online-Daten anzeigen" />
+                  <Text Name="BackButton" Text="Zurück" />
+                  <Text Name="SaveButton" Text="Speichern" />
+                  <Text Name="SaveAsButton" Text="Speichern unter..." />
+                  <Text Name="FileLoadHeader" Text="Datei öffnen" />
+                  <Text Name="FileMismatch" Text="Datei passt nicht zu Konfiguration!" />
+                  <Text Name="FileSaveAsHeader" Text="Daten speichern unter" />
+                  <Text Name="OpcMismatch" Text="SPS-Datensatz passt nicht zu Konfiguration!" />
+                  <Text Name="OverwriteQuestion" Text="Diese Datei existiert bereits. Überschreiben?" />
+                  <Text Name="YesButton" Text="Ja" />
+                  <Text Name="NoButton" Text="Nein" />
+                  <Text Name="SaveChangesQuestion" Text="Die Datei wurde geändert. Speichern?" />
+                  <Text Name="Cancel" Text="Abbrechen" />
+                  <Text Name="CancelButton" Text="Abbrechen" />
+                  <Text Name="DataEditor" Text="Dateneditor" />
+                  <Text Name="OkButton" Text="OK" />
+                  <Text Name="ManualMenuHeading" Text="Handbetrieb" />
+                  <Text Name="BasPosHeading" Text="Ausgangsstellung" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Feldbusdiagnose" />
+                  <Text Name="FieldbusReady" Text="Feldbus bereit" />
+                  <Text Name="MasterReady" Text="Busmaster bereit" />
+                  <Text Name="AllSlavesOk" Text="Alle Slaves OK" />
+                  <Text Name="CloseButton" Text="Schließen" />
+                  <Text Name="Running" Text="läuft" />
+                  <Text Name="Fault" Text="Fehler" />
+                  <Text Name="Disabled" Text="abgewählt" />
+                  <Text Name="StartCondition" Text="Startbedingung" />
+                  <Text Name="NoConfig" Text="Keine Konfiguration gefunden" />
+                  <Text Name="ReleaseCondition" Text="Freigabebedingung" />
+                  <Text Name="Expand" Text="Alle\nzeigen" />
+                  <Text Name="SmartExpansion" Text="Nur\nfehlende" />
+                  <Text Name="Activate" Text="Aktivieren" />
+                  <Text Name="IoDiagnostics" Text="EA-Diagnose" />
+                  <Text Name="FindButton" Text="Suchen..." />
+                  <Text Name="ShowButton" Text="Anzeigen" />
+                  <Text Name="ClearButton" Text="Eingabe\nzurücksetzen" />
+                  <Text Name="NotFound" Text="Nicht gefunden" />
+                  <Text Name="Diag" Text="Diagnose" />
+                  <Text Name="ConfigFlt" Text="Konfig-Fehler" />
+                  <Text Name="Error" Text="Fehler" />
+                  <Text Name="FltNo" Text="Nummer" />
+                  <Text Name="CleanScreenMessage" Text="Bildschirm reinigen" />
+                  <Text Name="RemainingTime" Text="Verbleibende Zeit:" />
+                  <Text Name="Seconds" Text="Sek." />
+                  <Text Name="UserManagement_NewPassword" Text="Neues Passwort" />
+                  <Text Name="UserManagement_OldPassword" Text="Altes Passwort" />
+                  <Text Name="UserManagement_LogOn" Text="Anmelden" />
+                  <Text Name="UserManagement_LogOff" Text="Abmelden" />
+                  <Text Name="UserManagement_Password" Text="Passwort" />
+                  <Text Name="UserManagement" Text="Benutzerverwaltung" />
+                  <Text Name="UserManagement_ChangePassword" Text="Passwort ändern" />
+                  <Text Name="UserManagement_User" Text="Benutzer" />
+                  <Text Name="UserManagement_UserName" Text="Benutzername" />
+                  <Text Name="UserManagement_Twice" Text="(2 mal)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Wollen Sie diesen Benutzer wirklich löschen?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Hinzufügen" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Benutzer bearbeiten" />
+                  <Text Name="UserManagement_Rights" Text="Berechtigungen" />
+                  <Text Name="UserManagement_DataAccess" Text="Dateneditor-Zugriff" />
+                  <Text Name="Shift" Text="Schicht" />
+                  <Text Name="Count" Text="Stück" />
+                  <Text Name="Percent" Text="Prozent" />
+                  <Text Name="Begin" Text="Beginn" />
+                  <Text Name="End" Text="Ende" />
+                  <Text Name="Target" Text="Soll" />
+                  <Text Name="Sum" Text="Summe" />
+                  <Text Name="Io" Text="IO" />
+                  <Text Name="Nio" Text="NIO gesamt" />
+                  <Text Name="TypesButton" Text="Zuletzt\ngerüstete\nTypen" />
+                  <Text Name="TypeNo" Text="Typnummer" />
+                  <Text Name="TimeSpan" Text="Zeitraum" />
+                  <Text Name="ActivateButton" Text="Aktivieren" />
+                  <Text Name="PanelInactive" Text="Panel inaktiv!" />
+                  <Text Name="PanelLocked" Text="Panel gesperrt!" />
+                  <Text Name="ActivePanel" Text="Aktives Panel:" />
+                  <Text Name="RecentTypes" Text="Zuletzt gerüstete Typen" />
+                  <Text Name="ShiftCounter" Text="Schichtzähler" />
+                  <Text Name="DisplayText" Text="Text" />
+                  <Text Name="Device" Text="Gerät" />
+                  <Text Name="Source" Text="Quelle:" />
+                  <Text Name="WaitForOMC" Text="Verbinden mit OMC-Server..." />
+                  <Text Name="IgnoreButton" Text="Ignorieren" />
+                  <Text Name="RetryButton" Text="Wiederholen" />
+                  <Text Name="AlarmDetails" Text="Alarm-Details" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Schrittkettendiagnose" />
+                  <Text Name="EventHistoryWinHeading" Text="Ereignishistorie" />
+                  <Text Name="FilterButton" Text="Filter" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Minuten bis zum automatischen Abmelden (0 = nie)" />
+                  <Text Name="Messages" Text="Meldungen" />
+                  <Text Name="HideSubUnitMessages" Text="Meldungen von untergeordneten Objekten ausblenden" />
+                  <Text Name="ShowSubUnitMessages" Text="Meldungen von untergeordneten Objekten anzeigen" />
+                  <Text Name="InstanceId" Text="Instanz-ID" />
+                  <Text Name="Texts" Text="Texte" />
+                  <Text Name="General" Text="Systemtext:" />
+                  <Text Name="InstanceSpecific" Text="Instanzspezifisch:" />
+                  <Text Name="Enhanced" Text="Benutzertext:" />
+                  <Text Name="SituationSpecific" Text="Situationsspezifisch (z.B. Kette oder Schritt):" />
+                  <Text Name="MessageDetails" Text="Meldungsdetails" />
+                  <Text Name="ChainInfo" Text="Schrittketten-Informationen" />
+                  <Text Name="ChainOwner" Text="Kettenbesitzer:" />
+                  <Text Name="ChainNo" Text="Kettennummer:" />
+                  <Text Name="StepNo" Text="Schrittnummer:" />
+                  <Text Name="TimeStamp" Text="Zeitstempel:" />
+                  <Text Name="ObjectType" Text="Objekt-Typ:" />
+                  <Text Name="EventNo" Text="Eventnummer:" />
+                  <Text Name="TechInfo" Text="Technische Information" />
+                  <Text Name="AdditionalText" Text="Zusatztext:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Diese Aktion benötigt Administratorrechte. Bitte Passwort eingeben:" />
+                  <Text Name="UserManagement_Users" Text="Benutzer" />
+                  <Text Name="UserManagement_DeleteUser" Text="Benutzer löschen" />
+                  <Text Name="MachineOperation" Text="Maschinen-bedienung" />
+                  <Text Name="VersionInfo" Text="Versionsinformation" />
+                  <Text Name="FileInUse" Text="Die Datei kann nicht geöffnet werden, da sie momentan von einer anderen HMI bearbeitet wird!" />
+                  <Text Name="FileListError" Text="Fehler beim Laden der Dateiliste!" />
+                  <Text Name="CreateArchiveError" Text="Fehler beim Erstellen der Kopie im Archiv!" />
+                  <Text Name="Online" Text="Online" />
+                  <Text Name="FileFormatError" Text="Ungültiges Dateiformat!" />
+                  <Text Name="FileAccessError" Text="Fehler beim Laden der Datei!" />
+                  <Text Name="NextError" Text="Nächster Fehler" />
+                  <Text Name="SearchIO" Text="Suche E/A..." />
+                  <Text Name="SearchPeripheral" Text="Suche Gerät..." />
+                  <Text Name="PeripheralState" Text="Gerätestatus" />
+                  <Text Name="IOState" Text="E/A-Status" />
+                  <Text Name="NoComm" Text="Keine Kommunikation" />
+                  <Text Name="MissingLink" Text="Fehlender Link am Port" />
+                  <Text Name="LinkWithoutComm" Text="Link ohne Komm. am Port" />
+                  <Text Name="UnknownLink" Text="Unbekannter Link am Port" />
+                  <Text Name="StateCheckActive" Text="Statusüberwachung aktiv" />
+                  <Text Name="Type" Text="Typ:" />
+                  <Text Name="Name" Text="Name:" />
+                  <Text Name="Address" Text="Adresse:" />
+                  <Text Name="BusMasterOk" Text="Busmaster OK" />
+                  <Text Name="BusReady" Text="Bus bereit" />
+                  <Text Name="SlavesOk" Text="Slaves OK" />
+                  <Text Name="ConfSlaves" Text="Konfigurierte Slaves:" />
+                  <Text Name="NbrSlaves" Text="Erkannte Slaves:" />
+                  <Text Name="Counter" Text="Zähler" />
+                  <Text Name="NoStateCheck" Text="Statusüberwachung nicht unterstützt!" />
+                  <Text Name="Cursors" Text="Ausmessen" />
+                  <Text Name="Print" Text="Drucken..." />
+                  <Text Name="Export" Text="Export..." />
+                  <Text Name="Reload" Text="Neu laden" />
+                  <Text Name="Localization" Text="Lokalisierung:" />
+                  <Text Name="OperationReleaseDenied" Text="Anforderung wurde abgelehnt für" />
+                  <Text Name="OperationRequest" Text="Warte auf Bedienrecht für" />
+                  <Text Name="OpReleaseReq" Text="Bedienrecht angefordert für" />
+                  <Text Name="Permit" Text="Akzeptieren" />
+                  <Text Name="Deny" Text="Ablehnen" />
+                  <Text Name="CurrentUser" Text="Aktueller Benutzer" />
+                  <Text Name="Language" Text="Sprache" />
+                  <Text Name="DurationManualFunct" Text="Dauer Handfunktionen anzeigen" />
+                  <Text Name="PrintScreen" Text="Drucken" />
+                  <Text Name="SaveScreen" Text="Screenshot speichern" />
+                  <Text Name="LockScreen" Text="Bildschirmsperre" />
+                  <Text Name="EndHmi" Text="HMI beenden" />
+                  <Text Name="Settings" Text="Einstellungen" />
+                  <Text Name="SystemFunctions" Text="Systemfunktionen" />
+                  <Text Name="OpenApps" Text="Laufende Apps" />
+                  <Text Name="ScreenshotSaved" Text="Screenshot wurde gespeichert." />
+                  <Text Name="LicenseInfos" Text="Lizenzinformationen" />
+                  <Text Name="Application" Text="Applikation" />
+                  <Text Name="Objects" Text="Objekte" />
+                  <Text Name="GeneralInfo" Text="Allgemein" />
+                  <Text Name="Version" Text="Version" />
+                  <Text Name="CloseAll" Text="Alle schließen" />
+                  <Text Name="LoadedApps" Text="Geladene Apps" />
+                  <Text Name="NoLoadedApps" Text="Keine Apps geladen" />
+                  <Text Name="ShowUserRight" Text="Benutzerrechte anzeigen" />
+                  <Text Name="ScreenLocked" Text="Bildschirm gesperrt." />
+                  <Text Name="ScreenUnlockedIn" Text="Aufhebung der Sperre in" />
+                  <Text Name="DeleteUser" Text="Wollen Sie &quot;{0}&quot; wirklich löschen?" />
+                  <Text Name="Actions" Text="Aktionen" />
+                  <Text Name="RepeatPassword" Text="Passwort wiederholen" />
+                  <Text Name="ShowUser" Text="Benutzer anzeigen" />
+                  <Text Name="NewUser" Text="Neuen Benutzer anlegen" />
+                  <Text Name="PwChanged" Text="Passwort wurde geändert." />
+                  <Text Name="UserAdded" Text="&quot;{0}&quot; wurde erfolgreich angelegt." />
+                  <Text Name="NewUserHeader" Text="Neuer Benutzer" />
+                  <Text Name="UserRights" Text="Benutzerrechte" />
+                  <Text Name="AppStopsResponding" Text="Die App reagiert nicht mehr." />
+                  <Text Name="NoLanguageSelected" Text="Keine Sprache ausgewählt" />
+                  <Text Name="SetStartView" Text="Aktive Ansicht als Startansicht speichern" />
+                  <Text Name="NoStartViewSet" Text="Aktuell keine Startansicht gewählt" />
+                  <Text Name="StartView" Text="Startansicht" />
+                  <Text Name="plcRuntimeInStop" Text="Die SPS-Laufzeit ist gestoppt!" />
+                  <Text Name="plcRuntimesInStop" Text="Folgende SPS-Laufzeiten sind gestoppt:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Keine Verbindung zur SPS-Laufzeit!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Keine Verbindung zu folgenden SPS-Laufzeiten:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Keine Verbindung zum OMC-Server!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Keine Verbindung zu folgenden OMC-Servern:" />
+                  <Text Name="Hints" Text="Hinweise &amp; Tipps" />
+                  <Text Name="Hint" Text="Hinweis" />
+                  <Text Name="HintsToSolution" Text="Hinweise zur Meldung" />
+                  <Text Name="HintTitle" Text="Überschrift" />
+                  <Text Name="HintComment" Text="Kommentar" />
+                  <Text Name="NoHintsFound" Text="Keine Hinweise gefunden!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Verbindung zur Wissensdatenbank fehlgeschlagen!" />
+                  <Text Name="SaveHintsOk" Text="Hinweise erfolgreich gespeichert!" />
+                  <Text Name="SaveHintsHeader" Text="Wissensdatenbank" />
+                  <Text Name="SaveHintsFailed" Text="Speichern der Hinweise ist fehlgeschlagen!" />
+                  <Text Name="SaveHintChanges" Text="Wollen Sie die Änderungen speichern?" />
+                  <Text Name="HintTranslation" Text="Wollen Sie den Hinweis in die aktuelle Sprache übersetzten?" />
+                  <Text Name="Translation" Text="Übersetzung" />
+                  <Text Name="ActiveStep" Text="Aktiver Schritt" />
+                  <Text Name="SubChain" Text="Subkette" />
+                  <Text Name="Mode" Text="Betriebsart" />
+                  <Text Name="Command" Text="Kommando" />
+                  <Text Name="LastActiveSequence" Text="Letzte aktive Schrittkette" />
+                  <Text Name="FileIsReadonly" Text="Speichern fehlgeschlagen. Datei ist schreibgeschützt!" />
+                  <Text Name="ExitHmi" Text="HMI beenden?" />
+                  <Text Name="QuestionExitHmi" Text="Soll die HMI beendet werden?" />
+                  <Text Name="ScreenshotTool" Text="Screenshot-Tool" />
+                  <Text Name="Create" Text="Erstellen" />
+                  <Text Name="FrequentlyUsed" Text="Häufig genutzt" />
+                  <Text Name="Operation" Text="Bedienung" />
+                  <Text Name="Misc" Text="Sonstiges" />
+                  <Text Name="System" Text="System" />
+                  <Text Name="Apps" Text="Apps" />
+                  <Text Name="Devices" Text="Geräte" />
+                  <Text Name="NoLicense" Text="Keine Lizenz für Control plus gefunden. Bitte überprüfen Sie die Lizenzinformationen." />
+                  <Text Name="More" Text="Weitere" />
+                  <Text Name="Functions" Text="Funktionen" />
+                  <Text Name="Machine" Text="Maschine" />
+                  <Text Name="Status" Text="Status" />
+                  <Text Name="CloseAppDialog_Header" Text="App schließen?" />
+                  <Text Name="CloseAppDialog" Text="Wollen Sie die App wirklich beenden? Die App läuft dann nicht mehr im Hintergrund bis sie diese wieder öffnen." />
+                  <Text Name="Administration" Text="Verwaltung" />
+                  <Text Name="Station" Text="Station" />
+                  <Text Name="Module" Text="Modulname" />
+                  <Text Name="PerformanceClass" Text="Leistungsklasse:" />
+                  <Text Name="HardwareId" Text="Hardware-ID:" />
+                  <Text Name="FeatureName" Text="Feature-Name" />
+                  <Text Name="ExpirationDate" Text="Ablaufdatum" />
+                  <Text Name="LicServerUnavailable" Text="Lizenzserver nicht verfügbar!" />
+                  <Text Name="PartsInComparision" Text="Differenz" />
+                  <Text Name="Good" Text="Gut" />
+                  <Text Name="Bad" Text="Schlecht" />
+                  <Text Name="CommLost" Text="Keine Verbindung zum Service" />
+                  <Text Name="WaitForData" Text="Warten auf Daten" />
+                  <Text Name="CurrentTarget" Text="zum aktuellen Ziel" />
+                  <Text Name="Average" Text="Durchschnitt" />
+                  <Text Name="TargetCycle" Text="Soll" />
+                  <Text Name="CurrentCycle" Text="Aktueller Takt" />
+                  <Text Name="Minutes" Text="Minuten" />
+                  <Text Name="TheLast" Text="den letzten" />
+                  <Text Name="CycleTimeOverrunIn" Text="Überschreitungen in" />
+                  <Text Name="CycleTime" Text="Taktzeit" />
+                  <Text Name="PartCounter" Text="Teilezähler" />
+                  <Text Name="CurrentlyNoMessages" Text="Keine Meldungen aktiv" />
+                  <Text Name="Simulation" Text="Simulation" />
+                  <Text Name="SimStateMismatch" Text="Der Simulationsstatus der HMI-Konfiguration stimmt nicht mit dem laufenden SPS-Programm überein" />
+                  <Text Name="SimConfigError" Text="Die HMI-Konfiguration befindet sich im Simulationsmodus, aber der Simulations-Status der SPS kann nicht ermittelt werden" />
+                  <Text Name="FallbackOnStatus" Text="Bei Inaktivität Rücksprung auf die Statusseite" />
+                  <Text Name="NoLicenseText" Text="Keine Lizenz" />
+                  <Text Name="SearchInAllCategories" Text="In allen Kategorien suchen" />
+                  <Text Name="NoShiftMode" Text="Kein Schichtmodel definiert! " />
+                  <Text Name="SearchResult" Text="Suchergebnisse" />
+                  <Text Name="Search" Text="Suchen" />
+                  <Text Name="ResetFreqUserData" Text="Verlauf löschen" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Wollen Sie wirklich den Verlauf löschen?" />
+                  <Text Name="SelectAll" Text="Alles auswählen" />
+                  <Text Name="SelectFolder" Text="Ordner auswählen" />
+                  <Text Name="DeviceTypes" Text="Gerätetypen" />
+                  <Text Name="Close3DNav" Text="3D Navigation schließen" />
+                  <Text Name="LogFile" Text="Logdatei anzeigen" />
+                  <Text Name="Designator" Text="BMK:" />
+                  <Text Name="PerfClassError" Text="Die Leistungsklasse der Lizenz reicht für die erkannte Hardware nicht aus!" />
+                  <Text Name="NoCpLicFound" Text="Es wurde keine Control plus Lizenz gefunden!" />
+                  <Text Name="Discard" Text="Verwerfen" />
+                  <Text Name="ProjectVersion" Text="Projektversion:" />
+                  <Text Name="VersionMismatch" Text="Versionsabweichung zwischen der HMI-Konfiguration und dem SPS-Programm" />
+                  <Text Name="ShowEventHistory" Text="Meldungshistorie anzeigen" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="220" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="219" />
+                      <Text Name="cmd0_12" Text="221" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="90" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="186" />
+                      <Text Name="cmd1_11" Text="187" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="192" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="191" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="89" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="189" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="Caption" Text="Eingabe" />
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Strg" />
+                  <Text Name="cmd0_00" Text="°\n^" />
+                  <Text Name="cmd0_01" Text="!\n1" />
+                  <Text Name="cmd0_02" Text="&quot;\n2   ²" />
+                  <Text Name="cmd0_03" Text="§\n3   ³" />
+                  <Text Name="cmd0_04" Text="$\n4" />
+                  <Text Name="cmd0_05" Text="%\n5" />
+                  <Text Name="cmd0_06" Text="&amp;\n6" />
+                  <Text Name="cmd0_07" Text="/\n7   {" />
+                  <Text Name="cmd0_08" Text="(\n8   [" />
+                  <Text Name="cmd0_09" Text=")\n9   ]" />
+                  <Text Name="cmd0_10" Text="=\n0   }" />
+                  <Text Name="cmd0_11" Text="?\nß   \" />
+                  <Text Name="cmd0_12" Text="`\n´" />
+                  <Text Name="cmd1_00" Text="Q\n    @" />
+                  <Text Name="cmd1_01" Text="W" />
+                  <Text Name="cmd1_02" Text="E\n     €" />
+                  <Text Name="cmd1_03" Text="R" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Z" />
+                  <Text Name="cmd1_06" Text="U" />
+                  <Text Name="cmd1_07" Text="I" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="Ü" />
+                  <Text Name="cmd1_11" Text="*\n+  ~" />
+                  <Text Name="cmd2_00" Text="A" />
+                  <Text Name="cmd2_01" Text="S" />
+                  <Text Name="cmd2_02" Text="D" />
+                  <Text Name="cmd2_03" Text="F" />
+                  <Text Name="cmd2_04" Text="G" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J" />
+                  <Text Name="cmd2_07" Text="K" />
+                  <Text Name="cmd2_08" Text="L" />
+                  <Text Name="cmd2_09" Text="Ö" />
+                  <Text Name="cmd2_10" Text="Ä" />
+                  <Text Name="cmd2_11" Text="'\n#" />
+                  <Text Name="cmd3_00" Text="&gt;\n&lt;   |" />
+                  <Text Name="cmd3_01" Text="Y" />
+                  <Text Name="cmd3_02" Text="X" />
+                  <Text Name="cmd3_03" Text="C" />
+                  <Text Name="cmd3_04" Text="V" />
+                  <Text Name="cmd3_05" Text="B" />
+                  <Text Name="cmd3_06" Text="N" />
+                  <Text Name="cmd3_07" Text="M\n     µ" />
+                  <Text Name="cmd3_08" Text=";\n," />
+                  <Text Name="cmd3_09" Text=":\n." />
+                  <Text Name="cmd3_10" Text="_\n-" />
+                  <Text Name="cmdEnter" Text="Eingabe" />
+                  <Text Name="cmdSpace" Text="Leerzeichen" />
+                  <Text Name="tabDecInput" Text="Numerisch" />
+                  <Text Name="tabDirectInput" Text="Inkrementell" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Texts>
+              <Text Name="FirstDayOfWeek" Text="2" />
+              <Text Name="WeekNumberShort" Text="KW" />
+              <Text Name="WeekNumberLong" Text="Kalenderwoche" />
+              <Text Name="FirstWeekOfYear" Text="2" />
+            </Texts>
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="dd.MM.yy" />
+                  <Text Name="LongDate" Text="dd.MM.yyyy" />
+                  <Text Name="NamedShortDate" Text="ddd, d. MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d. MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+                <Texts>
+                  <Text Name="1" Text="Januar" />
+                  <Text Name="2" Text="Februar" />
+                  <Text Name="3" Text="März" />
+                  <Text Name="4" Text="April" />
+                  <Text Name="5" Text="Mai" />
+                  <Text Name="6" Text="Juni" />
+                  <Text Name="7" Text="Juli" />
+                  <Text Name="8" Text="August" />
+                  <Text Name="9" Text="September" />
+                  <Text Name="10" Text="Oktober" />
+                  <Text Name="11" Text="November" />
+                  <Text Name="12" Text="Dezember" />
+                </Texts>
+              </Group>
+              <Group Name="ShortMonthName">
+                <Texts>
+                  <Text Name="1" Text="Jan" />
+                  <Text Name="2" Text="Feb" />
+                  <Text Name="3" Text="Mär" />
+                  <Text Name="4" Text="Apr" />
+                  <Text Name="5" Text="Mai" />
+                  <Text Name="6" Text="Jun" />
+                  <Text Name="7" Text="Jul" />
+                  <Text Name="8" Text="Aug" />
+                  <Text Name="9" Text="Sep" />
+                  <Text Name="10" Text="Okt" />
+                  <Text Name="11" Text="Nov" />
+                  <Text Name="12" Text="Dez" />
+                </Texts>
+              </Group>
+              <Group Name="WeekdayName">
+                <Texts>
+                  <Text Name="1" Text="Sonntag" />
+                  <Text Name="2" Text="Montag" />
+                  <Text Name="3" Text="Dienstag" />
+                  <Text Name="4" Text="Mittwoch" />
+                  <Text Name="5" Text="Donnerstag" />
+                  <Text Name="6" Text="Freitag" />
+                  <Text Name="7" Text="Samstag" />
+                </Texts>
+              </Group>
+              <Group Name="ShortWeekdayName">
+                <Texts>
+                  <Text Name="1" Text="So" />
+                  <Text Name="2" Text="Mo" />
+                  <Text Name="3" Text="Di" />
+                  <Text Name="4" Text="Mi" />
+                  <Text Name="5" Text="Do" />
+                  <Text Name="6" Text="Fr" />
+                  <Text Name="7" Text="Sa" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+            <Texts>
+              <Text Name="__CURRENT_USER.NAME" Text="Angemeldeter Benutzer" />
+              <Text Name="__CURRENT_USER.FULLNAME" Text="Angemeldeter Benutzer" />
+              <Text Name="__CURRENT_USER.GROUPNAME" Text="Aktuelle Benutzergruppe" />
+              <Text Name="__CURRENT_USER.GROUPTEXT" Text="Aktuelle Benutzergruppe" />
+              <Text Name="__CURRENT_USER.LEVEL" Text="Aktuelle Benutzerebene" />
+              <Text Name="__CURRENT_USER.SECONDS_TO_AUTOLOGOFF" Text="Sekunden bis zum automatischen Abmeldung" />
+              <Text Name="__PROCESS.MEMORY.AVAILABLE" Text="Verfügbarer Speicher für diese Anwendung" />
+              <Text Name="__PROCESS.MEMORY.ESTIMATEDMANAGED" Text="Geschätzter verwalteter Speicher dieser Anwendung" />
+              <Text Name="__PROCESS.MEMORY.USED" Text="Verwendeter Speicher dieser Anwendung" />
+              <Text Name="__SYSTEM.MEMORY.PERCENTLOAD" Text="Prozentuale Speicherauslastung" />
+              <Text Name="__SYSTEM.MEMORY.PHYSICAL" Text="Freier physikalischer Speicher" />
+              <Text Name="__SYSTEM.TIME" Text="Aktuelle Systemzeit" />
+              <Text Name="__SYSTEM_ERRORS.COLLECTIVE" Text="Systemfehler Sammelmeldung" />
+              <Text Name="__SYSTEM_ERRORS.DATA_ACCESS" Text="Systemfehler Variablen" />
+              <Text Name="__SYSTEM_ERRORS.LANGUAGE_SWITCHING" Text="Systemfehler Sprachumschaltung" />
+              <Text Name="__SYSTEM_ERRORS.PROJECT" Text="Systemfehler Projekt" />
+              <Text Name="__SYSTEM_ERRORS.ALARM" Text="Systemfehler Alarme" />
+              <Text Name="__SYSTEM_ERRORS.RECIPE" Text="Systemfehler Rezepte" />
+              <Text Name="__SYSTEM_ERRORS.USER_MANAGEMENT" Text="Systemfehler Benutzerverwaltung" />
+              <Text Name="__SYSTEM_ERRORS.TREND" Text="Systemfehler Trendaufzeichnung" />
+              <Text Name="__SYSTEM_ERRORS.LOGGING" Text="Systemfehler Protokollierung" />
+              <Text Name="__SYSTEM_ERRORS.FORMS" Text="Systemfehler Formulare und Steuerelemente" />
+              <Text Name="__SYSTEM_ERRORS.DRIVERS" Text="Systemfehler Treiber" />
+            </Texts>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

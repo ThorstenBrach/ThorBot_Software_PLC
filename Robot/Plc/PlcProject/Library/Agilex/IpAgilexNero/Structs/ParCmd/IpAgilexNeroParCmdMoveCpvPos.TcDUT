@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdMoveCpvPos" Id="{9c5bb711-5232-4b42-be7d-8a719a651810}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdMoveCpvPos :
+STRUCT
+  /// Joint index
+  JointIndex : DINT;
+  /// Target position
+  Pos        : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

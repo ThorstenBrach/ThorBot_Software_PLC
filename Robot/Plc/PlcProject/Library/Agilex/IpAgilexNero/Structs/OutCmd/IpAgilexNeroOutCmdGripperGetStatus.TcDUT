@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGripperGetStatus" Id="{8b5d3d73-bae9-4413-8131-9cc8cc8244fe}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGripperGetStatus :
+STRUCT
+  /// gripper status
+  gripper_status   : DINT;
+  /// gripper disabled
+  gripper_disabled : BOOL;
+  /// gripper degree
+  gripper_degree   : DINT;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

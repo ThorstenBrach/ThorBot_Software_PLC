@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcIHSVChannelTimeUnit" Id="{eae08f92-938e-4675-994f-837e7618de37}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+TYPE EcJmcIHSVChannelTimeUnit :
+(
+   /// Time unit is second-based
+   SECOND_BASED := 0,
+   /// Time unit is minute-based
+   MINUTE_BASED := 1
+)INT;
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

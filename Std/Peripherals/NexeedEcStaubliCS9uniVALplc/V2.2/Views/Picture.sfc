@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="250, 280" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="Zoom" Location="0, 0" Size="250, 280" TabIndex="0">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

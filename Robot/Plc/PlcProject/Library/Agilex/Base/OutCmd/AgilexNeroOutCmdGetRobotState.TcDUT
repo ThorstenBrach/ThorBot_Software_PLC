@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroOutCmdGetRobotState" Id="{95306c52-6083-49fd-acd5-a6389113d62e}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGetRobotState :
+STRUCT
+  /// Arm Status
+  /// ----------------------------------
+  /// MotionStatus 
+  MotionStatus    : AgilexNeroMotionStatus;         
+  /// ArmStatus
+  ArmStatus       : AgilexNeroArmStatus;         
+  /// ModeFeedback
+  ModeFeedback    : AgilexNeroModeFeedback;         
+  /// TrajectoryNum
+  TrajectoryNum   : UDINT;       
+  /// ErrCode
+  ErrCode         : DINT;          
+  /// Health flag
+  IsOk            : BOOL;     
+  /// Joint Enable Status [1..7]
+  Enabled         : ARRAY[1..7] OF BOOL;
+  
+  /// Driver States  
+  /// ----------------------------------
+  /// Drv1Vol     [1..7]  
+  DrvVol          : ARRAY[1..7] OF REAL;
+  /// Drv1FocTemp [1..7]   
+  DrvFocTemp      : ARRAY[1..7] OF REAL;
+  /// Drv1MotTemp [1..7]
+  DrvMotTemp      : ARRAY[1..7] OF REAL;   
+  /// Drv1BusCur  [1..7]
+  DrvBusCur       : ARRAY[1..7] OF REAL;   
+  
+  /// Motor States
+  /// ----------------------------------
+  /// Mot1Pos     [1..7]
+  MotPos          : ARRAY[1..7] OF REAL;   
+  /// Mot1Vel     [1..7]
+  MotVel          : ARRAY[1..7] OF REAL;
+  /// Mot1Cur     [1..7]
+  MotCur          : ARRAY[1..7] OF REAL;
+  /// Mot1Torq     [1..7]
+  MotTorq         : ARRAY[1..7] OF REAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdRevo2GetFingerSpd" Id="{b37373b4-0f25-4d34-912c-075b9f5871bb}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdRevo2GetFingerSpd :
+STRUCT
+  /// revo2 thumb tip
+  revo2_thumb_tip : LREAL;
+  /// revo2 index
+  revo2_index     : LREAL;
+  /// revo2 middle
+  revo2_middle    : LREAL;
+  /// revo2 ring
+  revo2_ring      : LREAL;
+  /// revo2 pinky
+  revo2_pinky     : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

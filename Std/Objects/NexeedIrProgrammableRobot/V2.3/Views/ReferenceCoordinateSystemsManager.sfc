@@ -1,0 +1,256 @@
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<%para 42DDA7C3-78B2-4F9E-881C-52C7C87FE2BE; WizardManagerRefCoordSystem %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1152, 600" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+	  <GroupBox wfml:ID="GroupBox1" BackColor="WhiteSmoke" Location="167, 207" Size="434, 190" TabIndex="614">
+        <property.Border Style="GroupBox" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRefCoordSystem.HmiFullName%>.DeleteDialogOn" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button1" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" ImageDown="@SFCRes:Mod_Button1.ImageDown" BackColor="White" Location="239, 113" Size="168, 56" TabIndex="278">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.DeleteCancel" />
+            <property.LocalizedText Text="Cancel" />
+          </Mod_Button>
+          <Mod_Label wfml:ID="Mod_Label2" TextAlign="BottomLeft" BackColor="WhiteSmoke" Location="64, 12" Size="300, 60" TabIndex="279">
+            <property.LocalizedText TextPrefix="DescriptionDeleteReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="DescriptionDeleteReferenceCoordinateSystem" TextOn="DescriptionDeleteReferenceCoordinateSystem" />
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_Label>
+          <Mod_Button wfml:ID="Mod_Button2" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button2.Image" Location="21, 113" Size="168, 56" TabIndex="277">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.DeleteAckn" />
+            <property.LocalizedText TextPrefix="DeleteReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="DeleteReferenceCoordinateSystem" TextOn="DeleteReferenceCoordinateSystem" />
+          </Mod_Button>
+        </property.Controls>
+      </GroupBox>
+      <GroupBox wfml:ID="GroupBox2" Location="392, 152" Size="528, 235" TabIndex="2148">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedElementDetailsVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_VarOut wfml:ID="Mod_VarOut7" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="281, 209" Size="156, 25">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemValues.RZ" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RZ" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut8" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="281, 184" Size="156, 25">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemValues.RY" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RY" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut9" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="281, 159" Size="156, 25">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemValues.RX" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RX" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut6" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="64, 210" Size="156, 25">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemValues.Z" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Z" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut2" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="64, 185" Size="156, 25">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemValues.Y" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Y" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="64, 160" Size="156, 25">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemValues.X" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="X" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox5" Location="64, 115" Size="35, 35" TabIndex="11">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox5.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+          <Mod_VarOut wfml:ID="Mod_VarOut3" Font="Bosch Sans Regular, 12pt" TextAlign="Left" Location="107, 114" Size="350, 32">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemBaseSystemName" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="BaseReferenceCoordinateSystem" TextGroup="ProgrammableRobot" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut4" TextAlign="Left" RegionLayout="LabelLeft" Location="64, 64" Size="433, 42">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedReferenceCoordinateSystemComment" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut5" Font="Bosch Sans Regular, 14pt" TextAlign="Left" Location="64, 0" Size="455, 56">
+            <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedElementName" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 14pt">
+              <property.Text Text="SelectedReferenceCoordinateSystem" TextGroup="ProgrammableRobot" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+          </Mod_VarOut>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox6" Location="0, 0" Size="56, 56" TabIndex="0">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox6.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+        </property.Controls>
+      </GroupBox>      
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="CenterImage" Location="16, 88" Size="56, 56" TabIndex="2145">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" TextAlign="Left" Location="74, 88" Size="224, 56" TabIndex="2144">
+        <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SearchString" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Regular, 12pt" Location="16, 48" Size="992, 32" TabIndex="2142">
+        <property.LocalizedText TextPrefix="ReferenceCoordinateSystemDescription" TextGroup="ProgrammableRobot" Text="ReferenceCoordinateSystemDescription" TextOn="ReferenceCoordinateSystemDescription" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label15" ForeColor="Red" BackColorOn="White" BackColor="White" Location="456, 384" Size="468, 56" TabIndex="0">
+        <property.LocalizedText TextPrefix="WizardIsLocked" TextGroup="ProgrammableRobot" Text="WizardIsLocked" TextOn="WizardIsLocked" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRefCoordSystem.HmiFullName%>.WizardIsLocked" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button3" SetMode="BitOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button3.Image" Location="392, 448" Size="168, 56" TabIndex="610">
+        <property.VWItemEnabled Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.CreateButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.ExecCreate" />
+        <property.LocalizedText TextPrefix="CreateReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="CreateReferenceCoordinateSystem" TextOn="CreateReferenceCoordinateSystem" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button4" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button4.Image" ImageDown="@SFCRes:Mod_Button4.ImageDown" Location="392, 520" Size="168, 56" TabIndex="612">
+        <property.VWItemEnabled Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.CopyButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.ExecCopy" />
+        <property.LocalizedText TextPrefix="DuplicateReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="DuplicateReferenceCoordinateSystem" TextOn="DuplicateReferenceCoordinateSystem" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button5" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button5.Image" ImageDown="@SFCRes:Mod_Button5.ImageDown" Location="576, 520" Size="168, 56" TabIndex="611">
+        <property.VWItemEnabled Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.DeleteButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.ExecDelete" />
+        <property.LocalizedText TextPrefix="DeleteReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="DeleteReferenceCoordinateSystem" TextOn="DeleteReferenceCoordinateSystem" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button6" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button6.Image" ImageDown="@SFCRes:Mod_Button6.ImageDown" Location="576, 448" Size="168, 56" TabIndex="613">
+        <property.VWItemEnabled Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.EditButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.ExecEdit" />
+        <property.LocalizedText TextPrefix="EditReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="EditReferenceCoordinateSystem" TextOn="EditReferenceCoordinateSystem" />
+      </Mod_Button>
+      <Mod_Grid wfml:ID="Mod_Grid1" HeaderVisible="False" RowHeight="56" BorderStyle="FixedSingle" Font="Bosch Sans Regular, 12pt" Location="16, 152" Size="360, 424" TabIndex="609">
+        <property.Columns>
+          <GridColumnInfo Resizeable="False" Width="56" ImageLayout="NotSet" EnumMaxValue="0" EnumMinValue="0">
+            <property.Images>
+              <Bitmap wfml:resource="Image1" />
+              <Bitmap wfml:resource="Image2" />
+              <Bitmap wfml:resource="Image3" />
+              <Bitmap wfml:resource="Image4" />
+            </property.Images>
+            <property.VWItemColumnData Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.ElementStates" />
+          </GridColumnInfo>
+          <GridColumnInfo Alignment="MiddleLeft" Resizeable="False" Width="275" NumericFormat="{0:F0}" EnumMaxValue="0" EnumMinValue="0">
+            <property.VWItemColumnData Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.ElementNames" />
+          </GridColumnInfo>
+        </property.Columns>
+        <property.VWItemSelectedRow Name="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedElement" />
+      </Mod_Grid>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" Location="16, 16" Size="872, 32" TabIndex="615">
+        <property.LocalizedText TextPrefix="ReferenceCoordinateSystems" TextGroup="ProgrammableRobot" Text="ReferenceCoordinateSystems" TextOn="ReferenceCoordinateSystems" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" ForeColor="Red" BackColorOn="White" BackColor="White" Location="456, 384" Size="468, 56" TabIndex="0">
+        <property.LocalizedText TextPrefix="WizardStillActive" TextGroup="ProgrammableRobot" Text="WizardStillActive" TextOn="WizardStillActive" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRefCoordSystem.HmiFullName%>.AnyWizardIsRunning" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox3" ImageSizeMode="CenterImage" Location="392, 384" Size="56, 56" TabIndex="2147">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRefCoordSystem.HmiFullName%>.HintActive" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_Label wfml:ID="Mod_Label7" ForeColor="Red" BackColorOn="White" BackColor="White" Location="472, 384" Size="468, 56" TabIndex="2147">
+        <property.LocalizedText TextGroup="ProgrammableRobot" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardManagerRefCoordSystem.HmiFullName%>.SelectedElementInfo" PropertyName="LocalizedText.Text" />
+        </property.PropertyBindings>
+      </Mod_Label>
+    </property.Controls>
+  </SmartControl>
+</wfml>

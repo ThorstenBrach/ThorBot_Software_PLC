@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroParCmd" Id="{b630b4b2-d367-441d-ae43-d78f17299dd9}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmd :
+STRUCT
+  /// GET_VERSION
+  GetVersion                : AgilexNeroParCmdGetVersion;
+  /// INIT
+  InitCom                   : AgilexNeroParCmdInitCom;
+  /// GET_CONFIG
+  GetConfig                 : AgilexNeroParCmdGetConfig;
+  /// CONNECT
+  ConnectArm                : AgilexNeroParCmdConnectArm;
+  /// DISCONNECT
+  DisconnectArm             : AgilexNeroParCmdDisconnectArm;
+  /// ENABLE
+  Enable                    : AgilexNeroParCmdEnable;
+  /// DISABLE
+  Disable                   : AgilexNeroParCmdDisable;
+  /// E_STOP
+  EStop                     : AgilexNeroParCmdEStop;
+  /// RESET ROBOT
+  ResetRobot                : AgilexNeroParCmdResetRobot;
+  /// SET_SPEED_PERCENT
+  SetSpeedPercent           : AgilexNeroParCmdSetSpeedPercent;
+  /// SET_MOTION_MODE
+  SetMotionMode             : AgilexNeroParCmdSetMotionMode;
+  /// MOVE_J
+  MoveJ                     : AgilexNeroParCmdMoveJ;
+  /// MOVE_JS
+  MoveJs                    : AgilexNeroParCmdMoveJs;
+  /// MOVE_P
+  MoveP                     : AgilexNeroParCmdMoveP;
+  /// MOVE_L
+  MoveL                     : AgilexNeroParCmdMoveL;
+  /// MOVE_C
+  MoveC                     : AgilexNeroParCmdMoveC;
+  /// WAIT_MOTION_DONE
+  WaitMotionDone            : AgilexNeroParCmdWaitMotionDone;
+  /// GET_COMMAND_STATE
+  GetCommandState           : AgilexNeroParCmdGetCommandState;
+  /// GET_ARM_STATUS
+  GetArmStatus              : AgilexNeroParCmdGetArmStatus;
+  /// GET_JOINT_ANGLES
+  GetJointAngles            : AgilexNeroParCmdGetJointAngles;
+  /// GET_FLANGE_POSE
+  GetFlangePose             : AgilexNeroParCmdGetFlangePose;
+  /// SET_TCP_OFFSET
+  SetTcpOffset              : AgilexNeroParCmdSetTcpOffset;
+  /// GET_TCP_POSE
+  GetTcpPose                : AgilexNeroParCmdGetTcpPose;
+  /// GET_FIRMWARE
+  GetFirmware               : AgilexNeroParCmdGetFirmware;
+  /// GET_JOINT_ENABLE_STATUS
+  GetJointEnableStatus      : AgilexNeroParCmdGetJointEnableStatus;
+  /// GET_JOINTS_ENABLE_STATUS_LIST
+  GetJointsEnableStatusList : AgilexNeroParCmdGetJointsEnableStatusList;
+  /// GET_FPS
+  GetFps                    : AgilexNeroParCmdGetFps;
+  /// IS_OK
+  IsOk                      : AgilexNeroParCmdIsOk;
+  /// GET_DRIVER_STATES
+  GetDriverStates           : AgilexNeroParCmdGetDriverStates;
+  /// GET_MOTOR_STATES
+  GetMotorStates            : AgilexNeroParCmdGetMotorStates;
+  /// GET_LEADER_JOINT_ANGLES
+  GetLeaderJointAngles      : AgilexNeroParCmdGetLeaderJointAngles;
+  /// GET_FLANGE2TCP_POSE
+  GetFlange2TcpPose         : AgilexNeroParCmdGetFlange2TcpPose;
+  /// GET_TCP2FLANGE_POSE
+  GetTcp2FlangePose         : AgilexNeroParCmdGetTcp2FlangePose;
+  /// FK
+  Fk                        : AgilexNeroParCmdFk;
+  /// MOVE_MIT
+  MoveMit                   : AgilexNeroParCmdMoveMit;
+  /// SET_AUTO_MOTION_MODE
+  SetAutoMotionMode         : AgilexNeroParCmdSetAutoMotionMode;
+  /// SET_JOINT_LIMITS_ENABLED
+  SetJointLimitsEnabled     : AgilexNeroParCmdSetJointLimitsEnabled;
+  /// SET_NORMAL_MODE
+  SetNormalMode             : AgilexNeroParCmdSetNormalMode;
+  /// SET_LEADER_MODE
+  SetLeaderMode             : AgilexNeroParCmdSetLeaderMode;
+  /// SET_FOLLOWER_MODE
+  SetFollowerMode           : AgilexNeroParCmdSetFollowerMode;
+  /// INIT_EFFECTOR
+  InitEffector              : AgilexNeroParCmdInitEffector;
+  /// GRIPPER_DISABLE
+  GripperDisable            : AgilexNeroParCmdGripperDisable;
+  /// GRIPPER_CALIBRATE
+  GripperCalibrate          : AgilexNeroParCmdGripperCalibrate;
+  /// GRIPPER_MOVE_M
+  GripperMoveM              : AgilexNeroParCmdGripperMoveM;
+  /// GRIPPER_MOVE_DEG
+  GripperMoveDeg            : AgilexNeroParCmdGripperMoveDeg;
+  /// GRIPPER_GET_STATUS
+  GripperGetStatus          : AgilexNeroParCmdGripperGetStatus;
+  /// GRIPPER_GET_CTRL_STATES
+  GripperGetCtrlStates      : AgilexNeroParCmdGripperGetCtrlStates;
+  /// GRIPPER_SET_TEACHING_PARAM
+  GripperSetTeachingParam   : AgilexNeroParCmdGripperSetTeachingParam;
+  /// GRIPPER_GET_TEACHING_PARAM
+  GripperGetTeachingParam   : AgilexNeroParCmdGripperGetTeachingParam;
+  /// REVO2_POSITION_CTRL
+  Revo2PositionCtrl         : AgilexNeroParCmdRevo2PositionCtrl;
+  /// REVO2_POSITION_TIME_CTRL
+  Revo2PositionTimeCtrl     : AgilexNeroParCmdRevo2PositionTimeCtrl;
+  /// REVO2_GET_HAND_STATUS
+  Revo2GetHandStatus        : AgilexNeroParCmdRevo2GetHandStatus;
+  /// REVO2_GET_FINGER_POS
+  Revo2GetFingerPos         : AgilexNeroParCmdRevo2GetFingerPos;
+  /// REVO2_GET_FINGER_CURRENT
+  Revo2GetFingerCurrent     : AgilexNeroParCmdRevo2GetFingerCurrent;
+  /// REVO2_GET_FINGER_SPD
+  Revo2GetFingerSpd         : AgilexNeroParCmdRevo2GetFingerSpd;
+  /// MOVE_CPV_POS
+  MoveCpvPos                : AgilexNeroParCmdMoveCpvPos;
+  /// MOVE_CPV_VEL
+  MoveCpvVel                : AgilexNeroParCmdMoveCpvVel;
+  /// GET_CPV_POS
+  GetCpvPos                 : AgilexNeroParCmdGetCpvPos;
+  /// GET_CPV_VEL
+  GetCpvVel                 : AgilexNeroParCmdGetCpvVel;
+  /// GET_CPV_ACC
+  GetCpvAcc                 : AgilexNeroParCmdGetCpvAcc;
+  /// GET_CPV_DCC
+  GetCpvDcc                 : AgilexNeroParCmdGetCpvDcc;
+  /// GET_CPV_CV
+  GetCpvCv                  : AgilexNeroParCmdGetCpvCv;
+  /// GET_CPV_PP
+  GetCpvPp                  : AgilexNeroParCmdGetCpvPp;
+  /// GET_CPV_KP
+  GetCpvKp                  : AgilexNeroParCmdGetCpvKp;
+  /// GET_CPV_KI
+  GetCpvKi                  : AgilexNeroParCmdGetCpvKi;
+  /// SET_CPV_ACC
+  SetCpvAcc                 : AgilexNeroParCmdSetCpvAcc;
+  /// SET_CPV_DCC
+  SetCpvDcc                 : AgilexNeroParCmdSetCpvDcc;
+  /// SET_CPV_CV
+  SetCpvCv                  : AgilexNeroParCmdSetCpvCv;
+  /// SET_CPV_PP
+  SetCpvPp                  : AgilexNeroParCmdSetCpvPp;
+  /// SET_CPV_KP
+  SetCpvKp                  : AgilexNeroParCmdSetCpvKp;
+  /// SET_CPV_KI
+  SetCpvKi                  : AgilexNeroParCmdSetCpvKi;
+  /// GET_JOINT_ANGLE_VEL_LIMITS
+  GetJointAngleVelLimits    : AgilexNeroParCmdGetJointAngleVelLimits;
+  /// GET_JOINT_ACC_LIMITS
+  GetJointAccLimits         : AgilexNeroParCmdGetJointAccLimits;
+  /// GET_FLANGE_VEL_ACC_LIMITS
+  GetFlangeVelAccLimits     : AgilexNeroParCmdGetFlangeVelAccLimits;
+  /// GET_CRASH_PROTECTION_RATING
+  GetCrashProtectionRating  : AgilexNeroParCmdGetCrashProtectionRating;
+  /// CALIBRATE_JOINT
+  CalibrateJoint            : AgilexNeroParCmdCalibrateJoint;
+  /// CLEAR_JOINT_ERROR
+  ClearJointError           : AgilexNeroParCmdClearJointError;
+  /// SET_JOINT_ANGLE_VEL_LIMITS
+  SetJointAngleVelLimits    : AgilexNeroParCmdSetJointAngleVelLimits;
+  /// SET_JOINT_ACC_LIMITS
+  SetJointAccLimits         : AgilexNeroParCmdSetJointAccLimits;
+  /// SET_FLANGE_VEL_ACC_LIMITS
+  SetFlangeVelAccLimits     : AgilexNeroParCmdSetFlangeVelAccLimits;
+  /// SET_CRASH_PROTECTION_RATING
+  SetCrashProtectionRating  : AgilexNeroParCmdSetCrashProtectionRating;
+  /// GET_ROBOT_STATE
+  GetRobotState             : AgilexNeroParCmdGetRobotState;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

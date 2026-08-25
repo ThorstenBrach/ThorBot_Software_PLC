@@ -1,0 +1,463 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="Ukázat online data" />
+                  <Text Name="BackButton" Text="Zpět" />
+                  <Text Name="SaveButton" Text="Uložit" />
+                  <Text Name="SaveAsButton" Text="Uložit jako..." />
+                  <Text Name="FileLoadHeader" Text="Otevřít soubor" />
+                  <Text Name="FileMismatch" Text="Soubor neodpovídá konfiguraci!" />
+                  <Text Name="FileSaveAsHeader" Text="Uložit soubor jako" />
+                  <Text Name="OpcMismatch" Text="datová sada v PLC neodpovídá konfiguraci!" />
+                  <Text Name="OverwriteQuestion" Text="Soubor již existuje. Přepsat?" />
+                  <Text Name="YesButton" Text="Ano" />
+                  <Text Name="NoButton" Text="Ne" />
+                  <Text Name="SaveChangesQuestion" Text="Soubor byl změněn. Uložit?" />
+                  <Text Name="Cancel" Text="Storno" />
+                  <Text Name="CancelButton" Text="Storno" />
+                  <Text Name="DataEditor" Text="Editor dat" />
+                  <Text Name="OkButton" Text="OK" />
+                  <Text Name="ManualMenuHeading" Text="Ruční režim" />
+                  <Text Name="BasPosHeading" Text="Základní poloha" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Diagnostika sběrnice" />
+                  <Text Name="FieldbusReady" Text="Sběrnice připravena" />
+                  <Text Name="MasterReady" Text="Master sběrnice připraven" />
+                  <Text Name="AllSlavesOk" Text="Všechny Slaves ok" />
+                  <Text Name="CloseButton" Text="Zavřít" />
+                  <Text Name="Running" Text="Pracuje" />
+                  <Text Name="Fault" Text="Porucha" />
+                  <Text Name="Disabled" Text="Vypnuto" />
+                  <Text Name="StartCondition" Text="Podmínky startu" />
+                  <Text Name="NoConfig" Text="Konfigurace nenalezena" />
+                  <Text Name="ReleaseCondition" Text="Podmínky uvolnění" />
+                  <Text Name="Expand" Text="Zobraz\nvše" />
+                  <Text Name="SmartExpansion" Text="Chytré\nrozbalení" />
+                  <Text Name="Activate" Text="Aktivovat" />
+                  <Text Name="IoDiagnostics" Text="IO diagnostika" />
+                  <Text Name="FindButton" Text="Najít..." />
+                  <Text Name="ShowButton" Text="Ukázat" />
+                  <Text Name="ClearButton" Text="Reset\nzadání" />
+                  <Text Name="NotFound" Text="Nenalezeno" />
+                  <Text Name="Diag" Text="Diagnostika" />
+                  <Text Name="ConfigFlt" Text="Chyba konfigurace" />
+                  <Text Name="Error" Text="Chyba" />
+                  <Text Name="FltNo" Text="Číslo" />
+                  <Text Name="CleanScreenMessage" Text="Vyčistit displej" />
+                  <Text Name="RemainingTime" Text="Zbývající čas:" />
+                  <Text Name="Seconds" Text="s" />
+                  <Text Name="UserManagement_NewPassword" Text="Nové heslo" />
+                  <Text Name="UserManagement_OldPassword" Text="Staré heslo" />
+                  <Text Name="UserManagement_LogOn" Text="Přihlásit" />
+                  <Text Name="UserManagement_LogOff" Text="Odhlásit" />
+                  <Text Name="UserManagement_Password" Text="Heslo" />
+                  <Text Name="UserManagement" Text="Správa uživatelů" />
+                  <Text Name="UserManagement_ChangePassword" Text="Změna hesla" />
+                  <Text Name="UserManagement_User" Text="Uživatel" />
+                  <Text Name="UserManagement_UserName" Text="Uživatelské jméno" />
+                  <Text Name="UserManagement_Twice" Text="(podruhé)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Opravdu chcete smazat tohoto uživatele?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Nový uživatel" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Editovat uživatele" />
+                  <Text Name="UserManagement_Rights" Text="Oprávnění" />
+                  <Text Name="UserManagement_DataAccess" Text="Přistup do editoru dat" />
+                  <Text Name="Shift" Text="Směna" />
+                  <Text Name="Count" Text="Počet" />
+                  <Text Name="Percent" Text="Procent" />
+                  <Text Name="Begin" Text="Začátek" />
+                  <Text Name="End" Text="Konec" />
+                  <Text Name="Target" Text="Cíl" />
+                  <Text Name="Sum" Text="Celkem" />
+                  <Text Name="Io" Text="OK" />
+                  <Text Name="Nio" Text="NOK total" />
+                  <Text Name="TypesButton" Text="Poslední typy" />
+                  <Text Name="TypeNo" Text="Číslo typu" />
+                  <Text Name="TimeSpan" Text="Čas" />
+                  <Text Name="ActivateButton" Text="Aktivovat" />
+                  <Text Name="PanelInactive" Text="Panel neaktivní!" />
+                  <Text Name="PanelLocked" Text="Panel zamčený!" />
+                  <Text Name="ActivePanel" Text="Activuj panel:" />
+                  <Text Name="RecentTypes" Text="Poslendí typy" />
+                  <Text Name="ShiftCounter" Text="Směnový čitač" />
+                  <Text Name="DisplayText" Text="Text" />
+                  <Text Name="Device" Text="Zařízení" />
+                  <Text Name="Source" Text="Zdroj:" />
+                  <Text Name="WaitForOMC" Text="Připojuji se k OMC serveru..." />
+                  <Text Name="IgnoreButton" Text="Ignorovat" />
+                  <Text Name="RetryButton" Text="Opakovat" />
+                  <Text Name="AlarmDetails" Text="Detail alarmu" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Diagnostika krokových řetězců" />
+                  <Text Name="EventHistoryWinHeading" Text="Historie událostí" />
+                  <Text Name="FilterButton" Text="Filtry" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Minuty do automatického odhlášení uživatele (0 = nikdy)" />
+                  <Text Name="Messages" Text="Hlášení" />
+                  <Text Name="HideSubUnitMessages" Text="Skrýt hlášení od podřízených objektů" />
+                  <Text Name="ShowSubUnitMessages" Text="Zobrazit hlášení od podřízených objektů" />
+                  <Text Name="InstanceId" Text="IdInstance" />
+                  <Text Name="Texts" Text="Texty" />
+                  <Text Name="General" Text="Hlavní:" />
+                  <Text Name="InstanceSpecific" Text="Specif. k instanci:" />
+                  <Text Name="Enhanced" Text="Rozšířené hlášení:" />
+                  <Text Name="SituationSpecific" Text="Specifikace situace (např. typ řetězce a číslo kroku):" />
+                  <Text Name="MessageDetails" Text="Detaily hlášení" />
+                  <Text Name="ChainInfo" Text="Info krokového řetězce" />
+                  <Text Name="ChainOwner" Text="Vlastník krokového řetězce:" />
+                  <Text Name="ChainNo" Text="Číslo krokového řetězce:" />
+                  <Text Name="StepNo" Text="Číslo kroku:" />
+                  <Text Name="TimeStamp" Text="Časová známka:" />
+                  <Text Name="ObjectType" Text="Typ objektu:" />
+                  <Text Name="EventNo" Text="Číslo události:" />
+                  <Text Name="TechInfo" Text="Technické info" />
+                  <Text Name="AdditionalText" Text="Doplňující text:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Vyžadováno administrátorské oprávnění. Prosím zadejte heslo:" />
+                  <Text Name="UserManagement_Users" Text="Uživatelé" />
+                  <Text Name="UserManagement_DeleteUser" Text="Smazat uživatele" />
+                  <Text Name="MachineOperation" Text="Strojní operace" />
+                  <Text Name="VersionInfo" Text="Informace o verzi" />
+                  <Text Name="FileInUse" Text="Soubor je momentálně editován z jiného HMI a nemůže být otevřen!" />
+                  <Text Name="FileListError" Text="Chyba při pokusu o získání výpisu souborů!" />
+                  <Text Name="CreateArchiveError" Text="Chyba při vytváření kopie ve složce archivu!" />
+                  <Text Name="Online" Text="Online" />
+                  <Text Name="FileFormatError" Text="Neplatný formát souboru!" />
+                  <Text Name="FileAccessError" Text="Chyba při načítání souboru!" />
+                  <Text Name="NextError" Text="Jít na další chybu." />
+                  <Text Name="SearchIO" Text="Najít I/O..." />
+                  <Text Name="SearchPeripheral" Text="Najít zařízení..." />
+                  <Text Name="PeripheralState" Text="Stav zařízení" />
+                  <Text Name="IOState" Text="I/O status" />
+                  <Text Name="NoComm" Text="Nekomunikuje" />
+                  <Text Name="MissingLink" Text="Chybějící link na port" />
+                  <Text Name="LinkWithoutComm" Text="Link bez kom. na portu" />
+                  <Text Name="UnknownLink" Text="Neznámý link na port" />
+                  <Text Name="StateCheckActive" Text="Kontr. stavu aktivní" />
+                  <Text Name="Type" Text="Typ:" />
+                  <Text Name="Name" Text="Jméno:" />
+                  <Text Name="Address" Text="Adresa:" />
+                  <Text Name="BusMasterOk" Text="Busmaster OK" />
+                  <Text Name="BusReady" Text="Sběrnice připravena" />
+                  <Text Name="SlavesOk" Text="Slaves OK" />
+                  <Text Name="ConfSlaves" Text="Slaves konfigurovány:" />
+                  <Text Name="NbrSlaves" Text="Slaves detekovány:" />
+                  <Text Name="Counter" Text="Čítač" />
+                  <Text Name="NoStateCheck" Text="Kontr. stavu nepodporována!" />
+                  <Text Name="Cursors" Text="Měření" />
+                  <Text Name="Print" Text="Tisk..." />
+                  <Text Name="Export" Text="Export..." />
+                  <Text Name="Reload" Text="Obnovit" />
+                  <Text Name="Localization" Text="Umístění" />
+                  <Text Name="OperationReleaseDenied" Text="Požadavek byl zamítnut pro" />
+                  <Text Name="OperationRequest" Text="Čekání na uživatelské oprávnění v" />
+                  <Text Name="OpReleaseReq" Text="Požadováno uživatelské oprávnění pro" />
+                  <Text Name="Permit" Text="Přijmout" />
+                  <Text Name="Deny" Text="Odmítnout" />
+                  <Text Name="CurrentUser" Text="Aktuální uživatel" />
+                  <Text Name="Language" Text="Jazyk" />
+                  <Text Name="DurationManualFunct" Text="Zobrazit dobu trvání u ručních funkcí" />
+                  <Text Name="PrintScreen" Text="Vytisknout snímek obrazovky" />
+                  <Text Name="SaveScreen" Text="Uložit snímek obrazovky" />
+                  <Text Name="LockScreen" Text="Uzamknutí obrazovky" />
+                  <Text Name="EndHmi" Text="Ukončit vizualizaci" />
+                  <Text Name="Settings" Text="Nastavení" />
+                  <Text Name="SystemFunctions" Text="Systémové funkce" />
+                  <Text Name="OpenApps" Text="Zobrazit nahrané aplikace" />
+                  <Text Name="ScreenshotSaved" Text="Snímek obrazovky byl uložen" />
+                  <Text Name="LicenseInfos" Text="Licenční informace" />
+                  <Text Name="Application" Text="Aplikace" />
+                  <Text Name="Objects" Text="Objekty" />
+                  <Text Name="GeneralInfo" Text="Obecné" />
+                  <Text Name="Version" Text="Verze" />
+                  <Text Name="CloseAll" Text="Zavřít vše" />
+                  <Text Name="LoadedApps" Text="Nahrané aplikace" />
+                  <Text Name="NoLoadedApps" Text="Nejsou nahrané žádné aplikace" />
+                  <Text Name="ShowUserRight" Text="Zobrazit uživatelská práva" />
+                  <Text Name="ScreenLocked" Text="Obrazovka je zamčena." />
+                  <Text Name="ScreenUnlockedIn" Text="Bude odemknuto za" />
+                  <Text Name="DeleteUser" Text="Opravdu chcete &quot;{0}&quot; smazat?" />
+                  <Text Name="Actions" Text="Akce" />
+                  <Text Name="RepeatPassword" Text="Zopakovat heslo" />
+                  <Text Name="ShowUser" Text="Zobrazit uživatele" />
+                  <Text Name="NewUser" Text="Vytvořit nového uživatele" />
+                  <Text Name="PwChanged" Text="Heslo bylo změněno." />
+                  <Text Name="UserAdded" Text="&quot;{0}&quot; bylo úspěšně uloženo." />
+                  <Text Name="NewUserHeader" Text="Nový uživatel" />
+                  <Text Name="UserRights" Text="Uživatelská oprávnění" />
+                  <Text Name="AppStopsResponding" Text="Aplikace nereaguje." />
+                  <Text Name="NoLanguageSelected" Text="Není vybrán jazyk" />
+                  <Text Name="SetStartView" Text="Uložit aktivní zobrazení jako výchozí" />
+                  <Text Name="NoStartViewSet" Text="Není zvolené žádné úvodní zobrazení" />
+                  <Text Name="StartView" Text="Obrazovka spuštění" />
+                  <Text Name="plcRuntimeInStop" Text="PLC runtime je zastaven!" />
+                  <Text Name="plcRuntimesInStop" Text="Následující PLC runtimy jsou zastaveny:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Nenavázáno spojení s PLC runtimem!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Nenavázáno spojení s těmito PLC runtimy:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Žádné spojení se serverem OMC!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Nenavázáno spojení s těmito OMC servery:" />
+                  <Text Name="Hints" Text="Pokyny a tipy" />
+                  <Text Name="Hint" Text="Pokyny" />
+                  <Text Name="HintsToSolution" Text="Pokyny k řešení" />
+                  <Text Name="HintTitle" Text="Nadpis" />
+                  <Text Name="HintComment" Text="Komentář pokynů" />
+                  <Text Name="NoHintsFound" Text="Nebyly nalezeny žádné pokyny!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Spojení se znalostní databází selhalo!" />
+                  <Text Name="SaveHintsOk" Text="Pokyny byly úspěšně uloženy!" />
+                  <Text Name="SaveHintsHeader" Text="Znalostní databáze" />
+                  <Text Name="SaveHintsFailed" Text="Uložení pokynů selhalo!" />
+                  <Text Name="SaveHintChanges" Text="Chcete uložit změny?" />
+                  <Text Name="HintTranslation" Text="Chcete přeložit pokyny do aktuálního jazyka?" />
+                  <Text Name="Translation" Text="Překlad" />
+                  <Text Name="ActiveStep" Text="Aktivní krok" />
+                  <Text Name="SubChain" Text="Podřetězec" />
+                  <Text Name="Mode" Text="Druh provozu" />
+                  <Text Name="Command" Text="Povel" />
+                  <Text Name="LastActiveSequence" Text="Poslední aktivní sekvence" />
+                  <Text Name="FileIsReadonly" Text="Uložení selhalo. Soubor je pouze pro čtení." />
+                  <Text Name="ExitHmi" Text="Zavřít HMI?" />
+                  <Text Name="QuestionExitHmi" Text="Opravdu chcete ukončit HMI?" />
+                  <Text Name="ScreenshotTool" Text="Nástroj pro snímky obrazovky" />
+                  <Text Name="Create" Text="Vytvořit" />
+                  <Text Name="FrequentlyUsed" Text="Často používané" />
+                  <Text Name="Operation" Text="Operace" />
+                  <Text Name="Misc" Text="Různé" />
+                  <Text Name="System" Text="Systém" />
+                  <Text Name="Apps" Text="Aplikace" />
+                  <Text Name="Devices" Text="Zařízení" />
+                  <Text Name="NoLicense" Text="Nebyla nalezena žádná licence pro Control Plus. Zkontrolujte informace o licenci." />
+                  <Text Name="More" Text="Více" />
+                  <Text Name="Functions" Text="Funkce" />
+                  <Text Name="Machine" Text="Zařízení" />
+                  <Text Name="Status" Text="Stav" />
+                  <Text Name="CloseAppDialog_Header" Text="Zavřít aplikaci?" />
+                  <Text Name="CloseAppDialog" Text="Opravdu chcete aplikaci ukončit? Aplikace již nebude na pozadí fungovat, dokud ji znovu neotevřete." />
+                  <Text Name="Administration" Text="Správa" />
+                  <Text Name="Station" Text="Stanice" />
+                  <Text Name="Module" Text="Název modulu" />
+                  <Text Name="PerformanceClass" Text="Třída-výkonu:" />
+                  <Text Name="HardwareId" Text="ID-hardwaru" />
+                  <Text Name="FeatureName" Text="Název funkce" />
+                  <Text Name="ExpirationDate" Text="Datum expirace" />
+                  <Text Name="LicServerUnavailable" Text="Není k dispozici žádný licenční server!" />
+                  <Text Name="PartsInComparision" Text="Rozdíl" />
+                  <Text Name="Good" Text="Dobré" />
+                  <Text Name="Bad" Text="Špatné" />
+                  <Text Name="CommLost" Text="Bez připojení ke službě" />
+                  <Text Name="WaitForData" Text="Čekání na data" />
+                  <Text Name="CurrentTarget" Text="do současného cíle" />
+                  <Text Name="Average" Text="Průměrné" />
+                  <Text Name="TargetCycle" Text="Cíl" />
+                  <Text Name="CurrentCycle" Text="Aktuální cyklus" />
+                  <Text Name="Minutes" Text="min" />
+                  <Text Name="TheLast" Text="poslední" />
+                  <Text Name="CycleTimeOverrunIn" Text="Přetečení za" />
+                  <Text Name="CycleTime" Text="Čas cyklu" />
+                  <Text Name="PartCounter" Text="Čítač dílů" />
+                  <Text Name="CurrentlyNoMessages" Text="Žádná aktivní hlášení" />
+                  <Text Name="Simulation" Text="Simulace" />
+                  <Text Name="SimStateMismatch" Text="Stav simulace HMI neodpovídá spuštěnému programu PLC" />
+                  <Text Name="SimConfigError" Text="Konfigurace HMI je v režimu simulace, ale stav simulace PLC nelze určit" />
+                  <Text Name="FallbackOnStatus" Text="V případě neaktivity zpět na stavovou stránku" />
+                  <Text Name="NoLicenseText" Text="Žádná licence" />
+                  <Text Name="SearchInAllCategories" Text="Vyhledat ve všech kategoriích" />
+                  <Text Name="NoShiftMode" Text="Není definován žádný model směny!" />
+                  <Text Name="SearchResult" Text="Výsledky vyhledávání" />
+                  <Text Name="Search" Text="Vyhledat" />
+                  <Text Name="ResetFreqUserData" Text="Resetovat historii" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Opravdu chcete resetovat historii?" />
+                  <Text Name="SelectAll" Text="Vybrat vše" />
+                  <Text Name="SelectFolder" Text="Vybrat složku" />
+                  <Text Name="DeviceTypes" Text="Typy zařízení" />
+                  <Text Name="Close3DNav" Text="Zavřít 3D Navigation" />
+                  <Text Name="LogFile" Text="Protokol" />
+                  <Text Name="Designator" Text="Identifikátor:" />
+                  <Text Name="PerfClassError" Text="Výkonnostní třída licence Control plus není pro detekovaný hardware dostatečná!" />
+                  <Text Name="NoCpLicFound" Text="Nebyla nalezena žádná licence Control plus!" />
+                  <Text Name="Discard" Text="Storno" />
+                  <Text Name="ProjectVersion" Text="Verze projektu:" />
+                  <Text Name="VersionMismatch" Text="Nesoulad verze mezi konfigurací HMI a programem PLC" />
+                  <Text Name="ShowEventHistory" Text="Zobrazit historii hlášení" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="192" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="187" />
+                      <Text Name="cmd0_12" Text="191" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="90" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="219" />
+                      <Text Name="cmd1_11" Text="221" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="186" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="220" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="89" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="189" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="°\n;" />
+                  <Text Name="cmd0_01" Text="1\n+  ~" />
+                  <Text Name="cmd0_02" Text="2\ně   ˇ" />
+                  <Text Name="cmd0_03" Text="3\nš   ^" />
+                  <Text Name="cmd0_04" Text="4\nč   ˘" />
+                  <Text Name="cmd0_05" Text="5\nř   °" />
+                  <Text Name="cmd0_06" Text="6\nž   ˛" />
+                  <Text Name="cmd0_07" Text="7\ný   `" />
+                  <Text Name="cmd0_08" Text="8\ná   ˙" />
+                  <Text Name="cmd0_09" Text="9\ní   ´" />
+                  <Text Name="cmd0_10" Text="0\né   ˝" />
+                  <Text Name="cmd0_11" Text="%\n=   ¨" />
+                  <Text Name="cmd0_12" Text="ˇ\n´   ¸" />
+                  <Text Name="cmd1_00" Text="Q\n     \" />
+                  <Text Name="cmd1_01" Text="W\n     |" />
+                  <Text Name="cmd1_02" Text="E\n     €" />
+                  <Text Name="cmd1_03" Text="R" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Z" />
+                  <Text Name="cmd1_06" Text="U" />
+                  <Text Name="cmd1_07" Text="I" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="/\nú   ÷" />
+                  <Text Name="cmd1_11" Text="(\n)   ×" />
+                  <Text Name="cmd2_00" Text="A" />
+                  <Text Name="cmd2_01" Text="S\n     đ" />
+                  <Text Name="cmd2_02" Text="D\n     Đ" />
+                  <Text Name="cmd2_03" Text="F\n     [" />
+                  <Text Name="cmd2_04" Text="G\n     ]" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J" />
+                  <Text Name="cmd2_07" Text="K\n     ł" />
+                  <Text Name="cmd2_08" Text="L\n     Ł" />
+                  <Text Name="cmd2_09" Text="&quot;\nů   $" />
+                  <Text Name="cmd2_10" Text="!\n§   ß" />
+                  <Text Name="cmd2_11" Text="'\n¨   ¤" />
+                  <Text Name="cmd3_00" Text="|\n\" />
+                  <Text Name="cmd3_01" Text="Y" />
+                  <Text Name="cmd3_02" Text="X\n     #" />
+                  <Text Name="cmd3_03" Text="C\n     &amp;" />
+                  <Text Name="cmd3_04" Text="V\n    @" />
+                  <Text Name="cmd3_05" Text="B\n     {" />
+                  <Text Name="cmd3_06" Text="N\n     }" />
+                  <Text Name="cmd3_07" Text="M" />
+                  <Text Name="cmd3_08" Text="?\n,   &lt;" />
+                  <Text Name="cmd3_09" Text=":\n.   &gt;" />
+                  <Text Name="cmd3_10" Text="_\n-   *" />
+                  <Text Name="cmdEnter" Text="Vstup" />
+                  <Text Name="cmdSpace" Text="Mezera" />
+                  <Text Name="tabDecInput" Text="Číselně" />
+                  <Text Name="tabDirectInput" Text="Přírůstkově" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Texts>
+              <Text Name="FirstDayOfWeek" Text="2" />
+              <Text Name="FirstWeekOfYear" Text="2" />
+            </Texts>
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="dd.MM.yy" />
+                  <Text Name="LongDate" Text="dd.MM.yyyy" />
+                  <Text Name="NamedShortDate" Text="ddd, d. MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d. MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

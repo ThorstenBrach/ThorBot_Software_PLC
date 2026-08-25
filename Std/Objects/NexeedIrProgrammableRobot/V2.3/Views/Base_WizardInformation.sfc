@@ -1,0 +1,75 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="890, 616" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Regular, 12pt" Location="0, 32" Size="872, 32" TabIndex="2143">
+        <property.LocalizedText TextPrefix="InformationDescription" TextGroup="ProgrammableRobot" Text="InformationDescription" TextOn="InformationDescription" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label6" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 0" Size="872, 32" TabIndex="2142">
+        <property.LocalizedText TextPrefix="Information" TextGroup="ProgrammableRobot" Text="Information" TextOn="Information" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" NumericFormat="{0:F2}" TextAlign="Left" Location="136, 156" Size="475, 56" TabIndex="992">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardInformation.Comment" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0" ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="0, 156" Size="100, 56" TabIndex="993">
+        <property.LocalizedText TextPrefix="Comment" TextGroup="ProgrammableRobot" Text="Comment" TextOn="Comment" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" ForeColor="82, 95, 107" TextAlign="Left" Location="136, 220" Size="475, 56">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardInformation.Id" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" ForeColor="82, 95, 107" UseItemText="True" TextAlign="Left" Location="136, 284" Size="475, 56">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardInformation.HardDiskPath" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="0, 220" Size="100, 56" TabIndex="996">
+        <property.LocalizedText Text="ID" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="0, 284" Size="100, 56" TabIndex="997">
+        <property.LocalizedText TextPrefix="Filepath" TextGroup="ProgrammableRobot" Text="Path" TextOn="Path" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="0, 92" Size="100, 56" TabIndex="998">
+        <property.LocalizedText TextPrefix="Name" TextGroup="ProgrammableRobot" Text="Name" TextOn="Name" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" NumericFormat="{0:F2}" TextAlign="Left" Location="136, 92" Size="475, 56" TabIndex="991">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardInformation.CurrentName" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0" ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+    </property.Controls>
+  </SmartControl>
+</wfml>

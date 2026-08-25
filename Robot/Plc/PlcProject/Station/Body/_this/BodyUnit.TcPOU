@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="BodyUnit" Id="{6b495bee-a894-40db-9064-176130586905}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK BodyUnit EXTENDS OpconCmdHandler
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnApplyOutputs" Id="{a3824131-6a27-4691-900d-6ae2dddf3689}">
+      <Declaration><![CDATA[/// Set output values of this handler
+METHOD PROTECTED OnApplyOutputs
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyOutputsReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE Reason
+OF
+  OpconApplyOutputsReason.EXECUTION_DONE:
+    // executed when a command finished (e.g. for OutCmd)
+
+  OpconApplyOutputsReason.IMMEDIATELY:
+    // executed every PLC cycle (e.g. for immediate outputs)
+
+    // condition for "location is in home position" (parsed)
+    IsInHomePosition := FALSE;
+
+    // condition for "location is empty" (parsed)
+    IsEmpty := FALSE;
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnApplyParameters" Id="{c3e025a5-7d6e-439e-ae6f-2eaa7d146f94}">
+      <Declaration><![CDATA[/// Set/copy parameters to internal symbols, children, chains and addons
+METHOD PROTECTED OnApplyParameters
+////<OES_INFO Mode="Merge" Areas="4/4" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnApplyParameters(Reason);
+
+CASE Reason
+OF
+  OpconApplyParReason.STARTUP:
+    // executed once in the first cycle after PLC start
+    ////<OES_CODE MergeId="Startup">{{{
+    Body.SqC_Test.rUnit       REF= THIS^;
+    Body.SqC_Home.rUnit       REF= THIS^;
+    Body.SqC_Pick.rUnit       REF= THIS^;
+    Body.SqC_PickAfter.rUnit  REF= THIS^;
+    Body.SqC_Place.rUnit      REF= THIS^;
+    Body.SqC_PlaceAfter.rUnit REF= THIS^;
+
+    // Drive_Z (Z-Achse)
+    Drive_Z.Unit.ParCfg.iDriveBase          := _Drive_Z_Ch1;
+    Drive_Z.Unit.ParCfg.ShowWarnings        := FALSE;
+    Drive_Z.Unit.ParCfg.SaveMovementWindow  := 1;
+    Drive_Z.Unit.ParCfg.DefaultSpeed        := 0;
+    Drive_Z.Unit.ParCfg.DefaultDec          := 0;
+    Drive_Z.Unit.ParCfg.DefaultAcc          := 0;
+    Drive_Z.Extension.SCrlHostOverview      := '';
+    Drive_Z.Extension.SCrlHostMoveView      := '';
+
+
+    // Arm_L ()
+    Arm_L.Unit.ParCfg.iChannel  := _AgilexNeroL;
+
+
+    // Arm_R ()
+    Arm_R.Unit.ParCfg.iChannel  := _AgilexNeroR;
+
+    ////<END_OES_CODE>}}}
+    
+    Gripper_L.Unit.ParCfg.ServoID       := 1;
+    Gripper_L.Unit.ParCfg.MinPos        := 800;
+    Gripper_L.Unit.ParCfg.MaxPos        := 1800;
+    Gripper_L.Unit.ParCfg.OffsetZeroPos := 0;
+    Gripper_L.Unit.ParCfg.SpeedOpen     := 3;
+    Gripper_L.Unit.ParCfg.SpeedClose    := 3;
+    
+    Gripper_R.Unit.ParCfg.ServoID       := 2;
+    Gripper_R.Unit.ParCfg.MinPos        := 100;
+    Gripper_R.Unit.ParCfg.MaxPos        := 1000;
+    Gripper_R.Unit.ParCfg.OffsetZeroPos := 0;
+    Gripper_R.Unit.ParCfg.SpeedOpen     := 3;
+    Gripper_R.Unit.ParCfg.SpeedClose    := 3;
+    
+    FileHandlerL.ParCmd.CreateFile.FilePath := 'D:\OpconData\TeachDataL.txt';
+    FileHandlerL.ParCmd.ReadFile  .FilePath := 'D:\OpconData\TeachDataL.txt';
+    FileHandlerL.ParCmd.WriteFile .FilePath := 'D:\OpconData\TeachDataL.txt';
+    
+    FileHandlerR.ParCmd.CreateFile.FilePath := 'D:\OpconData\TeachDataR.txt';
+    FileHandlerR.ParCmd.ReadFile  .FilePath := 'D:\OpconData\TeachDataR.txt';
+    FileHandlerR.ParCmd.WriteFile .FilePath := 'D:\OpconData\TeachDataR.txt';
+    
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time before the unit state changes from DISABLED to OPERATIONAL (e.g. for ParCfg)
+    ////<OES_CODE MergeId="Configuration">{{{
+
+
+    // Arm_L ()
+    Arm_L.Unit.ParCfg.iChannel  := _AgilexNeroL;
+
+
+    // Arm_R ()
+    Arm_R.Unit.ParCfg.iChannel  := _AgilexNeroR;
+
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.EXECUTION_STARTED:
+    // executed once every time execution of unit is started (e.g. for ParCmd)
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change, by default not in case of fast online change (e.g. for reinitialization of pointers and references)
+    ////<OES_CODE MergeId="OnlineChange">{{{
+    Body.SqC_Test.rUnit       REF= THIS^;
+    Body.SqC_Home.rUnit       REF= THIS^;
+    Body.SqC_Pick.rUnit       REF= THIS^;
+    Body.SqC_PickAfter.rUnit  REF= THIS^;
+    Body.SqC_Place.rUnit      REF= THIS^;
+    Body.SqC_PlaceAfter.rUnit REF= THIS^;
+
+
+    // Arm_L ()
+    Arm_L.Unit.ParCfg.iChannel  := _AgilexNeroL;
+
+
+    // Arm_R ()
+    Arm_R.Unit.ParCfg.iChannel  := _AgilexNeroR;
+
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.IMMEDIATELY:
+    // executed every cycle (e.g. for ParImm). Occurs before OpconApplyParReason.STARTUP in the very first cycle.
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{e947f2af-6431-4846-8d68-c5f4838fdef0}">
+      <Declaration><![CDATA[/// Cyclical actions beginning with first PLC cycle (i.e. data not yet loaded, parameters not yet applied)
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CyclicCall">{{{
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnInitHierarchy" Id="{47703f12-ef99-4e7e-8104-5b6f3cedf058}">
+      <Declaration><![CDATA[/// Initialize hierarchy (automatically generated)
+METHOD PUBLIC OnInitHierarchy
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnInitHierarchy();
+
+////<OES_CODE MergeId="InitHierarchy">{{{
+
+// Set own object ID
+_stdObjectData.ObjectId := OpconObjectIdFromString('40DB5607-43B1-4596-A6EC-FEC620589BAA');
+
+// Add Drive_Z
+Drive_Z.Unit.InstanceID := 6;
+Drive_Z.Unit.AddExtension(Drive_Z.Extension);
+AddUnit(Drive_Z.Unit);
+
+// Add Gripper_R
+Gripper_R.Unit.InstanceID := 13;
+Gripper_R.Unit.AddExtension(Gripper_R.Extension);
+AddUnit(Gripper_R.Unit);
+
+// Add Gripper_L
+Gripper_L.Unit.InstanceID := 14;
+Gripper_L.Unit.AddExtension(Gripper_L.Extension);
+AddUnit(Gripper_L.Unit);
+
+// Add WaveShareBoard
+WaveShareBoard.Unit.InstanceID := 11;
+WaveShareBoard.Unit.AddExtension(WaveShareBoard.Extension);
+AddUnit(WaveShareBoard.Unit);
+
+// Add Arm_L
+Arm_L.Unit.InstanceID := 15;
+Arm_L.Unit.AddExtension(Arm_L.Extension);
+AddUnit(Arm_L.Unit);
+
+// Add Arm_R
+Arm_R.Unit.InstanceID := 16;
+Arm_R.Unit.AddExtension(Arm_R.Extension);
+AddUnit(Arm_R.Unit);
+
+// Add commands
+AddCommand(Body.SqC_Test,       BodyCmd.TEST);
+AddCommand(Body.SqC_Home,       BodyCmd.HOME);
+AddCommand(Body.SqC_Pick,       BodyCmd.PICK);
+AddCommand(Body.SqC_PickAfter,  BodyCmd.PICK_AFTER);
+AddCommand(Body.SqC_Place,      BodyCmd.PLACE);
+AddCommand(Body.SqC_PlaceAfter, BodyCmd.PLACE_AFTER);
+
+// Add add-ons
+Body.FileHandlerL.InstanceId := 18;
+AddAddOn(Body.FileHandlerL);
+
+Body.FileHandlerR.InstanceId := 19;
+AddAddOn(Body.FileHandlerR);
+
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

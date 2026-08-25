@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!-- AddOn -->
+		<CodeEntity name="OpconTxtLoggerAddon">
+			<Item name="ParImm" structRef="OpconTxtLoggerParImm"/>
+		</CodeEntity>
+	</TypesDef>
+</OpconStdDefinition>

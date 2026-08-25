@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdSetTcpOffset" Id="{a3c9fdd9-8258-453f-a832-97a17c02931d}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdSetTcpOffset :
+STRUCT
+  /// X Position
+  X : LREAL;
+  /// Y Position
+  Y : LREAL;
+  /// Z Position
+  Z : LREAL;
+  /// Rx Angle
+  Rx : LREAL;
+  /// Ry Angle
+  Rz : LREAL;
+  /// Rz Angle
+  Ry : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

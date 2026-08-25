@@ -1,0 +1,92 @@
+﻿VisiWinNET Compact V6.5.5.25 System Log
+
+> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >
+Memory Report
+Global: Max. Progr.: 2097151.99902344 kB, used percent: 43 %
+Application: Max. total: 2097024 kB, used: 269936 kB, free: 1827088 kB, managed: 703 kB
+Info in headers: (A:free in kB M:managed in kB)
+
+2026-08-22 10:43:59	(A:1827088kB M:655kB)	[Info]	<Project Handler>
+Starting project OpCon.HMI.Modulo! Project file: D:\Projects\OCP\OwnDevelopment\TROB\Station\Hmi\OpCon.HMI.Modulo.vwn
+
+
+2026-08-22 10:44:00	(A:1820560kB M:5777kB)	[Info]	<Data Access and OPC>
+Licensed for Robert Bosch GmbH.
+23 internal and 2660 external items defined in 1 channels.
+License contains 500000 external and 500000 internal items.
+
+2026-08-22 10:44:00	(A:1820048kB M:5785kB)	[Info]	<Language Switching>
+System started!
+
+2026-08-22 10:44:00	(A:1820008kB M:5793kB)	[Info]	<Data Access and OPC>
+The driver Beckhoff will be loaded from C:\Program Files (x86)\Common Files\Inosoft\VisiWinNET 2005\\Drivers\VisiWinNET\Beckhoff\2.0\VisiWinNET.Beckhoff.Drv.dll.
+
+2026-08-22 10:44:00	(A:1810668kB M:5837kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+System (Version: 2.0.5.31) started!
+
+2026-08-22 10:44:00	(A:1809108kB M:7546kB)	[Info]	<Data Access and OPC>
+System started!
+
+2026-08-22 10:44:00	(A:1807700kB M:7578kB)	[Info]	<Logging>
+System started!
+
+2026-08-22 10:44:00	(A:1807700kB M:7600kB)	[Info]	<Alarming System>
+System started!
+
+2026-08-22 10:44:00	(A:1807700kB M:7608kB)	[Info]	<Recipe System>
+System started!
+
+2026-08-22 10:44:00	(A:1807700kB M:7616kB)	[Info]	<User Management>
+System started!
+
+2026-08-22 10:44:00	(A:1806420kB M:7640kB)	[Info]	<Historical Trending>
+System started!
+
+2026-08-22 10:44:00	(A:1800388kB M:7669kB)	[Error]	<Driver Beckhoff at Channel Ch1>
+Execption <Ads-Error 0x6 : Target port could not be found.> in line 1 while connecting the PLC [ADSNotification]
+
+2026-08-22 10:44:00	(A:1800388kB M:7685kB)	[Info]	<Data Access and OPC>
+Internal driver communication started.
+
+2026-08-22 10:44:03	(A:1729336kB M:7701kB)	[Info]	<Project Handler>
+Successfully initialized project!
+
++ + + + + + + + + + + + + + + + + +
+
+
+2026-08-22 10:44:07	(A:1711000kB M:8519kB)	[Fatal]	<Driver Beckhoff at Channel Ch1>
+No active ADS line for Variable L1.Root.RootNode.EnableRcHeartbeatCheck
+
+- - - - - - - - - - - - - - - - - -
+
+2026-08-22 10:44:09	(A:1644196kB M:10977kB)	[Info]	<Project Handler>
+Program termination requested!
+
+2026-08-22 10:44:09	(A:1645860kB M:11305kB)	[Info]	<Historical Trending>
+System stopped!
+
+2026-08-22 10:44:09	(A:1645860kB M:11313kB)	[Info]	<User Management>
+System stopped!
+
+2026-08-22 10:44:09	(A:1645860kB M:11321kB)	[Info]	<Recipe System>
+System stopped!
+
+2026-08-22 10:44:09	(A:1645860kB M:11351kB)	[Info]	<Alarming System>
+System stopped!
+
+2026-08-22 10:44:09	(A:1647140kB M:11358kB)	[Info]	<Logging>
+System stopped!
+
+2026-08-22 10:44:09	(A:1648420kB M:11366kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+Disconnect from PLC in line:1
+
+2026-08-22 10:44:09	(A:1653540kB M:11382kB)	[Info]	<Driver Beckhoff at Channel Ch1>
+System shutdown!
+
+2026-08-22 10:44:09	(A:1653540kB M:11390kB)	[Info]	<Data Access and OPC>
+System stopped!
+
+2026-08-22 10:44:09	(A:1653540kB M:11398kB)	[Info]	<Language Switching>
+System stopped!
+
+< < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < < <

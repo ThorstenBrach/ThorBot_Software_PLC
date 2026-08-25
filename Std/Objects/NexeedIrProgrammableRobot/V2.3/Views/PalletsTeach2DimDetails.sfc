@@ -1,0 +1,166 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="168, 175, 181" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <GroupBox wfml:ID="GroupBox4" BackColor="White" Location="0, 16" Size="856, 504" TabIndex="2420">
+        <property.Border Style="None" />
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button2" Location="16, 360" Size="254, 56" TabIndex="2420">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CloseCurrentPointDetails" />
+            <property.LocalizedText TextPrefix="ApplyAndClose" TextGroup="ProgrammableRobot" Text="ApplyAndClose" TextOn="ApplyAndClose" />
+          </Mod_Button>
+          <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" BackColor="Transparent" Location="16, 16" Size="232, 32" TabIndex="2419">
+            <property.LocalizedText TextPrefix="PalletOptions" TextGroup="ProgrammableRobot" Text="PalletOptions" TextOn="PalletOptions" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <GroupBox wfml:ID="GroupBox3" Location="540, 67" Size="200, 250" TabIndex="2413">
+            <property.Border Style="GroupBox" />
+            <property.LocalizedText Text="PalletYPoint" TextGroup="ProgrammableRobot" />
+            <property.Controls>
+              <Mod_VarIn wfml:ID="Mod_VarIn7" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 49" Size="168, 56" TabIndex="2401">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[3].TargetPos.X" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="X" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn8" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 113" Size="168, 56" TabIndex="2402">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[3].TargetPos.Y" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Y" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn9" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 177" Size="168, 56" TabIndex="2403">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[3].TargetPos.Z" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Z" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+            </property.Controls>
+          </GroupBox>
+          <GroupBox wfml:ID="GroupBox2" Location="18, 67" Size="200, 250" TabIndex="2411">
+            <property.Border Style="GroupBox" />
+            <property.LocalizedText Text="PalletOrigin" TextGroup="ProgrammableRobot" />
+            <property.Controls>
+              <Mod_VarIn wfml:ID="Mod_VarIn4" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 48" Size="168, 56" TabIndex="2397">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[1].TargetPos.X" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="X" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn5" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 112" Size="168, 56" TabIndex="2398">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[1].TargetPos.Y" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Y" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn6" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 176" Size="168, 56" TabIndex="2399">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[1].TargetPos.Z" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Z" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+            </property.Controls>
+          </GroupBox>
+          <GroupBox wfml:ID="GroupBox1" Location="274, 67" Size="200, 250" TabIndex="2412">
+            <property.Border Style="GroupBox" />
+            <property.LocalizedText Text="PalletXPoint" TextGroup="ProgrammableRobot" />
+            <property.Controls>
+              <Mod_VarIn wfml:ID="Mod_VarIn1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 49" Size="168, 56" TabIndex="2401">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[2].TargetPos.X" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="X" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn2" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 113" Size="168, 56" TabIndex="2402">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[2].TargetPos.Y" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Y" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn3" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 177" Size="168, 56" TabIndex="2403">
+                <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach2Dim.CurrentPalletCreationPoints[2].TargetPos.Z" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Z" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+            </property.Controls>
+          </GroupBox>
+        </property.Controls>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

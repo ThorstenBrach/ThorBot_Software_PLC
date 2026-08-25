@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroModeFeedback" Id="{ddaa8f92-cff8-4b99-943f-0bd7fa70b79d}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroModeFeedback :
+(
+  MOVE_P   := 0,
+  MOVE_J   := 1,
+  MOVE_L   := 2,
+  MOVE_C   := 3,
+  MOVE_MIT := 4,
+  MOVE_CPV := 5,
+  UNKNOWN  := 255
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

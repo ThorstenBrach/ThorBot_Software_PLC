@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DeploymentConfig>
+  <Target name="Windows">
+    <Deployment>
+      <DeployOption name="%OpconAppFiles%" text="OPCON_APP_PATH folder" textDe="OPCON_APP_PATH-Ordner" default="true"/>
+      <DeployOption name="%PublicConfig%"  text="PublicConfig folder"   textDe="PublicConfig-Ordner"   />
+    </Deployment>
+  </Target>
+  
+  <Runtime name="HMI">
+    <Deployment>
+      <DeployOption name="%HmiIfRequired%"   text="If Required"   textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%HmiForceUpdate%"  text="Force update"  textDe="Update erzwingen" default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="DataSetAccess">
+    <Deployment>
+      <DeployOption name="%DataSetAccessIfRequired%"  text="If Required"                 textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%DataSetAccessForceUpdate%" text="Force update"                textDe="Update erzwingen" default="false"/>
+      <DeployOption name="%DataSetAccessCleanup%"     text="Remove other configurations" textDe="Andere Konfigurationen entfernen" />
+    </Deployment>
+  </Runtime>
+  <Runtime name="DataSetAccessCxa">
+    <Deployment>
+      <DeployOption name="%DataSetAccessApp%"        text="Install App"                  textDe="App installieren"       default="true"/>
+      <DeployOption name="%DataSetAccessConfig%"     text="Configuration"                textDe="Konfiguration"          default="false"/>
+      <DeployOption name="%DataSetAccessCleanup%"    text="Remove other configurations"  textDe="Andere Konfigurationen entfernen" />
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="CycleTimeAssist">
+    <Deployment>
+      <DeployOption name="%CtaIfRequired%"  text="If Required"  textDe="Bei Bedarf"        default="true"/>
+      <DeployOption name="%CtaForceUpdate%" text="Force update" textDe="Update erzwingen"  default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="EventRecorder">
+    <Deployment>
+      <DeployOption name="%EventRecorderIfRequired%"  text="If Required"  textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%EventRecorderForceUpdate%" text="Force update" textDe="Update erzwingen" default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="EventRecorderCxa">
+    <Deployment>
+      <DeployOption name="%EventRecorderApp%"        text="Install App"                  textDe="App installieren"       default="true"/>
+      <DeployOption name="%EventRecorderConfig%"     text="Configuration"                textDe="Konfiguration"          default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="LicenseServer">
+    <Deployment>
+      <DeployOption name="%LicServerIfRequired%"  text="If Required"  textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%LicServerForceUpdate%" text="Force update" textDe="Update erzwingen" default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="LicenseServerCxa">
+    <Deployment>
+      <DeployOption name="%LicServerApp%"        text="Install App"                  textDe="App installieren"       default="true"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="SecurityManager">
+    <Deployment>
+      <DeployOption name="%SecurityManagerIfRequired%"  text="If Required"  textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%SecurityManagerForceUpdate%" text="Force update" textDe="Update erzwingen" default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="PartCounter">
+    <Deployment>
+      <DeployOption name="%PartCounterIfRequired%"  text="If Required"  textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%PartCounterForceUpdate%" text="Force update" textDe="Update erzwingen" default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="ShiftManager">
+    <Deployment>
+      <DeployOption name="%ShiftManagerIfRequired%"  text="If Required"  textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%ShiftManagerForceUpdate%" text="Force update" textDe="Update erzwingen" default="false" />
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="MachineHub">
+    <Deployment>
+      <DeployOption name="%MachineHubIfRequired%"  text="If Required"  textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%MachineHubForceUpdate%" text="Force update" textDe="Update erzwingen" default="false"/>
+    </Deployment>
+  </Runtime>
+
+  <Runtime name="QCD">
+    <Deployment>
+      <DeployOption name="%QcdIfRequired%"  text="If Required"  textDe="Bei Bedarf"       default="true"/>
+      <DeployOption name="%QcdForceUpdate%" text="Force update" textDe="Update erzwingen" default="false"/>
+    </Deployment>
+  </Runtime>
+</DeploymentConfig>

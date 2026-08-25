@@ -1,0 +1,4 @@
+﻿<%para 9CECE5EE-31D1-4843-8A1C-058C0CFAEB9A; Path %>
+<% string textComment = (@this.Text == String.Empty) ? "" : "("+@this.Text+")"; %>
+    // <%=@this.Name%> <%=textComment%>
+    <%=@this.UnitInstance.FullName%>.ParCfg.LoggingFilePath := <%=Path.ValueAsString%>;

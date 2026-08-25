@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<Enum name="OpconExecState" varType="18">
+			<EnumItem name="UNKNOWN" index="0"/>
+			<EnumItem name="NOTREADY" index="2"/>
+			<EnumItem name="DEACTIVATED" index="4"/>
+			<EnumItem name="INIT" index="8"/>
+			<EnumItem name="READY" index="16"/>
+			<EnumItem name="RUNNING" index="32"/>
+			<EnumItem name="DONE" index="64"/>
+			<EnumItem name="ERROR" index="128"/>
+			<EnumItem name="CANCEL" index="256"/>
+		</Enum>
+		<Enum name="OpconModeState" varType="18">
+			<EnumItem name="MODE_INIT"/>
+			<EnumItem name="MODE_NOT_SET"/>
+			<EnumItem name="MODE_ENTER"/>
+			<EnumItem name="MODE_SET"/>
+			<EnumItem name="MODE_LEAVE"/>
+			<EnumItem name="UNKNOWN"/>
+		</Enum>
+		<Enum name="OpconUnitStateReq" varType="17">
+			<EnumItem name="BACKBONE_CONTROLLED" index="0"/>
+			<EnumItem name="DISABLED" index="2"/>
+			<EnumItem name="OPERATIONAL" index="4"/>
+			<EnumItem name="STANDBY" index="8"/>
+		</Enum>
+		<Enum name="OpconUnitState" varType="17">
+			<EnumItem name="UNKNOWN" index="1"/>
+			<EnumItem name="DISABLED_ENTER" index="18"/>
+			<EnumItem name="DISABLED" index="2"/>
+			<EnumItem name="DISABLED_LEAVE" index="34"/>
+			<EnumItem name="OPERATIONAL_ENTER" index="20"/>
+			<EnumItem name="OPERATIONAL" index="4"/>
+			<EnumItem name="OPERATIONAL_LEAVE" index="36"/>
+			<EnumItem name="STANDBY_ENTER" index="24"/>
+			<EnumItem name="STANDBY" index="8"/>
+			<EnumItem name="STANDBY_LEAVE" index="40"/>
+		</Enum>
+		<Enum name="OpconEventHandlingState" varType="23">
+			<EnumItem name="EMPTY"/>
+			<EnumItem name="INSERT"/>
+			<EnumItem name="FETCHED"/>
+			<EnumItem name="FETCHED_LOCKED"/>
+			<EnumItem name="REMOVE"/>
+		</Enum>
+		<Enum name="OpconEventHandlingType" varType="23">
+			<EnumItem name="INSERT_REMOVE"/>
+			<EnumItem name="INSERT_REMOVE_LOCKED"/>
+		</Enum>
+		<Enum name="OpconTokenChangeResponse" varType="17">
+			<EnumItem name="UNDEFINED"/>
+			<EnumItem name="CHANGE_PERMITTED"/>
+			<EnumItem name="CHANGE_DENIED"/>
+		</Enum>
+	</TypesDef>
+</OpconStdDefinition>

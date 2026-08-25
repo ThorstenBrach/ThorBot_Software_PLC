@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetJointAngles" Id="{e21f4c59-7077-4748-878a-0272cf9d196d}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetJointAngles :
+STRUCT
+  /// J component 1
+  j1    : LREAL;
+  /// J component 2
+  j2    : LREAL;
+  /// J component 3
+  j3    : LREAL;
+  /// J component 4
+  j4    : LREAL;
+  /// J component 5
+  j5    : LREAL;
+  /// J component 6
+  j6    : LREAL;
+  /// J component 7
+  j7    : LREAL;
+  /// Feedback rate in hertz
+  Hz    : LREAL;
+  /// Message timestamp
+  MsgTs : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

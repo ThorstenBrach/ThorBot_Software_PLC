@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="4.7.0.0" date="2024-08-07">
+    <ChangeItem category="NewRelease" text="Staubli UniValPlc Client libaray V4.7" textDe="Neue Staubli UniValPlc Client libaray V4.7"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

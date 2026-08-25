@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrPadRight" Id="{7c7295cf-c4cd-4694-985e-60e6b17d43cf}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the given string, filled up on the right side to the given total length with the given substring
+FUNCTION StrPadRight : STRING(255)
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string
+  SubStr   : STRING(1);
+  /// Length
+  Length   : INT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[WHILE(LEN(Str) < Length)
+DO
+ Str := CONCAT(STR,SubStr);
+END_WHILE
+
+StrPadRight := Str;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

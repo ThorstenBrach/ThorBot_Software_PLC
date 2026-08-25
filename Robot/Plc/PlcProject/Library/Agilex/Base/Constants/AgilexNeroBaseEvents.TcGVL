@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="AgilexNeroBaseEvents" Id="{c0c4c13c-8fe4-4669-a659-2f762d99ef5e}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+  /// Dummy fault 
+  ERR_DUMMY                 : DINT := -1 ; 
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

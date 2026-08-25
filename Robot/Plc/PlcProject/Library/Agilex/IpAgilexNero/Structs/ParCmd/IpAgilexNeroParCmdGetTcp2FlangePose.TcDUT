@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdGetTcp2FlangePose" Id="{7aa93213-1217-42d8-96ae-45b1124648c6}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdGetTcp2FlangePose :
+STRUCT
+  /// X Position
+  X : LREAL;
+  /// Y Position
+  Y : LREAL;
+  /// Z Position
+  Z : LREAL;
+  /// Rx angle
+  Rx : LREAL;
+  /// Ry angle
+  Ry : LREAL;
+  /// Rz angle
+  Rz : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

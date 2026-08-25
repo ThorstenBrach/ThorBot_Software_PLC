@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB07-013E-11E1-8619-000423132FC8">
+      <EventText id="300">
+        <Text lcid="1031" value="Maximale Anzahl an Betriebsarten pro ModeHandler überschritten." />
+        <Text lcid="1033" value="Maximum count of operation modes per mode handler exceeded." />
+        <Text lcid="1029" value="Překročen maximální počet režimů pro Mode handler." />
+        <Text lcid="1036" value="Nombre maximal de modes fonctionnement par ModeHandler dépassé" />
+        <Text lcid="1038" value="Az egy ModeHandler - hez rendelhető maximális működési módok száma elérve." />
+        <Text lcid="2074" value="Prekoračen je maksimalni broj režima rada po rukovaocu ModeHandler." />
+        <Text lcid="2052" value="操作模式的数量超过了ModeHandler允许的最大数量" />
+        <Text lcid="2070" value="Foi excedido o número máximo de modos de operação por ModeHandler." />
+      </EventText>
+      <EventText id="301">
+        <Text lcid="1031" value="Ungültige ModeID beim Anlegen einer Betriebsart über die Methode AddMode()" />
+        <Text lcid="1033" value="Invalid ModeID while adding a new operation mode with method AddMode()" />
+        <Text lcid="1029" value="Neplatné ModeID během přidávání nového režimu provozu pomocí metody AddMode()" />
+        <Text lcid="1036" value="ModelID non valide à l'établissement d'un mode de fonctionnement via la routine AddMode()" />
+        <Text lcid="1038" value="Érvénytelen ModeID a működési mód hozzáadása során az AddMode() metódusban." />
+        <Text lcid="2074" value="Nevažeći ModeID pri kreiranju režima rada primenom metode AddMode()" />
+        <Text lcid="2052" value="使用方法AddMode()添加操作模式时ModeID无效" />
+        <Text lcid="2070" value="ModeID inválido ao criar um modo de operação com o método AddMode()" />
+      </EventText>
+      <EventText id="302">
+        <Text lcid="1031" value="Ein Starten dieser Betriebsart ist nicht möglich, da sie keine Ablaufkette besitzt." />
+        <Text lcid="1033" value="It is not possible to start this operation mode since it has no sequence chain" />
+        <Text lcid="1029" value="Není možné spustit tento režim provozu dokud neexistuje jeho krokový řetězec" />
+        <Text lcid="1036" value="Impossible de démarrer ce mode de fonctionnement, car il ne possède pas de chaîne d’opérations." />
+        <Text lcid="1038" value="A működési mód nem aktiválható, mert nem tartozik hozzá lépéslánc." />
+        <Text lcid="2074" value="Pokretanje ovog režima rada nije moguće jer ne poseduje lanac odvijanja." />
+        <Text lcid="2052" value="没有对应步进链所以无法启动这个操作模式" />
+        <Text lcid="2070" value="Não é possível iniciar este modo de operação porque não contém uma cadeia de sequências." />
+      </EventText>
+      <EventText id="303">
+        <Text lcid="1031" value="Die aktuelle ModeID ist ungültig. Eine Betriebsart mit dieser ID wurde nicht zugefügt." />
+        <Text lcid="1033" value="The current mode ID is not valid. A mode with this ID was never added." />
+        <Text lcid="1029" value="Aktuální mode ID není platné. Režim s tímto ID nebyl nikdy přidán." />
+        <Text lcid="1036" value="L'ID de mode actuelle n'est pas valide. Un mode de fonctionnement avec cette ID n'a pas été ajouté." />
+        <Text lcid="1038" value="Az aktuális ModeID érvénytelen. Üzemmód ezzel az azonosítóval nem lett még létrehozva." />
+        <Text lcid="2074" value="Trenutni ModeID nije važeći. Režim rada s ovim ID-om nije dodat." />
+        <Text lcid="2052" value="当前ModeID无效，这个ID的模式尚未被添加" />
+        <Text lcid="2070" value="O ModeID atual é inválido. Não foi adicionado um modo de operação com esta ID." />
+      </EventText>
+      <EventText id="304">
+        <Text lcid="1031" value="Die Cancel-Kette ist nicht READY. Ein Start einer Betriebsart ist daher nicht möglich." />
+        <Text lcid="1033" value="The Cancel chain is not READY. An operation mode can not be started." />
+        <Text lcid="1029" value="Řetězec Cancel není připraven. Režim provozu nemůže být spuštěn." />
+        <Text lcid="1036" value="La chaîne Cancel n'est pas prête. Le départ d'un mode de fonctionnement est donc impossible." />
+        <Text lcid="1038" value="A Cancel lánc nincs READY állapotban. Üzemmód nem aktiválható." />
+        <Text lcid="2074" value="Lanac otkazivanja nema status READY. Pokretanje režima rada stoga nije moguće." />
+        <Text lcid="2052" value="Cancel步进链没有READY，操作模式不能被启动" />
+        <Text lcid="2070" value="A cadeia Cancel não está READY. Não é por isso possível iniciar um modo de operação." />
+      </EventText>
+      <EventText id="305">
+        <Text lcid="1031" value="Die aktuell aktive Betriebsartenkette wurde mit einem Fehler beendet." />
+        <Text lcid="1033" value="The currently active operation mode chain returned with an error" />
+        <Text lcid="1029" value="Řetězec aktivního režimu provozu vrátil chybu." />
+        <Text lcid="1036" value="La chaîne actuelle de modes de fonctionnement actifs a été arrêtée par une erreur." />
+        <Text lcid="1038" value="A jelenleg aktív működési mód lépéslánc hibával tért vissza." />
+        <Text lcid="2074" value="Trenutno aktivan lanac režima rada završen je greškom." />
+        <Text lcid="2052" value="当前执行的操作模式步进链返回一个错误" />
+        <Text lcid="2070" value="A cadeia de modos de operação atualmente ativa foi terminada com um erro." />
+      </EventText>
+      <EventText id="306">
+        <Text lcid="1031" value="Die zugefügte Unit ist nicht kommandobasiert. Modebasierte Units können einem ModeHandler nicht zugefügt werden." />
+        <Text lcid="1033" value="The added unit is not a command based unit. Mode based units can not be added to mode handlers." />
+        <Text lcid="1029" value="Přidaná jednotka není Command based. Mode based jednotky nemohou být přidány do Mode handlers." />
+        <Text lcid="1036" value="L'unité ajoutée n'est pas basée sur la commande. Les unités basées sur le mode ne peuvent pas être ajoutées à un ModeHandler." />
+        <Text lcid="1038" value="A hozzáadott unit nem parancs alapú unit. Működési mód alapú unit nem adható hozzá üzemmód kezelőkhöz." />
+        <Text lcid="2074" value="Pridružena jedinica nije zasnovana na komandama. Jedinice zasnovane na režimima ne mogu se pridruživati rukovaocu ModeHandler." />
+        <Text lcid="2052" value="添加的Unit不是基于命令的Unit，基于模式的Unit不能添加到ModeHandler" />
+        <Text lcid="2070" value="A Unit adicionada não se baseia em comandos. As Units baseadas no modo não podem ser adicionadas a um ModeHandler." />
+      </EventText>
+      <EventText id="307">
+        <Text lcid="1031" value="Ungültige interne Startvorraussetzung. Es ist aktuell ein Betriebsartenwechsel aktiv oder es ist keine Betriebsart gesetzt." />
+        <Text lcid="1033" value="Invalid internal start condition. Etiher an operation mode change is currently active or no operation mode is set." />
+        <Text lcid="1029" value="Neplatná interní podmínka startu. Je aktivní změna režimu provozu nebo není zvolen žádný režim provozu." />
+        <Text lcid="1036" value="Condition interne de démarrage non valide. Un changement de mode de fonctionnement est actuellement actif ou aucun mode de fonctionnement n'est défini." />
+        <Text lcid="1038" value="Événytelen belső indítási feltételek. Vagy a kiválasztott működési mód már aktív vagy nem lett beállítva működési mód." />
+        <Text lcid="2074" value="Nevažeći interni uslov pokretanja. Trenutno je aktivna promena režima rada ili režim rada nije podešen." />
+        <Text lcid="2052" value="内部启动条件无效，操作模式切换中或者不在任一操作模式中" />
+        <Text lcid="2070" value="Condição de início interna inválida. Está neste momento ativo uma mudança de modo de operação ou não está definido nenhum modo de operação." />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

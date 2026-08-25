@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrFormatPara2" Id="{2f95c7e5-07f8-433d-b638-b8a478c01f0a}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Replaces the placeholders in a given string with the given values
+FUNCTION StrFormatPara2 : STRING(255)
+VAR_INPUT
+  /// content string
+  Str    : STRING(255);
+  /// sub string which will replace the placeholder {1}
+  Para1 : STRING(255);
+  /// sub string which will replace the placeholder {2}
+  Para2 : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrFormatPara2 := StrReplace(Str,'{2}', Para2);
+
+StrFormatPara2 := StrFormatPara1( StrFormatPara2, Para1);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

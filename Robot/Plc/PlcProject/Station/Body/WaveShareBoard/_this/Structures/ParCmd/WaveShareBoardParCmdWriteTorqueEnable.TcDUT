@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="WaveShareBoardParCmdWriteTorqueEnable" Id="{a0123d3b-fe24-41bc-85c7-289cc50168e6}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE WaveShareBoardParCmdWriteTorqueEnable :
+STRUCT
+  /// ServoID
+  ServoID : INT;
+  /// Mode
+  Mode    : WaveShareBoardTorqueMode;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

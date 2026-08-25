@@ -1,0 +1,715 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="944, 624" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label21" Location="4, 164" Size="140, 32" TabIndex="25">
+        <property.LocalizedText Text="ErrCode" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label20" Location="4, 124" Size="140, 32" TabIndex="24">
+        <property.LocalizedText Text="Trajectory Num" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Panel wfml:ID="Panel1" VirtualMinSize="1500, 0" Location="77, 247" Size="864, 374" TabIndex="23" Text="Panel1">
+        <property.Border Style="None" />
+        <property.ScrollBarProperties Width="40" Visibility="Horizontal" />
+        <property.Controls>
+          <ScrollContainer wfml:ID="ScrollContainer1">
+            <property.Controls>
+              <Mod_VarOut wfml:ID="Mod_VarOut58" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="1082, 298" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotTorq[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut57" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="1082, 261" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotTorq[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut56" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="1082, 219" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotTorq[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut55" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="1082, 179" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotTorq[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut54" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="1082, 141" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotTorq[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut53" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="1082, 101" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotTorq[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut52" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="1082, 59" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotTorq[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label19" TextAlign="MiddleCenter" Location="1092, 19" Size="135, 32" TabIndex="199">
+                <property.LocalizedText Text="MOT Torqe" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut51" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="949, 299" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotCur[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut50" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="949, 259" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotCur[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut49" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="949, 219" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotCur[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut48" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="949, 181" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotCur[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut47" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="949, 139" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotCur[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut46" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="949, 99" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotCur[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut45" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="949, 59" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotCur[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label18" TextAlign="MiddleCenter" Location="949, 19" Size="135, 32" TabIndex="184">
+                <property.LocalizedText Text="MOT Curr" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut44" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="816, 299" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotVel[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut43" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="816, 261" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotVel[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut42" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="816, 221" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotVel[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut41" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="816, 181" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotVel[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut40" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="816, 139" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotVel[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut39" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="816, 99" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotVel[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut38" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="816, 59" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotVel[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label17" TextAlign="MiddleCenter" Location="816, 19" Size="135, 32" TabIndex="169">
+                <property.LocalizedText Text="MOT Vel" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut37" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="683, 298" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotPos[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut36" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="683, 259" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotPos[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut35" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="683, 219" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotPos[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut34" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="683, 181" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotPos[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut33" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="683, 139" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotPos[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut32" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="683, 99" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotPos[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut3" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="683, 59" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotPos[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label11" TextAlign="MiddleCenter" Location="683, 19" Size="135, 32" TabIndex="128">
+                <property.LocalizedText Text="MOT Pos" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut4" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="540, 299" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvBusCur[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut5" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="540, 259" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvBusCur[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut6" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="540, 219" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvBusCur[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut7" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="540, 179" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvBusCur[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut8" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="540, 139" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvBusCur[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut9" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="540, 99" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvBusCur[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut10" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="540, 59" Size="125, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvBusCur[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label12" TextAlign="MiddleCenter" Location="540, 19" Size="135, 32" TabIndex="127">
+                <property.LocalizedText Text="DRV Bus Curr" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut11" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="397, 299" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut12" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="397, 259" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut13" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="397, 219" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut14" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="397, 179" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut15" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="397, 139" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut16" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="397, 99" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut17" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="397, 59" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label13" TextAlign="MiddleCenter" Location="397, 19" Size="135, 32" TabIndex="126">
+                <property.LocalizedText Text="DRV FOC Temp" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut18" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="254, 299" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut19" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="254, 259" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut20" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="254, 219" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut21" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="254, 179" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut22" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="254, 139" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut23" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="254, 99" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut24" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="254, 59" Size="135, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvFocTemp[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label14" TextAlign="MiddleCenter" Location="254, 19" Size="135, 32" TabIndex="125">
+                <property.LocalizedText Text="DRV MOT Temp" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut25" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="135, 299" Size="111, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvVol[7]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut26" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="135, 259" Size="111, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvVol[6]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut27" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="135, 219" Size="111, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvVol[5]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut28" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="135, 179" Size="111, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvVol[4]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut29" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="135, 139" Size="111, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvVol[3]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_VarOut wfml:ID="Mod_VarOut30" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="135, 99" Size="111, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvVol[2]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label15" TextAlign="MiddleCenter" Location="135, 19" Size="111, 32" TabIndex="124">
+                <property.LocalizedText Text="DRV Voltage" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut31" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="135, 59" Size="111, 32">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.DrvVol[1]" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Led wfml:ID="Mod_Led1" Location="64, 299" Size="20, 32" TabIndex="123">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.Enabled[7]" />
+              </Mod_Led>
+              <Mod_Led wfml:ID="Mod_Led2" Location="64, 259" Size="20, 32" TabIndex="122">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.Enabled[6]" />
+              </Mod_Led>
+              <Mod_Label wfml:ID="Mod_Label16" TextAlign="MiddleCenter" Location="43, 19" Size="84, 32" TabIndex="121">
+                <property.LocalizedText Text="Enabled" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_Led wfml:ID="Mod_Led3" Location="64, 219" Size="20, 32" TabIndex="120">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.Enabled[5]" />
+              </Mod_Led>
+              <Mod_Led wfml:ID="Mod_Led4" Location="64, 179" Size="20, 32" TabIndex="119">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.Enabled[4]" />
+              </Mod_Led>
+              <Mod_Led wfml:ID="Mod_Led5" Location="64, 139" Size="20, 32" TabIndex="118">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.Enabled[3]" />
+              </Mod_Led>
+              <Mod_Led wfml:ID="Mod_Led6" Location="64, 99" Size="20, 32" TabIndex="117">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.Enabled[2]" />
+              </Mod_Led>
+              <Mod_Led wfml:ID="Mod_Led7" Location="64, 59" Size="20, 32" TabIndex="116">
+                <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.Enabled[1]" />
+              </Mod_Led>
+            </property.Controls>
+          </ScrollContainer>
+        </property.Controls>
+      </Panel>
+      <Mod_Label wfml:ID="Mod_Label4" Location="21, 308" Size="49, 32" TabIndex="22">
+        <property.LocalizedText Text="J1" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label10" Location="21, 548" Size="49, 32" TabIndex="15">
+        <property.LocalizedText Text="J7" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label9" Location="21, 508" Size="49, 32" TabIndex="14">
+        <property.LocalizedText Text="J6" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label8" Location="21, 468" Size="49, 32" TabIndex="13">
+        <property.LocalizedText Text="J5" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label7" Location="21, 428" Size="49, 32" TabIndex="12">
+        <property.LocalizedText Text="J4" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label6" Location="21, 388" Size="49, 32" TabIndex="11">
+        <property.LocalizedText Text="J3" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" Location="21, 348" Size="49, 32" TabIndex="10">
+        <property.LocalizedText Text="J2" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" RegionLayout="LabelLeft" Location="152, 164" Size="111, 32">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.ErrCode" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" RegionLayout="LabelLeft" Location="152, 124" Size="111, 32">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.TrajectoryNum" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label3" Location="4, 84" Size="140, 32" TabIndex="5">
+        <property.LocalizedText Text="Mode Feedback" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Location="4, 44" Size="140, 32" TabIndex="4">
+        <property.LocalizedText Text="ArmStatus" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" Location="4, 4" Size="140, 32" TabIndex="3">
+        <property.LocalizedText Text="MotionStatus" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay3" EnumName="AgilexNeroModeFeedback" Location="152, 84" Size="352, 32" TabIndex="2">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.ModeFeedback" />
+        <property.Border Style="None" />
+      </Mod_EnumDisplay>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay2" EnumName="AgilexNeroArmStatus" Location="152, 44" Size="352, 32" TabIndex="1">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.ArmStatus" />
+        <property.Border Style="None" />
+      </Mod_EnumDisplay>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay1" EnumName="AgilexNeroMotionStatus" Location="152, 4" Size="352, 32" TabIndex="0">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.RobotState.MotionStatus" />
+        <property.Border Style="None" />
+      </Mod_EnumDisplay>
+    </property.Controls>
+  </SmartControl>
+</wfml>

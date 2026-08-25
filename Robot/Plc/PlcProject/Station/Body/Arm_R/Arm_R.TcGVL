@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="Arm_R" Id="{3670a960-c138-4d03-ad14-0ea59f0bfce4}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  Unit      : AgilexNeroUnit;
+  Extension : Arm_RExtension;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

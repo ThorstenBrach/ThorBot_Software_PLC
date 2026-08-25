@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="239, 239, 240" Size="320, 256" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" DataBackColor="239, 239, 240" TextAlign="Left" Location="8, 120" Size="304, 48">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.RobotVendor" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RobotVendor" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label2" ForeColor="White" ForeColorOn="RosyBrown" Font="Bosch Sans Regular, 12pt" BackColor="252, 175, 23" Location="5, 226" Size="320, 30" TabIndex="117">
+        <property.LocalizedText TextPrefix="Simulation" TextGroup="ProgrammableRobot" Text="Simulation" TextOn="Simulation" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.Simulation" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" DataBackColor="239, 239, 240" TextAlign="Left" Location="8, 170" Size="304, 48">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.RobotSoftwareVersion" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RobotProgramVersion" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" DataBackColor="239, 239, 240" TextAlign="Left" Location="8, 72" Size="304, 48">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.RobotModel" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RobotModel" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Regular, 14pt" Location="0, 0" Size="319, 8" TabIndex="111">
+        <property.LocalizedText TextPrefix="Kinematic" TextOn="Kinematic" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="BackColor">
+            <property.VWItem Mode="Value" Range="4" Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OperatingState" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+              <Color wfml:argument="252, 175, 23" />
+              <Color wfml:argument="226, 0, 21" />
+              <Color wfml:argument="0, 142, 207" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" TextAlign="TopLeft" BackColor="239, 239, 240" Location="8, 16" Size="304, 48" TabIndex="1">
+        <property.LocalizedText TextGroup="ProgrammableRobot" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.OperatingStateTextString" PropertyName="LocalizedText.Text" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" ForeColor="White" ForeColorOn="RosyBrown" Font="Bosch Sans Regular, 12pt" BackColor="252, 175, 23" Location="0, 226" Size="11, 30" TabIndex="120">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.Simulation" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+    </property.Controls>
+  </SmartControl>
+</wfml>

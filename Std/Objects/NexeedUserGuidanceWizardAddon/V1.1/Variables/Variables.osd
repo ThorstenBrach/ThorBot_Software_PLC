@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition>
+  <VariablesDef>
+    <VariablesList name="UserGuidanceWizardAddOnVariableList">
+      <Variable name="USER_GUIDANCE_WIZARD_TEMPLATE_MAX_NUMB_OF_STEPS" varType="UDINT" initialValue="20">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+    </VariablesList>
+  </VariablesDef>
+</OpconStdDefinition>

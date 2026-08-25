@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+	<EventTextsDef def="1.0">
+		<!-- Event OOID does not match object OOID due to backward compatibility of runtime switch (OOID in library is not changed) -->
+		<TypeDef refId="A467FB15-013E-11E1-8619-000423132FC8">
+			<EventText id="1">
+				<Text lcid="1031" value="TF6310 (TwinCAT-Funktion TCP/IP-Server) ist nicht installiert."/>
+				<Text lcid="1033" value="TF6310 (TwinCAT function TCP/IP server) is not installed."/>
+				<Text lcid="3082" value="TF6310 (TwinCAT function TCP/IP server) no instalada"/>
+				<Text lcid="1029" value="TF6310 (TwinCAT funkce TCP/IP server) není nainstalován."/>
+				<Text lcid="1036" value="TF6310 (fonction TwinCAT serveur TCP/IP) n'est pas installé."/>
+				<Text lcid="1038" value="TF6310 (TwinCAT TCP/IP szerver funkció) nincs installálva."/>
+				<Text lcid="2052" value="TF6310（TwinCAT 功能 TCP/IP 服务）未安装。 " />
+			</EventText>
+			<EventText id="2">
+				<Text lcid="1031" value="Seek wird auf Sockets nicht unterstützt."/>
+				<Text lcid="1033" value="Seek is not supported on sockets."/>
+				<Text lcid="3082" value="Seek no soportado en Sockets"/>
+				<Text lcid="1029" value="V socketech není podporováno hledání."/>
+				<Text lcid="1036" value="Seek n'est pas pris en charge sur les sockets."/>
+				<Text lcid="1038" value="A Seek funkció nem támogatott a socketeken"/>
+				<Text lcid="2052" value="套接字不支持 Seek。 " />
+			</EventText>
+			<EventText id="3">
+				<Text lcid="1031" value="Parameterfehler. Name des Hosts oder Portnummer ist ungültig. "/>
+				<Text lcid="1033" value="Parameter error. Hostname or port number is invalid."/>
+				<Text lcid="3082" value="Error de parámetros. Hostname o numero de puerto incorrecto."/>
+				<Text lcid="1029" value="Chyba parametru. Neplatné jméno hosta nebo číslo portu."/>
+				<Text lcid="1036" value="Erreur de paramètre. Le nom d'hôte ou le numéro de port est non valide. "/>
+				<Text lcid="1038" value="Paraméter hiba. Érvénytelen Hostname vagy port szám."/>
+				<Text lcid="2052" value="参数错误。 主机名或端口号无效。 " />
+			</EventText>
+			<EventText id="4">
+				<Text lcid="1031" value="Es wurde versucht, einen schon geöffneten Socket zu öffnen."/>
+				<Text lcid="1033" value="An attempt was made to open an already opened socket."/>
+				<Text lcid="3082" value="Se ha intentado abrir un socket actualmente abierto"/>
+				<Text lcid="1029" value="Proveden pokus o otevření již otevřeného socketu."/>
+				<Text lcid="1036" value="Une tentative a été faite pour ouvrir un socket déjà ouvert."/>
+				<Text lcid="1038" value="Egy már korábban megnyitott socket újbóli megnyitására történt kísérlet."/>
+				<Text lcid="2052" value="试图打开一个已经打开的套接字。 " />
+			</EventText>
+			<EventText id="5">
+				<Text lcid="1031" value="Es wurde versucht, auf einem schon geschlossenen Socket zu arbeiten."/>
+				<Text lcid="1033" value="An attempt was made to work on an already closed socket."/>
+				<Text lcid="3082" value="Se ha intentado trabajar sobre un socket actualmente cerrado"/>
+				<Text lcid="1029" value="Proveden pokus o práci se socketem, který již byl uzavřen."/>
+				<Text lcid="1036" value="Il y a eu une tentative de travail sur un socket déjà fermé."/>
+				<Text lcid="1038" value="Egy már korábban lezárt socket használatára történt kísérlet."/>
+				<Text lcid="2052" value="试图在已经关闭的套接字上工作。 " />
+			</EventText>
+			<EventText id="6">
+				<Text lcid="1031" value="TF6310 (TwinCAT-Funktion TCP/IP-Server) hat keine gültige Lizenz."/>
+				<Text lcid="1033" value="TF6310 (TwinCAT function TCP/IP server) has no valid license."/>
+				<Text lcid="3082" value="TF6310 (TwinCAT function TCP/IP server) Sin licencia valida"/>
+				<Text lcid="1029" value="TF6310 (TwinCAT funkce TCP/IP server) nemá platnou licenci."/>
+				<Text lcid="1036" value="TF6310 (fonction TwinCAT serveur TCP/IP) ne dispose d'aucune licence valide."/>
+				<Text lcid="1038" value="TF6310 (TwinCAT TCP/IP szerver funkció) - hoz nincs érvényes license."/>
+				<Text lcid="2052" value="TF6310（TwinCAT 功能 TCP/IP 服务）没有有效的授权许可。 " />
+			</EventText>
+		</TypeDef>
+	</EventTextsDef>
+</OpconStdDefinition>

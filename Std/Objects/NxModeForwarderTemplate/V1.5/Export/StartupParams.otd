@@ -1,0 +1,8 @@
+﻿<%para A130359B-FA4D-46AD-BA89-2626030C0D83; DisableBackboneEventClear %>
+<% if(@ownerObject.Parent == null) { // export in MAIN programm %>
+  // Startup parameters of <%=@this.Name%>
+  <%=@this.UnitInstance.FullName%>.DisableBackboneEventClear := <%= DisableBackboneEventClear.ValueAsString %>;
+<% } else { // export in ModeForwarder.OnApplyParameters %>
+    // <%=@this.Name%>
+    <%=@this.UnitInstance.FullName%>.DisableBackboneEventClear := <%= DisableBackboneEventClear.ValueAsString %>;
+<% } %>

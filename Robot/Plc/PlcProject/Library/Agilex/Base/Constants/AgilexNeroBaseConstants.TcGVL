@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="AgilexNeroBaseConstants" Id="{2ae243fe-ebc6-48a7-80b0-78a51af5feb3}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+
+VAR_GLOBAL CONSTANT
+  OOID  : OOID_T := OpconObjectIdFromString('71A36F04-CC67-45EC-875D-1347DEE840A6');
+END_VAR
+
+////<END_OES_CODE>}}}
+
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

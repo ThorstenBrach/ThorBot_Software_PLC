@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcIHSVControlWord" Id="{8188b370-920c-47b1-9c8a-4cd54e7ad247}">
+    <Declaration><![CDATA[TYPE EcJmcIHSVControlWord :
+STRUCT
+  /// Bit 00 : Start
+  Start             : BOOL;
+  /// Bit 01 : Voltage for a given ????
+  PowerOn           : BOOL;
+  /// Bit 02 : Quickstop ( Low Active )
+  QuickStop         : BOOL := TRUE;
+  /// Bit 03 : Energize the motor
+  EnableMove        : BOOL;
+  /// Bit 04 : Homing (HM) / Capture new target position (PP) 
+  Apply             : BOOL;
+  /// Bit 05 : 0:not immediately updated 1:immediately updated (PP)
+  UpdateImmediately : BOOL;
+  /// Bit 06  : 0: Absolute Positioning :1 Relative Positioning (PP)
+  RelativePositioning : BOOL;
+  /// Bit 07 : Fault reset 
+  FaulReset         : BOOL;
+  /// Bit 08 : Suspend 
+  Suspend           : BOOL;
+  /// Bit 09 : 
+  Bit09             : BOOL;
+  /// Bit 10 : 
+  Bit10             : BOOL;
+  /// Bit 11 : 
+  Bit11             : BOOL;
+  /// Bit 12 : 
+  Bit12             : BOOL;
+  /// Bit 13 : 
+  Bit13             : BOOL;
+  /// Bit 14 : 
+  Bit14             : BOOL;
+  /// Bit 15 : 
+  Bit15             : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

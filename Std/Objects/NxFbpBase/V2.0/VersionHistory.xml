@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="2.0.21.0" date="2025-10-29">
+    <ChangeItem category="Maintenance" text="Dependency to PeripheralRoot: Allow V2.1 as well" textDe="Abhängigkeit zum NxPeripheralRoot erlaubt zusätzlich V2.1"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.20.0" date="2022-12-08">
+    <ChangeItem category="Translation" text="Add Portuguese translation" textDe="Füge portugisische Übersetzung hinzu"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.19.0" date="2022-10-12">
+    <ChangeItem category="NewFeature" text="Plc type ctrlX set to supported" textDe="Plc-Typ ctrlX auf unterstützt gesetzt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.18.0" date="2021-08-23">
+    <ChangeItem category="OOD" text="Add Chinese text for HMI display"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.17.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.16.0" date="2019-02-20">
+    <ChangeItem category="Translations" text="Added Serbian translations"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.15.0" date="2018-04-18">
+    <ChangeItem category="Documentation" text="Current documentation in german and english"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.14.0" date="2017-05-10">
+    <ChangeItem category="OOD" text="added target system dependency for Rexroth Indralogic"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.13.0" date="2017-05-10">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.12.0" date="2017-03-07">
+    <ChangeItem category="Translations" text="added French"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.11.0" date="2017-02-06">
+    <ChangeItem category="Translations" text="Added Czech"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.10.0" date="2016-11-24">
+    <ChangeItem category="Library" text="Checked with 4020.28, removed unused variables"/>
+    <ChangeItem category="Documentation" text="Current version in german and english"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.5.0" date="2016-08-24">
+    <ChangeItem category="Translations" text="added Hungarian"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.4.0" date="2016-02-18">
+    <ChangeItem category="OOD" text="Added dependency to peripheral root V2.0"/>
+    <ChangeItem category="Library" text="Renamed State property of OpconFbpBase due to name conflicts when updating old periperals"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.1.0" date="2016-01-26">
+    <ChangeItem category="Library" text="Corrected placeholders for libs"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.0.0" date="2015-08-20">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

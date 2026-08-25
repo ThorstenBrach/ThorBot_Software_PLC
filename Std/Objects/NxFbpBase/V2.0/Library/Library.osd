@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition>
+	<PlcContentDef>
+			<Library version="1.0.10.0" file="OpconFbpBase.compiled-library" name="OpconFbpBase" vendor="Robert Bosch GmbH - OpCon Platform Team"/>
+	</PlcContentDef>
+</OpconStdDefinition>

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="TxtFileHandlerAddonEvents" Id="{4c9f56cb-3f26-4306-acce-b80eb47dbed8}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+
+  /// Invalid Step
+  FLT_INVALID_STEP    : DINT := -1;
+  /// Invalid command parameter
+  FLT_INVALID_PAR_CMD : DINT := -2;
+  /// Invalid command
+  FLT_INVALID_CMD     : DINT := -3;
+  /// Timout during create file
+  FLT_TIMEOUT_CREATE  : DINT := -4;
+  /// Timout during read file
+  FLT_TIMEOUT_READ    : DINT := -5;
+  /// Timout during write file
+  FLT_TIMEOUT_WRITE   : DINT := -6;
+  /// Timout during reset 
+  FLT_TIMEOUT_RESET   : DINT := -7;
+  /// Timout during initialize
+  FLT_TIMEOUT_INIT    : DINT := -8;
+  
+  /// Initialization is running
+  INF_INITIALIZATION_IS_RUNNING : DINT := 10;  
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrGetKeyValueLRealAngle" Id="{ccbe2558-1800-40a3-9179-0eb6436b9025}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION StrGetKeyValueLRealAngle
+VAR_INPUT
+  /// content string
+  Str   : STRING(255);
+END_VAR
+
+VAR_OUTPUT
+  /// Key Name
+  Key   : STRING(255);
+  /// Value of the key
+  Value : LREAL;
+END_VAR
+
+
+VAR
+  /// temporary value as string
+ _tmpValue : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrGetKeyValue(Str, Key => Key, Value => _tmpValue);
+
+Value := Rad2Deg(STRING_TO_LREAL(_tmpValue));]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

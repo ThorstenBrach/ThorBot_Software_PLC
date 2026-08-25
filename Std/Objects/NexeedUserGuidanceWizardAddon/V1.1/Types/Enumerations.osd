@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">			
+	<Enum name="UserGuidanceWizardAddonState" varType="INT">
+    <EnumItem name="DEACTIVATED" index="0" >
+    </EnumItem>
+    <EnumItem name="ENTER" index="1" >
+    </EnumItem>
+    <EnumItem name="RUN" index="2" >
+    </EnumItem>
+    <EnumItem name="LEAVE" index="3" >
+    </EnumItem>
+    <EnumItem name="ABORT" index="4" >
+    </EnumItem>
+  </Enum>
+  </TypesDef>
+</OpconStdDefinition>

@@ -1,0 +1,463 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="PLC-gegevens weergeven" />
+                  <Text Name="BackButton" Text="Terug" />
+                  <Text Name="SaveButton" Text="Opslaan" />
+                  <Text Name="SaveAsButton" Text="Opslaan als..." />
+                  <Text Name="FileLoadHeader" Text="Record laden" />
+                  <Text Name="FileMismatch" Text="Bestand past niet bij configuratie!" />
+                  <Text Name="FileSaveAsHeader" Text="Record opslaan onder" />
+                  <Text Name="OpcMismatch" Text="PLC-record past niet bij configuratie!" />
+                  <Text Name="OverwriteQuestion" Text="Dit bestand bestaat al. Overschrijven?" />
+                  <Text Name="YesButton" Text="Ja" />
+                  <Text Name="NoButton" Text="Nee" />
+                  <Text Name="SaveChangesQuestion" Text="Het bestand werd gewijzigd. Opslaan?" />
+                  <Text Name="Cancel" Text="Annuleren" />
+                  <Text Name="CancelButton" Text="Annuleren" />
+                  <Text Name="DataEditor" Text="Gegevenseditor" />
+                  <Text Name="OkButton" Text="OK" />
+                  <Text Name="ManualMenuHeading" Text="Selectie handfunctie" />
+                  <Text Name="BasPosHeading" Text="Basispositie" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Veldbus Diagnose" />
+                  <Text Name="FieldbusReady" Text="Veldbus gereed" />
+                  <Text Name="MasterReady" Text="Busmaster gereed" />
+                  <Text Name="AllSlavesOk" Text="Alle slaves OK" />
+                  <Text Name="CloseButton" Text="Sluiten" />
+                  <Text Name="Running" Text="draait" />
+                  <Text Name="Fault" Text="Fout" />
+                  <Text Name="Disabled" Text="niet geselecteerd" />
+                  <Text Name="StartCondition" Text="Startvoorwaarden" />
+                  <Text Name="NoConfig" Text="Geen configuratie gevonden!" />
+                  <Text Name="ReleaseCondition" Text="Vrijgavevoorwaarde" />
+                  <Text Name="Expand" Text="Alle\ntonen" />
+                  <Text Name="SmartExpansion" Text="Alleen\nontbrekende" />
+                  <Text Name="Activate" Text="Activeren" />
+                  <Text Name="IoDiagnostics" Text="EA-diagnose" />
+                  <Text Name="FindButton" Text="Zoeken..." />
+                  <Text Name="ShowButton" Text="Weergeven" />
+                  <Text Name="ClearButton" Text="Invoer\nwissen" />
+                  <Text Name="NotFound" Text="Niet gevonden" />
+                  <Text Name="Diag" Text="Diagnose" />
+                  <Text Name="ConfigFlt" Text="Configuratiefout" />
+                  <Text Name="Error" Text="Fout" />
+                  <Text Name="FltNo" Text="Nummer" />
+                  <Text Name="CleanScreenMessage" Text="Beeldscherm reinigen" />
+                  <Text Name="RemainingTime" Text="Resterende tijd:" />
+                  <Text Name="Seconds" Text="Sec." />
+                  <Text Name="UserManagement_NewPassword" Text="Nieuw wachtwoord" />
+                  <Text Name="UserManagement_OldPassword" Text="Oud wachtwoord" />
+                  <Text Name="UserManagement_LogOn" Text="Aanmelden" />
+                  <Text Name="UserManagement_LogOff" Text="Afmelden" />
+                  <Text Name="UserManagement_Password" Text="Wachtwoord" />
+                  <Text Name="UserManagement" Text="Gebruikersbeheer" />
+                  <Text Name="UserManagement_ChangePassword" Text="Wachtwoord wijzigen" />
+                  <Text Name="UserManagement_User" Text="Gebruiker" />
+                  <Text Name="UserManagement_UserName" Text="Gebruikersnaam" />
+                  <Text Name="UserManagement_Twice" Text="(2 maal)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Wilt u deze gebruiker werkelijk verwijderen?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Gebruiker toevoegen" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Gebruiker bewerken" />
+                  <Text Name="UserManagement_Rights" Text="Rechten" />
+                  <Text Name="UserManagement_DataAccess" Text="Toegang tot gegevenseditor" />
+                  <Text Name="Shift" Text="Ploeg" />
+                  <Text Name="Count" Text="Stuk" />
+                  <Text Name="Percent" Text="Procent" />
+                  <Text Name="Begin" Text="Begin" />
+                  <Text Name="End" Text="Einde" />
+                  <Text Name="Target" Text="Streefwaarde" />
+                  <Text Name="Sum" Text="Som" />
+                  <Text Name="Io" Text="IO" />
+                  <Text Name="Nio" Text="NIO totaal" />
+                  <Text Name="TypesButton" Text="Recente\ntypes" />
+                  <Text Name="TypeNo" Text="Typenummer" />
+                  <Text Name="TimeSpan" Text="Periode" />
+                  <Text Name="ActivateButton" Text="Activeren" />
+                  <Text Name="PanelInactive" Text="Bedieningspaneel inactief!" />
+                  <Text Name="PanelLocked" Text="Bedieningspaneel geblokkeerd!" />
+                  <Text Name="ActivePanel" Text="Actieve bedieningspaneel:" />
+                  <Text Name="RecentTypes" Text="Recente types" />
+                  <Text Name="ShiftCounter" Text="Ploegenteller" />
+                  <Text Name="DisplayText" Text="Tekst" />
+                  <Text Name="Device" Text="Apparaat" />
+                  <Text Name="Source" Text="Bron:" />
+                  <Text Name="WaitForOMC" Text="Verbinden met OMC-server..." />
+                  <Text Name="IgnoreButton" Text="Negeren" />
+                  <Text Name="RetryButton" Text="Herhalen" />
+                  <Text Name="AlarmDetails" Text="Alarmdetails" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Diagnose stappensequenties" />
+                  <Text Name="EventHistoryWinHeading" Text="Fouthistorie" />
+                  <Text Name="FilterButton" Text="Filter" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Minuten tot automatisch Afmelden (0 = nooit)" />
+                  <Text Name="Messages" Text="Meldingen" />
+                  <Text Name="HideSubUnitMessages" Text="Meldingen van lagere objecten verbergen" />
+                  <Text Name="ShowSubUnitMessages" Text="Meldingen van lagere objecten weergeven" />
+                  <Text Name="InstanceId" Text="Instantie-ID" />
+                  <Text Name="Texts" Text="Teksten" />
+                  <Text Name="General" Text="Systeemtekst:" />
+                  <Text Name="InstanceSpecific" Text="Instantiespecifiek:" />
+                  <Text Name="Enhanced" Text="Gebruikerstekst:" />
+                  <Text Name="SituationSpecific" Text="Situatiespecifiek (bijv. reeks of stap):" />
+                  <Text Name="MessageDetails" Text="Meldingsdetails" />
+                  <Text Name="ChainInfo" Text="Informatie stappenreeks" />
+                  <Text Name="ChainOwner" Text="Eigenaar reeks:" />
+                  <Text Name="ChainNo" Text="Sequentie:" />
+                  <Text Name="StepNo" Text="Stapnummer:" />
+                  <Text Name="TimeStamp" Text="Tijdstempel:" />
+                  <Text Name="ObjectType" Text="Object-type:" />
+                  <Text Name="EventNo" Text="Eventnummer:" />
+                  <Text Name="TechInfo" Text="Technische informatie" />
+                  <Text Name="AdditionalText" Text="Aanvullende tekst:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Voor deze actie zijn administratorrechten nodig. Voer wachtwoord in:" />
+                  <Text Name="UserManagement_Users" Text="Gebruiker" />
+                  <Text Name="UserManagement_DeleteUser" Text="Gebruiker wissen" />
+                  <Text Name="MachineOperation" Text="Machine-bediening" />
+                  <Text Name="VersionInfo" Text="Versie-informatie" />
+                  <Text Name="FileInUse" Text="Het bestand kan niet worden geopend, omdat dit momenteel door een andere HMI wordt bewerkt!" />
+                  <Text Name="FileListError" Text="Fout bij laden van de bestandslijst!" />
+                  <Text Name="CreateArchiveError" Text="Fout bij het maken van de kopie in het archief!" />
+                  <Text Name="Online" Text="Online" />
+                  <Text Name="FileFormatError" Text="Ongeldig bestandsformaat!" />
+                  <Text Name="FileAccessError" Text="Fout bij laden van het bestand!" />
+                  <Text Name="NextError" Text="Volgende fout" />
+                  <Text Name="SearchIO" Text="Zoek I/O..." />
+                  <Text Name="SearchPeripheral" Text="Zoek apparaat..." />
+                  <Text Name="PeripheralState" Text="Apparaatstatus" />
+                  <Text Name="IOState" Text="I/O-status" />
+                  <Text Name="NoComm" Text="Geen communicatie" />
+                  <Text Name="MissingLink" Text="Geen link bij poort" />
+                  <Text Name="LinkWithoutComm" Text="Link zonder comm. bij poort" />
+                  <Text Name="UnknownLink" Text="Onbekende link bij poort" />
+                  <Text Name="StateCheckActive" Text="Statusbewaking actief" />
+                  <Text Name="Type" Text="Type:" />
+                  <Text Name="Name" Text="Naam:" />
+                  <Text Name="Address" Text="Adres:" />
+                  <Text Name="BusMasterOk" Text="Busmaster OK" />
+                  <Text Name="BusReady" Text="Bus gereed" />
+                  <Text Name="SlavesOk" Text="Slaves OK" />
+                  <Text Name="ConfSlaves" Text="Geconfigureerde slaves:" />
+                  <Text Name="NbrSlaves" Text="Herkende slaves:" />
+                  <Text Name="Counter" Text="Teller" />
+                  <Text Name="NoStateCheck" Text="Statusbewaking niet ondersteund!" />
+                  <Text Name="Cursors" Text="Opmeten" />
+                  <Text Name="Print" Text="Afdrukken..." />
+                  <Text Name="Export" Text="Export..." />
+                  <Text Name="Reload" Text="Opnieuw laden" />
+                  <Text Name="Localization" Text="Lokalisering:" />
+                  <Text Name="OperationReleaseDenied" Text="Aanvraag werd geweigerd voor" />
+                  <Text Name="OperationRequest" Text="Wacht op bedieningsrecht voor" />
+                  <Text Name="OpReleaseReq" Text="Bedieningsrecht aangevraagd voor" />
+                  <Text Name="Permit" Text="Accepteren" />
+                  <Text Name="Deny" Text="Weigeren" />
+                  <Text Name="CurrentUser" Text="Huidige gebruiker" />
+                  <Text Name="Language" Text="Taal" />
+                  <Text Name="DurationManualFunct" Text="Duur handfuncties weergeven" />
+                  <Text Name="PrintScreen" Text="Screenshot afdrukken" />
+                  <Text Name="SaveScreen" Text="Screenshot opslaan" />
+                  <Text Name="LockScreen" Text="Beeldscherm- vergrendeling" />
+                  <Text Name="EndHmi" Text="HMI afsluiten" />
+                  <Text Name="Settings" Text="Instellingen" />
+                  <Text Name="SystemFunctions" Text="Systeemfuncties" />
+                  <Text Name="OpenApps" Text="Geladen apps weergeven" />
+                  <Text Name="ScreenshotSaved" Text="Screenshot werd opgeslagen." />
+                  <Text Name="LicenseInfos" Text="Licentie-informatie" />
+                  <Text Name="Application" Text="Applicatie" />
+                  <Text Name="Objects" Text="Objecten" />
+                  <Text Name="GeneralInfo" Text="Algemeen" />
+                  <Text Name="Version" Text="Versie" />
+                  <Text Name="CloseAll" Text="Alle sluiten" />
+                  <Text Name="LoadedApps" Text="Geladen apps" />
+                  <Text Name="NoLoadedApps" Text="Geen apps geladen" />
+                  <Text Name="ShowUserRight" Text="Gebruikersrechten weergeven" />
+                  <Text Name="ScreenLocked" Text="Beeldscherm vergrendeld." />
+                  <Text Name="ScreenUnlockedIn" Text="Opheffen van vergrendeling over" />
+                  <Text Name="DeleteUser" Text="Wilt u &quot;{0}&quot; werkelijk wissen?" />
+                  <Text Name="Actions" Text="Veldbus gereed" />
+                  <Text Name="RepeatPassword" Text="Wachtwoord herhalen" />
+                  <Text Name="ShowUser" Text="Gebruiker weergeven" />
+                  <Text Name="NewUser" Text="Nieuwe gebruiker aanmaken" />
+                  <Text Name="PwChanged" Text="Wachtwoord werd gewijzigd." />
+                  <Text Name="UserAdded" Text="&quot;{0}&quot; werd met succes aangemaakt." />
+                  <Text Name="NewUserHeader" Text="Nieuwe gebruiker" />
+                  <Text Name="UserRights" Text="Gebruikersrechten" />
+                  <Text Name="AppStopsResponding" Text="De app reageert niet meer." />
+                  <Text Name="NoLanguageSelected" Text="Geen taal gekozen" />
+                  <Text Name="SetStartView" Text="Actief scherm als startscherm opslaan" />
+                  <Text Name="NoStartViewSet" Text="Momenteel geen startscherm gekozen" />
+                  <Text Name="StartView" Text="Startscherm" />
+                  <Text Name="plcRuntimeInStop" Text="De PLC-looptijd is gestopt!" />
+                  <Text Name="plcRuntimesInStop" Text="Volgende PLC-looptijden zijn gestopt:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Geen verbinding met de PLC-looptijd!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Geen verbinding met volgende PLC-looptijden:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Geen verbinding met de OMC-server!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Geen verbinding met volgende OMC-servers:" />
+                  <Text Name="Hints" Text="Aanwijzingen &amp; tips" />
+                  <Text Name="Hint" Text="Aanwijzing" />
+                  <Text Name="HintsToSolution" Text="Aanwijzingen m.b.t. de melding" />
+                  <Text Name="HintTitle" Text="Titel" />
+                  <Text Name="HintComment" Text="Commentaar" />
+                  <Text Name="NoHintsFound" Text="Geen aanwijzingen gevonden!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Verbinding met de kennisdatabank mislukt!" />
+                  <Text Name="SaveHintsOk" Text="Aanwijzingen met succes opgeslagen!" />
+                  <Text Name="SaveHintsHeader" Text="Kennisdatabank" />
+                  <Text Name="SaveHintsFailed" Text="Opslaan van de aanwijzingen is mislukt!" />
+                  <Text Name="SaveHintChanges" Text="Wilt u de wijzigingen opslaan?" />
+                  <Text Name="HintTranslation" Text="Wilt u de aanwijzing in de actuele taal vertalen?" />
+                  <Text Name="Translation" Text="Vertaling" />
+                  <Text Name="ActiveStep" Text="Actieve stap" />
+                  <Text Name="SubChain" Text="subketting" />
+                  <Text Name="Mode" Text="Modus" />
+                  <Text Name="Command" Text="Commando" />
+                  <Text Name="LastActiveSequence" Text="Laatste actieve sequentie" />
+                  <Text Name="FileIsReadonly" Text="Opslaan mislukt. Bestand is alleen-lezen!" />
+                  <Text Name="ExitHmi" Text="HMI sluiten?" />
+                  <Text Name="QuestionExitHmi" Text="Wilt u de HMI afsluiten?" />
+                  <Text Name="ScreenshotTool" Text="Screenshot-tool" />
+                  <Text Name="Create" Text="Maken" />
+                  <Text Name="FrequentlyUsed" Text="Vaak gebruikt" />
+                  <Text Name="Operation" Text="Bediening" />
+                  <Text Name="Misc" Text="Diversen" />
+                  <Text Name="System" Text="Systeem" />
+                  <Text Name="Apps" Text="Apps" />
+                  <Text Name="Devices" Text="Apparaten" />
+                  <Text Name="NoLicense" Text="Geen licentie gevonden voor Control plus. Controleer de licentiegegevens. " />
+                  <Text Name="More" Text="Meer" />
+                  <Text Name="Functions" Text="Functies" />
+                  <Text Name="Machine" Text="Machine" />
+                  <Text Name="Status" Text="Status" />
+                  <Text Name="CloseAppDialog_Header" Text="App sluiten?" />
+                  <Text Name="CloseAppDialog" Text="Weet u zeker dat u de app wilt afsluiten? De app werkt niet langer op de achtergrond op uw apparaat totdat u deze opnieuw opent." />
+                  <Text Name="Administration" Text="Administratie" />
+                  <Text Name="Station" Text="Station" />
+                  <Text Name="Module" Text="Modulenaam" />
+                  <Text Name="PerformanceClass" Text="Prestatieklasse:" />
+                  <Text Name="HardwareId" Text="Hardware-ID:" />
+                  <Text Name="FeatureName" Text="Functienaam" />
+                  <Text Name="ExpirationDate" Text="Vervaldatum" />
+                  <Text Name="LicServerUnavailable" Text="Geen licentieserver beschikbaar!" />
+                  <Text Name="PartsInComparision" Text="Verschil met" />
+                  <Text Name="Good" Text="Goed" />
+                  <Text Name="Bad" Text="Slecht" />
+                  <Text Name="CommLost" Text="Geen verbinding met service" />
+                  <Text Name="WaitForData" Text="Wacht op de gegevens" />
+                  <Text Name="CurrentTarget" Text="huidige doel" />
+                  <Text Name="Average" Text="Gemiddeld" />
+                  <Text Name="TargetCycle" Text="Doel" />
+                  <Text Name="CurrentCycle" Text="Huidige cyclus" />
+                  <Text Name="Minutes" Text="minuten" />
+                  <Text Name="TheLast" Text="de laatste" />
+                  <Text Name="CycleTimeOverrunIn" Text="Overschrijdingen in" />
+                  <Text Name="CycleTime" Text="Cyclustijd" />
+                  <Text Name="PartCounter" Text="Onderdelenteller" />
+                  <Text Name="CurrentlyNoMessages" Text="Geen actieve meldungen" />
+                  <Text Name="Simulation" Text="Simulatie" />
+                  <Text Name="SimStateMismatch" Text="De simulatiestatus van de HMI-configuratie komt niet overeen met het actieve PLC-programma" />
+                  <Text Name="SimConfigError" Text="De HMI-configuratie bevindt zich in simulatiemodus, maar de simulatiestatus van de PLC kan niet worden bepaald" />
+                  <Text Name="SelectFolder" Text="Map selecteren" />
+                  <Text Name="FallbackOnStatus" Text="Ga bij inactiviteit terug naar de statuspagina" />
+                  <Text Name="NoLicenseText" Text="Geen licentie" />
+                  <Text Name="NoShiftMode" Text="Geen schakelmodel gedefinieerd!" />
+                  <Text Name="ResetFreqUserData" Text="Geschiedenis opnieuw instellen" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Weet u zeker dat u de geschiedenis opnieuw wilt instellen?" />
+                  <Text Name="Search" Text="Zoeken" />
+                  <Text Name="SearchInAllCategories" Text="Zoek in alle categorieën" />
+                  <Text Name="SearchResult" Text="Zoekresultaten" />
+                  <Text Name="SelectAll" Text="Alles selecteren" />
+                  <Text Name="Close3DNav" Text="3D-navigatie sluiten" />
+                  <Text Name="DeviceTypes" Text="Apparaattypen" />
+                  <Text Name="PerfClassError" Text="De prestatieklasse van de Control Plus-licentie is onvoldoende voor de gedetecteerde hardware!" />
+                  <Text Name="NoCpLicFound" Text="Geen Control plus-licentie gevonden!" />
+                  <Text Name="LogFile" Text="Logbestand" />
+                  <Text Name="Designator" Text="Aanduiding:" />
+                  <Text Name="Discard" Text="Weggooien" />
+                  <Text Name="ProjectVersion" Text="Projectversie:" />
+                  <Text Name="VersionMismatch" Text="Versionele discrepantie tussen HMI-configuratie en PLC-programma" />
+                  <Text Name="ShowEventHistory" Text="Toon de geschiedenis van meldingen" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="222" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="219" />
+                      <Text Name="cmd0_12" Text="191" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="89" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="221" />
+                      <Text Name="cmd1_11" Text="186" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="187" />
+                      <Text Name="cmd2_10" Text="192" />
+                      <Text Name="cmd2_11" Text="220" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="90" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="189" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="§\n@  ¬" />
+                  <Text Name="cmd0_01" Text="!\n1   ¹" />
+                  <Text Name="cmd0_02" Text="&quot;\n2   ²" />
+                  <Text Name="cmd0_03" Text="#\n3   ³" />
+                  <Text Name="cmd0_04" Text="$\n4  ¼" />
+                  <Text Name="cmd0_05" Text="%\n5  ½" />
+                  <Text Name="cmd0_06" Text="&amp;\n6  ¾" />
+                  <Text Name="cmd0_07" Text="_\n7   £" />
+                  <Text Name="cmd0_08" Text="(\n8   {" />
+                  <Text Name="cmd0_09" Text=")\n9   }" />
+                  <Text Name="cmd0_10" Text="'\n0" />
+                  <Text Name="cmd0_11" Text="?\n/   \" />
+                  <Text Name="cmd0_12" Text="~\n°   ¸" />
+                  <Text Name="cmd1_00" Text="Q" />
+                  <Text Name="cmd1_01" Text="W" />
+                  <Text Name="cmd1_02" Text="E\n     €" />
+                  <Text Name="cmd1_03" Text="R\n     ¶" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Y" />
+                  <Text Name="cmd1_06" Text="U" />
+                  <Text Name="cmd1_07" Text="I" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="^\n¨" />
+                  <Text Name="cmd1_11" Text="|\n*" />
+                  <Text Name="cmd2_00" Text="A" />
+                  <Text Name="cmd2_01" Text="S\n     ß" />
+                  <Text Name="cmd2_02" Text="D" />
+                  <Text Name="cmd2_03" Text="F" />
+                  <Text Name="cmd2_04" Text="G" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J" />
+                  <Text Name="cmd2_07" Text="K" />
+                  <Text Name="cmd2_08" Text="L" />
+                  <Text Name="cmd2_09" Text="±\n+" />
+                  <Text Name="cmd2_10" Text="`\n´" />
+                  <Text Name="cmd2_11" Text="&gt;\n&lt;" />
+                  <Text Name="cmd3_00" Text="[\n]   ¦" />
+                  <Text Name="cmd3_01" Text="Z\n     «" />
+                  <Text Name="cmd3_02" Text="X\n     »" />
+                  <Text Name="cmd3_03" Text="C\n     ¢" />
+                  <Text Name="cmd3_04" Text="V" />
+                  <Text Name="cmd3_05" Text="B" />
+                  <Text Name="cmd3_06" Text="N" />
+                  <Text Name="cmd3_07" Text="M\n     µ" />
+                  <Text Name="cmd3_08" Text=";\n," />
+                  <Text Name="cmd3_09" Text=":\n.   ·" />
+                  <Text Name="cmd3_10" Text="=\n-" />
+                  <Text Name="cmdEnter" Text="Terugkeer" />
+                  <Text Name="cmdSpace" Text="Ruimte" />
+                  <Text Name="tabDecInput" Text="Numerieke" />
+                  <Text Name="tabDirectInput" Text="Incrementeel" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Texts>
+              <Text Name="FirstDayOfWeek" Text="2" />
+              <Text Name="FirstWeekOfYear" Text="2" />
+            </Texts>
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="dd-MM-yy" />
+                  <Text Name="LongDate" Text="dd-MM-yyyy" />
+                  <Text Name="NamedShortDate" Text="ddd, d. MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d. MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

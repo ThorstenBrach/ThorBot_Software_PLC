@@ -1,0 +1,17 @@
+<%para 6996D6C9-D6C7-42A2-9543-F47AB7461189; IProgrammableRobotBase %>
+<% 
+  string serviceViewName = IProgrammableRobotBase.Parent.PeripheralInstance.Name + "Service";
+%>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="LightGray" Size="1200, 616" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Button wfml:ID="Mod_Button1" ImageBorderPadding="8" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" Location="373, 521" Size="224, 56" TabIndex="2145">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.CloseServiceView" />
+        <property.LocalizedText TextPrefix="ApplyAndClose" TextGroup="ProgrammableRobot" Text="ApplyAndClose" TextOn="ApplyAndClose" />
+      </Mod_Button>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="<%=serviceViewName%>" Location="16, 16" Size="900, 580" TabIndex="0" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

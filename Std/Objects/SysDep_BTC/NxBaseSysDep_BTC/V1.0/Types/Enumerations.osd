@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<Enum name="OpconEventClass" varType="23">
+			<EnumItem name="EMPTY"/>
+			<EnumItem name="INFO"/>
+			<EnumItem name="WARNING"/>
+			<EnumItem name="ERROR"/>
+			<EnumItem name="SOFTERROR"/>
+		</Enum>
+	</TypesDef>
+</OpconStdDefinition>

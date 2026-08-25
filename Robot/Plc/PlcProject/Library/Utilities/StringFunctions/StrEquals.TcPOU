@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrEquals" Id="{2e6cf29f-9a0c-4299-a15f-8e92ead9b5d8}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns true if the given string 1 is equal with the given sting 2
+FUNCTION StrEquals : BOOL
+VAR_INPUT
+  /// string to comapare
+  Str1   : STRING(255);
+  /// string to comapare 
+  Str2   : STRING(255);
+END_VAR
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrEquals := (Str1 = Str2);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

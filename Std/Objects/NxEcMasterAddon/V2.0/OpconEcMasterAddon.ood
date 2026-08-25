@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="OpconEcMasterAddon" refId="A467FB90-013E-11E1-8619-000423132FC8" version="2.0.14.0" formatVersion="1" toolVersions="4.3" hierarchyNodeType="AddOn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+	<Misc>
+		<Platform name="OpCon Control"/>
+		<Type name="Add-ons"/>
+		<Picture path="Common\Picture.png"/>
+		<Author name="OpCon Platform Team"/>
+		<Vendor name="OpCon Platform Team"/>
+		<Visibility value="Always"/>
+		<Interface name="None"/>
+		<Description textEn="EtherCAT Master Addon" textDe="EtherCAT Master Addon"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="NotTested"/>
+    </SupportedPlcTypes>
+	</Misc>
+	<Common>
+		<BaseRefIds>
+			<BaseRefId name="OpconAddOnEvHdl" refLink="A467FB0A-013E-11E1-8619-000423132FC8" version="1.0"/>
+			<BaseRefId name="OpconFbpEcBase" refLink="A467FB8E-013E-11E1-8619-000423132FC8" version="2.0"/>
+		</BaseRefIds>
+		<UseAs>
+			<Unit refLink="09329F1C-0BEC-47CE-81DE-46DADFF44B01"/>
+		</UseAs>
+    <Documentation link="Documentation\Fieldbus_DeveloperManual_EN.chm" linkDe="Documentation\Feldbus_DeveloperManual_DE.chm"/>
+    <Templates>
+			<ApplyParametersStartup name="Export\StartupParams.otd"/>
+			<HmiConfig name="Export\HmiConfig.otd"/>
+		</Templates>
+	</Common>
+	<Content>
+		<Types>
+			<CodeEntity name="The code enities from the LIB" link="Types\CodeEntities.osd" refId="E11C6DFE-6466-4A52-88B9-DC6D6F95C1E7"/>
+			<Structure name="The structs from the LIB" link="Types\Structures.osd" refId="7AABAC30-6847-4A77-9CF6-7562792F995A"/>
+		</Types>
+		<Variables>
+			<Variable name="" structRef="OpconEcMasterAddon" refId="09329F1C-0BEC-47CE-81DE-46DADFF44B01"/>
+		</Variables>
+		<Hmi>
+			<View name="_View" refId="7340C5B1-4311-419C-9539-5ADC77A99FCC" file="Views\BusDiag.sfc" selectable="true"/>
+			<HmiText name="StdTexts" refId="B37395A9-AC1B-400F-B6D1-F4C127A04C43" link="Texts\Texts.osd"/>
+		</Hmi>
+	</Content>
+	<Parameters>
+		<Port name="EcMasterChannel" optional="False" refId="4CDFB787-393B-4CFE-A5B8-2870A006E816" textDe="EtherCAT Master Addon/Peripheral Verbindung" textEn="EtherCAT Master Addon/Peripheral connection">
+			<Types>
+				<Type name="IOpconEcMaster"/>
+			</Types>
+		</Port>
+		<ParameterValue name="IssueErrorAsSoftError" refId="B94538EC-5D7C-496F-9A05-37099E049D2A" varType="BOOL" textDe="Feldbusfehler werden als ERROR (FALSE) oder SOFTERROR (TRUE) ausgegeben, (Default: FALSE)" textEn="Fieldbus errors will be issued as ERROR (FALSE) or SOFTERROR (TRUE), (Default: FALSE)" variable="True" initialValue="False"/>
+	</Parameters>
+</Object>

@@ -1,0 +1,2238 @@
+﻿<%using Bosch.OpCon.Engineering.Types %>
+<%using Bosch.OpCon.Engineering.Variables %>
+<%para 6996D6C9-D6C7-42A2-9543-F47AB7461189; IProgrammableRobotBase %>
+<%para 2112C4CE-0132-440A-9BF1-53A1F56DD395; ActivateTemplate %>
+<%para 535C3FC5-4F60-4985-8C54-CF49074CAE6F; MonitoredRobotPointLists %>
+<%para C77BDE34-BDDA-4141-9DF6-99CB9021DBE2; NumberOfNestEnumerations %>
+<%para EA9F4298-B9A7-4CB5-874E-44BBB84F8A6E; NestGripper1Enum %>
+<%para 19C8871D-66D3-44E6-8D9E-91D2049CFA4E; NestGripper2Enum %>
+<%para A5F33CE6-CFD6-4E82-A01F-172432A66E3C; NestGripper3Enum %>
+<%para BBE46259-91B1-495A-8CD2-89940EDB6565; HelpEnum %>
+<%para 0A0802D4-33D1-4112-8768-EDD2E5DC82E4; GenerateExtFb %>
+<%para 71C2A16D-9687-4914-A79B-14A27878C0E4; NameExtFb %>
+<%para EA06D323-02B3-4E18-8577-956662C89B2D; ExtTemplatePathGen %>
+<%para 23CD1760-8ABA-450A-9270-76ED18189E59; ExtAreaCheck %>
+<%para 2359950E-EB55-44D7-8F59-73CF7FB6C2A4; ExtLogging %>
+
+
+<% 
+        // Collect all nest enums in one array
+        
+        EnumDrop[] nestEnums = new EnumDrop[] {NestGripper1Enum,NestGripper2Enum,NestGripper3Enum};
+        // Get number of 'not null' nest enums
+        int nestEnumsCount = GetNumberOfAvailableNestEnums(nestEnums);
+
+%>
+<%
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Generate program FB for external task
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+%>
+<%if(GenerateExtFb.Value){
+    string startPosToPosNestEnumBaseName    = @hostingObject.Name + ".Unit.ExtTemplatePath_PosToPos_StartNestEnum";
+    string startPosToPosHelpEnumBaseName    = @hostingObject.Name + ".Unit.ExtTemplatePath_PosToPos_StartHelpEnum";
+    string targetPosToPosNestEnumBaseName    = @hostingObject.Name + ".Unit.ExtTemplatePath_PosToPos_TargetNestEnum";
+    string targetPosToPosHelpEnumBaseName    = @hostingObject.Name + ".Unit.ExtTemplatePath_PosToPos_TargetHelpEnum";
+    string targetAreaToPosNestEnumBaseName    = @hostingObject.Name + ".Unit.ExtTemplatePath_AreaToPos_TargetNestEnum";
+    string targetAreaToPosHelpEnumBaseName    = @hostingObject.Name + ".Unit.ExtTemplatePath_AreaToPos_TargetHelpEnum";
+%>
+<* Program name="<%=NameExtFb.Value%>" comment="Program to perform different tasks from ProgrammableRobot" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+<%
+if(ExtAreaCheck.Value)
+{%>
+  
+  _extAreaCheck : ProgrammableRobotExtAreaCheckFB;
+<%}%>
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%
+if(ExtAreaCheck.Value)
+{%>
+_extAreaCheck.rRobot REF= <%=@hostingObject.Name %>.Unit;
+_extAreaCheck();
+<%}
+if(ExtTemplatePathGen.Value)
+{
+%>
+IF(<%=@hostingObject.Name %>.Unit.UnitState = OpconUnitState.OPERATIONAL)
+THEN
+  // Area to pos execution
+  IF(<%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_ExtReqId <> <%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_ExtResId)
+  THEN
+    <%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_Ret := <%=@hostingObject.Name %>.Unit._calcTemplateAreaToPosBase(<%=NestEnumsStringCommaSeperated(targetAreaToPosNestEnumBaseName,nestEnums)%>,<%=targetAreaToPosHelpEnumBaseName%>,<%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_RobotPointList);
+    IF(<%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_Ret = OK) OR (<%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_Ret < 0)
+    THEN
+      <%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_ExtResId := <%=@hostingObject.Name %>.Unit.ExtTemplatePath_AreaToPos_ExtResId + 1;
+    END_IF
+  END_IF
+
+  // Pos to pos execution
+  IF(<%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_ExtReqId <> <%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_ExtResId)
+  THEN
+    <%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_Ret := <%=@hostingObject.Name %>.Unit._calcTemplatePosToPosBase(<%=NestEnumsStringCommaSeperated(startPosToPosNestEnumBaseName,nestEnums)%>,<%=startPosToPosHelpEnumBaseName%>,<%=NestEnumsStringCommaSeperated(targetPosToPosNestEnumBaseName,nestEnums)%>,<%=targetPosToPosHelpEnumBaseName%>,<%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_RobotPointList);
+    IF(<%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_Ret = OK) OR (<%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_Ret < 0)
+    THEN
+      <%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_ExtResId := <%=@hostingObject.Name %>.Unit.ExtTemplatePath_PosToPos_ExtResId + 1;
+    END_IF
+  END_IF
+END_IF
+<%
+}
+if(ExtLogging.Value)
+{%>
+
+// Run logging in external task
+IF(<%=@hostingObject.Name %>.Unit._activateLogger)
+THEN
+  <%=@hostingObject.Name %>.Unit._logger();
+END_IF
+<%}
+%>
+////<END_OES_CODE>}}}
+<%}%>
+
+<%
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Generate Unit
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+%>
+<* FunctionBlock name="<%=@this.Name%>" extends="<%=@this.BaseType%>" comment="Extension for <%=@hostingObject.Name %>" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+////<OES_CODE MergeId="LocalVars">{{{
+VAR_INPUT
+<%
+string ParImmSpecial = String.Empty;
+foreach (var item in IProgrammableRobotBase.Parent.PeripheralCodeEntity.InputParameters)
+{
+  if (item.Type.ToUpper().EndsWith("PARIMMSPECIAL"))
+  {
+    ParImmSpecial = item.Type;
+    break;
+  }
+}
+%>
+<%if( !String.IsNullOrWhiteSpace(ParImmSpecial)){%>
+  ParImmSpecial : <%=ParImmSpecial%>;
+<%}
+if(ExtTemplatePathGen.Value)
+{
+%>
+  /// Variables for external path build
+  ExtTemplatePath_AreaToPos_ExtResId       : ULINT;
+  ExtTemplatePath_PosToPos_ExtResId        : ULINT;
+  ExtTemplatePath_PosToPos_Ret             : DINT;
+  ExtTemplatePath_AreaToPos_Ret            : DINT;  
+<%}
+string OutImmSpecial = String.Empty;
+foreach (var item in IProgrammableRobotBase.Parent.PeripheralCodeEntity.OutputParameters)
+{
+  if (item.Type.ToUpper().EndsWith("OUTIMMSPECIAL"))
+  {
+    OutImmSpecial = item.Type;
+    break;
+  }
+}
+%>
+END_VAR
+VAR_OUTPUT
+<%if( !String.IsNullOrWhiteSpace(OutImmSpecial)){%>
+  OutImmSpecial : <%=OutImmSpecial%>;
+<%}%>
+<% // Template variables
+if(ActivateTemplate.Value)
+{
+    // Get all plc variables
+    string plcVariableString = GetTemplatePlcVariablesString(HelpEnum,nestEnums);
+%>
+/// --------------------------------------------------------------
+/// Variables for application template
+/// --------------------------------------------------------------
+<%=plcVariableString%>
+<%
+}
+if(ExtTemplatePathGen.Value)
+{
+    string[] plcVar                 = GetTemplatePlcVariables(HelpEnum,nestEnums);
+%>
+  /// --------------------------------------------------------------
+  /// Variables for external path build
+  /// --------------------------------------------------------------
+  ExtTemplatePath_PosToPos_ExtReqId        : ULINT;
+  ExtTemplatePath_PosToPos_RobotPointList  : ProgrammableRobotRobotPointList;
+<%= NestInput(nestEnums,"ExtTemplatePath_PosToPos_StartNestEnum","Enumeration of target nest position") %>
+  ExtTemplatePath_PosToPos_StartHelpEnum  : <%=HelpEnum.Name%>;
+<%= NestInput(nestEnums,"ExtTemplatePath_PosToPos_TargetNestEnum","Enumeration of target nest position") %>
+  ExtTemplatePath_PosToPos_TargetHelpEnum  : <%=HelpEnum.Name%>;
+
+  ExtTemplatePath_AreaToPos_ExtReqId       : ULINT;
+  ExtTemplatePath_AreaToPos_RobotPointList : ProgrammableRobotRobotPointList;
+<%= NestInput(nestEnums,"ExtTemplatePath_AreaToPos_TargetNestEnum","Enumeration of target nest position") %>
+  ExtTemplatePath_AreaToPos_TargetHelpEnum : <%=HelpEnum.Name%>;
+<%
+}
+%>
+END_VAR
+
+VAR
+  /// Auxiliary robot point lists for application template
+  _tempList1 : ProgrammableRobotRobotPointList;
+  _tempList2 : ProgrammableRobotRobotPointList;
+  _tempList3 : ProgrammableRobotRobotPointList;
+
+  _first : BOOL := TRUE;
+END_VAR
+////<END_OES_CODE>}}}
+
+<* DeclarationEnd *>
+<* method name="OnCallEnter" type="VOID" accessSpecifier="PROTECTED" comment="Cyclical actions" *>
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+// Assign derived object id
+IF(_first)
+THEN
+  _stdObjectData.ObjectId := OpconObjectIdFromString('<%= ownerObject.DerivedTypeId.ToUpper() %>');
+END_IF
+
+SUPER^.OnCallEnter();
+
+<%if( !String.IsNullOrWhiteSpace(OutImmSpecial)){%>
+IF(SpecificRobotInformations.pOutImmSpecial <> 0) 
+THEN
+  OpconMemCpy(ADR(OutImmSpecial),SpecificRobotInformations.pOutImmSpecial,SIZEOF(OutImmSpecial));
+END_IF
+<%}%>
+
+<%
+if(ActivateTemplate.Value)
+{
+%>
+// Call once at start
+IF(_first)
+THEN
+    _first := FALSE;
+    _once();
+END_IF
+
+// Call template
+If(UnitState = OpconUnitState.Operational)
+THEN
+  _cyclic();
+END_IF
+<%
+}
+%>
+////<END_OES_CODE>}}}
+
+<* method name="OnCallLeave" type="VOID" accessSpecifier="PROTECTED" comment="Cyclical actions" *>
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+SUPER^.OnCallLeave();
+
+<%if( !String.IsNullOrWhiteSpace(ParImmSpecial)){%>
+IF(SpecificRobotInformations.pParImmSpecial <> 0)
+THEN
+  OpconMemCpy(SpecificRobotInformations.pParImmSpecial,ADR(ParImmSpecial),SIZEOF(ParImmSpecial));
+END_IF
+<%}%>
+
+////<END_OES_CODE>}}}
+
+
+
+<* method name="OnExecCancel" type="DINT" accessSpecifier="PROTECTED" comment="Cancel command execution" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Last execution state 
+  LastExecState : OpconExecState;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+OnExecCancel := SUPER^.OnExecCancel(LastExecState);
+
+<%
+if(ExtTemplatePathGen.Value)
+{
+%>
+IF(OnExecCancel = OK)
+THEN
+  ExtTemplatePath_PosToPos_ExtReqId := 0;
+  ExtTemplatePath_PosToPos_ExtResId := 0;
+  ExtTemplatePath_AreaToPos_ExtReqId := 0;
+  ExtTemplatePath_AreaToPos_ExtResId := 0;
+END_IF
+<%
+}
+%>
+////<END_OES_CODE>}}}
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add UserHelpToHelp -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{%>
+
+<* method name="UserHelpToHelp" type="VOID" accessSpecifier="PUBLIC" comment="Fill all blocks with the path from one help position to an other help position" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+  /// Enum of start help position 
+  StartIndexHelp  : <%=HelpEnum.Name%>;
+  /// Enum of target help position
+  TargetIndexHelp : <%=HelpEnum.Name%>;
+  /// Created path list from start help position to target help position
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+<% 
+
+bool firstEntry = true;
+%>
+// Clear robot point list
+OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList));
+
+CASE StartIndexHelp OF
+<%
+for(var i = 0; i < HelpEnum.EnumItems.Count; i ++)
+{
+    // Ignore enum with name UNDEFINED
+    if(HelpEnum.EnumItems[i].Name == "UNDEFINED")
+    {
+        continue;
+    }
+%>
+  // From help position
+  <%=HelpEnum.Name%>.<%=HelpEnum.EnumItems[i].Name%>:
+<%
+    for (var j = 0; j < HelpEnum.EnumItems.Count; j ++)
+    {
+        // Add case in first block
+        if(j==0)
+        {
+%>
+    // Content {{{
+    CASE TargetIndexHelp OF
+<%    
+            // Ignore enum with name UNDEFINED
+            if(HelpEnum.EnumItems[j].Name == "UNDEFINED")
+            {
+                continue;
+            }
+        }
+
+%>
+
+      // ... to help position 
+      <%=HelpEnum.Name%>.<%=HelpEnum.EnumItems[j].Name%>:
+        // Content {{{
+<%  
+        if(firstEntry)
+        {
+            firstEntry = false;
+%>
+        // EXAMPLE: Path contains 2 points
+        //ProgrammableRobotItemInformation.GetRobotPointList
+        //(
+        // rUnit                    := THIS^,                  
+        // RobotPointListIdentifier := 'HelpList',                 
+        // StartIndex               := 1,                       
+        // EndIndex                 := 2,                       
+        // rRobotPointList          := rRobotPointList
+        //);   
+
+<%
+        }
+        else
+        {
+%>
+        // Fill entry
+<%
+        }
+%>
+        // }}}
+
+<%
+
+        if(j==(HelpEnum.EnumItems.Count-1))
+        {
+%>
+    END_CASE
+    // }}}
+<%
+        }
+    }
+%>
+
+<%
+}
+%>
+END_CASE     
+
+<%}%>
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add UserHelpToNest -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+  string enumNestIndexBase = "NestIndex";
+%>
+
+<* method name="UserHelpToNest" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,enumNestIndexBase,"Enumeration of nest position ") %>
+  /// Help index, nest belongs to. User has to define relationship.
+  rHelpIndex : REFERENCE TO <%=HelpEnum.Name%>;
+  /// Robot points to realize movement from help position to nest position
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+
+<% 
+bool firstEntry = true;
+%>
+// Clear robot point list
+OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList));
+
+<%
+string name = "";
+
+string exampleText = "    // EXAMPLE: Assign nest to a help position and create path from help position to nest position \n" +
+                     "\n" +
+                     "    // Assign nest to help position \n" +
+                     "    // rHelpIndex := " + HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name + ";\n" + 
+                     "\n" +
+                     "    // Example of building a robot point list \n" + 
+                     "    //ProgrammableRobotItemInformation.GetRobotPointList \n" +                    
+                     "    //(\n" + 
+                     "    // rUnit                    := THIS^, \n" +  
+                     "    // RobotPointListIdentifier := 'TestList', \n" +  
+                     "    // StartIndex               :=  1, \n" + 
+                     "    // EndIndex                 :=  1, \n" +
+                     "    // rRobotPointList          :=  rRobotPointList \n" +
+                     "    //);";
+                     
+
+        
+                       
+
+for(int i = 0; i < 3; i ++)
+{
+       name = enumNestIndexBase + (i+1).ToString();
+       if(nestEnums[i] != null)
+       {
+%>
+// <%=name%> {{{ 
+<%=EnumCase(name,nestEnums[i],exampleText,"    // Define content","",0)%>
+// }}}
+
+
+<%    
+      }              
+}
+%>
+<%}%>
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add UserNestToHelp -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+  string enumNestIndexBase = "NestIndex";
+%>
+
+<* method name="UserNestToHelp" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,enumNestIndexBase,"Enumeration of nest positions") %>
+  /// Help index, nest belongs to. User has to define relationship.
+  rHelpIndex : REFERENCE TO <%=HelpEnum.Name%>;
+  /// Path to realize movement from nest position to help position
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+
+VAR
+  // _offset : ProgrammableRobotCartesianCoordinates;
+END_VAR
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+<% 
+// 
+bool firstEntry = true;
+%>
+// Clear robot point list
+OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList));
+
+<%
+string name = "";
+
+string exampleText = "    // EXAMPLE: Assign nest to a help position and create path from nest position to help position \n" + 
+                     "\n" +
+                     "    // Assign nest to help position \n" +
+                     "    // rHelpIndex := " + HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name + ";\n" + 
+                     "\n" +
+                     "    // Get offset position of current nest \n" + 
+                     "    // _offset.Y := -200; \n" +
+                     "    //ProgrammableRobotItemInformation.GetOffsetRobotPointList \n" +                    
+                     "    //(\n" + 
+                     "    // rUnit                    := THIS^, \n" +  
+                     "    // RobotPointListIdentifier := 'TestNestList', \n" +  
+                     "    // StartIndex               :=  " +  nestEnums[0].Name + "." + nestEnums[0].EnumItems[0].Name + ", \n" + 
+                     "    // EndIndex                 :=  " +  nestEnums[0].Name + "." + nestEnums[0].EnumItems[0].Name + ", \n" + 
+                     "    // Offset                   := _offset, \n" +
+                     "    // rRobotPointList          :=  rRobotPointList \n" +
+                     "    //);" +
+                     "\n" +
+                     "    // Add target position to list \n" + 
+                     "    //ProgrammableRobotRobotPointListManipulation.AddRobotPointsToListByIdentifier  \n" +                    
+                     "    //(\n" + 
+                     "    // rUnit                          := THIS^, \n" +  
+                     "    // rDestinationRobotPointList     := rRobotPointList, \n" + 
+                     "    // SourceRobotPointListIdentifier := PROGRAMMABLE_ROBOT_TEMPLATE_HELP_LIST_ID, \n" + 
+                     "    // StartIndex                     :=  " +  nestEnums[0].Name + "." + nestEnums[0].EnumItems[0].Name + ", \n" + 
+                     "    // EndIndex                       :=  " +  nestEnums[0].Name + "." + nestEnums[0].EnumItems[0].Name + ", \n" + 
+                     "    // MergeIndex                     :=  0, \n" +
+                     "    //);";
+                       
+
+for(int i = 0; i < 3; i ++)
+{
+       name = enumNestIndexBase + (i+1).ToString();
+       if(nestEnums[i] != null)
+       {
+%>
+// <%=name%> {{{ 
+<%=EnumCase(name,nestEnums[i],exampleText,"    // Define content","",0)%>
+// }}}
+
+
+<%    
+      }              
+}
+%>
+
+<%}%>
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _nestToNest -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    string enumBaseNameStart  = "NestStartIndex";
+    string enumBaseNameTarget = "NestTargetIndex";
+%>
+
+<* method name="_nestToNest" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,enumBaseNameStart,"Enumeration of start nest") %>
+<%= NestInput(nestEnums,enumBaseNameTarget,"Enumeration of target nest") %>
+  /// Robot points to realize movement from nest to nest
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+
+VAR
+  _startHelp   : <%=HelpEnum.Name%>;
+  _targetHelp  : <%=HelpEnum.Name%>;
+END_VAR
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+// Clear robot point list
+OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList));
+
+// Call build methods -------------------------------------------------------
+UserNestToHelp(<%= NestEnumsStringCommaSeperated(enumBaseNameStart,nestEnums) %>,_startHelp,_tempList1);
+
+UserHelpToNest(<%= NestEnumsStringCommaSeperated(enumBaseNameTarget,nestEnums) %>,_targetHelp,_tempList2);
+
+// If start and target help point are equal do not build _tempList3. Otherwise, the same point appears twice in the list.
+IF(_startHelp <> _targetHelp)
+THEN
+  UserHelpToHelp(_startHelp,_targetHelp,_tempList3);
+ELSE
+  OpconMemSet(ADR(_tempList3),0,SIZEOF(_tempList3));
+END_IF
+
+
+<%
+  string cond = "IF";
+
+  int i = 1;
+
+  foreach (EnumDrop element in nestEnums)
+  {
+      if(element != null)
+      {
+          // Build value
+          cond = cond + "((" + enumBaseNameStart + i.ToString() + "=" + enumBaseNameTarget + i.ToString() + ") AND (" + enumBaseNameStart + i.ToString() + " <> " + element.Name + "." + element.EnumItems[0].Name + ")) OR \n";                
+      }    
+      i++;
+  }
+  // Delete last or
+  cond = cond.Substring(0, cond.Length - 4);
+  // Add THEN
+  cond = cond + "\n THEN";
+%>
+<%=cond%>
+  THIS^._listManip.AddRobotPointsToList
+  (
+   rUnit                      := THIS^,
+   rDestinationRobotPointList := rRobotPointList,
+   rSourceRobotPointList      := _tempList1,
+   StartIndex                 := 0,
+   EndIndex                   := 0,
+   MergeIndex                 := 0
+  );
+    
+  THIS^._listManip.AddRobotPointsToList
+  (
+   rUnit                      := THIS^,
+   rDestinationRobotPointList := rRobotPointList,
+   rSourceRobotPointList      := _tempList2,
+   StartIndex                 := 0,
+   EndIndex                   := 0,
+   MergeIndex                 := 0
+  );    
+  
+ELSE
+  THIS^._listManip.AddRobotPointsToList
+  (
+   rUnit                      := THIS^,
+   rDestinationRobotPointList := rRobotPointList,
+   rSourceRobotPointList      := _tempList1,
+   StartIndex                 := 0,
+   EndIndex                   := 0,
+   MergeIndex                 := 0
+  );
+  
+  THIS^._listManip.AddRobotPointsToList
+  (
+   rUnit                      := THIS^,
+   rDestinationRobotPointList := rRobotPointList,
+   rSourceRobotPointList      := _tempList3,
+   StartIndex                 := 0,
+   EndIndex                   := 0,
+   MergeIndex                 := 0
+  );  
+  
+  THIS^._listManip.AddRobotPointsToList
+  (
+   rUnit                      := THIS^,
+   rDestinationRobotPointList := rRobotPointList,
+   rSourceRobotPointList      := _tempList2,
+   StartIndex                 := 0,
+   EndIndex                   := 0,
+   MergeIndex                 := 0);    
+
+END_IF
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add UserNestToNest -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    string enumBaseNameStart  = "NestStartGripper";
+    string enumBaseNameTarget = "NestTargetGripper";
+    string[] plcVar           = GetTemplatePlcVariables(HelpEnum,nestEnums);
+    int paddingInnerCase      = 4;
+    int paddingElseCase       = 2;
+%>
+
+<* method name="UserNestToNest" type="VOID" accessSpecifier="PUBLIC" comment="This method builds the paths between all nests among themselves, via the call of the internal method _nestToNest(). This method implements the default behavior as described in the UserHelpToHelp(), UserNestToHelp() and UserHelpToNest() methods. If you don't want these behaviors, you can change this default behavior here for specific paths between nests." Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,enumBaseNameStart,"Enumeration of start nest") %>
+<%= NestInput(nestEnums,enumBaseNameTarget,"Enumeration of target nest") %>
+  /// Robot points to realize movement from nest to nest
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+// Clear robot point list
+OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList));
+<%
+string name = "";
+string innerCase = "";
+string elseContent = "";
+
+// Build strings for case blocks
+string nestToNestString = "_nestToNest(" + NestEnumsStringCommaSeperated(enumBaseNameStart,nestEnums) +"," + NestEnumsStringCommaSeperated(enumBaseNameTarget,nestEnums) + ",rRobotPointList);";
+
+
+// Calculate inner case string
+for(int i = 0; i < nestEnumsCount; i ++)
+{
+    name = enumBaseNameTarget + (i+1).ToString();
+    innerCase += "    // ... to target nest position \n";
+    innerCase += EnumCase(name,nestEnums[i],"    "+nestToNestString,"    // Standard behaviour (move from nest to nest via help position) \n        "+nestToNestString,"",paddingInnerCase);    
+    innerCase += "\n";
+}
+
+// Calculate and write outer string
+for(int j = 0; j < nestEnumsCount; j ++)
+{
+    name = enumBaseNameStart + (j+1).ToString();
+    elseContent = "// Fallback, if enum element is not listed in CASE structure \n";
+    elseContent += GetPaddingString(paddingElseCase) + "IF(" + name + " <> " + nestEnums[j].Name + "." + nestEnums[j].EnumItems[0].Name + ") \n";
+    elseContent += GetPaddingString(paddingElseCase) + "THEN \n";
+    elseContent += GetPaddingString(paddingElseCase) + "  " + nestToNestString + "\n";
+    elseContent += GetPaddingString(paddingElseCase) + "END_IF \n";
+%>
+// Start nest position ...
+<%=EnumCase(name,nestEnums[j],innerCase,innerCase,elseContent,0)%>
+
+<%
+}
+%>
+
+
+<%
+}
+%>
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add UserAreas -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+ string enumNestBaseName = "NestEnum";
+%>
+<* method name="UserAreas" type="VOID" accessSpecifier="PUBLIC" comment="Fill all generated blocks in method with the definition of the different enum areas and positions." Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+  /// Enumeration of start help positions
+  HelpEnum  : <%=HelpEnum.Name%>;
+<%= NestInput(nestEnums,enumNestBaseName,"Enumeration of nest positions ") %>
+  /// Result of an in position check
+  rInPos        : REFERENCE TO BOOL;
+  /// Result of an in area check
+  rInArea        : REFERENCE TO BOOL;
+END_VAR  
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+// Reset variables
+rInPos  := FALSE;
+rInArea := FALSE;
+<%
+int j = 0;
+bool firstEntry = true;
+string caseName;
+
+// Create nest case blocks ----------------
+foreach (EnumDrop element in nestEnums)
+{
+    if(element != null)
+    {
+        caseName = enumNestBaseName + (j+1);
+%>
+// <%=caseName%> {{{
+CASE <%=caseName%> OF
+<%
+        for(var i = 0; i < element.EnumItems.Count; i ++)
+        {
+            // Ignore enum with value 0
+            if(element.EnumItems[i].Name == "UNDEFINED")
+            {
+                continue;
+            }
+%>
+  <%=element.Name%>.<%=element.EnumItems[i].Name%>:
+<%  
+            if(firstEntry)
+            {
+                firstEntry = false;
+%>
+    // Content {{{
+    // EXAMPLE: Query wizard configured area and position check 
+
+    // IF(ProgrammableRobotItemInformation.IsAreaIdentifierValid(THIS^,'Area1'))
+    // THEN
+    //   rInArea := ProgrammableRobotItemInformation.IsRobotInArea(THIS^,'Area1');                                                              
+    // END_IF
+    // 
+    // IF(ProgrammableRobotItemInformation.IsAreaIdentifierValid(THIS^,'Pos1'))
+    // THEN
+    //   rInPos := ProgrammableRobotItemInformation.IsRobotInArea(THIS^,'Pos1');                                                              
+    // END_IF     
+    // }}}
+<%
+            }
+            else
+            {
+%>
+    // Content {{{
+    // Define content
+    // }}}
+<%
+            }
+        }
+%>
+END_CASE
+// }}}
+
+<%  
+    }  
+    firstEntry = true;
+    j++;
+}
+
+// Create help case blocks ----------------
+%>
+// HelpEnum {{{
+CASE HelpEnum OF
+<%
+        for(var i = 0; i < HelpEnum.EnumItems.Count; i ++)
+        {
+            // Ignore enum with name UNDEFINED
+            if(HelpEnum.EnumItems[i].Name == "UNDEFINED")
+            {
+                continue;
+            }
+%>
+  <%=HelpEnum.Name%>.<%=HelpEnum.EnumItems[i].Name%>:
+<%  
+            if(firstEntry)
+            {
+                firstEntry = false;
+%>
+    // Content {{{
+    // EXAMPLE: Query wizard configured area and position check 
+
+    // IF(ProgrammableRobotItemInformation.IsAreaIdentifierValid(THIS^,'Area1'))
+    // THEN
+    //   rInArea := ProgrammableRobotItemInformation.IsRobotInArea(THIS^,'Area1');                                                              
+    // END_IF
+    // 
+    // IF(ProgrammableRobotItemInformation.IsAreaIdentifierValid(THIS^,'Pos1'))
+    // THEN
+    //   rInPos := ProgrammableRobotItemInformation.IsRobotInArea(THIS^,'Pos1');                                                              
+    // END_IF  
+    // }}}
+<%
+            }
+            else
+            {
+%>
+    // Content {{{
+    // Define content
+    // }}}
+<%
+            }
+        }
+%>
+END_CASE
+// }}}
+
+<%
+}
+%>
+
+<%
+// --------------------------------------------------------------------------------------------------
+// Add _once -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+%>
+<* method name="_once" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR
+  _ind : DINT;
+  _ind2 : UDINT;
+  _ind3 : UDINT := 1;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%if(MonitoredRobotPointLists.Value)
+{
+%>
+// Handle monitored robot point lists --------------------------
+FOR _ind := 1 TO <%=NumberOfNestEnumerations.Value+1%> BY 1 DO
+  _monitoredRobotPointLists[_ind].ListName := Template_EnumNames[_ind];
+END_FOR
+OpconMemCpy(ADR(_monitoredRobotPointLists[1].PointIds),ADR(Template_HelpEnumEntryValues[2]),SIZEOF(_monitoredRobotPointLists[1].PointIds)-SIZEOF(UDINT));
+OpconMemCpy(ADR(_monitoredRobotPointLists[1].PointComments),ADR(Template_HelpEnumEntryNames[2]),SIZEOF(_monitoredRobotPointLists[1].PointComments)-SIZEOF(STRING));
+_monitoredRobotPointLists[1].ListId := PROGRAMMABLE_ROBOT_TEMPLATE_HELP_LIST_ID;
+
+<%if(NumberOfNestEnumerations.Value >= 1)
+{
+%>
+OpconMemCpy(ADR(_monitoredRobotPointLists[2].PointIds),ADR(Template_Nest1EnumEntryValues[2]),SIZEOF(_monitoredRobotPointLists[2].PointIds)-SIZEOF(UDINT));
+OpconMemCpy(ADR(_monitoredRobotPointLists[2].PointComments),ADR(Template_Nest1EnumEntryNames[2]),SIZEOF(_monitoredRobotPointLists[2].PointComments)-SIZEOF(STRING));
+_monitoredRobotPointLists[2].ListId := PROGRAMMABLE_ROBOT_TEMPLATE_NEST_LIST_GRIPPER1_ID;
+<%
+}
+%>
+  
+<%if(NumberOfNestEnumerations.Value >= 2)
+{
+%>
+OpconMemCpy(ADR(_monitoredRobotPointLists[3].PointIds),ADR(Template_Nest2EnumEntryValues[2]),SIZEOF(_monitoredRobotPointLists[3].PointIds)-SIZEOF(UDINT));
+OpconMemCpy(ADR(_monitoredRobotPointLists[3].PointComments),ADR(Template_Nest2EnumEntryNames[2]),SIZEOF(_monitoredRobotPointLists[3].PointComments)-SIZEOF(STRING));
+_monitoredRobotPointLists[3].ListId := PROGRAMMABLE_ROBOT_TEMPLATE_NEST_LIST_GRIPPER2_ID;
+<%
+}
+%>
+
+<%if(NumberOfNestEnumerations.Value >= 3)
+{
+%>
+OpconMemCpy(ADR(_monitoredRobotPointLists[4].PointIds),ADR(Template_Nest3EnumEntryValues[2]),SIZEOF(_monitoredRobotPointLists[4].PointIds)-SIZEOF(UDINT));
+OpconMemCpy(ADR(_monitoredRobotPointLists[4].PointComments),ADR(Template_Nest3EnumEntryNames[2]),SIZEOF(_monitoredRobotPointLists[4].PointComments)-SIZEOF(STRING));
+_monitoredRobotPointLists[4].ListId := PROGRAMMABLE_ROBOT_TEMPLATE_NEST_LIST_GRIPPER3_ID;
+<%
+}
+}
+%>
+
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _cyclic -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+%>
+<* method name="_cyclic" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR
+    _ind    : UDINT;
+    _inPos  : BOOL;
+    _inArea : BOOL;
+END_VAR
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+
+// Reset 
+<%
+        string[] plcVar = GetTemplatePlcVariables(HelpEnum,nestEnums);
+
+        for(int i = 0; i < plcVar.Length; i++)
+        {
+            if(i<=1)
+            {%>
+<%=plcVar[i]%> := <%=HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name %>;
+<%}
+            else
+            {%>
+<%=plcVar[i]%> := <%=nestEnums[(i/2)-1].Name + "." + nestEnums[(i/2)-1].EnumItems[0].Name%>;
+<%}
+        }%>
+Template_EnumValues_CurrPos[1] := <%=HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name %>;
+Template_EnumValues_CurrArea[1] := <%=HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name %>;
+<%
+        for(int i = 0; i < nestEnumsCount; i++)
+        {%>
+Template_EnumValues_CurrPos[<%=i+2%>] :=  <%=nestEnums[i].Name + "." + nestEnums[i].EnumItems[0].Name%>;
+Template_EnumValues_CurrArea[<%=i+2%>] := <%=nestEnums[i].Name + "." + nestEnums[i].EnumItems[0].Name%>;
+<%}%>
+
+// Execute area check
+<%
+// Create enum variables
+EnumDrop currNestEnum;
+int currNestCount;
+string inputPar = "";
+int j = 0;
+
+// Check help positions
+for(int i = 1; i < HelpEnum.EnumItems.Count; i ++)
+{
+    inputPar = "UserAreas(" + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ", ";
+
+    for(int z = 0; z < nestEnumsCount; z++)
+    {
+        EnumDrop _temp = nestEnums[z];
+        inputPar += nestEnums[z].Name + "." + _temp.EnumItems[0].Name + ", ";
+    }
+    // Add in pos and in area text
+    inputPar += "_inPos, _inArea);\n";
+
+    // Add IF term
+    inputPar += "IF(_inPos) AND (_inArea) \nTHEN \n";
+    // Assign plc variables IF = TRUE
+    inputPar += "  " + plcVar[0] + " := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";
+    inputPar += "  " + plcVar[1] + " := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";
+    inputPar += "  " + "Template_EnumValues_CurrPos[1] := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";
+    inputPar += "  " + "Template_EnumValues_CurrArea[1] := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";
+    // Add ELSIF term
+    inputPar += "ELSIF(_inPos) \nTHEN \n";
+    // Assign plc variables ELSIF = TRUE
+    inputPar += "  " + plcVar[0] + " := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";
+    inputPar += "  " + "Template_EnumValues_CurrPos[1] := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";  
+    // Add ELSIF term
+    inputPar += "ELSIF(_inArea) \nTHEN \n";
+    // Assign plc variables ELSIF = TRUE
+    inputPar += "  " + plcVar[1] + " := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";
+    inputPar += "  " + "Template_EnumValues_CurrArea[1] := " + HelpEnum.Name + "." + HelpEnum.EnumItems[i].Name + ";\n";    
+    // Add END_IF term
+    inputPar += "END_IF \n";
+
+%>
+<%=inputPar%>
+
+<%
+}
+
+// Check nest positions
+foreach (EnumDrop element in nestEnums)
+{
+    if(element != null)
+    {
+        for(int i = 1; i < element.EnumItems.Count; i ++)
+        {
+            // Add 0 value enum element of help enum to string
+            inputPar = "UserAreas(" + HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name + ", ";
+            
+            // Add undefined element of earlier nest enums
+            for(int z = 0; z < j; z ++)
+            {
+                EnumDrop _temp = nestEnums[z];
+                inputPar += nestEnums[z].Name + "." + _temp.EnumItems[0].Name + ", ";
+            }
+
+            // Add current nest enum element
+            inputPar += element.Name + "." + element.EnumItems[i].Name + ", ";
+            
+            // Add undefined element of past nest enums
+            for(int z = j+1; z < nestEnumsCount; z++)
+            {
+                EnumDrop _temp = nestEnums[z];
+                inputPar += nestEnums[z].Name + "." + _temp.EnumItems[0].Name + ", ";
+            }
+
+            // Add in pos and in area text
+            inputPar += "_inPos, _inArea); \n";
+
+            // Add IF term
+            inputPar += "IF(_inPos) AND (_inArea) \nTHEN \n";
+            // Assign plc variables IF = TRUE
+            inputPar += "  " + plcVar[1+((j*2)+1)] + "             := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            inputPar += "  " + plcVar[1+((j*2)+2)] + "             := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            inputPar += "  " + "Template_EnumValues_CurrPos[" + (j+2).ToString() + "] := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            inputPar += "  " + "Template_EnumValues_CurrArea[" + (j+2).ToString() + "] := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            // Add ELSIF term
+            inputPar += "ELSIF(_inPos) \nTHEN \n";
+            // Assign plc variables ELSIF = TRUE
+            inputPar += "  " + plcVar[1+((j*2)+2)] + " := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            inputPar += "  " + "Template_EnumValues_CurrPos[" + (j+2).ToString() + "] := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            // Add ELSIF term
+            inputPar += "ELSIF(_inArea) \nTHEN \n";
+            // Assign plc variables ELSIF = TRUE
+            inputPar += "  " + plcVar[1+((j*2)+1)] + " := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            inputPar += "  " + "Template_EnumValues_CurrArea[" + (j+2).ToString() + "] := " + element.Name + "." + element.EnumItems[i].Name + ";\n";
+            // Add END_IF term
+            inputPar += "END_IF \n";
+%>
+<%=inputPar%>
+<%      
+        }
+    }    
+    j++;
+}
+%>
+
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _calcTemplateAreaToPos -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    string nestEnumBaseName         = "TargetNestEnum";
+    string targetHelpEnumBaseName   = "TargetHelpEnum";
+    string[] plcVar                 = GetTemplatePlcVariables(HelpEnum,nestEnums);
+%>
+<* method name="_calcTemplateAreaToPos" type="DINT" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,nestEnumBaseName,"Enumeration of target nest position") %>
+  /// Enumeration of target help position
+  <%=targetHelpEnumBaseName%>  : <%=HelpEnum.Name%>;
+
+  /// Resulting robot point list
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%
+  if(ExtTemplatePathGen.Value){
+  
+%>
+_calcTemplateAreaToPos := RUNNING;
+
+CASE _extTemplatePath_AreaToPosStep OF
+  0:
+<%
+    for (int i=1; i < (nestEnumsCount+1); i ++)
+    {
+%>
+    ExtTemplatePath_AreaToPos_TargetNestEnum<%=i%> := <%=nestEnumBaseName%><%=i%>;  
+<%}%>
+    ExtTemplatePath_AreaToPos_TargetHelpEnum := <%=targetHelpEnumBaseName%>;
+    ExtTemplatePath_AreaToPos_ExtReqId := ExtTemplatePath_AreaToPos_ExtReqId + 1;
+    _extTemplatePath_AreaToPosStep := _extTemplatePath_AreaToPosStep + 1;
+  1:
+    IF(ExtTemplatePath_AreaToPos_ExtReqId = ExtTemplatePath_AreaToPos_ExtResId)
+    THEN        
+      _calcTemplateAreaToPos := ExtTemplatePath_AreaToPos_Ret;        
+      _extTemplatePath_AreaToPosStep := 0;
+      rRobotPointList := ExtTemplatePath_AreaToPos_RobotPointList;
+    END_IF
+END_CASE
+<%
+}
+else
+{
+%>
+  _calcTemplateAreaToPos := _calcTemplateAreaToPosBase(<%=NestEnumsStringCommaSeperated(nestEnumBaseName,nestEnums)%>,<%=targetHelpEnumBaseName%>,rRobotPointList);
+<%
+}
+%>
+////<END_OES_CODE>}}}
+
+<%
+}
+%>
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _calcTemplateAreaToPosBase -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    string nestEnumBaseName         = "TargetNestEnum";
+    string targetHelpEnumBaseName   = "TargetHelpEnum";
+    string[] plcVar                 = GetTemplatePlcVariables(HelpEnum,nestEnums);
+%>
+<* method name="_calcTemplateAreaToPosBase" type="DINT" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,nestEnumBaseName,"Enumeration of target nest position") %>
+  /// Enumeration of target help position
+  <%=targetHelpEnumBaseName%>  : <%=HelpEnum.Name%>;
+
+  /// Resulting robot point list
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+
+VAR
+  _enumsSet       : INT;
+  _temp           : INT;
+  _ret            : DINT;
+END_VAR
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+
+// Check target parameters
+_ret := _checkTemplateTarget(<%=NestEnumsStringCommaSeperated(nestEnumBaseName,nestEnums)%>,<%=targetHelpEnumBaseName%>,rRobotPointList, TRUE);
+
+IF(_ret < 0)
+THEN
+  _calcTemplateAreaToPosBase := _ret;
+  RETURN;     
+END_IF
+
+_calcTemplateAreaToPosBase := RUNNING;
+
+<%
+    string targetNestAreas = "";
+    for(int i=2; i < plcVar.Length; i=i+2)
+    {
+        targetNestAreas += "(" + plcVar[i] + " <> " + nestEnums[(i-2)/2].Name + "." + nestEnums[(i-2)/2].EnumItems[0].Name + ")";
+        if(i != plcVar.Length-2)
+        {
+            targetNestAreas += "OR \n     ";
+        }
+    }
+%>
+
+// Target is help position
+IF(<%=targetHelpEnumBaseName%> <> <%=HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name%>) 
+THEN
+  // Robot is in area of nest position
+  IF(<%=targetNestAreas%>)
+  THEN
+<%
+    // Build part of input parameters for method _nestToHelp
+    string maxTerm = "";
+    for(int i = 2;i<plcVar.Length;i+=2)
+    {
+        maxTerm += "MAX(" + plcVar[i] + "," + plcVar[i+1] + "),"; 
+    }
+    maxTerm = maxTerm.Substring(0, maxTerm.Length - 1);
+%>
+    _nestToHelp(<%=maxTerm%>,<%=targetHelpEnumBaseName%>,rRobotPointList);
+  ELSE
+    UserHelpToHelp(MAX(Template_Help_CurrArea,Template_Help_CurrPos),<%=targetHelpEnumBaseName%>,rRobotPointList);
+  END_IF
+
+// Target is nest position
+ELSE
+  // Robot is in area of nest position
+  IF(<%=targetNestAreas%>)
+  THEN
+    UserNestToNest(<%=maxTerm%>,<%=NestEnumsStringCommaSeperated(nestEnumBaseName,nestEnums)%>,rRobotPointList);  
+  ELSE
+    _helpToNest(MAX(Template_Help_CurrArea,Template_Help_CurrPos),<%=NestEnumsStringCommaSeperated(nestEnumBaseName,nestEnums)%>,rRobotPointList);
+  END_IF
+END_IF
+
+// Call method where manipulations for whole list are defined
+UserManipulateGeneratedList(<%=NestEnumsStringCommaSeperated(nestEnumBaseName,nestEnums)%>,<%=targetHelpEnumBaseName%>,rRobotPointList);
+
+_calcTemplateAreaToPosBase := OK;
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add CalcTemplateAreaToPos -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+  string caseString = "";
+%>
+
+<* method name="CalcTemplateAreaToPos" type="DINT" accessSpecifier="PUBLIC" comment="This method computes a path starting from the current area in which the TCP is located." Overwrite="true" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+  /// Type of the target enum (help enum or nest enum)
+  TargetEnumType  : ProgrammableRobotTemplateEnumType;
+  /// Element inside the selected TargetEnumType
+  TargetEnumValue : UDINT;
+  /// Result of the calculation
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+VAR
+  _ret : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%
+    caseString += "CalcTemplateAreaToPos := RUNNING; \n";
+    caseString += "CASE TargetEnumType OF \n";
+    caseString += "  ProgrammableRobotTemplateEnumType.HELP_POS_ENUM: \n";
+    caseString += "    _ret := _calcTemplateAreaToPos(" + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),(nestEnumsCount+1),"TargetEnumValue") + ",rRobotPointList); \n";
+    for(int i=1; i <= nestEnumsCount; i++)
+    {
+        caseString += "  ProgrammableRobotTemplateEnumType.NEST_POS_ENUM_GRIPPER_" + i + ": \n";   
+        caseString += "    _ret := _calcTemplateAreaToPos(" + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),i,"TargetEnumValue") + ",rRobotPointList); \n";    
+    }
+    caseString += "END_CASE \n";
+%>
+<%=caseString%>
+IF(_ret < 0)
+THEN
+  CalcTemplateAreaToPos := _ret;
+ELSIF(_ret = OK)
+THEN
+<%
+  string[] plcVar                 = GetTemplatePlcVariables(HelpEnum,nestEnums);
+  // Log current help area
+%>
+  _logger.LogCmdDebug(CONCAT('<%=plcVar[1]%>: ',DWORD_TO_STRING(<%=plcVar[1]%>)));
+<%
+  // Log current nest areas
+  for(int i = 2;i<plcVar.Length;i+=2)
+  {
+%>
+  _logger.LogCmdDebug(CONCAT('<%=plcVar[i]%>: ',DWORD_TO_STRING(<%=plcVar[i]%>)));
+<%
+  }
+%>
+  CalcTemplateAreaToPos := OK;
+END_IF
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _calcTemplatePosToPos -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    string startNestEnumBaseName    = "StartNestEnum";
+    string startHelpEnumBaseName    = "StartHelpEnum";
+    string targetNestEnumBaseName    = "TargetNestEnum";
+    string targetHelpEnumBaseName   = "TargetHelpEnum";
+    string ifNestEnumsString        = "";
+%>
+<* method name="_calcTemplatePosToPos" type="DINT" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,startNestEnumBaseName,"Enumeration of start nest position") %>
+  /// Enumeration of start help position
+  <%=startHelpEnumBaseName%>  : <%=HelpEnum.Name%>;
+<%= NestInput(nestEnums,targetNestEnumBaseName,"Enumeration of target nest position") %>
+  /// Enumeration of target help position
+  <%=targetHelpEnumBaseName%>  : <%=HelpEnum.Name%>;
+
+  /// Resulting robot point list
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR   
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%
+  if(ExtTemplatePathGen.Value){
+  
+%>
+_calcTemplatePosToPos := RUNNING;
+
+CASE _extTemplatePath_PosToPosStep OF
+  0:
+<%
+    for (int i=1; i < (nestEnumsCount+1); i ++)
+    {
+%>
+    ExtTemplatePath_PosToPos_StartNestEnum<%=i%> := <%=startNestEnumBaseName%><%=i%>;
+    ExtTemplatePath_PosToPos_TargetNestEnum<%=i%> := <%=targetNestEnumBaseName%><%=i%>;
+<%}%>
+    ExtTemplatePath_PosToPos_StartHelpEnum := <%=startHelpEnumBaseName%>;
+    ExtTemplatePath_PosToPos_TargetHelpEnum := <%=targetHelpEnumBaseName%>;
+    ExtTemplatePath_PosToPos_ExtReqId := ExtTemplatePath_PosToPos_ExtReqId + 1;
+    _extTemplatePath_PosToPosStep := _extTemplatePath_PosToPosStep + 1;
+  1:
+    IF(ExtTemplatePath_PosToPos_ExtReqId = ExtTemplatePath_PosToPos_ExtResId)
+    THEN        
+      _calcTemplatePosToPos := ExtTemplatePath_PosToPos_Ret;        
+      _extTemplatePath_PosToPosStep := 0;
+      rRobotPointList := ExtTemplatePath_PosToPos_RobotPointList;
+    END_IF
+END_CASE
+<%
+}
+else
+{
+%>
+  _calcTemplatePosToPos := _calcTemplatePosToPosBase(<%=NestEnumsStringCommaSeperated(startNestEnumBaseName,nestEnums)%>,<%=startHelpEnumBaseName%>,<%=NestEnumsStringCommaSeperated(targetNestEnumBaseName,nestEnums)%>,<%=targetHelpEnumBaseName%>,rRobotPointList);
+<%
+}
+%>
+////<END_OES_CODE>}}}
+
+<%
+}
+%>
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _calcTemplatePosToPosBase -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    string startNestEnumBaseName    = "StartNestEnum";
+    string startHelpEnumBaseName    = "StartHelpEnum";
+    string targetNestEnumBaseName    = "TargetNestEnum";
+    string targetHelpEnumBaseName   = "TargetHelpEnum";
+    string ifNestEnumsString        = "";
+%>
+<* method name="_calcTemplatePosToPosBase" type="DINT" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,startNestEnumBaseName,"Enumeration of start nest position") %>
+  /// Enumeration of start help position
+  <%=startHelpEnumBaseName%>  : <%=HelpEnum.Name%>;
+<%= NestInput(nestEnums,targetNestEnumBaseName,"Enumeration of target nest position") %>
+  /// Enumeration of target help position
+  <%=targetHelpEnumBaseName%>  : <%=HelpEnum.Name%>;
+
+  /// Resulting robot point list
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+
+VAR
+  _enumsSet       : INT;
+  _temp           : INT;
+  _ret            : DINT;
+END_VAR
+
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+// Check start parameters
+_ret := _checkTemplateStart(<%=NestEnumsStringCommaSeperated(startNestEnumBaseName,nestEnums)%>,<%=startHelpEnumBaseName%>,rRobotPointList);
+
+IF(_ret < 0)
+THEN
+  _calcTemplatePosToPosBase := _ret;
+  RETURN;     
+END_IF
+
+_calcTemplatePosToPosBase := RUNNING;
+
+// Check target parameters
+_ret := _checkTemplateTarget(<%=NestEnumsStringCommaSeperated(targetNestEnumBaseName,nestEnums)%>,<%=targetHelpEnumBaseName%>,rRobotPointList, FALSE);
+
+IF(_ret < 0)
+THEN
+  _calcTemplatePosToPosBase := _ret;
+  RETURN;     
+END_IF
+
+
+// Target is help position
+IF(<%=targetHelpEnumBaseName%> <> <%=HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name%>) 
+THEN
+  // Start is a help position
+  IF(<%=startHelpEnumBaseName%> <> <%=HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name%>)
+  THEN
+    UserHelpToHelp(<%=startHelpEnumBaseName%>,<%=targetHelpEnumBaseName%>,rRobotPointList);
+  // Start is a nest position
+  ELSE
+    _nestToHelp(<%=NestEnumsStringCommaSeperated(startNestEnumBaseName,nestEnums)%>,<%=targetHelpEnumBaseName%>,rRobotPointList);
+  END_IF
+END_IF
+
+<% // Build if condition
+ifNestEnumsString += "IF(";
+for(int i=1; i <= GetNumberOfAvailableNestEnums(nestEnums); i++)
+{
+    ifNestEnumsString += "(" + targetNestEnumBaseName + i + " <> " + nestEnums[i-1].Name + "." + nestEnums[i-1].EnumItems[0].Name + ")";
+    if(i != GetNumberOfAvailableNestEnums(nestEnums))
+    {
+        ifNestEnumsString += " OR \n";
+    }
+    else
+    {
+        ifNestEnumsString += ") \n";
+        ifNestEnumsString += "THEN";
+    }
+}
+%>
+// Target is a nest position
+<%=ifNestEnumsString%>
+  // Start is a help position
+  IF(<%=startHelpEnumBaseName%> <> <%=HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name%>)
+  THEN
+    _helpToNest(<%=startHelpEnumBaseName%>,<%=NestEnumsStringCommaSeperated(targetNestEnumBaseName,nestEnums)%>,rRobotPointList);  
+  // Target is a help position
+  ELSE
+    UserNestToNest(<%=NestEnumsStringCommaSeperated(startNestEnumBaseName,nestEnums)%>,<%=NestEnumsStringCommaSeperated(targetNestEnumBaseName,nestEnums)%>,rRobotPointList);  
+  END_IF
+END_IF
+
+// Call method where manipulations for whole list are defined
+UserManipulateGeneratedList(<%=NestEnumsStringCommaSeperated(targetNestEnumBaseName,nestEnums)%>,<%=targetHelpEnumBaseName%>,rRobotPointList);
+
+_calcTemplatePosToPosBase := OK;
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add CalcTemplatePosToPos -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+  string caseString = "";
+  string startEnumType   = "StartEnumType";
+  string startEnumValue   = "StartEnumValue";
+  string targetEnumType   = "TargetEnumType";
+  string targetEnumValue  = "TargetEnumValue";
+%>
+
+<* method name="CalcTemplatePosToPos" type="DINT" accessSpecifier="PUBLIC" comment="" Overwrite="true" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+  /// Type of the start enum (help enum or nest enum)
+  <%=startEnumType%>  : ProgrammableRobotTemplateEnumType;
+  /// Element inside the selected StartEnumType
+  <%=startEnumValue%> : UDINT;
+  /// Type of the target enum (help enum or nest enum)
+  <%=targetEnumType%>  : ProgrammableRobotTemplateEnumType;
+  /// Element inside the selected TargetEnumType
+  <%=targetEnumValue%> : UDINT;
+  /// Result of the calculation
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+VAR
+  _ret : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%
+    caseString += "CalcTemplatePosToPos := RUNNING; \n";
+    caseString += "CASE " + startEnumType + " OF \n";
+    caseString += "  ProgrammableRobotTemplateEnumType.HELP_POS_ENUM: \n";
+    caseString += "    CASE " + targetEnumType + " OF \n";
+    caseString += "      ProgrammableRobotTemplateEnumType.HELP_POS_ENUM: \n";
+    caseString += "        _ret := _calcTemplatePosToPos(" + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),(nestEnumsCount+1),startEnumValue) + "," + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),(nestEnumsCount+1),targetEnumValue) + ",rRobotPointList); \n";
+    for(int i=1; i <= nestEnumsCount; i++)
+    {
+        caseString += "      ProgrammableRobotTemplateEnumType.NEST_POS_ENUM_GRIPPER_" + i + ": \n";   
+        caseString += "        _ret := _calcTemplatePosToPos(" + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),(nestEnumsCount+1),startEnumValue) + "," + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),(i),targetEnumValue) + ",rRobotPointList); \n";
+    }
+    caseString += "    END_CASE \n";
+
+    for(int i=1; i <= nestEnumsCount; i++)
+    {
+        caseString += "  ProgrammableRobotTemplateEnumType.NEST_POS_ENUM_GRIPPER_" + i + ": \n";   
+        caseString += "    CASE " + targetEnumType + " OF \n";
+        caseString += "      ProgrammableRobotTemplateEnumType.HELP_POS_ENUM: \n";
+        caseString += "        _ret := _calcTemplatePosToPos(" + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),i,startEnumValue) + "," + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),(nestEnumsCount+1),targetEnumValue) + ",rRobotPointList); \n";
+        for(int j=1; j <= nestEnumsCount; j++)
+            {
+            caseString += "      ProgrammableRobotTemplateEnumType.NEST_POS_ENUM_GRIPPER_" + j + ": \n";   
+            caseString += "        _ret := _calcTemplatePosToPos(" + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),i,startEnumValue) + "," + CreateUndefinedValueInput(HelpEnum,nestEnums,(nestEnumsCount+1),(j),targetEnumValue) + ",rRobotPointList); \n";
+            }      
+        caseString += "    END_CASE \n";
+    }
+
+
+    caseString += "END_CASE \n";
+%>
+<%=caseString%>
+IF(_ret < 0) OR (_ret = OK)
+THEN
+  CalcTemplatePosToPos := _ret;
+END_IF
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _helpToNest -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+  string enumNestIndexBase = "NestTargetIndex";
+%>
+
+<* method name="_helpToNest" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="true" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+  /// Enumeration of start help pos
+  HelpStartIndex  : <%=HelpEnum.Name%>;
+<%= NestInput(nestEnums,enumNestIndexBase,"Enumeration of target nest") %>
+  /// Robot points to realize movement from help position to nest position
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+VAR
+  _targetHelp  : <%=HelpEnum.Name%>;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+// Clear robot point list
+OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList));
+
+// Call build methods
+UserHelpToNest(<%= NestEnumsStringCommaSeperated(enumNestIndexBase,nestEnums) %>,_targetHelp,_tempList2);
+
+UserHelpToHelp(HelpStartIndex,_targetHelp,_tempList1);
+
+
+THIS^._listManip.AddRobotPointsToList
+(
+ rUnit                      := THIS^,
+ rDestinationRobotPointList := rRobotPointList,
+ rSourceRobotPointList      := _tempList1,
+ StartIndex                 := 0,
+ EndIndex                   := 0,
+ MergeIndex                 := 0
+);
+
+THIS^._listManip.AddRobotPointsToList
+(
+ rUnit                      := THIS^,
+ rDestinationRobotPointList := rRobotPointList,
+ rSourceRobotPointList      := _tempList2,
+ StartIndex                 := 0,
+ EndIndex                   := 0,
+ MergeIndex                 := 0
+);    
+
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _nestToHelp -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+  string enumNestIndexBase = "NestStartIndex";
+%>
+
+<* method name="_nestToHelp" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,enumNestIndexBase,"Enumeration of start nest") %>
+  /// Enumeration of target help pos
+  HelpTargetIndex  : <%=HelpEnum.Name%>;
+  /// Robot points to realize movement from nest pos to help pos
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+VAR
+  _startHelp   : <%=HelpEnum.Name%>;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+
+////<OES_CODE MergeId="CyclicCall">{{{
+// Clear robot point list
+OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList));
+
+// Call build methods
+UserNestToHelp(<%=NestEnumsStringCommaSeperated(enumNestIndexBase,nestEnums)%>,_startHelp,_tempList1);
+
+// If start and target help point are equal do not build _tempList2. Otherwise, the same point appears twice in the list.
+IF(_startHelp <> HelpTargetIndex)
+THEN
+  UserHelpToHelp(_startHelp,HelpTargetIndex,_tempList2);
+ELSE
+  OpconMemSet(ADR(_tempList2),0,SIZEOF(_tempList2));
+END_IF
+
+THIS^._listManip.AddRobotPointsToList
+(
+ rUnit                      := THIS^,
+ rDestinationRobotPointList := rRobotPointList,
+ rSourceRobotPointList      := _tempList1,
+ StartIndex                 := 0,
+ EndIndex                   := 0,
+ MergeIndex                 := 0
+);
+
+THIS^._listManip.AddRobotPointsToList
+(
+ rUnit                      := THIS^,
+ rDestinationRobotPointList := rRobotPointList,
+ rSourceRobotPointList      := _tempList2,
+ StartIndex                 := 0,
+ EndIndex                   := 0,
+ MergeIndex                 := 0
+);
+
+
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _checkTemplateTarget -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    // Base name of method input nest variables
+    string nestEnumBaseName = "TargetNestEnum";
+
+    // String which contains undefined check in plc
+    string checkUndefinedStr = "";
+
+    string[] plcVar = GetTemplatePlcVariables(HelpEnum,nestEnums);
+
+    string targetHelpEnum = "TargetHelpEnum";
+
+    string targetNestEnumHelp = "TargetNestEnum";
+
+        
+%>
+
+<* method name="_checkTemplateTarget" type="DINT" accessSpecifier="PRIVATE" comment="Check if choice of target is correct" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,nestEnumBaseName,"Enumeration of target nest") %>
+  /// Enumeration of target help pos
+  TargetHelpEnum  : <%=HelpEnum.Name%>;
+  /// Robot point list
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+  /// Check whether tcp is in area for template path generating (when PosToPos, robot does not have to be in area)
+  CheckRobotIsInArea : BOOL; 
+END_VAR  
+VAR
+_enumsSet       : INT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%
+// Do some pre checks. At least one pos or area variable in plc have to be valid (not UNDEFINED) 
+checkUndefinedStr += "// Input parameter checks -------------------- \n";
+for(int i = 0; i < nestEnumsCount; i++)
+{
+    checkUndefinedStr += "IF(" + nestEnumBaseName + (i+1).ToString() + " <> " + nestEnums[i].Name + "." + nestEnums[i].EnumItems[0].Name + ") \n THEN \n";
+    checkUndefinedStr += "  _enumsSet := _enumsSet + 1; \n";
+    checkUndefinedStr += "END_IF \n \n";
+}
+checkUndefinedStr += "IF(" + targetHelpEnum + " <> " + HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name + ") \nTHEN \n";
+checkUndefinedStr += "  _enumsSet := _enumsSet + 1; \n";
+checkUndefinedStr += "END_IF \n \n";
+
+// Evaluate if conditions
+checkUndefinedStr += "IF(_enumsSet = 0) \n";
+checkUndefinedStr += "THEN \n";
+checkUndefinedStr += "  OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList)); \n";
+checkUndefinedStr += "  _checkTemplateTarget := -ProgrammableRobotErrorCodes.ERR_CHECK_TEMPLATE_TARGET_NO_TARGET_DEFINED; \n";
+checkUndefinedStr += "  RETURN; \n";
+checkUndefinedStr += "ELSIF(_enumsSet > 1) \n";
+checkUndefinedStr += "THEN \n";
+checkUndefinedStr += "  OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList)); \n";
+checkUndefinedStr += "  _checkTemplateTarget := -ProgrammableRobotErrorCodes.ERR_CHECK_TEMPLATE_TARGET_MORE_THAN_ONE_TARGET_DEFINED; \n";
+checkUndefinedStr += "  RETURN; \n";
+checkUndefinedStr += "END_IF \n \n";
+
+
+// Check template for PosToPos
+checkUndefinedStr += "IF CheckRobotIsInArea \n";
+checkUndefinedStr += "THEN \n";
+
+// Check if robot is in pos or in area
+checkUndefinedStr += "  IF(" + plcVar[1] + " = " + HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name + ") AND \n";
+for(int i=2; i < plcVar.Length; i=i+2)
+{
+    checkUndefinedStr += "    (" + plcVar[i] + " = " + nestEnums[(i-2)/2].Name + "." + nestEnums[(i-2)/2].EnumItems[0].Name + ") ";
+    if(i != plcVar.Length-2)
+    {
+        checkUndefinedStr += "AND \n";
+    }
+    else
+    {
+        checkUndefinedStr += "\n";
+        checkUndefinedStr += "  THEN \n";
+    }
+}
+checkUndefinedStr += "    OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList)); \n";
+checkUndefinedStr += "    _checkTemplateTarget := -ProgrammableRobotErrorCodes.ERR_CHECK_TEMPLATE_TARGET_NO_VALID_START_POSITION; \n";
+checkUndefinedStr += "    RETURN; \n";
+checkUndefinedStr += "  END_IF \n";
+checkUndefinedStr += "END_IF \n";
+checkUndefinedStr += "// --------------------------------";
+
+// Write check string into plc
+%>
+<%=checkUndefinedStr%>
+
+
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add _checkTemplateStart -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    // Base name of method input nest variables
+    string nestEnumBaseName = "StartNestEnum";
+
+    // String which contains undefined check in plc
+    string checkUndefinedStr = "";
+
+    string[] plcVar = GetTemplatePlcVariables(HelpEnum,nestEnums);
+
+    string startHelpEnum = "StartHelpEnum";
+
+    string targetNestEnumHelp = "TargetNestEnum";
+
+        
+%>
+
+<* method name="_checkTemplateStart" type="DINT" accessSpecifier="PRIVATE" comment="Check if choice of start is correct" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+<%= NestInput(nestEnums,nestEnumBaseName,"Enumeration of start nest") %>
+  /// Enumeration of start help pos
+  StartHelpEnum  : <%=HelpEnum.Name%>;
+  /// Robot point list
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+VAR
+_enumsSet       : INT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+<%
+// Do some pre checks. At least one pos or area variable in plc have to be valid (not UNDEFINED) 
+checkUndefinedStr += "// Input parameter checks -------------------- \n";
+for(int i = 0; i < nestEnumsCount; i++)
+{
+    checkUndefinedStr += "IF(" + nestEnumBaseName + (i+1).ToString() + " <> " + nestEnums[i].Name + "." + nestEnums[i].EnumItems[0].Name + ") \n THEN \n";
+    checkUndefinedStr += "  _enumsSet := _enumsSet + 1; \n";
+    checkUndefinedStr += "END_IF \n \n";
+}
+checkUndefinedStr += "IF(" + startHelpEnum + " <> " + HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name + ") \nTHEN \n";
+checkUndefinedStr += "  _enumsSet := _enumsSet + 1; \n";
+checkUndefinedStr += "END_IF \n \n";
+
+// Evaluate if conditions
+checkUndefinedStr += "IF(_enumsSet = 0) \n";
+checkUndefinedStr += "THEN \n";
+checkUndefinedStr += "  OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList)); \n";
+checkUndefinedStr += "  _checkTemplateStart := -ProgrammableRobotErrorCodes.ERR_CHECK_TEMPLATE_START_NO_START_DEFINED; \n";
+checkUndefinedStr += "  RETURN; \n";
+checkUndefinedStr += "ELSIF(_enumsSet > 1) \n";
+checkUndefinedStr += "THEN \n";
+checkUndefinedStr += "  OpconMemSet(ADR(rRobotPointList),0,SIZEOF(rRobotPointList)); \n";
+checkUndefinedStr += "  _checkTemplateStart := -ProgrammableRobotErrorCodes.ERR_CHECK_TEMPLATE_START_MORE_THAN_ONE_START_DEFINED; \n";
+checkUndefinedStr += "  RETURN; \n";
+checkUndefinedStr += "END_IF \n \n";
+
+// Write check string into plc
+%>
+<%=checkUndefinedStr%>
+
+
+////<END_OES_CODE>}}}
+<%
+}
+%>
+
+<% 
+// --------------------------------------------------------------------------------------------------
+// Add UserManipulateGeneratedList -----------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------
+if(ActivateTemplate.Value)
+{
+    string nestEnumBaseName         = "TargetNestEnum";
+    string targetHelpEnumBaseName   = "TargetHelpEnum";
+    string[] plcVar                 = GetTemplatePlcVariables(HelpEnum,nestEnums);
+%>
+
+<* method name="UserManipulateGeneratedList" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR_INPUT
+  <%= NestInput(nestEnums,nestEnumBaseName,"Enumeration of target nest position") %>
+  /// Enumeration of target help position
+  <%=targetHelpEnumBaseName%>  : <%=HelpEnum.Name%>;
+  /// Generated robot point list
+  rRobotPointList : REFERENCE TO ProgrammableRobotRobotPointList;
+END_VAR  
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+////<END_OES_CODE>}}}
+
+
+
+<%
+}
+// ------------------------------------------------------------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------------------------------------------------------------
+%>
+
+<%CodeMemberStart
+
+// Get a single string with the definition of the plc enums of the template
+string GetTemplatePlcVariablesString(EnumDrop HelpEnum,EnumDrop[] NestEnums)
+{
+
+    string nestEnumDefStr = "  ";
+    string nestEnumDefStrSingle = "";
+    // Get number of available nest enums
+    int nestEnumsCount = GetNumberOfAvailableNestEnums(NestEnums);
+
+    // Create help enum variables
+    nestEnumDefStr += "Template_Help_CurrPos  : " + HelpEnum.Name + "; \n  ";
+    nestEnumDefStr += "Template_Help_CurrArea : " + HelpEnum.Name + "; \n \n"; 
+  
+    // Create nest enum variables
+    for(int z=0; z < nestEnumsCount; z++)
+    {
+        nestEnumDefStrSingle = "  Template_Nest";
+        // Add number
+        nestEnumDefStrSingle += (z+1).ToString(); 
+        // Add to string
+        nestEnumDefStr += nestEnumDefStrSingle +"_CurrPos  : " + NestEnums[z].Name + "; \n";
+        nestEnumDefStr += nestEnumDefStrSingle +"_CurrArea : " + NestEnums[z].Name + "; \n \n";
+    }
+
+    nestEnumDefStr += "  /// Number of used nest enums in application template \n";
+    nestEnumDefStr += "  Template_NumAvailableNestEnums   : UDINT := " + nestEnumsCount + ";\n";
+    nestEnumDefStr += "  Template_EnumValues_CurrPos      : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS] OF UDINT; \n";
+    nestEnumDefStr += "  Template_EnumValues_CurrArea     : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS] OF UDINT; \n";
+    nestEnumDefStr += "  Template_EnumNames                : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS] OF STRING := [";
+    nestEnumDefStr += "'" + HelpEnum.Name + "',";
+    for (int i=0; i < nestEnumsCount; i ++)
+    {
+        nestEnumDefStr += "'"+ NestEnums[i].Name +"'";
+        if(i != (nestEnumsCount-1))
+        {
+            nestEnumDefStr += ",";
+        }
+        else
+        {
+            nestEnumDefStr += "]; \n";
+        }
+    }
+    nestEnumDefStr += "  Template_HelpEnumEntryNames : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF STRING := [";
+    for (int i=0; i < HelpEnum.EnumItems.Count; i ++)
+    {          
+      nestEnumDefStr += "'" + HelpEnum.EnumItems[i].Name + "'";
+      if(i != (HelpEnum.EnumItems.Count-1))
+      {
+          nestEnumDefStr += ",";
+      }
+      else
+      {
+          nestEnumDefStr += "]; \n";
+      }
+    }
+    nestEnumDefStr += "  Template_HelpEnumEntryValues : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF UDINT := [";
+    for (int i=0; i < HelpEnum.EnumItems.Count; i ++)
+    {          
+      nestEnumDefStr += HelpEnum.EnumItems[i].Index;
+      if(i != (HelpEnum.EnumItems.Count-1))
+      {
+          nestEnumDefStr += ",";
+      }
+      else
+      {
+          nestEnumDefStr += "]; \n";
+      }
+    }    
+  
+    for (int j=0; j < nestEnumsCount;j++)
+    {
+      
+    
+      nestEnumDefStr += "  Template_Nest" + (j+1).ToString() + "EnumEntryNames : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF STRING := [";
+      for (int i=0; i < NestEnums[j].EnumItems.Count; i ++)
+      {          
+        nestEnumDefStr += "'" + NestEnums[j].EnumItems[i].Name + "'";
+        if(i != (NestEnums[j].EnumItems.Count-1))
+        {
+            nestEnumDefStr += ",";
+        }
+        else
+        {
+            nestEnumDefStr += "]; \n";
+        }
+      }
+      nestEnumDefStr += "  Template_Nest" + (j+1).ToString() + "EnumEntryValues : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF UDINT := [";
+      for (int i=0; i < NestEnums[j].EnumItems.Count; i ++)
+      {          
+        nestEnumDefStr += NestEnums[j].EnumItems[i].Index;
+        if(i != (NestEnums[j].EnumItems.Count-1))
+        {
+            nestEnumDefStr += ",";
+        }
+        else
+        {
+            nestEnumDefStr += "]; \n";
+        }
+      }
+    }
+        
+    return nestEnumDefStr;
+}
+
+// Get number of "not null" nest enums
+int GetNumberOfAvailableNestEnums(EnumDrop[] NestEnums)
+{
+    int nestEnumsCount = 0;
+    for(int i=0; i<NestEnums.Length; i++)
+    {
+        if(NestEnums[i] != null)
+        {
+            nestEnumsCount++;
+        }
+    }
+
+    return nestEnumsCount;
+}
+
+// Method returns VAR_INPUT structure for nest enum.
+// Example:
+//   VAR_INPUT
+//     ///Enumeration of start nest1
+//     NestStartIndex1: NestEnumDef; 
+//     ///Enumeration of start nest2
+//     NestStartIndex2: Nest2EnumDef; 
+//   
+//     ///Enumeration of target nest1
+//     NestTargetIndex1: NestEnumDef; 
+//     ///Enumeration of target nest2
+//     NestTargetIndex2: Nest2EnumDef;
+//  
+string NestInput(EnumDrop[] NestGripperEnums,string EnumName,string EnumComment)
+{
+    string returnValue = "";
+
+
+
+    int i = 1;
+
+    foreach (EnumDrop element in NestGripperEnums)
+    {
+        if(element != null)
+        {
+            // Build comment
+            returnValue = returnValue + "  ///" + EnumComment + i.ToString() + "\n";
+            // Build value
+            returnValue = returnValue + "  " + EnumName + i.ToString() + ": " + element.Name + "; \n";    
+            
+        }    
+        i++;
+    }
+
+    return returnValue;
+
+}
+
+// Returns a case block
+// Parameters:
+//     - CaseName:              Name in the case header
+//     - EnumType:              EnumDrop
+//     - FirstEntryContent:     String with first method fill text
+//     - StandardEntryContent:  String with standard element fill text
+//     - Padding:               Number of spaces before block
+//     - ElseContent:      If not empty and else step with content is created    
+string EnumCase(string CaseName,EnumDrop EnumType,string FirstEntyContent, string StandardEntryContent, string ElseContent, int Padding)
+{
+  // Set aux. variable to get first item in enum
+  bool firstEntry = true;
+    
+  // Create padding string
+  string paddingString = GetPaddingString(Padding);
+
+  // Init string with first line of CASE block
+  string returnValue = paddingString + "CASE " + CaseName + " OF \n";
+  
+  for(var i = 0; i < EnumType.EnumItems.Count; i ++)
+  {
+      // Ignore enum with name UNDEFINED
+      if(EnumType.EnumItems[i].Name == "UNDEFINED")
+      {
+          continue;
+      }
+  
+      // Add case element
+      returnValue = returnValue + paddingString + "  " + EnumType.Name + "." + EnumType.EnumItems[i].Name + ": \n";
+      returnValue = returnValue + paddingString + "    // Content {{{ \n" ;
+
+      // Add case content
+      if(firstEntry)
+      {
+        firstEntry = false;
+
+        returnValue = returnValue + paddingString + FirstEntyContent + "\n";
+      }
+      else
+      {
+        returnValue = returnValue + paddingString + StandardEntryContent + "\n";
+      }
+
+      returnValue = returnValue + paddingString + "    // }}} \n" ;
+
+  }
+
+  if(ElseContent!="")
+  {
+    returnValue += paddingString + "ELSE \n" + ElseContent + "\n";
+  }
+
+  // Add end case
+  returnValue = returnValue + paddingString + "END_CASE \n";
+
+  return returnValue;
+}
+
+
+// Returns a padding string (string with specific number of empty spaces)
+string GetPaddingString(int Padding)
+{
+  string paddingString = "";  
+
+  for(int i = 0; i < Padding; i++)
+  {
+    paddingString += " ";
+  }
+
+  return paddingString;
+}
+
+// Returns a string with all available nest enums. The enums are seperated by a comma
+string NestEnumsStringCommaSeperated(string EnumBaseName,EnumDrop[] NestGripperEnums)
+{
+    string returnValue = "";
+
+    int i = 1;
+
+    foreach (EnumDrop element in NestGripperEnums)
+    {
+        if(element != null)
+        {
+            // Build value
+            returnValue = returnValue + EnumBaseName + i.ToString() + ",";                
+        }    
+        i++;
+    }
+
+    // Delete last comma
+    returnValue = returnValue.Substring(0, returnValue.Length - 1);
+
+    return returnValue;
+}
+
+
+
+// Get strings of plc variables in form of a string array
+string[] GetTemplatePlcVariables(EnumDrop HelpEnum,EnumDrop[] NestEnums)
+{    
+    int numAvailEnums = GetNumberOfAvailableNestEnums(NestEnums);
+
+    // Define string array (number of available nest enums *2 + 2 variables for help enums)
+    int numEntries = (numAvailEnums*2)+2;
+    string[] result = new string[numEntries];
+    int nestEnumIndex = 1;
+
+
+    result[0] = "Template_Help_CurrPos";
+    result[1] = "Template_Help_CurrArea";
+
+    for(int i=2;i < numEntries; i++)
+    {
+        result[i] = "Template_Nest";
+        // Add number
+        result[i] += nestEnumIndex.ToString(); 
+        // Add to string
+        if((i % 2) != 0)
+        {
+          result[i]   += "_CurrPos";
+          nestEnumIndex ++;
+        }
+        else
+        {
+          result[i]   += "_CurrArea";
+        }    
+    }
+
+    return result;
+}
+
+
+/// Create input term with undefined and exact one not undefined value (e.g. "0,0,TestElement,0") 
+/// NumberItems: Number of items in term (starts with 1)
+/// ElementNotUndefined: Which element of NumberItems is not equal to undefined (first entry)
+/// NameNotUndefinedElement: Name of the not undefined element 
+string CreateUndefinedValueInput(EnumDrop HelpEnum,EnumDrop[] NestEnums,int NumberItems, int ElementNotUndefined, string NameNotUndefinedElement)
+{
+    string result = "";
+    for(int i=1; i<=NumberItems; i++)
+    {
+        // Add zero or name of the non zero element
+        if(i == ElementNotUndefined)
+        {
+          result += NameNotUndefinedElement;
+        }
+        else
+        {
+                    if(i == NumberItems)
+                    {
+                        result += HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name;
+                    }
+                    else
+                    {
+                        result += NestEnums[i-1].Name + "." + NestEnums[i-1].EnumItems[0].Name;
+                    }                    
+        }        
+
+        // Add comma
+        if(i != NumberItems)
+        {
+          result += ",";
+        }
+    }
+
+    return result;
+}
+
+CodeMemberEnd%>

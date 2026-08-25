@@ -1,0 +1,24 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<%para 290C7402-F034-4A62-8A96-E04D6438769E; WizardRobotPointList %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Button wfml:ID="Mod_Button4" ImageAndTextAligned="True" ImageBorderPadding="16" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button4.Image" TextAlign="MiddleLeft" Location="280, 456" Size="186, 56" TabIndex="2336">
+        <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.EnableApplyButton" />
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.ReplaceSelectedRobotPoint" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControlViewIsExpanded" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.LocalizedText TextPrefix="Overwrite" TextGroup="ProgrammableRobot" Text="Overwrite" TextOn="Overwrite" />
+      </Mod_Button>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompact" Location="300, 0" Size="880, 528" TabIndex="2326">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardRobotPointList.HmiFullName%>._stepEditor.PropertyLeftValueOfHostedRobotControlWindow" PropertyName="Left" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost2" SmartControlName="Base_RobotPointListEditor" Location="0, 16" Size="300, 512" TabIndex="2332" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

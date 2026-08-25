@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB51-013E-11E1-8619-000423132FC8">
+      <EventText id="1">
+        <Text lcid="1031" value="Verbindung zu EventRecorder Service verloren. Läuft der EventRecorder Service?" />
+        <Text lcid="1033" value="Connection to event recorder service lost. Is the event recorder service running?" />
+        <Text lcid="3082" value="No hay conexión para el servicio de EventRecorder." />
+        <Text lcid="1029" value="Ztráta spojení se službou EventRecorder. Je služba EventRecorder spuštěna?" />
+        <Text lcid="1038" value="Nincs kapcsolat a PLC és az EventRecorder alkalmazás között. Az EventRecorder alkalmazás fut?" />
+        <Text lcid="1036" value="Liaison à EventRecorder Service perdue. EventRecorder Service tourne-t-il ?" />
+        <Text lcid="2052" value="与事件记录器服务的连接丢失。事件记录器服务是否正在运行？ " />
+        <Text lcid="2070" value="Perdeu-se a ligação ao serviço EventRecorder. O serviço EventRecorder está em funcionamento?" />
+      </EventText>
+      <EventText id="2">
+        <Text lcid="1031" value="EventRecorder Service antwortet nicht. Läuft der EventRecorder Service?" />
+        <Text lcid="1033" value="EventRecorder service does not respond. Is the event recorder service running?" />
+        <Text lcid="3082" value="La ejecución EventRecorder no responde (lea timeout)" />
+        <Text lcid="1029" value="Služba EventRecorder neodpovídá. Je služba EventRecorder spuštěna?" />
+        <Text lcid="1038" value="Az EventRecorder alkalmazás nem válaszol. Az EventRecorder alkalmazás fut?" />
+        <Text lcid="1036" value="Le service EventRecorder ne répond pas. Le service EventRecorder est-il en cours d'exécution ?" />
+        <Text lcid="2052" value="事件记录器服务没有响应。事件记录器服务是否正在运行？ " />
+        <Text lcid="2070" value="O serviço EventRecorder não responde. O serviço EventRecorder está em funcionamento?" />
+      </EventText>
+      <EventText id="3">
+        <Text lcid="1031" value="Ungültige Telegrammlänge. EventRecorder Konfiguration prüfen" />
+        <Text lcid="1033" value="Invalid telegram length. Check EventRecorder configuration" />
+        <Text lcid="3082" value="Longitud del telegrama inválida. Compruebe la configuración del EventRecorder" />
+        <Text lcid="1029" value="Neplatná délka datového telegramu. Zkontrolujte konfiguraci EventRecorderu" />
+        <Text lcid="1038" value="Érvénytelen üzenet hossz. Ellenőrizze az EventRecorder alkalmazás konfigurációs beállításait." />
+        <Text lcid="1036" value="Longueur de télégramme non valide. Vérifier la configuration EventRecorder" />
+        <Text lcid="2052" value="无效的报文长度。 检查事件记录器配置 " />
+        <Text lcid="2070" value="Comprimento de telegrama inválido. Verificar configuração do EventRecorder" />
+      </EventText>
+      <EventText id="4">
+        <Text lcid="1031" value="Ungültige Identifikationsdaten. EventRecorder Konfiguration prüfen" />
+        <Text lcid="1033" value="Invalid identification data. Check EventRecorder configuration" />
+        <Text lcid="3082" value="Identificación de datos inválida. Compruebe la configuración del EventRecorder" />
+        <Text lcid="1029" value="Neplatná identifikační data. Zkontrolujte konfiguraci EventRecorderu" />
+        <Text lcid="1038" value="Érvénytelen azonosító adatok. Ellenőrizze az EventRecorder alkalmazás konfigurációs beállításait." />
+        <Text lcid="1036" value="Données d'identification non valides. Contrôler la configuration EventRecorder" />
+        <Text lcid="2052" value="无效的识别数据。 检查事件记录器配置 " />
+        <Text lcid="2070" value="Dados de identificação inválidos. Verificar configuração do EventRecorder" />
+      </EventText>
+      <EventText id="5">
+        <Text lcid="1031" value="Versionskonflikt. Prüfen von Version des EventRecorder service und des AddOn " />
+        <Text lcid="1033" value="Version conflict. Check if version of event recorder service and addon are ok" />
+        <Text lcid="3082" value="Conflicto de versión. Compruebe si la versión del EventRecorder y de AddOn son válidas." />
+        <Text lcid="1029" value="Konflikt verzí. Zkontrolujte zda souhlasí verze služby EventRecorder a verze doplňku." />
+        <Text lcid="1038" value="Verzió probléma. Ellenőrizze az EventRecorder alkalmazás és addon verziószámát" />
+        <Text lcid="1036" value="Conflit de versions. Vérification de la version de EventRecorder service et de AddOn " />
+        <Text lcid="2052" value="版本冲突。 检查事件记录器服务和AddOn的版本 " />
+        <Text lcid="2070" value="Conflito de versões. Verificar a versão do serviço EventRecorder e do AddOn " />
+      </EventText>
+      <EventText id="6">
+        <Text lcid="1031" value="Verbindungsfehler zwischen SPS und EventRecorder Service" />
+        <Text lcid="1033" value="Communication error betweeen PLC and EventRecorder Service" />
+        <Text lcid="1038" value="Kommunikációs hiba a PLC és az EventRecorder alkalmazás között" />
+        <Text lcid="1029" value="Chyba komunikace mezi PLC a službou EventRecorder" />
+        <Text lcid="1036" value="Erreur de connexion de SPS à EventRecorder Service" />
+        <Text lcid="2052" value="PLC 和事件记录器服务之间的连接错误 " />
+        <Text lcid="2070" value="Erro de ligação entre o SPS e o serviço EventRecorder" />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

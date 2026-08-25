@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetFlangeVelAccLimits" Id="{9df50e42-58b0-494f-b2f1-d5f88e973936}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetFlangeVelAccLimits :
+STRUCT
+  /// limits end max linear vel
+  limits_end_max_linear_vel  : LREAL;
+  /// limits end max angular vel
+  limits_end_max_angular_vel : LREAL;
+  /// limits end max linear acc
+  limits_end_max_linear_acc  : LREAL;
+  /// limits end max angular acc
+  limits_end_max_angular_acc : LREAL;
+  /// Feedback rate in hertz
+  Hz                         : LREAL;
+  /// Message timestamp
+  MsgTs                      : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

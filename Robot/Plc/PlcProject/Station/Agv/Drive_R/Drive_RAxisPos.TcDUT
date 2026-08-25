@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="Drive_RAxisPos" Id="{d14f3ef6-88e5-412f-9768-222a59bd9254}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE Drive_RAxisPos :
+(
+  /// Undefiniert
+  Undefined := 0,
+  /// Grundstellung
+  BAS_POS   := 1,
+  /// Undefiniert
+  MAX_POS
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

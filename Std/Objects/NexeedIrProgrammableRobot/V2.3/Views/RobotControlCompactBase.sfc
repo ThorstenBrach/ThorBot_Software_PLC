@@ -1,0 +1,15 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="223, 223, 224" Size="880, 450" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompactBaseType" Location="300, 0" Size="560, 450" TabIndex="2370">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.PropertyLeftValue" PropertyName="Left" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost2" SmartControlName="RobotControlCompactBaseMode" Location="0, 0" Size="300, 450" TabIndex="2371" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

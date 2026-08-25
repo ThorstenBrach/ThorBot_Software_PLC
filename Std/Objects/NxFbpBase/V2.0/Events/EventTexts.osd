@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB8D-013E-11E1-8619-000423132FC8">
+      <EventText id="1">
+        <Text lcid="1031" value="Interner FSM-Fehler." />
+        <Text lcid="1033" value="Internal FSM error." />
+        <Text lcid="1038" value="Belső FSM hiba." />
+        <Text lcid="1029" value="Interní chyba FSM." />
+        <Text lcid="1036" value="Erreur FSM interne." />
+        <Text lcid="2074" value="Interna greška FSM." />
+        <Text lcid="2052" value="内部FSM错误" />
+        <Text lcid="2070" value="Erro interno de FSM." />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

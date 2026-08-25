@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="ProgrammableRobotBase" refId="A46802EA-013E-11E1-8619-000423132FC8" version="2.3.1.0" formatVersion="1" toolVersions="5.3" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_10.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textDe="Basisinterface für den ProgrammableRobot" textEn="Base interface object for ProgrammableRobot"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="NotTested"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NexeedBase"                refLink="A467FB00-013E-11E1-8619-000423132FC8"  version="1.0"/>
+      <BaseRefId name="NexeedIdManagerBase"       refLink="4C13BF1F-924A-450E-88DB-56E0102E26B3"  version="1.3.1"/>
+      <Include   name="NxTxtLoggerAddon"          refLink="8C7CB6E6-90CE-490C-823A-22CA1477E8A0"  version="1.1" versions="1.1|1.2" />
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Types>
+      <Enum name="The enums from the LIB" link="Types\Enumerations.osd" refId="68A4A4A3-7675-4FA3-8F86-B030EC05CBE9"/>
+      <Structure name="The structures from the lib" link="Types\Structures.osd" refId="329A98F4-6FCF-4C85-8C2C-F703244426CB"/>
+    </Types>
+    <Variables>
+      <Variable name="Variables" link="Variables\Variables.osd" refId="63BC7A6D-9947-4DFC-86FA-936FB0A02AD0"/>     
+    </Variables>
+    <PlcContent>
+      <Library name="NexeedProgrammableRobotBase" link="Library\Library.osd" refId="DD75D00D-D5BA-4023-80F5-FCB7129C61AC"/>
+    </PlcContent>
+  </Content>
+</Object>

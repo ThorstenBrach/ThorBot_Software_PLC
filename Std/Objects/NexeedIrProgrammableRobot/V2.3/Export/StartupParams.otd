@@ -1,0 +1,108 @@
+﻿<%using System.IO %>
+<%using System.Xml from System.Xml %>
+<%para 6996D6C9-D6C7-42A2-9543-F47AB7461189; IProgrammableRobotBase %>
+<%para EAD7B6D9-1106-46EA-A604-789140CE3791; PathFileStructure %>
+<%para BE561E5A-E0AC-407A-BDAB-DFE054BF0040; IgnoreDoubleSentPoints %>
+<%para B3C47CB0-28FA-48B6-972A-84AA4F9FE0C3; ProhibitZeroPositionOfJointAngles %>
+<%para 23CD1760-8ABA-450A-9270-76ED18189E59; ActivateExtAreaCheck %>
+<%para 2359950E-EB55-44D7-8F59-73CF7FB6C2A4; ActivateExtLogging %>
+<%para 4223A168-687B-4EC4-B9E5-4BEAE6D9B0D2; WizardManagerRobotPointList %>
+<%para 42DDA7C3-78B2-4F9E-881C-52C7C87FE2BE; WizardManagerRefCoordSystem %>
+<%para 397A1DAC-D17C-47D7-AF56-D76968775C12; WizardManagerPallets %>
+<%para 10BB7B59-6001-495C-9B54-E8EBE81AB670; WizardManagerTool %>
+<%para 5B1C7A10-82EE-4043-B217-ADBA04424A12; WizardManagerArea %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<%para 290C7402-F034-4A62-8A96-E04D6438769E; WizardRobotPointList %>
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallets %>
+<%para 593122EF-C416-496B-B0A8-79F806AEFB60; WizardTool %>
+<%para 916BBDC8-A1AA-417F-B544-14D81C93F60C; WizardArea %>
+<%
+        // Check OES version
+        string projectPath = @configurationRoot.ProjectDir + "\\Engineering";
+        string[] oepFiles  = Directory.GetFiles(projectPath, "*.oep");
+        string[] cpspFiles = Directory.GetFiles(projectPath, "*.cpsp");
+        int controlPlusVersion = new int();
+        XmlDocument doc = new XmlDocument();
+        
+        if(oepFiles.Length > 0)
+        {
+            controlPlusVersion = 1;
+        }
+        else if(cpspFiles.Length > 0)
+        {
+            controlPlusVersion = 2;
+            //// Check version. For HMI 5.0 - 5.2 other frame is used
+            //doc.Load(cpspFiles[0]);
+            //XmlNodeList xnList = doc.SelectNodes("/root/project");
+            //Version currentVersion = new Version(xnList[0].Attributes["version"].Value);
+            //Version version5_3 = new Version("5.3");
+            //if(currentVersion >= version5_3)
+            //{
+            //    controlPlusVersion = 1;
+            //}
+            //else
+            //{
+            //    controlPlusVersion = 2;
+            //}
+        }
+        
+        string controlSystem = "UNDEFINED";
+        string seperator     = "";
+        // Use string to compatible with former versions (in former versions CXA was not available)
+        controlSystem = @configurationRoot.PlcType.ToString();
+
+        switch (controlSystem)
+        {
+            case "BTC":
+                    seperator = "\\";
+                    break;
+            case "RIL":
+                    seperator = "/";
+                    break;
+            case "CXA":
+                    seperator = "/";
+                    break;
+        }
+
+%>
+    // <%=@this.Name%> (ProgrammableRobot)
+    <%=@this.ExtensionInstance.FullName%>.ViewGlobal.ControlPlusVersion         <% *luAlloc* %>:= <%=controlPlusVersion%>;
+    <%=@this.UnitInstance.FullName%>.ParCfg.ControlSystem                       <% *luAlloc* %>:= IdManagerControlSystems.<%=controlSystem%>;
+    <%=@this.UnitInstance.FullName%>.ParCfg.PeripheralName                      <% *luAlloc* %>:= '<%=IProgrammableRobotBase.ParentInstanceName%>';
+<% if (PathFileStructure.Value != "") {%>
+    <%=@this.UnitInstance.FullName%>.ParCfg.HardDiskPathRobotDirectory          <% *luAlloc* %>:= <%=PathFileStructure.ValueAsString%>;
+    <%=@this.UnitInstance.FullName%>.ParCfg.IgnoreDoubleSentPoints              <% *luAlloc* %>:= <%=IgnoreDoubleSentPoints.Value%>;
+    <%=@this.UnitInstance.FullName%>.ParCfg.ProhibitZeroPositionOfJointAngles   <% *luAlloc* %>:= <%=ProhibitZeroPositionOfJointAngles.Value%>;
+<%}%>
+<%if (IProgrammableRobotBase != null) 
+{%>
+    <%=@this.UnitInstance.FullName%>.ParCfg.iProgrammableRobotBase              <% *luAlloc* %>:= <%=IProgrammableRobotBase.ParentInstanceName%>;
+    <%=@this.UnitInstance.FullName%>.ParCfg.ActivateExtAreaCheck                <% *luAlloc* %>:= <%=ActivateExtAreaCheck.Value%>;
+    <%=@this.UnitInstance.FullName%>.ParCfg.ActivateExtLogging                  <% *luAlloc* %>:= <%=ActivateExtLogging.Value%>;
+    
+    <%=@this.UnitInstance.FullName%>.RenewParCfgPaths();
+<%}%>
+    <%=@this.ExtensionInstance.FullName%>.AssignWizardManager(<%=WizardManagerRobotPointList.FullName%>);
+    <%=@this.ExtensionInstance.FullName%>.AssignWizardManager(<%=WizardManagerRefCoordSystem.FullName%>);
+    <%=@this.ExtensionInstance.FullName%>.AssignWizardManager(<%=WizardManagerPallets.FullName%>);
+    <%=@this.ExtensionInstance.FullName%>.AssignWizardManager(<%=WizardManagerTool.FullName%>);
+    <%=@this.ExtensionInstance.FullName%>.AssignWizardManager(<%=WizardManagerArea.FullName%>);
+    <%=@this.ExtensionInstance.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardRobotPointList.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardRefCoordSystem.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardPallets.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardTool.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardArea.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardManagerRobotPointList.FullName%>.IWizard   <% *luAlloc* %>:= <%=WizardRobotPointList.FullName%>;
+    <%=WizardManagerRefCoordSystem.FullName%>.IWizard   <% *luAlloc* %>:= <%=WizardRefCoordSystem.FullName%>;
+    <%=WizardManagerPallets.FullName%>.IWizard          <% *luAlloc* %>:= <%=WizardPallets.FullName%>;
+    <%=WizardManagerTool.FullName%>.IWizard             <% *luAlloc* %>:= <%=WizardTool.FullName%>;
+    <%=WizardManagerArea.FullName%>.IWizard             <% *luAlloc* %>:= <%=WizardArea.FullName%>;
+<%  if(@this.HostingModeHandler != null) { %>
+    <%=@this.ExtensionInstance.FullName%>.rManualFunctionsActive REF= <%=@this.HostingModeHandler.ExtensionInstance.FullName%>.ManualFunctionsActive;
+<% } 
+else 
+{ %>
+    <%=@this.ExtensionInstance.FullName%>.rManualFunctionsActive REF= <%=@this.AddOnHost.ExtensionInstance.FullName%>.ManualFunctionsActive;
+<% } %>

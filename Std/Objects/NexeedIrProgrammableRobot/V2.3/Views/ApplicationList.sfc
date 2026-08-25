@@ -1,0 +1,65 @@
+<%para 119FECAB-3ADE-4834-93B7-DE5DC6E895FA; ApplicationList %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="928, 584" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Regular, 12pt, style=Bold" Location="250, 32" Size="550, 32" TabIndex="2144">
+        <property.LocalizedText Text="<%=ApplicationList.FullName%>" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 12pt" Location="0, 32" Size="250, 32" TabIndex="2143">
+        <property.LocalizedText TextPrefix="DescriptionApplicationList" TextGroup="ProgrammableRobot" Text="DescriptionApplicationList" TextOn="DescriptionApplicationList" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 16pt" Location="0, 0" Size="872, 32" TabIndex="2142">
+        <property.LocalizedText TextPrefix="ApplicationList" TextGroup="ProgrammableRobot" Text="ApplicationList" TextOn="ApplicationList" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Grid wfml:ID="Mod_Grid1" ScrollBars="Indicators" SelectionMode="NoSelection" Location="4, 72" Size="750, 309" TabIndex="45">
+        <property.Columns>
+          <GridColumnInfo Width="35">
+            <property.LocalizedTitle Text="ID" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ApplicationList_List_ID" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="80" NumericFormat="{0:F2}">
+            <property.LocalizedTitle Text="X" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ApplicationList_List_X" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="80" NumericFormat="{0:F2}">
+            <property.LocalizedTitle Text="Y" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ApplicationList_List_Y" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="80" NumericFormat="{0:F2}">
+            <property.LocalizedTitle Text="Z" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ApplicationList_List_Z" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="200" EnumName="ProgrammableRobotMoveMode" EnumMaxValue="8">
+            <property.LocalizedTitle Text="MoveMode" TextGroup="ProgrammableRobot" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ApplicationList_List_MM" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="265">
+            <property.LocalizedTitle Text="Comment" TextGroup="ProgrammableRobot" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ApplicationList_List_Comment" />
+          </GridColumnInfo>
+        </property.Columns>
+        <property.VWItemVisibleRows Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ApplicationList_NumRobotPointsInList" />
+      </Mod_Grid>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="ExecuteApplicationList" TextMode="Custom" ImageBorderPadding="8" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_ManualFunctionKey1.Image" Location="534, 433" Size="220, 56" TabIndex="26">
+        <property.CustomText Text="ExecuteRobotPath" TextGroup="ProgrammableRobot" />
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_ExecList" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+    </property.Controls>
+  </SmartControl>
+</wfml>

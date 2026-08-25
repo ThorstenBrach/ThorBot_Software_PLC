@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="Base Sys Dep (BTC)" refId="A467FFE2-013E-11E1-8619-000423132FC8" version="1.0.20.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodObjectSchema_V4_6.xsd">
+	<Misc>
+		<Platform name="Nexeed Automation"/>
+		<Type name="_Basic"/>
+		<Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+		<Vendor name="Nexeed Automation Team"/>
+		<Visibility value="Never"/>
+		<Interface name="None"/>
+		<Description textEn="System dependent basic functionalities (Beckhoff TwinCAT)" textDe="Systemabhängige Basisfunktionalitäten (Beckhoff TwinCAT)"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="No"/>
+      <PlcType name="CXA" supported="No"/>
+    </SupportedPlcTypes>
+  </Misc>
+	<Common>
+		<BaseRefIds>
+			<BaseRefId  name="NxBaseCommonDef" refLink="A467FB0F-013E-11E1-8619-000423132FC8" version="1.0"/>
+			<BaseRefId  name="Tc2_System"         refLink="A467FBD4-013E-11E1-8619-000423132FC8" version="1.0"/>
+			<BaseRefId  name="Tc2_Utilities"      refLink="A467FBD6-013E-11E1-8619-000423132FC8" version="1.0"/>
+		</BaseRefIds>
+	</Common>
+	<Content>
+		<Types>
+			<CodeEntity name="The code entities from the Base LIB" link="Types\CodeEntities.osd" refId="E9D3D49A-E758-4C03-9EAA-26361EB9A765"/>
+			<Structure name="The structures from the Base LIB" link="Types\Structures.osd" refId="E521880C-039E-4FCD-90FC-9FC049012549"/>
+			<Enum name="The enums from the Base LIB" link="Types\Enumerations.osd" refId="F5106F5D-5D23-474C-954E-7C98A5BA498E"/>
+		</Types>
+		<Events> 
+			<EventText name="Events for error messages" link="Events\TwinCAT3.osd" refId="63202A19-0667-46C6-B766-C0F64BD60CD3"/>
+			<EventText name="Events for error messages" link="Events\Win_WS7.osd"  refId="956E9182-3F68-42A9-91D3-5FE1EEC63DA0"/>
+		</Events>
+		<PlcContent>
+			<Library name="Library" link="Library\Library.osd" refId="9E8D1AD2-F6CD-4A05-8D4B-82E351C965D2"/>
+		</PlcContent>
+	</Content>
+</Object>

@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!--Interfaces-->
+		<CodeEntity name="IOpconAsyncCall">
+		</CodeEntity>
+		<CodeEntity name="IOpconStream">
+		</CodeEntity>
+		<CodeEntity name="IOpconSerialStream">
+		</CodeEntity>
+	    <CodeEntity name="IOpconDataTagStream">
+		</CodeEntity>
+		<CodeEntity name="IOpconFileStream">
+		</CodeEntity>	
+		<CodeEntity name="IOpconFileSystem">
+		</CodeEntity>	
+		<CodeEntity name="IOpconTimeProvider">
+		</CodeEntity>
+	</TypesDef>
+</OpconStdDefinition>

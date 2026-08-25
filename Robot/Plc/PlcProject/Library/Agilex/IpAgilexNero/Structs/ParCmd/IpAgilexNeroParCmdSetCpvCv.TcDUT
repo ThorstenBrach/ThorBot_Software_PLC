@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdSetCpvCv" Id="{724ecac7-0530-49ce-bdee-4ce30fd05e9d}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdSetCpvCv :
+STRUCT
+  /// Joint index
+  JointIndex : DINT;
+  /// Generic value
+  Value      : LREAL;
+  /// Timeout in seconds
+  TimeoutSec : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

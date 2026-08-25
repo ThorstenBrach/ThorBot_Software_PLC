@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<HostConfig>
+  <Hostname envVar="Hostname">192.168.2.10</Hostname>
+  <Username envVar="Username">NexeedAdmin</Username>
+  <Password envVar="Password">NexeeddAdminn</Password>
+  <TargetType envVar="TargetType">Windows</TargetType>
+</HostConfig>

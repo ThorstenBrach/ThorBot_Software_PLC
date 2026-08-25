@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<Enum name="EcStaubliCS9UniValPlcSafeReferencingStatus" varType="UINT">
+			<EnumItem name="Referenced"                                        index="0" >
+				<Comment>
+					<Text lcid="1031" value="Die sichere Referenzierung wurde erfolgreich durchgeführt" />
+					<Text lcid="1033" value="The safe referencing procedure has been performed successfully" />
+					<Text lcid="1029" value="Úspěšně provedená procedura bezpečné reference." />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="Warning"                                           index="1" >
+				<Comment>
+					<Text lcid="1031" value="Die konfigurierte Warnverzögerung ist abgelaufen. Eine Bewegung zu einer der Referenzpositionen ist erforderlich" />
+					<Text lcid="1033" value="The confifured warning delay has elapsed. A movement to one of the referencing position is required" />
+					<Text lcid="1029" value="Nastavený čas pro varování vypršel. Je nutné provést pohyb do referenční pozice." />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="Initialized"                                       index="2" >
+				<Comment>
+					<Text lcid="1031" value="Die Bewegung zur ersten Referenzposition wurde erfolgreich ausgeführt" />
+					<Text lcid="1033" value="The movement TO the first referencing position has been executed successfully" />
+					<Text lcid="1029" value="Pohyb do první referenční pozice byl úspěšně proveden." />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="Lost"                                              index="3" >
+				<Comment>
+					<Text lcid="1031" value="Die sichere Referenzierung des Roboters geht verloren. Dies geschieht, wenn der Roboter bewegt wird, während er ausgeschaltet ist" />
+					<Text lcid="1033" value="The safe referencing of the robot ist lost. This happens when robot is moved while it was switched off" />
+					<Text lcid="1029" value="Byla ztracena bezpečností reference robota. To se stává, pokud je s robotem pohnuto ve vypnutém stavu." />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="Reset"                                             index="4" >
+				<Comment>
+					<Text lcid="1031" value="Bewegung zur ersten Referenzposition erforderlich. Armleistung muss an der Referenzposition deaktiviert werden, um den Vorgang zu initialisieren" />
+					<Text lcid="1033" value="Movement to the first referencing position is required. Arm power shall be disabled at the referencing position to initialize the procedure" />
+					<Text lcid="1029" value="Je vyžadován pohyb do první referenční pozice. Po dosažení pozice musí být pro správnou inicializaci vypnuto napájení ramene robota." />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="Invalid"                                           index="5" >
+				<Comment>
+					<Text lcid="1031" value="DSI-Board hat eventuell einen Fehler. Sichere Referenzierung kann durch Impuls auf Element ParImmSpecial.SafetyCmd.ResetReferencing zurückgesetzt werden" />
+					<Text lcid="1033" value="DSI Board might have an error. Safe referencing might be reset with a pulse on member ParImmSpecial.SafetyCmd.ResetReferencing" />
+					<Text lcid="1029" value="Možná chyba na DSI kartě. Bezpečnostní reference může být resetována impulsem v ParImmSpecial.SafetyCmd.ResetReferencing" />
+				</Comment>
+			</EnumItem>
+      <EnumItem name="NotRequired"                                       index="6" >
+        <Comment>
+          <Text lcid="1031" value="Sichere Referenzierung wird nicht benötigt." />
+          <Text lcid="1033" value="Safe referencing not required." />
+          <Text lcid="1029" value="Bezpečné odkazování není vyžadováno." />
+        </Comment>
+      </EnumItem>
+			<EnumItem name="SystemError_PleaseCheckEventLoggerOfController"    index="7" >
+				<Comment>
+					<Text lcid="1031" value="Systemfehler. Bitte überprüfen Sie den Ereignislogger des CS9-Controllers" />
+					<Text lcid="1033" value="System Error. Please check event logger of CS9 controller" />
+					<Text lcid="1029" value="Systémová chyba. Prosím zkontrolujte logger událostí v CS9 kontroléru." />
+				</Comment>
+			</EnumItem>
+		</Enum>
+		<Enum name="eStateMachine" varType="UINT">
+			<EnumItem name="SM_POWEROFF"                                        index="0" >
+				<Comment>
+					<Text lcid="1031" value="Roboterleistung ist AUS" />
+					<Text lcid="1033" value="Robot power is OFF" />
+					<Text lcid="1029" value="Napájení robota je VYP" />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="SM_STANDBY"                                         index="1" >
+				<Comment>
+					<Text lcid="1031" value="Roboter gestoppt ohne ausstehende Bewegung" />
+					<Text lcid="1033" value="Robot settled with no pending movement" />
+					<Text lcid="1029" value="Robot zastaven bez probíhajícího pohybu" />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="SM_INTERRUPT"                                       index="2" >
+				<Comment>
+					<Text lcid="1031" value="Roboter steht mit anstehender Bewegung" />
+					<Text lcid="1033" value="Robot settled with pending movement" />
+					<Text lcid="1029" value="Robot zastaven během probíhajícího pohybu" />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="SM_HOLD"                                            index="6" >
+				<Comment>
+					<Text lcid="1031" value="Roboter stoppt aufgrund Move/Hold" />
+					<Text lcid="1033" value="Robot stopped because of Move/Hold key" />
+					<Text lcid="1029" value="Robot zastaven stiskem Move/Hold tlačítka" />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="SM_MOVING"                                          index="3" >
+				<Comment>
+					<Text lcid="1031" value="Roboter führt Bewegung aus" />
+					<Text lcid="1033" value="Robot is moving" />
+					<Text lcid="1029" value="Robot je v pohybu" />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="SM_CONNECT"                                           index="4" >
+				<Comment>
+					<Text lcid="1031" value="Roboter bewegt sich aufgrund eines Connection-Moves" />
+					<Text lcid="1033" value="Robot is moving along a connection move" />
+					<Text lcid="1029" value="Robot se pohybuje podél propojené trasy" />
+				</Comment>
+			</EnumItem>
+			<EnumItem name="SM_JOGGING"    index="5" >
+				<Comment>
+					<Text lcid="1031" value="Roboter wird gejoggt" />
+					<Text lcid="1033" value="Robot is jogged from teach pendant" />
+					<Text lcid="1029" value="Robot je v režimu Jog" />
+				</Comment>
+			</EnumItem>
+		</Enum>
+	</TypesDef>
+</OpconStdDefinition>

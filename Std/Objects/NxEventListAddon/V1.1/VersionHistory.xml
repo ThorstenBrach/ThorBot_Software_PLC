@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.1.2.0" date="2023-07-25">
+    <ChangeItem category="NewFeature" text="Support ctrlX" textDe="Unterstützung ctrlX"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.1.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+	<ObjectVersion version="1.1.0.0" date="2019-01-22">
+		<ChangeItem category="OOD" text="Changed tool version to 4.9"/>
+		<ChangeItem category="OOD" text="Added dependency to OpconBase V1.0.40"/>
+		<ChangeItem category="OOD" text="Support IndraLogic"/>
+		<ChangeItem category="OOD" text="Create derived type for add-on FB. This may cause lost references on upgrade!"/>
+		<ChangeItem category="Export" text="Generate override for OnGetDesignator method in add-on FB"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.2.0" date="2017-05-10">
+		<ChangeItem category="OOD" text="added target system dependency"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.1.0" date="2015-11-24">
+		<ChangeItem category="Export" text="Compatible changes in HmiConfig template that enable subtree instances"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.0.0" date="2014-03-28">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

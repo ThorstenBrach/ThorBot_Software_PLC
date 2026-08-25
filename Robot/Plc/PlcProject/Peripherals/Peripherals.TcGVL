@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="Peripherals" Id="{affe39b9-a0db-4953-8005-e4b088fe9168}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  BinIo                : BinIo;
+  PeripheralRoot       : PeripheralRoot;
+  _Device1             : _Device1EcMaster;
+  _Drive_L             : EcJmcIHSV;
+  _Drive_L_Ch1         : EcJmcIHSVNativeChannel;
+  _Drive_R             : EcJmcIHSV;
+  _Drive_R_Ch1         : EcJmcIHSVNativeChannel;
+  _Drive_Z             : EcJmcIHSV;
+  _Drive_Z_Ch1         : EcJmcIHSVNativeChannel;
+  _Device2             : _Device2EcMaster;
+  _Term1               : OpconEcSlave;
+  _Term3               : OpconEcSlave;
+  _Term4               : OpconEcSlave;
+  _Term5               : OpconEcSlave;
+  _Term2               : OpconEcSlave;
+  _Term6               : OpconEcSlave;
+  _WaveshareServoBoard : AtmoIpDataStream;
+  _AgilexNeroL         : IpAgilexNero;
+  _AgilexNeroR         : IpAgilexNero;
+END_VAR
+
+VAR_GLOBAL CONSTANT
+  _Device1SLAVE_COUNT : INT := 3;
+  _Device2SLAVE_COUNT : INT := 6;
+END_VAR
+////<END_OES_CODE>}}}]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,4 @@
+﻿<%para A130359B-FA4D-46AD-BA89-2626030C0D83; DisableBackboneEventClear %>
+<% if (DisableBackboneEventClear.Value) { %>
+<AcknowledgeChildren plcDisabled="True" />
+<% } %>

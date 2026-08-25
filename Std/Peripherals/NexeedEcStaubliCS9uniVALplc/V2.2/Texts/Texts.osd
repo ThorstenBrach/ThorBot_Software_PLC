@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+	<HmiTextsDef def="1.0">
+		<HmiTextGroup name="EcStaubliCS9UniValPlc">
+			<HmiText name="RobotSafety">
+				<Text lcid="1031" value="Roboter Safety Signale"/>
+				<Text lcid="1033" value="Robot safety signals"/>
+				<Text lcid="1029" value="Robot bezp. signály"/>
+			</HmiText>
+			<HmiText name="Diagnosis">
+				<Text lcid="1031" value="Diagnose"/>
+				<Text lcid="1033" value="Diagnosis"/>
+				<Text lcid="1029" value="Diagnostika"/>
+				</HmiText>
+			<HmiText name="RobotSafetyInfo">
+				<Text lcid="1031" value="Roboter Safety Info"/>
+				<Text lcid="1033" value="Robot safety info"/>
+				<Text lcid="1029" value="Robot bezp. info"/>
+			</HmiText>
+			<HmiText name="RobotSafetyComand">
+				<Text lcid="1031" value="Roboter Safety Befehle"/>
+				<Text lcid="1033" value="Robot safety comands"/>
+				<Text lcid="1029" value="Robot bezp. povely"/>
+			</HmiText>
+			<HmiText name="ResetSafety">
+				<Text lcid="1031" value="Rücksetzen der Safety"/>
+				<Text lcid="1033" value="Restart safety"/>
+				<Text lcid="1029" value="Restart bezpečnosti"/>
+			</HmiText>
+			<HmiText name="ResetSafeReferencing">
+				<Text lcid="1031" value="Rücksetzen der Referenzierung"/>
+				<Text lcid="1033" value="Restart referencing"/>
+				<Text lcid="1029" value="Restart referencování"/>
+			</HmiText>
+			<HmiText name="ForceReferencingCheck">
+				<Text lcid="1031" value="Referenzprüfung erzwingen"/>
+				<Text lcid="1033" value="Force referencing check"/>
+				<Text lcid="1029" value="Vynucení ověření reference"/>
+			</HmiText>
+		</HmiTextGroup>
+	</HmiTextsDef>
+</OpconStdDefinition>

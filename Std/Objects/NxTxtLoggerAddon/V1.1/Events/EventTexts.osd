@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+	<EventTextsDef def="1.0">
+		<TypeDef refId="8C7CB6E6-90CE-490C-823A-22CA1477E8A0">
+			<EventText id="1">
+        <Text lcid="1029" value="Chyba během inicializace. Logger je offline!"/>
+				<Text lcid="1031" value="Error during initialization. Logger is offline!"/>
+				<Text lcid="1033" value="Fehler beim Initialisieren. Logger wird deaktiviert!"/>
+				<Text lcid="1038" value="Inicializálási hiba. A Logger deaktiválásra kerül!"/>
+				<Text lcid="2052" value="初始化过程中发生错误。 记录器离线！" />
+			</EventText>
+			<EventText id="2">
+        <Text lcid="1029" value="Chyba při vytváření logovacího souboru."/>
+				<Text lcid="1031" value="Fehler beim Erstellen der Logging-Datei. "/>
+				<Text lcid="1033" value="Error creating log file."/>
+				<Text lcid="1038" value="Hiba a log fájl létrehozása során."/>
+				<Text lcid="2052" value="创建日志文件时出错。 " />
+			</EventText>
+			<EventText id="3">
+        <Text lcid="1029" value="Není nastaveno jméno logovacího souboru."/>
+				<Text lcid="1031" value="Name of log file is not set. "/>
+				<Text lcid="1033" value="Name der Logging-Datei ist nicht gesetzt."/>
+				<Text lcid="1038" value="A log fájl neve nincs beállítva."/>
+				<Text lcid="2052" value="未设置日志文件的名称。 " />
+			</EventText>
+			<EventText id="4">
+        <Text lcid="1029" value="Neplatná volba hodnot parametrů v PLC."/>
+				<Text lcid="1031" value="Invalid choice of parametervalues in PLC."/>
+				<Text lcid="1033" value="Ungültige Wahl der Parameterkonstanten in der SPS."/>
+				<Text lcid="1038" value="Érvénytelen paraméterezés a PLC-ben."/>
+				<Text lcid="2052" value="PLC中参数值选择无效。 " />
+			</EventText>
+			<EventText id="5">
+        <Text lcid="1029" value="Zvolený parametr pro velikost logovacího souboru je příliš velký."/>
+				<Text lcid="1031" value="Parameter for size of log file to big."/>
+				<Text lcid="1033" value="Parameter für Größe der Logging-Datei zu groß gewählt."/>
+				<Text lcid="1038" value="A log fájl méretére vonatkozó paraméter értéke túl nagy."/>
+				<Text lcid="2052" value="选择的参数对于日志文件的大小来说太大。 " />
+			</EventText>
+			<EventText id="6">
+        <Text lcid="1029" value="Může být přistupováno pouze k lokálním logovacím souborům. Zkontrolujte parametr s cestou."/>
+				<Text lcid="1031" value="Only local logging files can be accessed. Check path parameter!"/>
+				<Text lcid="1033" value="Es kann nur auf lokale Logging-Dateien zugegriffen werden. Pfadparameter prüfen!"/>
+				<Text lcid="1038" value="Csak lokális log fájlhoz lehetséges a hozzáférés. Ellenőrizze az elérési utat!"/>
+				<Text lcid="2052" value="只能访问本地日志文件。 检查路径参数！ " />
+			</EventText>
+		</TypeDef>
+	</EventTextsDef>
+</OpconStdDefinition>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="WaveShareBoardCmd" Id="{ba8af19f-769e-460a-8b0d-25329a2ceb0b}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE WaveShareBoardCmd :
+(
+  UNDEFINED := 0,
+  WRITE_TORQUE_ENABLE,
+  WRITE_GOAL_SPEED,
+  WRITE_GOAL_POSITION,
+  READ_PRESENT_POSITION,
+  SYNC_WRITE_RAW_GOAL_POSITION
+) BYTE;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

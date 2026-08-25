@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="TxtFileHandlerParameters" Id="{ddeb9357-1a9d-4f4d-b34c-58d5a261ea29}" ParameterList="True">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+  /// Length of the text
+  TEXT_LENGTH : DINT := 10240;  
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

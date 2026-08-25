@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="MAIN" Id="{647067c5-94c9-4282-9cc8-ffe503fbea2d}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Main entry point
+{attribute 'TcCallAfterOutputUpdate'}
+PROGRAM MAIN
+////<OES_INFO Mode="Merge" Areas="3/3" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+
+VAR
+  Enabled_TON : TON;
+  EmStop_F    : F_TRIG;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[////<OES_CODE MergeId="Call root">{{{
+RootNode();
+////<END_OES_CODE>}}}
+
+////<OES_CODE MergeId="First cycle">{{{
+  
+  // Dummy call to enable online monitoring inside of StateOverview
+  StateOverview();
+  
+  // Dummy call to enable compiler errors in CheckLibParams
+  CheckLibParams();
+  
+  // Initialize topmost unit
+  Station.Unit.AddExtension(Station.Extension);
+  Station.Unit.InstanceID := 1;
+  
+  // Set time provider
+  RootNode.TimeProvider := SysTimeRtc;
+  
+  // Add topmost unit
+  RootNode.AddUnit(Station.Unit); 
+  
+  // Add topmost peripheral
+  RootNode.AddPeripheral(Peripherals.PeripheralRoot);
+  Peripherals.PeripheralRoot();
+  
+  // Apply startup and configuration parameters (ParCfg)
+  Station.Extension.TokenRequest := 1;
+
+
+  ////<END_OES_CODE>}}}
+
+Enabled_TON(  IN  := Drive_Z.Unit.OutImm.DriveEnabled, PT := T#200MS);
+EmStop_F    ( CLK := BinIO._EmStopOK);
+
+
+IF (EmStop_F.Q)
+THEN
+  Drive_R.Unit.ParImm.QuickStop := TRUE;
+  Drive_R.Unit.Execute          := FALSE;  
+
+  Drive_L.Unit.ParImm.QuickStop := TRUE;
+  Drive_L.Unit.Execute          := FALSE;  
+
+  Drive_Z.Unit.ParImm.QuickStop := TRUE;
+  Drive_Z.Unit.Execute          := FALSE;  
+END_IF
+  
+BinIo._Enable_K911       := TRUE;
+BinIO._Enable_OpenBrake  := Enabled_TON.Q AND BinIO._EmStopOK AND  Station.EcMasterAddonDevice2.OutImm.BusInfo.BusOk; //OR TRUE;
+
+BinIo._In_Run;
+BinIo._EmStopRun_Stop := NOT BinIO._Com_Err AND NOT BinIO._Other_Err; 
+BinIo._EmStopErrAck   := BinIO._Com_Err OR BinIO._Other_Err; 
+  
+
+
+
+  
+BinIo._Term1_Channel_1 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+//BinIo._Term1_Channel_2 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+BinIo._Term1_Channel_3 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+//BinIo._Term1_Channel_4 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+BinIo._Term1_Channel_5 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+//BinIo._Term1_Channel_6 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+BinIo._Term1_Channel_7 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+//BinIo._Term1_Channel_8 := ( ABS(Drive_R.Unit.OutImm.ActVel) > 5 ) OR ( ABS(Drive_L.Unit.OutImm.ActVel) > 5 );;
+
+TwinCAT_SystemInfoVarList._AppInfo.KeepOutputsOnBP := TRUE;
+
+
+
+
+
+]]></ST>
+    </Implementation>
+    <ObjectProperties>
+      <XmlArchive>
+        <Data>
+          <o xml:space="preserve" t="POUImageProperty">
+            <n n="ImageData" />
+            <v n="TransparencyColor">"White"</v>
+            <v n="MakeTransparent">false</v>
+          </o>
+        </Data>
+        <TypeList>
+          <Type n="Boolean">System.Boolean</Type>
+          <Type n="POUImageProperty">{bb741845-1ec5-4be9-bb0d-2cf7058af574}</Type>
+          <Type n="String">System.String</Type>
+        </TypeList>
+      </XmlArchive>
+    </ObjectProperties>
+  </POU>
+</TcPlcObject>

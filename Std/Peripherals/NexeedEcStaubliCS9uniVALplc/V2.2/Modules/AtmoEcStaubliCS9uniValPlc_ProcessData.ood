@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Peripheral objectName="CS9 uniVAL plc Process Data" refId="A5281961-7D42-420E-BAE1-04EDD587B0CF" formatVersion="1" toolVersions="4.6" version="2.0.0.0" type="EthercatModule" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodPeripheralSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="Robotics"/>
+    <Picture path="..\Common\Picture.jpg"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Staeubli"/>
+    <Visibility value="Never" />
+    <Interface name="EtherCAT"/>
+    <Description textEn="Stäubli CS9 uniVAL plc Process Data" textDe="Stäubli CS9 uniVAL plc Prozess Daten"/>
+	<SupportedPlcTypes>
+	  <PlcType name="RIL" supported="No" />
+	  <PlcType name="BTC" supported="Yes" />
+	  <PlcType name="CXA" supported="NotTested" />
+	</SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <UseAs>
+      <Peripheral refLink="DFAE3DBB-4DA2-46E0-BC83-F51E619DD169"/>
+    </UseAs>
+    <DeviceTypes>
+      <DeviceType name="Module Slave Process Data" id="1412_40|131073"/>
+    </DeviceTypes>
+  </Common>
+  <Content>
+    <Variables>
+      <Variable name="" structRef="EcStaubliCS9uniVALplcProcessData" refId="DFAE3DBB-4DA2-46E0-BC83-F51E619DD169"/>
+    </Variables>
+  </Content>
+	<IoLinks>
+		<!--1.TxPdo1 : -->
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[0]"                tcIoName="1 Slave Process Data TxPDO^{0}"	cxChannelName="_1_Slave_Process_Data_TxPDO.LifebitSrv"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[1]"                tcIoName="1 Slave Process Data TxPDO^{1}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ParamReady"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[2]"                tcIoName="1 Slave Process Data TxPDO^{2}"	cxChannelName="_1_Slave_Process_Data_TxPDO.PowerStatus"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[3]"                tcIoName="1 Slave Process Data TxPDO^{3}"	cxChannelName="_1_Slave_Process_Data_TxPDO.BitParameter0"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[4]"                tcIoName="1 Slave Process Data TxPDO^{4}"	cxChannelName="_1_Slave_Process_Data_TxPDO.BitParameter1"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[5]"                tcIoName="1 Slave Process Data TxPDO^{5}"	cxChannelName="_1_Slave_Process_Data_TxPDO.BitParameter2"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[6]"                tcIoName="1 Slave Process Data TxPDO^{6}"	cxChannelName="_1_Slave_Process_Data_TxPDO.BitParameter3"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[7]"                tcIoName="1 Slave Process Data TxPDO^{7}"	cxChannelName="_1_Slave_Process_Data_TxPDO.BitParameter4"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[8]"                tcIoName="1 Slave Process Data TxPDO^{8}"	cxChannelName="_1_Slave_Process_Data_TxPDO.BitParameter5"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[9]"                tcIoName="1 Slave Process Data TxPDO^{9}"	cxChannelName="_1_Slave_Process_Data_TxPDO.BitParameter6"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[10]"               tcIoName="1 Slave Process Data TxPDO^{10}"	cxChannelName=""													/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[11]"               tcIoName="1 Slave Process Data TxPDO^{11}"	cxChannelName="_1_Slave_Process_Data_TxPDO.StateMachine0"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[12]"               tcIoName="1 Slave Process Data TxPDO^{12}"	cxChannelName="_1_Slave_Process_Data_TxPDO.StateMachine1"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[13]"               tcIoName="1 Slave Process Data TxPDO^{13}"	cxChannelName="_1_Slave_Process_Data_TxPDO.StateMachine2"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[14]"               tcIoName="1 Slave Process Data TxPDO^{14}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ResetMotionACK"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[15]"               tcIoName="1 Slave Process Data TxPDO^{15}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ResetErrorACK"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[16]"               tcIoName="1 Slave Process Data TxPDO^{16}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ResetCommACK"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[17]"               tcIoName="1 Slave Process Data TxPDO^{17}"	cxChannelName="_1_Slave_Process_Data_TxPDO.StartMoveACK"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[18]"               tcIoName="1 Slave Process Data TxPDO^{18}"	cxChannelName="_1_Slave_Process_Data_TxPDO.StopMoveACK"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[19]"               tcIoName="1 Slave Process Data TxPDO^{19}"	cxChannelName=""													/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[20]"               tcIoName="1 Slave Process Data TxPDO^{20}"	cxChannelName="_1_Slave_Process_Data_TxPDO.EstopStatus0"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[21]"               tcIoName="1 Slave Process Data TxPDO^{21}"	cxChannelName="_1_Slave_Process_Data_TxPDO.EstopStatus1"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[22]"               tcIoName="1 Slave Process Data TxPDO^{22}"	cxChannelName="_1_Slave_Process_Data_TxPDO.DummyPlug"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[23]"               tcIoName="1 Slave Process Data TxPDO^{23}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ShoulderRighty"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[24]"               tcIoName="1 Slave Process Data TxPDO^{24}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ElbowPositive"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[25]"               tcIoName="1 Slave Process Data TxPDO^{25}"	cxChannelName="_1_Slave_Process_Data_TxPDO.WristPositive"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[26]"               tcIoName="1 Slave Process Data TxPDO^{26}"	cxChannelName="_1_Slave_Process_Data_TxPDO.wrkMode_Mode0"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[27]"               tcIoName="1 Slave Process Data TxPDO^{27}"	cxChannelName="_1_Slave_Process_Data_TxPDO.wrkMode_Mode1"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[28]"               tcIoName="1 Slave Process Data TxPDO^{28}"	cxChannelName="_1_Slave_Process_Data_TxPDO.wrkMode_Mode2"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[29]"               tcIoName="1 Slave Process Data TxPDO^{29}"	cxChannelName="_1_Slave_Process_Data_TxPDO.wrkMode_Status0"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[30]"               tcIoName="1 Slave Process Data TxPDO^{30}"	cxChannelName="_1_Slave_Process_Data_TxPDO.wrkMode_Status1"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[31]"               tcIoName="1 Slave Process Data TxPDO^{31}"	cxChannelName="_1_Slave_Process_Data_TxPDO.wrkMode_Status2"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[32]"               tcIoName="1 Slave Process Data TxPDO^{32}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_0"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[33]"               tcIoName="1 Slave Process Data TxPDO^{33}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_1"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[34]"               tcIoName="1 Slave Process Data TxPDO^{34}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_2"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[35]"               tcIoName="1 Slave Process Data TxPDO^{35}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_3"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[36]"               tcIoName="1 Slave Process Data TxPDO^{36}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_4"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[37]"               tcIoName="1 Slave Process Data TxPDO^{37}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_5"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[38]"               tcIoName="1 Slave Process Data TxPDO^{38}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_6"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[39]"               tcIoName="1 Slave Process Data TxPDO^{39}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut4_7"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[40]"               tcIoName="1 Slave Process Data TxPDO^{40}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_0"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[41]"               tcIoName="1 Slave Process Data TxPDO^{41}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_1"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[42]"               tcIoName="1 Slave Process Data TxPDO^{42}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_2"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[43]"               tcIoName="1 Slave Process Data TxPDO^{43}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_3"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[44]"               tcIoName="1 Slave Process Data TxPDO^{44}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_4"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[45]"               tcIoName="1 Slave Process Data TxPDO^{45}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_5"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[46]"               tcIoName="1 Slave Process Data TxPDO^{46}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_6"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[47]"               tcIoName="1 Slave Process Data TxPDO^{47}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut5_7"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[48]"               tcIoName="1 Slave Process Data TxPDO^{48}"	cxChannelName="_1_Slave_Process_Data_TxPDO.dOut6_0"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[49]"               tcIoName="1 Slave Process Data TxPDO^{49}"	cxChannelName="_1_Slave_Process_Data_TxPDO.RSITriggered"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[50]"               tcIoName="1 Slave Process Data TxPDO^{50}"	cxChannelName="_1_Slave_Process_Data_TxPDO.RSITrigger0ACK"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[51]"               tcIoName="1 Slave Process Data TxPDO^{51}"	cxChannelName="_1_Slave_Process_Data_TxPDO.RSITrigger1ACK"			/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[52]"               tcIoName="1 Slave Process Data TxPDO^{52}"	cxChannelName="_1_Slave_Process_Data_TxPDO.UsrIn0"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[53]"               tcIoName="1 Slave Process Data TxPDO^{53}"	cxChannelName="_1_Slave_Process_Data_TxPDO.UsrIn1"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[54]"               tcIoName="1 Slave Process Data TxPDO^{54}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FastIn0"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[55]"               tcIoName="1 Slave Process Data TxPDO^{55}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FastIn1"					/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[56]"               tcIoName="1 Slave Process Data TxPDO^{56}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din0"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[57]"               tcIoName="1 Slave Process Data TxPDO^{57}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din1"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[58]"               tcIoName="1 Slave Process Data TxPDO^{58}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din2"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[59]"               tcIoName="1 Slave Process Data TxPDO^{59}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din3"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[60]"               tcIoName="1 Slave Process Data TxPDO^{60}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din4"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[61]"               tcIoName="1 Slave Process Data TxPDO^{61}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din5"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[62]"               tcIoName="1 Slave Process Data TxPDO^{62}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din6"				/>
+		<IoLink plcName="Input.TxPdo1_EtherCAT_Q[63]"               tcIoName="1 Slave Process Data TxPDO^{63}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Din7"				/>
+
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QW[0]"               tcIoName="1 Slave Process Data TxPDO^{64}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FunctionReply"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QW[1]"               tcIoName="1 Slave Process Data TxPDO^{65}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ServerErrors"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QW[2]"               tcIoName="1 Slave Process Data TxPDO^{66}"	cxChannelName="_1_Slave_Process_Data_TxPDO.OverrideFbk"				/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QW[3]"               tcIoName="1 Slave Process Data TxPDO^{67}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Frame_ToolFbk"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QwArmIO[0]"          tcIoName="1 Slave Process Data TxPDO^{68}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Ain0"				/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QwArmIO[1]"          tcIoName="1 Slave Process Data TxPDO^{69}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Ain1"				/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QwArmIO[2]"          tcIoName="1 Slave Process Data TxPDO^{70}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Ain2"				/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_QwArmIO[3]"          tcIoName="1 Slave Process Data TxPDO^{71}"	cxChannelName="_1_Slave_Process_Data_TxPDO.armIO_Ain3"				/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_WordParam[0]"        tcIoName="1 Slave Process Data TxPDO^{72}"	cxChannelName="_1_Slave_Process_Data_TxPDO.WordParameter0"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_WordParam[1]"        tcIoName="1 Slave Process Data TxPDO^{73}"	cxChannelName="_1_Slave_Process_Data_TxPDO.WordParameter1"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_WordParam[2]"        tcIoName="1 Slave Process Data TxPDO^{74}"	cxChannelName="_1_Slave_Process_Data_TxPDO.WordParameter2"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_WordParam[3]"        tcIoName="1 Slave Process Data TxPDO^{75}"	cxChannelName="_1_Slave_Process_Data_TxPDO.WordParameter3"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_WordParam[4]"        tcIoName="1 Slave Process Data TxPDO^{76}"	cxChannelName="_1_Slave_Process_Data_TxPDO.WordParameter4"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_Reserve[0]"          tcIoName="1 Slave Process Data TxPDO^{77}"	cxChannelName=""													/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_Reserve[1]"          tcIoName="1 Slave Process Data TxPDO^{78}"	cxChannelName=""													/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_Reserve[2]"          tcIoName="1 Slave Process Data TxPDO^{79}"	cxChannelName="_1_Slave_Process_Data_TxPDO.ctrlSpecific"			/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_MotionID"            tcIoName="1 Slave Process Data TxPDO^{80}"	cxChannelName="_1_Slave_Process_Data_TxPDO.MotionID"				/>
+		<IoLink plcName="Input.TxPdo2_EtherCAT_MotionProgress"      tcIoName="1 Slave Process Data TxPDO^{81}"	cxChannelName="_1_Slave_Process_Data_TxPDO.MotionProgress"			/>
+
+		<IoLink plcName="Input.TxPdo3_EtherCAT_RobotX"              tcIoName="1 Slave Process Data TxPDO^{82}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_X"					/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_RobotY"              tcIoName="1 Slave Process Data TxPDO^{83}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Y"					/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_RobotZ"              tcIoName="1 Slave Process Data TxPDO^{84}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Z"					/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_RobotRX"             tcIoName="1 Slave Process Data TxPDO^{85}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_RX"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_RobotRY"             tcIoName="1 Slave Process Data TxPDO^{86}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_RY"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_RobotRZ"             tcIoName="1 Slave Process Data TxPDO^{87}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_RZ"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[0]"               tcIoName="1 Slave Process Data TxPDO^{88}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_J1"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[1]"               tcIoName="1 Slave Process Data TxPDO^{89}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_J2"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[2]"               tcIoName="1 Slave Process Data TxPDO^{90}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_J3"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[3]"               tcIoName="1 Slave Process Data TxPDO^{91}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_J4"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[4]"               tcIoName="1 Slave Process Data TxPDO^{92}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_J5"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[5]"               tcIoName="1 Slave Process Data TxPDO^{93}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_J6"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[6]"               tcIoName="1 Slave Process Data TxPDO^{94}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Velocity"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_QF[7]"               tcIoName="1 Slave Process Data TxPDO^{95}"	cxChannelName="_1_Slave_Process_Data_TxPDO.oReserve2"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_FloatParam[0]"       tcIoName="1 Slave Process Data TxPDO^{96}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FloatParameter0"			/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_FloatParam[1]"       tcIoName="1 Slave Process Data TxPDO^{97}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FloatParameter1"			/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_FloatParam[2]"       tcIoName="1 Slave Process Data TxPDO^{98}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FloatParameter2"			/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_FloatParam[3]"       tcIoName="1 Slave Process Data TxPDO^{99}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FloatParameter3"			/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_FloatParam[4]"       tcIoName="1 Slave Process Data TxPDO^{100}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FloatParameter4"			/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_FloatParam[5]"       tcIoName="1 Slave Process Data TxPDO^{101}"	cxChannelName="_1_Slave_Process_Data_TxPDO.FloatParameter5"			/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_JointForces[0]"      tcIoName="1 Slave Process Data TxPDO^{102}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Trq1"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_JointForces[1]"      tcIoName="1 Slave Process Data TxPDO^{103}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Trq2"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_JointForces[2]"      tcIoName="1 Slave Process Data TxPDO^{104}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Trq3"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_JointForces[3]"      tcIoName="1 Slave Process Data TxPDO^{105}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Trq4"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_JointForces[4]"      tcIoName="1 Slave Process Data TxPDO^{106}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Trq5"				/>
+		<IoLink plcName="Input.TxPdo3_EtherCAT_JointForces[5]"      tcIoName="1 Slave Process Data TxPDO^{107}"	cxChannelName="_1_Slave_Process_Data_TxPDO.Robot_Trq6"				/>
+
+		<!--1.RxPdo1 : -->
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[0]"      tcIoName="1 Slave Process Data RxPDO^{0}"		cxChannelName="_1_Slave_Process_Data_RxPDO.LifebitPlc"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[1]"      tcIoName="1 Slave Process Data RxPDO^{1}"		cxChannelName="_1_Slave_Process_Data_RxPDO.NewCommand"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[2]"      tcIoName="1 Slave Process Data RxPDO^{2}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter0"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[3]"      tcIoName="1 Slave Process Data RxPDO^{3}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter1"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[4]"      tcIoName="1 Slave Process Data RxPDO^{4}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter2"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[5]"      tcIoName="1 Slave Process Data RxPDO^{5}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter3"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[6]"      tcIoName="1 Slave Process Data RxPDO^{6}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter4"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[7]"      tcIoName="1 Slave Process Data RxPDO^{7}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter5"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[8]"      tcIoName="1 Slave Process Data RxPDO^{8}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter6"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[9]"      tcIoName="1 Slave Process Data RxPDO^{9}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter7"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[10]"     tcIoName="1 Slave Process Data RxPDO^{10}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter8"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[11]"     tcIoName="1 Slave Process Data RxPDO^{11}"		cxChannelName="_1_Slave_Process_Data_RxPDO.BitParameter9"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[12]"     tcIoName="1 Slave Process Data RxPDO^{12}"		cxChannelName="_1_Slave_Process_Data_RxPDO.EnablePower"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[13]"     tcIoName="1 Slave Process Data RxPDO^{13}"		cxChannelName="_1_Slave_Process_Data_RxPDO.StartMove"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[14]"     tcIoName="1 Slave Process Data RxPDO^{14}"		cxChannelName="_1_Slave_Process_Data_RxPDO.ResetMotion"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[15]"     tcIoName="1 Slave Process Data RxPDO^{15}"		cxChannelName="_1_Slave_Process_Data_RxPDO.ResetError"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[16]"     tcIoName="1 Slave Process Data RxPDO^{16}"		cxChannelName="_1_Slave_Process_Data_RxPDO.ResetComm"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[17]"     tcIoName="1 Slave Process Data RxPDO^{17}"		cxChannelName="_1_Slave_Process_Data_RxPDO.HwFaultACK"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[18]"     tcIoName="1 Slave Process Data RxPDO^{18}"		cxChannelName="_1_Slave_Process_Data_RxPDO.EstopACK"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[19]"     tcIoName="1 Slave Process Data RxPDO^{19}"		cxChannelName="_1_Slave_Process_Data_RxPDO.Valve1"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[20]"     tcIoName="1 Slave Process Data RxPDO^{20}"		cxChannelName="_1_Slave_Process_Data_RxPDO.Valve2"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[21]"     tcIoName="1 Slave Process Data RxPDO^{21}"		cxChannelName="_1_Slave_Process_Data_RxPDO.Fout0"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[22]"     tcIoName="1 Slave Process Data RxPDO^{22}"		cxChannelName="_1_Slave_Process_Data_RxPDO.Fout1"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[23]"     tcIoName="1 Slave Process Data RxPDO^{23}"		cxChannelName="_1_Slave_Process_Data_RxPDO.EnableVerbose"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[24]"     tcIoName="1 Slave Process Data RxPDO^{24}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout0"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[25]"     tcIoName="1 Slave Process Data RxPDO^{25}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout1"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[26]"     tcIoName="1 Slave Process Data RxPDO^{26}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout2"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[27]"     tcIoName="1 Slave Process Data RxPDO^{27}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout3"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[28]"     tcIoName="1 Slave Process Data RxPDO^{28}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout4"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[29]"     tcIoName="1 Slave Process Data RxPDO^{29}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout5"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[30]"     tcIoName="1 Slave Process Data RxPDO^{30}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout6"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[31]"     tcIoName="1 Slave Process Data RxPDO^{31}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Dout7"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[32]"     tcIoName="1 Slave Process Data RxPDO^{32}"		cxChannelName="_1_Slave_Process_Data_RxPDO.rmMoveHold"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[33]"     tcIoName="1 Slave Process Data RxPDO^{33}"		cxChannelName="_1_Slave_Process_Data_RxPDO.rmEnablePower"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[34]"     tcIoName="1 Slave Process Data RxPDO^{34}"		cxChannelName="_1_Slave_Process_Data_RxPDO.rmTestMode"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[35]"     tcIoName="1 Slave Process Data RxPDO^{35}"		cxChannelName="_1_Slave_Process_Data_RxPDO.rmManualMode"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[36]"     tcIoName="1 Slave Process Data RxPDO^{36}"		cxChannelName="_1_Slave_Process_Data_RxPDO.rmLocalMode"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[37]"     tcIoName="1 Slave Process Data RxPDO^{37}"		cxChannelName="_1_Slave_Process_Data_RxPDO.rmRemoteMode"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[38]"     tcIoName="1 Slave Process Data RxPDO^{38}"		cxChannelName="_1_Slave_Process_Data_RxPDO.DeadMan1"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[39]"     tcIoName="1 Slave Process Data RxPDO^{39}"		cxChannelName="_1_Slave_Process_Data_RxPDO.DeadMan2"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[40]"     tcIoName="1 Slave Process Data RxPDO^{40}"		cxChannelName="_1_Slave_Process_Data_RxPDO.Park1"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[41]"     tcIoName="1 Slave Process Data RxPDO^{41}"		cxChannelName="_1_Slave_Process_Data_RxPDO.Park2"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[42]"     tcIoName="1 Slave Process Data RxPDO^{42}"		cxChannelName="_1_Slave_Process_Data_RxPDO.JointMode"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[43]"     tcIoName="1 Slave Process Data RxPDO^{43}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FrameMode"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[44]"     tcIoName="1 Slave Process Data RxPDO^{44}"		cxChannelName="_1_Slave_Process_Data_RxPDO.ToolMode"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[45]"     tcIoName="1 Slave Process Data RxPDO^{45}"		cxChannelName="_1_Slave_Process_Data_RxPDO.PointMode"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[46]"     tcIoName="1 Slave Process Data RxPDO^{46}"		cxChannelName="_1_Slave_Process_Data_RxPDO.ValidationKey"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[47]"     tcIoName="1 Slave Process Data RxPDO^{47}"		cxChannelName="_1_Slave_Process_Data_RxPDO.SpeedLimit"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[48]"     tcIoName="1 Slave Process Data RxPDO^{48}"		cxChannelName="_1_Slave_Process_Data_RxPDO.ReducedSafety"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[49]"     tcIoName="1 Slave Process Data RxPDO^{49}"		cxChannelName="_1_Slave_Process_Data_RxPDO.StopMove"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[50]"     tcIoName="1 Slave Process Data RxPDO^{50}"		cxChannelName="_1_Slave_Process_Data_RxPDO.RSITrigger0"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[51]"     tcIoName="1 Slave Process Data RxPDO^{51}"		cxChannelName="_1_Slave_Process_Data_RxPDO.RSITrigger1"			/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[52]"     tcIoName="1 Slave Process Data RxPDO^{52}"		cxChannelName="_1_Slave_Process_Data_RxPDO.EnableValve1"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[53]"     tcIoName="1 Slave Process Data RxPDO^{53}"		cxChannelName="_1_Slave_Process_Data_RxPDO.EnableValve2"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[54]"     tcIoName="1 Slave Process Data RxPDO^{54}"		cxChannelName="_1_Slave_Process_Data_RxPDO.SafeRefSensor"		/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[55]"     tcIoName="1 Slave Process Data RxPDO^{55}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn6_7"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[56]"     tcIoName="1 Slave Process Data RxPDO^{56}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_0"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[57]"     tcIoName="1 Slave Process Data RxPDO^{57}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_1"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[58]"     tcIoName="1 Slave Process Data RxPDO^{58}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_2"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[59]"     tcIoName="1 Slave Process Data RxPDO^{59}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_3"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[60]"     tcIoName="1 Slave Process Data RxPDO^{60}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_4"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[61]"     tcIoName="1 Slave Process Data RxPDO^{61}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_5"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[62]"     tcIoName="1 Slave Process Data RxPDO^{62}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_6"				/>
+		<IoLink plcName="Output.RxPdo1_EtherCAT_BitRegister[63]"     tcIoName="1 Slave Process Data RxPDO^{63}"		cxChannelName="_1_Slave_Process_Data_RxPDO.dIn7_7"				/>
+
+		<!--1.TxPdo2 : -->
+		<IoLink plcName="Output.RxPdo2_EtherCAT_SrvID_FctCode"      tcIoName="1 Slave Process Data RxPDO^{64}"		cxChannelName="_1_Slave_Process_Data_RxPDO.srvID_FctCode"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_Frame_Tool"         tcIoName="1 Slave Process Data RxPDO^{65}"		cxChannelName="_1_Slave_Process_Data_RxPDO.Frame_Tool"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_OverrideCmd"        tcIoName="1 Slave Process Data RxPDO^{66}"		cxChannelName="_1_Slave_Process_Data_RxPDO.OverrideCmd"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_JogMove1"           tcIoName="1 Slave Process Data RxPDO^{67}"		cxChannelName="_1_Slave_Process_Data_RxPDO.JogMove1"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_JogMove2"           tcIoName="1 Slave Process Data RxPDO^{68}"		cxChannelName="_1_Slave_Process_Data_RxPDO.JogMove2"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_JogMove3"           tcIoName="1 Slave Process Data RxPDO^{69}"		cxChannelName="_1_Slave_Process_Data_RxPDO.JogMove3"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_JogMove4"           tcIoName="1 Slave Process Data RxPDO^{70}"		cxChannelName="_1_Slave_Process_Data_RxPDO.JogMove4"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_JogMove5"           tcIoName="1 Slave Process Data RxPDO^{71}"		cxChannelName="_1_Slave_Process_Data_RxPDO.JogMove5"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_JogMove6"           tcIoName="1 Slave Process Data RxPDO^{72}"		cxChannelName="_1_Slave_Process_Data_RxPDO.JogMove6"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_armIO_Aout0"        tcIoName="1 Slave Process Data RxPDO^{73}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Aout0"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_armIO_Aout1"        tcIoName="1 Slave Process Data RxPDO^{74}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Aout1"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_armIO_Aout2"        tcIoName="1 Slave Process Data RxPDO^{75}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Aout2"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_armIO_Aout3"        tcIoName="1 Slave Process Data RxPDO^{76}"		cxChannelName="_1_Slave_Process_Data_RxPDO.armIO_Aout3"			/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_WordParameter0"     tcIoName="1 Slave Process Data RxPDO^{77}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter0"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_IW[0]"              tcIoName="1 Slave Process Data RxPDO^{78}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter1"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_IW[1]"              tcIoName="1 Slave Process Data RxPDO^{79}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter2"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_IW[2]"              tcIoName="1 Slave Process Data RxPDO^{80}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter3"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_IW[3]"              tcIoName="1 Slave Process Data RxPDO^{81}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter4"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_IW[4]"              tcIoName="1 Slave Process Data RxPDO^{82}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter5"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_WordParameter6"     tcIoName="1 Slave Process Data RxPDO^{83}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter6"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_WordParameter7"     tcIoName="1 Slave Process Data RxPDO^{84}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter6"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_WordParameter8"     tcIoName="1 Slave Process Data RxPDO^{85}"		cxChannelName="_1_Slave_Process_Data_RxPDO.WordParameter8"		/>
+		<IoLink plcName="Output.RxPdo2_EtherCAT_iReserve0"          tcIoName="1 Slave Process Data RxPDO^{86}"		cxChannelName="_1_Slave_Process_Data_RxPDO.ctrlSpecific"		/>
+
+		<!--1.TxPdo3 : -->
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[0]"  tcIoName="1 Slave Process Data RxPDO^{87}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter0"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[1]"  tcIoName="1 Slave Process Data RxPDO^{88}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter1"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[2]"  tcIoName="1 Slave Process Data RxPDO^{89}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter2"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[3]"  tcIoName="1 Slave Process Data RxPDO^{90}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter3"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[4]"  tcIoName="1 Slave Process Data RxPDO^{91}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter4"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[5]"  tcIoName="1 Slave Process Data RxPDO^{92}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter5"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[6]"  tcIoName="1 Slave Process Data RxPDO^{93}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter6"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[7]"  tcIoName="1 Slave Process Data RxPDO^{94}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter7"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[8]"  tcIoName="1 Slave Process Data RxPDO^{95}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter8"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[9]"  tcIoName="1 Slave Process Data RxPDO^{96}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter9"		/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[10]" tcIoName="1 Slave Process Data RxPDO^{97}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter10"	/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[11]" tcIoName="1 Slave Process Data RxPDO^{98}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter11"	/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[12]" tcIoName="1 Slave Process Data RxPDO^{99}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter12"	/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[13]" tcIoName="1 Slave Process Data RxPDO^{100}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter13"	/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[14]" tcIoName="1 Slave Process Data RxPDO^{101}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter14"	/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[15]" tcIoName="1 Slave Process Data RxPDO^{102}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter15"	/>
+		<IoLink plcName="Output.RxPdo3_EtherCAT_FloatParameter[16]" tcIoName="1 Slave Process Data RxPDO^{103}"		cxChannelName="_1_Slave_Process_Data_RxPDO.FloatParameter16"	/>
+	</IoLinks>
+</Peripheral>
+

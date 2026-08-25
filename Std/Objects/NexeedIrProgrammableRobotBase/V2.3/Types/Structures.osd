@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+    
+     <!-- Basic types ..........................................................    -->
+    
+		 <Structure name="ProgrammableRobotCartesianCoordinates">
+		  <Item name="X"                      varType="LREAL" />
+		  <Item name="Y"                      varType="LREAL" />
+		  <Item name="Z"                      varType="LREAL" />
+		  <Item name="RX"                     varType="LREAL" />
+		  <Item name="RY"                     varType="LREAL" />
+		  <Item name="RZ"                     varType="LREAL" />
+     </Structure>
+
+    <Structure name="ProgrammableRobotPoint">
+      <Item name="X"                      varType="LREAL" />
+      <Item name="Y"                      varType="LREAL" />
+      <Item name="Z"                      varType="LREAL" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotPointDeviation">
+      <Item name="X_Plus_Dev"             varType="LREAL" />
+      <Item name="X_Minus_Dev"            varType="LREAL" />
+      <Item name="Y_Plus_Dev"             varType="LREAL" />
+      <Item name="Y_Minus_Dev"            varType="LREAL" />
+      <Item name="Z_Plus_Dev"             varType="LREAL" />
+      <Item name="Z_Minus_Dev"            varType="LREAL" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotJointAngles">
+		  <Item name="J1"                     varType="LREAL" />
+		  <Item name="J2"                     varType="LREAL" />
+		  <Item name="J3"                     varType="LREAL" />
+		  <Item name="J4"                     varType="LREAL" />
+		  <Item name="J5"                     varType="LREAL" />
+		  <Item name="J6"                     varType="LREAL" />
+		</Structure>
+
+    <Structure name="ProgrammableRobotAdditionalAxes">
+      <Item name="A1"                     varType="LREAL" />
+      <Item name="A2"                     varType="LREAL" />
+      <Item name="A3"                     varType="LREAL" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotOrientation">
+      <Item name="RX"                     varType="LREAL" />
+      <Item name="RY"                     varType="LREAL" />
+      <Item name="RZ"                     varType="LREAL" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotOrientationDeviation">
+      <Item name="RX_Plus_Dev"            varType="LREAL" />
+      <Item name="RX_Minus_Dev"           varType="LREAL" />
+      <Item name="RY_Plus_Dev"            varType="LREAL" />
+      <Item name="RY_Minus_Dev"           varType="LREAL" />
+      <Item name="RZ_Plus_Dev"            varType="LREAL" />
+      <Item name="RZ_Minus_Dev"           varType="LREAL" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotParameters">
+      <Item name="CurrentPosition"                  structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="CurrentJointAngles"               structRef="ProgrammableRobotJointAngles" />
+      <Item name="CurrentAdditionalAxes"            structRef="ProgrammableRobotAdditionalAxes" />
+      <Item name="OverrideValue"                    varType="REAL" />
+      <Item name="SendMotionId"                     varType="UDINT" />
+      <Item name="DoneMotionId"                     varType="UDINT" />
+      <Item name="IsRobotInPause"                   varType="BOOL" />
+      <Item name="RobotProgramSyncId"               varType="DINT" />
+      <Item name="RobotControllerOperationMode"     enumRef="ProgrammableRobotRobotControllerOperationMode" />
+      <Item name="IsArmPowerOn"                     varType="BOOL" />     
+    </Structure>
+
+    <Structure name="ProgrammableRobotMoveParameters">
+      <Item name="Velocity"               varType="REAL" />
+      <Item name="Acceleration"           varType="REAL" />
+      <Item name="Deceleration"           varType="REAL" />
+      <Item name="Blending"               varType="REAL" />
+      <Item name="PostBlending"           varType="REAL" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotRobotPoint">
+      <Item name="TargetPos"                      structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="AuxTargetPos"                   structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="TargetJoints"                   structRef="ProgrammableRobotJointAngles" />
+      <Item name="TargetAdditionalAxes"           structRef="ProgrammableRobotAdditionalAxes" />
+      <Item name="MoveMode"                       enumRef="ProgrammableRobotMoveMode" />
+      <Item name="MovePar"                        structRef="ProgrammableRobotMoveParameters" />
+      <Item name="Configuration"                  varType="STRING" />
+      <Item name="IgnoreConfiguration"            varType="BOOL" />
+      <Item name="ReferenceCoordinateSystemId"    varType="STRING" />
+      <Item name="ToolId"                         varType="STRING" />
+      <Item name="Comment"                        varType="STRING" />
+      <Item name="PointId"                        varType="UDINT" />
+      <Item name="AuxPointId"                     varType="UDINT" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotRobotPointList">
+      <Item name="Points"                 structRef="ProgrammableRobotRobotPoint" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_POINTS_IN_ROBOT_POINT_LIST" exportMembers="False" />
+      <Item name="Comment"                varType="STRING" />
+      <Item name="NumbOfAvailablePoints"  varType="UDINT" />
+	    <Item name="RobotPointsValid"		    varType="BOOL" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_POINTS_IN_ROBOT_POINT_LIST" exportMembers="False" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotPalletCreationPoints">
+      <Item name="Points"                 structRef="ProgrammableRobotPoint" minLim_Dim1="1" maxLim_Dim1="4" exportMembers="False" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotReferenceCoordinateSystem">
+      <Item name="CoordinateSystem"                       structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="Comment"                                varType="STRING" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotSpecificInformations">
+      <Item name="Simulation"                                     varType="BOOL" />
+      <Item name="RobotVendor"                                    varType="STRING" />
+      <Item name="RobotModel"                                     varType="STRING" />
+      <Item name="RobotControllerType"                            varType="STRING" />
+      <Item name="RobotType"                                      enumRef="ProgrammableRobotRobotType" />
+      <Item name="RobotSoftwareVersion"                           varType="STRING" />
+      <Item name="PositionUnit"                                   varType="STRING" />
+      <Item name="AnglesUnit"                                     varType="STRING" />
+      <Item name="JointAngleUnits"                                varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_JOINT_ANGLES" exportMembers="False" />
+      <Item name="AdditionalAxesUnits"                            varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_ADDITIONAL_AXES" exportMembers="False" />
+      <Item name="VelocityUnit"                                   varType="STRING" />
+      <Item name="MaxVelocityValue"                               varType="REAL" />
+      <Item name="MinVelocityValue"                               varType="REAL" />
+      <Item name="AccelerationUnit"                               varType="STRING" />
+      <Item name="MaxAccelerationValue"                           varType="REAL" />
+      <Item name="MinAccelerationValue"                           varType="REAL" />
+      <Item name="BlendingUnit"                                   varType="STRING" />
+      <Item name="MaxBlendingValue"                               varType="REAL" />
+      <Item name="MinBlendingValue"                               varType="REAL" />
+      <Item name="OverrideUnit"                                   varType="STRING" />
+      <Item name="MaxOverrideValue"                               varType="REAL" />
+      <Item name="MinOverrideValue"                               varType="REAL" />
+      <Item name="WeightUnit"                                     varType="STRING" />
+      <Item name="MomentOfInertiaUnit"                            varType="STRING" />
+      <Item name="AnalogueInputUnit"                              varType="STRING" />
+      <Item name="ToolPayloadAvailable"                           varType="BOOL" />
+      <Item name="PostBlendingAvailable"                          varType="BOOL" />
+      <Item name="DecelerationAvailable"                          varType="BOOL" />
+      <Item name="AdditionalAxesAvailable"                        varType="BOOL" />
+    </Structure>
+	
+    <Structure name="ProgrammableRobotToolValues">
+      <Item name="ToolCoordinates"                          			structRef="ProgrammableRobotCartesianCoordinates" />
+	    <Item name="Payload"                                        structRef="ProgrammableRobotToolPayload" />	  
+    </Structure>
+
+    <Structure name="ProgrammableRobotToolPayload">
+      <Item name="Payload"                                        varType="LREAL" />
+      <Item name="CenterOfGravity"                                structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="MassMomentOfInertia"                            structRef="ProgrammableRobotToolMassMomentOfInertia" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotToolMassMomentOfInertia">
+      <Item name="JX"                                             varType="LREAL" />
+      <Item name="JY"                                             varType="LREAL" />
+      <Item name="JZ"                                             varType="LREAL" />
+    </Structure>   
+    
+    <Structure name="ProgrammableRobotState">
+      <Item name="IsConnected"                                    varType="BOOL" />
+      <Item name="IsInitialized"                                  varType="BOOL" />
+      <Item name="IsRunning"                                      varType="BOOL" />
+      <Item name="IsFault"                                        varType="BOOL" />
+    </Structure>
+  </TypesDef>
+</OpconStdDefinition>

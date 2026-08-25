@@ -1,0 +1,330 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="928, 584" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label10" TextAlign="MiddleCenter" Location="613, 82" Size="150, 32" TabIndex="58">
+        <property.LocalizedText TextPrefix="Force" TextGroup="GameController" Text="Force" TextOn="Force" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut19" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="613, 277" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.FRz" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut20" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="613, 246" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.FRy" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut21" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="613, 215" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.FRx" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut22" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="613, 184" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Fz" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut23" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="613, 153" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Fy" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut24" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="613, 122" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Fx" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label9" TextAlign="MiddleCenter" Location="464, 82" Size="150, 32" TabIndex="45">
+        <property.LocalizedText TextPrefix="Velocity" TextGroup="GameController" Text="Velocity" TextOn="Velocity" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut13" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="464, 277" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.VRz" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut14" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="464, 246" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.VRy" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut15" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="464, 215" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.VRx" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut16" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="464, 184" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Vz" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut17" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="464, 153" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Vy" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut18" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="464, 122" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Vx" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label8" TextAlign="MiddleCenter" Location="315, 82" Size="150, 32" TabIndex="32">
+        <property.LocalizedText TextPrefix="Acceleration" TextGroup="GameController" Text="Acceleration" TextOn="Acceleration" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut7" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="315, 277" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.ARz" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut8" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="315, 246" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.ARy" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut9" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="315, 215" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.ARx" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut10" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="315, 184" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Az" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut11" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="315, 153" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Ay" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut12" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="315, 122" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Ax" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label7" TextAlign="MiddleCenter" Location="166, 82" Size="150, 32" TabIndex="25">
+        <property.LocalizedText TextPrefix="Value" TextGroup="GameController" Text="Value" TextOn="Value" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <GroupBox wfml:ID="GroupBox1" Location="166, 316" Size="597, 187" TabIndex="24">
+        <property.Border Style="GroupBox" />
+        <property.LocalizedText Text="Buttons" TextGroup="GameController" />
+        <property.Controls>
+          <Mod_Switch wfml:ID="Mod_Switch1" TextAlign="MiddleLeft" Location="86, 37" Size="100, 32" TabIndex="6">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[1]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch2" TextAlign="MiddleLeft" Location="194, 37" Size="100, 32" TabIndex="7">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[2]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch3" TextAlign="MiddleLeft" Location="302, 37" Size="100, 32" TabIndex="8">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[3]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch4" TextAlign="MiddleLeft" Location="410, 37" Size="100, 32" TabIndex="9">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[4]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch8" TextAlign="MiddleLeft" Location="86, 77" Size="100, 32" TabIndex="10">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[5]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch7" TextAlign="MiddleLeft" Location="194, 77" Size="100, 32" TabIndex="11">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[6]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch6" TextAlign="MiddleLeft" Location="302, 77" Size="100, 32" TabIndex="12">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[7]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch9" TextAlign="MiddleLeft" Location="410, 117" Size="100, 32" TabIndex="17">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[12]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch5" TextAlign="MiddleLeft" Location="410, 77" Size="100, 32" TabIndex="13">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[8]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch10" TextAlign="MiddleLeft" Location="302, 117" Size="100, 32" TabIndex="16">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[11]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch12" TextAlign="MiddleLeft" Location="86, 117" Size="100, 32" TabIndex="14">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[9]" />
+          </Mod_Switch>
+          <Mod_Switch wfml:ID="Mod_Switch11" TextAlign="MiddleLeft" Location="194, 117" Size="100, 32" TabIndex="15">
+            <property.VWItem Name="Ch1.L1.Station.GameController.State.Button[10]" />
+          </Mod_Switch>
+        </property.Controls>
+      </GroupBox>
+      <Mod_Label wfml:ID="Mod_Label6" Location="126, 277" Size="32, 32" TabIndex="23">
+        <property.LocalizedText TextPrefix="Rz" TextGroup="GameController" Text="Rz" TextOn="Rz" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" Location="126, 246" Size="32, 32" TabIndex="22">
+        <property.LocalizedText TextPrefix="Ry" TextGroup="GameController" Text="Ry" TextOn="Ry" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" Location="126, 215" Size="32, 32" TabIndex="21">
+        <property.LocalizedText TextPrefix="Rx" TextGroup="GameController" Text="Rx" TextOn="Rx" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" Location="126, 184" Size="32, 32" TabIndex="20">
+        <property.LocalizedText TextPrefix="Z" TextGroup="GameController" Text="Z" TextOn="Z" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Location="126, 153" Size="32, 32" TabIndex="19">
+        <property.LocalizedText TextPrefix="Y" TextGroup="GameController" Text="Y" TextOn="Y" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" Location="126, 122" Size="32, 32" TabIndex="18">
+        <property.LocalizedText TextPrefix="X" TextGroup="GameController" Text="X" TextOn="X" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut6" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="166, 277" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Rz" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut5" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="166, 246" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Ry" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut4" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="166, 215" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Rx" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="166, 184" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Z" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="166, 153" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.Y" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" NumericFormat="{0:F0}" RegionLayout="LabelLeft" Location="166, 122" Size="150, 32">
+        <property.VWItem Name="Ch1.L1.Station.GameController.State.X" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+    </property.Controls>
+  </SmartControl>
+</wfml>

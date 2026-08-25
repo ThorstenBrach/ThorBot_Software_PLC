@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition>
+	<PlcContentDef>
+			<Library version="3.3.8.0" file="Tc2_SUPS.compiled-library-ge33" vendor="Beckhoff Automation GmbH" />
+	</PlcContentDef>
+</OpconStdDefinition>

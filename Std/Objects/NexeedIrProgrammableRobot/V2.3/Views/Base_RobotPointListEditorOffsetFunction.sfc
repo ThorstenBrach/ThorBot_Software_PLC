@@ -1,0 +1,110 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="856, 512" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 12pt" Location="16, 48" Size="780, 56" TabIndex="2143">
+        <property.LocalizedText TextPrefix="DescriptionOffsetFunction" TextGroup="ProgrammableRobot" Text="DescriptionOffsetFunction" TextOn="DescriptionOffsetFunction" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 16pt" Location="16, 16" Size="470, 32" TabIndex="2142">
+        <property.LocalizedText TextPrefix="Offset" TextGroup="ProgrammableRobot" Text="Offset" TextOn="Offset" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="479, 121" Size="317, 279" TabIndex="18">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_VarIn wfml:ID="Mod_VarIn6" RegionLayout="LabelLeft" Location="202, 249" Size="168, 56" TabIndex="17">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.OffsetFunctionValues.RZ" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Text Text="RZ" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn5" RegionLayout="LabelLeft" Location="202, 185" Size="168, 56" TabIndex="16">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.OffsetFunctionValues.RY" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Text Text="RY" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn4" RegionLayout="LabelLeft" Location="202, 121" Size="168, 56" TabIndex="15">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.OffsetFunctionValues.RX" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Text Text="RX" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn3" RegionLayout="LabelLeft" Location="26, 249" Size="168, 56" TabIndex="14">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.OffsetFunctionValues.Z" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Text Text="Z" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" RegionLayout="LabelLeft" Location="26, 185" Size="168, 56" TabIndex="13">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.OffsetFunctionValues.Y" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Text Text="Y" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" RegionLayout="LabelLeft" Location="26, 121" Size="168, 56" TabIndex="12">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.OffsetFunctionValues.X" />
+        <property.Unit SizeRatio="0.25" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Text Text="X" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_Button wfml:ID="Mod_Button1" SetMode="BitOn" Location="333, 434" Size="168, 56" TabIndex="0">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.CloseOffsetFunction" />
+        <property.LocalizedText TextPrefix="Confirm" TextGroup="ProgrammableRobot" Text="Confirm" TextOn="Confirm" />
+      </Mod_Button>
+    </property.Controls>
+  </SmartControl>
+</wfml>

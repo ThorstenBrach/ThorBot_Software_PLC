@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrToByteArray" Id="{4ae92555-d524-49f1-8383-09226536dca0}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the given string as a byte array
+FUNCTION StrToByteArray : ARRAY[1..255] OF BYTE
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[OpconMemCpy(ADR(StrToByteArray), ADR(Str), SizeOF(StrToByteArray));]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

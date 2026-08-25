@@ -1,0 +1,77 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="223, 223, 224" Size="292, 380" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey5" ManualFunctionName="ExecuteRobotPoint" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKey5.Image" Location="151, 279" Size="121, 56" TabIndex="2352">
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="29" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey4" ManualFunctionName="ExecuteRobotPoint" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKey4.Image" Location="16, 279" Size="121, 56" TabIndex="2351">
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="28" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey3" ManualFunctionName="UserPosition3" TextMode="Custom" Location="16, 205" Size="256, 56" TabIndex="2350">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.LabelUserPosition3Button" PropertyName="CustomText.Text" />
+        </property.PropertyBindings>
+        <property.Events>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="UserPosition2" TextMode="Custom" Location="16, 130" Size="256, 56" TabIndex="2349">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.LabelUserPosition2Button" PropertyName="CustomText.Text" />
+        </property.PropertyBindings>
+        <property.Events>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="UserPosition1" TextMode="Custom" Location="16, 56" Size="256, 56" TabIndex="2348">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.LabelUserPosition1Button" PropertyName="CustomText.Text" />
+        </property.PropertyBindings>
+        <property.Events>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Bold, 12pt" Location="16, 16" Size="174, 32" TabIndex="2347">
+        <property.LocalizedText TextPrefix="MoveToText" TextGroup="ProgrammableRobot" Text="MoveToText" TextOn="MoveToText" />
+        <property.Border Style="None" />
+      </Mod_Label>
+    </property.Controls>
+  </SmartControl>
+</wfml>

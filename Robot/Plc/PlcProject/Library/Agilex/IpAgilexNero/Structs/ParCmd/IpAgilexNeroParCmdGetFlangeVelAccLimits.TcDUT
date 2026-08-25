@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdGetFlangeVelAccLimits" Id="{ed02547f-e90e-4b27-be6a-8e671b5afbee}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdGetFlangeVelAccLimits :
+STRUCT
+  /// Timeout in seconds
+  TimeoutSec     : LREAL;
+  /// Minimum interval in seconds
+  MinIntervalSec : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

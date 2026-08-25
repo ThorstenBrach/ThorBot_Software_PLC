@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="EcJmcIHSVEvents" Id="{f94943ed-30ea-4dda-95f5-2dee372f031f}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+  /// Program fault : case in invalid step
+  ERR_PROGRAM_INVALID_STEP               : DINT := -1;
+  /// Program fault : Invalid Command Parameter
+	ERR_PROGRAM_INVALID_PAR_CMD            : DINT := -2;
+  /// Program fault : Move not enabled
+	ERR_PROGRAM_INVALID_MOVE_NOT_ENABLED   : DINT := -3;
+	/// Program fault : Timeout Power On                         
+	ERR_PROGRAM_TIMEOUT_CMD_POWER_ON       : DINT := -4;
+	/// Program fault : Timeout Power Off                        
+	ERR_PROGRAM_TIMEOUT_CMD_POWER_OFF      : DINT := -5;
+	/// Program fault : Timeout Positions                                 
+  ERR_PROGRAM_TIMEOUT_CMD_POS_ABS        : DINT := -6;
+	/// Program fault : Timeout Reset                                
+	ERR_PROGRAM_TIMEOUT_CMD_RESET          : DINT := -7;
+	/// Program fault : Timeout Quickstop on
+	ERR_PROGRAM_TIMEOUT_CMD_QUICK_STOP_ON  : DINT := -8;
+	/// Program fault : Timeout Qucikstop off
+	ERR_PROGRAM_TIMEOUT_CMD_QUICK_STOP_OFF : DINT := -9;
+	/// Program fault : Timeout Homing
+	ERR_PROGRAM_TIMEOUT_CMD_HOMING         : DINT := -10;
+	/// Program fault : Timeout Speed ON
+	ERR_PROGRAM_TIMEOUT_CMD_SPEED_ON       : DINT := -11;
+	/// Program fault : Timeout Torque ON
+	ERR_PROGRAM_TIMEOUT_CMD_TORQUE_ON      : DINT := -12;
+  
+  /// Device fault : Drive is in fault state 
+	ERR_DEVICE_FAULT                       : DINT := -100;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

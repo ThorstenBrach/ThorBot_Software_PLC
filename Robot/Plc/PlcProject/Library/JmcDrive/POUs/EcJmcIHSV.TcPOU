@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="EcJmcIHSV" Id="{7c22e0d7-a71a-410e-9df0-5584adf20e64}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK EcJmcIHSV EXTENDS EcDriveV2
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnEcApplyParameters" Id="{736bb244-300f-4c04-9d57-76f7ad1a8104}">
+      <Declaration><![CDATA[/// Apply parameters.
+METHOD PROTECTED OnEcApplyParameters
+VAR_INPUT
+  /// The reason for the call 
+  Reason : OpconApplyParReason;        
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// This method will be called in ANY state if configuration is changed or on online change.
+// No need to call base class method.
+// Issue error via SetDeviceError(). 
+
+CASE Reason OF
+
+  OpconApplyParReason.STARTUP :
+
+    
+    // Initialize standard parameters
+    EcStdPar.UsingSlaveSysCalls  := FALSE; 
+
+      EcStdPar.UsingCoeSdoSysCalls := FALSE;
+      EcStdPar.UsingSoeSysCalls    := FALSE;
+      EcStdPar.WcStateSensitive    := TRUE;
+    
+    // Do not wait for configuration data set
+    WaitConfigData := TRUE;    
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnInitHierarchy" Id="{01e938a4-6ac4-42ec-815c-1fc78b06b432}">
+      <Declaration><![CDATA[// init terminal parameters
+// terminal fb must overwrite this method
+METHOD PUBLIC OnInitHierarchy
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ // set the amount of possible channels per Slave
+_driveChannels := 1;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

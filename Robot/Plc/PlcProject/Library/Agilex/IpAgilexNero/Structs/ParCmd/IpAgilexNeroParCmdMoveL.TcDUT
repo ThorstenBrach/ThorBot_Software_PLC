@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdMoveL" Id="{0864d329-7d22-46c7-94e0-6a2b2063d8b5}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdMoveL :
+STRUCT
+  /// X Position
+  X : LREAL;
+  /// Y Position
+  Y : LREAL;
+  /// Z Position
+  Z : LREAL;
+  /// Rx angle
+  Rx : LREAL;
+  /// Ry angle
+  Ry : LREAL;
+  /// Rz angle
+  Rz : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

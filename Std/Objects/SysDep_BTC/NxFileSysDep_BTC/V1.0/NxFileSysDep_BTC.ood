@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="File Sys Dep (BTC)" refId="A467FFE4-013E-11E1-8619-000423132FC8" version="1.0.10.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation" />
+    <Type name="_Basic" />
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com" />
+    <Vendor name="Nexeed Automation Team" />
+    <Visibility value="Never" />
+    <Interface name="None" />
+    <Description textEn="System dependent file functionalities (Beckhoff TwinCAT)" textDe="Systemabhängige Dateifunktionalitäten (Beckhoff TwinCAT)" />
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes" />
+      <PlcType name="RIL" supported="No" />
+      <PlcType name="CXA" supported="No" />
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBaseCommonDef" refLink="A467FB0F-013E-11E1-8619-000423132FC8" version="1.0.5" />
+      <!-- 1.0.5 = Added OpconFileSystemType, File Interfaces V2 -->
+      <BaseRefId name="NxBaseSysDep" refLink="A467FB0E-013E-11E1-8619-000423132FC8" version="1.0" />
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code entities from the LIB" link="Types\CodeEntities.osd" refId="45512441-17C1-44DC-A2D4-550F29BCE3EB" />
+    </Types>
+    <Events>
+      <EventText link="Events\EventTexts.osd" refId="59A0ECFF-D644-4ED5-9718-898A291B79A0" />
+    </Events>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="1AB3384E-7886-4345-BEFF-B9D970548905" />
+    </PlcContent>
+  </Content>
+</Object>

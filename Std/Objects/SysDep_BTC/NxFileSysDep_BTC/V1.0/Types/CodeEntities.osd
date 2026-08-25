@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!--POUs-->
+		<CodeEntity name="OpconFileStream">
+		</CodeEntity>
+		<CodeEntity name="OpconFileSystem">
+		</CodeEntity>
+	</TypesDef>
+</OpconStdDefinition>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">
+
+    <Structure name="OpconEcMasterFrameStatistics_BTC">
+      <Item name="LostFrames"            varType="DWORD" >
+        <Properties>
+          <Property name="UseInHmi" value="True"/>
+        </Properties>
+      </Item>
+      <Item name="LostQueuedFrames"      varType="DWORD" >
+        <Properties>
+          <Property name="UseInHmi" value="True"/>
+        </Properties>
+      </Item>
+      <Item name="FramesPerSecond"       varType="LREAL" />
+      <Item name="QueuedFramesPerSecond" varType="LREAL" />
+    </Structure>
+
+    <Structure name="OpconEcMasterInfo_BTC">
+      <Item name="IssueWcStateEvents"     varType="BOOL" />              
+      <Item name="IssueCrcStateEvents"    varType="BOOL" />              
+      <Item name="ItemDesignator"         varType="STRING"  length="31"/>
+      <Item name="LinkErrorMain"          varType="BOOL" />              
+      <Item name="DcNotInSync"            varType="BOOL" />              
+      <Item name="Slaves" structRef="OpconEcMasterInfoSlaves" />         
+      <Item name="Address"                varType="STRING" length="23">
+        <Properties>
+          <Property name="UseInHmi" value="True"/>
+        </Properties>
+      </Item>
+      <Item name="ResetRequired"          varType="BOOL" />
+      <Item name="IoLockedAfterLinkError" varType="BOOL" />
+      <Item name="LinkErrorRed"           varType="BOOL" />
+      <Item name="OutOfSendResources"     varType="BOOL" />
+      <Item name="WatchdogTriggered"      varType="BOOL" />
+    </Structure>
+  </TypesDef>
+</OpconStdDefinition>

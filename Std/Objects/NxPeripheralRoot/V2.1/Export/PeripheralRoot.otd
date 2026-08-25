@@ -1,0 +1,243 @@
+﻿<%using Bosch.OpCon.Engineering.Types %>
+<%using Bosch.OpCon.Engineering.Variables %>
+<%using Bosch.OpCon.Engineering.ControlSystems %>
+<%using System.Linq from System.Core %>
+<* FunctionBlock name="PeripheralRoot" extends="OpconPeripheralRoot" path="<%= @this.Path %>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+<* DeclarationEnd *>
+////<OES_CODE MergeId="Link peripherals to the calling task">{{{
+RETURN;
+
+<% if (@configurationRoot.RootPeripheral.PeripheralInstance != null && @configurationRoot.RootPeripheral.ChildUnits.Count > 0) { %>
+
+// Ensure that non TwinCAT compilers are able to link all peripherals.
+// The code itself will never be called but is needed
+// to link the peripherals to the calling task.
+
+BinIo();
+
+<%=GetCallPeripheralStrings(@configurationRoot.RootPeripheral)%>
+<% } %>
+////<END_OES_CODE>}}}
+
+
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="OnInitHierarchy" type="VOID" accessSpecifier="PUBLIC" comment="Initialize peripherals hierarchy (automatically generated)" *>
+<* DeclarationEnd *>
+////<OES_CODE MergeId="Add peripherals">{{{
+
+// Add binary IO FB
+AddPeripheral(BinIo);
+<% if (@configurationRoot.RootPeripheral.PeripheralInstance != null && @configurationRoot.RootPeripheral.ChildUnits.Count > 0) { %>
+
+// Add peripherals
+<% int count; %>
+<%=GetAddPeripheralStrings(@configurationRoot.RootPeripheral, out count)%>
+<%
+VarChapterDrop opconBaseConfig = @configurationRoot.LibraryParameterLists.FirstOrDefault(list => list.Name == "OpconBaseConfig");
+if (opconBaseConfig != null)
+{
+  VariableDrop maxCountVar = opconBaseConfig.ConstVariables.FirstOrDefault(variable => variable.Name == "OPCON_PERIPHERALS_PER_PERIPHERALS_ROOT");
+  if (maxCountVar != null && maxCountVar.IsInteger)
+  {
+    if (Convert.ToInt32(maxCountVar.Value) < count)
+    { %>
+{error 'The number of peripherals (<%=count%>) exceeds the value of the library parameter OpconBaseConfig.OPCON_PERIPHERALS_PER_PERIPHERALS_ROOT.'}
+<%  }
+  }
+}
+%>
+<% } %>
+////<END_OES_CODE>}}}
+
+// Add additional peripheral devices here
+// AddPeripheral(<Device>);
+<* method name="OnApplyParameters" type="VOID" accessSpecifier="PUBLIC" comment="Set parameters of peripherals (automatically generated)" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+CASE Reason OF
+
+  OpconApplyParReason.STARTUP:
+    // executed once after PLC start
+    ////<OES_CODE MergeId="Startup">{{{
+<% if (@configurationRoot.RootPeripheral.PeripheralInstance != null && @configurationRoot.RootPeripheral.ChildUnits.Count > 0)
+{
+  StringBuilder plcCodeBuilder = GetPeripheralInitStrings(@configurationRoot.RootPeripheral);
+  sb.Append(plcCodeBuilder);
+  if(plcCodeBuilder.Length > 0)
+    sb.AppendLine();
+} %>
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time the station changes to OPERATIONAL
+    ////<OES_CODE MergeId="Configuration">{{{
+<% if (@configurationRoot.ActiveComFbs.Count > 0) { %>
+<%=GetComFbInitStrings(@configurationRoot.ActiveComFbs)%>
+<% } %>
+<% if (@configurationRoot.RootPeripheral.PeripheralInstance != null && @configurationRoot.RootPeripheral.ChildUnits.Count > 0)
+{
+  StringBuilder plcCodeBuilder = GetPeripheralConfigStrings(@configurationRoot.RootPeripheral);
+  sb.Append(plcCodeBuilder);
+  if(plcCodeBuilder.Length > 0)
+    sb.AppendLine();
+} %>
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change (e.g. reinitialization of pointers and references)
+    ////<OES_CODE MergeId="OnlineChange">{{{
+<% if (@configurationRoot.RootPeripheral.PeripheralInstance != null && @configurationRoot.RootPeripheral.ChildUnits.Count > 0)
+{
+  StringBuilder plcCodeBuilder = GetPeripheralOnlineChangeStrings(@configurationRoot.RootPeripheral);
+  sb.Append(plcCodeBuilder);
+  if(plcCodeBuilder.Length > 0)
+    sb.AppendLine();
+} %>
+    ////<END_OES_CODE>}}}
+
+END_CASE
+<%CodeMemberStart
+
+bool NeedsToBeHandled(PeripheralUnitDrop unit)
+{
+  if (unit == null)
+    return false;
+  if (unit.Type == "EthercatModule" || unit.Type == "ProfibusModule")
+    return false;
+  if (unit.PeripheralInstance == null || !(unit.PeripheralInstance.DefinitionType is CodeEntityDrop))
+    return false;
+
+  if (((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconCanL2PeripheralBase"))
+    return false;
+
+  if (!((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconEcSlave") &&
+      !((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconCoSlave") &&
+      !((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconEipSlave") &&
+      !((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconPdpSlave"))
+    return true;
+
+    
+  while (unit.Parent is PeripheralUnitDrop)
+  {
+    unit = unit.Parent;
+    if (unit.PeripheralInstance != null && unit.PeripheralInstance.DefinitionType is CodeEntityDrop && ((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconEcMasterBase"))
+      return false;
+    if (unit.PeripheralInstance != null && unit.PeripheralInstance.DefinitionType is CodeEntityDrop && ((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconEipMasterBase"))
+      return false;
+    if (unit.PeripheralInstance != null && unit.PeripheralInstance.DefinitionType is CodeEntityDrop && ((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconPdpMasterBase"))
+      return false;
+    if (unit.PeripheralInstance != null && unit.PeripheralInstance.DefinitionType is CodeEntityDrop && ((CodeEntityDrop)unit.PeripheralInstance.DefinitionType).DerivesFrom("OpconCoMasterBase"))
+      return false;
+  }
+  return true;
+}
+
+StringBuilder GetCallPeripheralStrings(PeripheralUnitDrop unit)
+{
+  StringBuilder sb = new StringBuilder();
+  foreach(var childUnit in unit.ChildUnitFlatList)
+  {
+    if(childUnit.PeripheralInstance != null)
+      sb.AppendLine(string.Format("{0}();", childUnit.PeripheralInstance.FullName));
+  }
+  return sb;
+}
+
+StringBuilder GetAddPeripheralStrings(PeripheralUnitDrop unit, out int count)
+{
+  count = 0;
+  StringBuilder sb = new StringBuilder();
+  foreach(var childUnit in unit.ChildUnitFlatList)
+  {
+    if (NeedsToBeHandled(childUnit))
+    {
+      sb.AppendLine(string.Format("AddPeripheral({0});", childUnit.PeripheralInstance.FullName));
+      count++;
+    }
+  }
+  return sb;
+}
+
+StringBuilder GetPeripheralInitStrings(PeripheralUnitDrop unit)
+{
+  StringBuilder sb = new StringBuilder();
+  foreach(var childUnit in unit.ChildUnitFlatList)
+  {
+    if(childUnit.PeripheralInstance != null)
+    {
+      string code = childUnit.ApplyParametersStartupCode;
+      if(!string.IsNullOrEmpty(code))
+      {
+        sb.AppendLine();
+        sb.Append(code);
+        if (!code.EndsWith(System.Environment.NewLine, StringComparison.InvariantCultureIgnoreCase))
+          sb.AppendLine();
+      }
+    }
+  }
+  return sb;
+}
+
+StringBuilder GetPeripheralConfigStrings(PeripheralUnitDrop unit)
+{
+  StringBuilder sb = new StringBuilder();
+  foreach(var childUnit in unit.ChildUnitFlatList)
+  {
+    if(childUnit.PeripheralInstance != null)
+    {
+      string code = childUnit.ApplyParametersConfigurationCode;
+      if(!string.IsNullOrEmpty(code))
+      {
+        sb.AppendLine();
+        sb.Append(code);
+        if (!code.EndsWith(System.Environment.NewLine, StringComparison.InvariantCultureIgnoreCase))
+          sb.AppendLine();
+      }
+    }
+  }
+  return sb;
+}
+
+StringBuilder GetPeripheralOnlineChangeStrings(PeripheralUnitDrop unit)
+{
+  StringBuilder sb = new StringBuilder();
+  foreach(var childUnit in unit.ChildUnitFlatList)
+  {
+    if(childUnit.PeripheralInstance != null)
+    {
+      string code = childUnit.ApplyParametersOnlineChangeCode;
+      if(!string.IsNullOrEmpty(code))
+      {
+        sb.AppendLine();
+        sb.Append(code);
+        if (!code.EndsWith(System.Environment.NewLine, StringComparison.InvariantCultureIgnoreCase))
+          sb.AppendLine();
+      }
+    }
+  }
+  return sb;
+}
+
+
+StringBuilder GetComFbInitStrings(List<Bosch.OpCon.Engineering.DataManagement.ComFbDrop> activeComFbs)
+{
+  StringBuilder sb = new StringBuilder();
+  foreach(var activeComFb in activeComFbs)
+  {
+    if(!string.IsNullOrEmpty(activeComFb.ApplyParametersStartupCode))
+    {
+      sb.AppendLine();
+      sb.AppendLine(string.Format("    // Add {0}", activeComFb.Name));
+      sb.Append("    " + activeComFb.ApplyParametersStartupCode);
+      sb.AppendLine();
+    }
+  }
+  return sb;
+}
+CodeMemberEnd%>

@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroParCmdMoveC" Id="{c283bd6d-1583-4465-937d-3765a0d6a87d}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmdMoveC :
+STRUCT
+  /// S component 1
+  s1 : LREAL;
+  /// S component 2
+  s2 : LREAL;
+  /// S component 3
+  s3 : LREAL;
+  /// S component 4
+  s4 : LREAL;
+  /// S component 5
+  s5 : LREAL;
+  /// S component 6
+  s6 : LREAL;
+  /// M component 1
+  m1 : LREAL;
+  /// M component 2
+  m2 : LREAL;
+  /// M component 3
+  m3 : LREAL;
+  /// M component 4
+  m4 : LREAL;
+  /// M component 5
+  m5 : LREAL;
+  /// M component 6
+  m6 : LREAL;
+  /// component 1
+  e1 : LREAL;
+  /// component 2
+  e2 : LREAL;
+  /// component 3
+  e3 : LREAL;
+  /// component 4
+  e4 : LREAL;
+  /// component 5
+  e5 : LREAL;
+  /// component 6
+  e6 : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

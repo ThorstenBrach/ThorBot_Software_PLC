@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrIsWhiteSpace" Id="{cef1de01-6b4c-456b-a8c2-a6688aeaf67d}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns true if the string is ' '
+FUNCTION StrIsWhiteSpace : BOOL
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrIsWhiteSpace := Str = ' ';]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

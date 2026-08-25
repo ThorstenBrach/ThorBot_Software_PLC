@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1200, 616" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" Location="0, 0" Size="1200, 616" TabIndex="2142">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.CurrentViewName" PropertyName="SmartControlName" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+    </property.Controls>
+  </SmartControl>
+</wfml>

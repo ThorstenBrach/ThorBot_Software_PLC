@@ -1,0 +1,1312 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="AgilexNeroUnit" Id="{b28b4b9f-62e8-482b-8e52-aed6e26ff365}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK AgilexNeroUnit EXTENDS OpconExecUnit
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  /// Command parameter
+  ParCmd                  : AgilexNeroParCmd;
+  /// Immediately parameter
+  ParImm                  : AgilexNeroParImm;
+  /// Configuration parameter
+  ParCfg                  : AgilexNeroParCfg;
+END_VAR
+VAR_OUTPUT
+  /// Command outputs
+  OutCmd                  : AgilexNeroOutCmd;
+  /// Immediately outputs
+  OutImm                  : AgilexNeroOutImm;
+END_VAR
+VAR
+  /// Internal copy of configuration parameters
+  _parCfg                 : AgilexNeroParCfg;
+  /// Internal copy of command parameters
+  _parCmd                 : AgilexNeroParCmd;
+  /// Internal copy of command immediately
+  _outImm                 : AgilexNeroOutImm;
+  /// command currently set 
+  _command                : AgilexNeroCmd;
+  /// command to work with 
+  _commandWork            : AgilexNeroCmd;  
+  /// Dummy command mode timer
+  _timerDcm               : TON;
+  /// Internal step counter
+  _step                   : DINT;
+  /// Internal return value
+  _ret                    : DINT;
+  /// internal last error
+  _lastError              : OpconDeviceError;
+  /// internal flag for event is active
+  _eventFlag              : BOOL := FALSE;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Property Name="Command" Id="{62eac57d-8e22-4ba1-b76e-c299abd7654d}">
+      <Declaration><![CDATA[{attribute 'monitoring':='call'}
+PROPERTY PUBLIC Command : BYTE
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Get Name="Get" Id="{c0c6f661-90ff-4769-ad89-24aa704a2d83}">
+        <Declaration><![CDATA[PUBLIC
+////<OES_INFO Mode="Template" />]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Command := _command;
+
+
+
+]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{e9b42d34-7b2d-4021-9eed-1fa357c918e4}">
+        <Declaration><![CDATA[PUBLIC
+////<OES_INFO Mode="Template" />]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_command := Command;
+]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="Init" Id="{8bc24eb8-112d-4fa7-9c58-4a0be173f283}">
+      <Declaration><![CDATA[METHOD Init : DINT
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCheckDataConsistency" Id="{796f52ec-b88f-4c6b-ae57-f647580a91e0}">
+      <Declaration><![CDATA[/// Checks if unit data is consistent
+METHOD PROTECTED OnCheckDataConsistency : OpconDataConsistency
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Initialize return value
+OnCheckDataConsistency := OpconDataConsistency.DATA_CONSISTENT;
+
+// Check if configuration parameters are consistent
+IF ( 0 <> OpconMemCmp(ADR(ParCfg), ADR(_parCfg), SIZEOF(ParCfg)) )
+THEN
+    OnCheckDataConsistency := OnCheckDataConsistency OR OpconDataConsistency.CFGDATA_NOT_CONSISTENT; 
+END_IF
+
+// Check if command parameters are consistent
+IF ( _stdUnitData.Status.ExecState <> OpconExecState.READY )
+THEN
+  IF ( 0 <> OpconMemCmp(ADR(ParCmd), ADR(_parCmd), SIZEOF(ParCmd)) )
+  THEN
+    OnCheckDataConsistency := OnCheckDataConsistency OR OpconDataConsistency.CMDDATA_NOT_CONSISTENT; 
+  END_IF
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecCancel" Id="{b12f170c-e15d-4edd-b667-e5128347392a}">
+      <Declaration><![CDATA[/// cancel command execution
+METHOD PROTECTED OnExecCancel : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  /// Last execution state 
+  LastExecState : OpconExecState;
+END_VAR
+VAR
+   /// internal return value
+  _ret       : DINT;
+   /// internal last error
+  _lastError : OpconDeviceError;
+   /// internal command parameter 
+  _parCmd    : AgilexNeroParCmd;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecCancel := RUNNING;
+
+// Handle dummy command mode 
+IF (_stdUnitData.DcmFlag)
+THEN
+  _timerDcm(IN := FALSE);
+  OnExecCancel := OK;
+  RETURN;
+END_IF
+
+// End clear process if no channel connected
+IF( _parCfg.iChannel = XNULL )
+THEN
+  OnExecCancel := OK;
+  RETURN;
+END_IF
+
+ // Reset channel
+OnExecCancel := _parCfg.iChannel.Reset();
+
+
+// check return value
+IF ( OnExecCancel < OK)
+THEN
+  // Error while cancel
+ _lastError := _parCfg.iChannel.LastError;
+  // set event
+  SetExtEvent(OpconEventClass.ERROR,_lastError.Number,_lastError.AddText,_lastError.ObjectID, Lock := FALSE);
+  // set event flag
+ _eventFlag := TRUE;
+  // cancel finised
+  OnExecCancel := OK;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecErrorClear" Id="{9f5ede99-82d4-4402-9dd8-7d52827c7399}">
+      <Declaration><![CDATA[/// OVERRIDE Error clear
+METHOD PROTECTED OnExecErrorClear : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  /// Last execution state 
+  LastExecState  : OpconExecState;
+  /// Forces execution state to NOTREADY if TRUE 
+  rForceNotReady : REFERENCE TO BOOL;
+END_VAR
+VAR
+  _ret       : DINT;
+  _lastError : OpconDeviceError;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set running
+OnExecErrorClear := RUNNING;
+
+// Handle dummy command mode 
+IF (_stdUnitData.DcmFlag)
+THEN
+  OnExecErrorClear := OK;
+  RETURN;
+END_IF
+
+// End clear process if no channel connected
+IF( _parCfg.iChannel = XNULL )
+THEN
+  OnExecErrorClear := OK;
+  RETURN;
+END_IF
+
+// Clear events of channel
+OnExecErrorClear := _parCfg.iChannel.ClearError();
+
+
+// Wait until events are cleared
+IF ( OnExecErrorClear < OK)
+THEN
+  // Error while opening the interface
+ _lastError := _parCfg.iChannel.LastError;
+  SetExtEvent(OpconEventClass.ERROR,_lastError.Number,_lastError.AddText,_lastError.ObjectID, Lock := FALSE);
+ _eventFlag := TRUE;
+  
+  OnExecErrorClear := OK;
+END_IF
+
+// Reset event flag 
+_eventFlag := FALSE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecInitialize" Id="{f6b1504d-5e5e-45b0-a327-bad89be370a6}">
+      <Declaration><![CDATA[/// OVERRIDE Execution initialization
+METHOD PROTECTED OnExecInitialize : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  /// Last execution state 
+  LastExecState : OpconExecState;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecInitialize := RUNNING;
+
+// Handle dummy command mode 
+IF (_stdUnitData.DcmFlag)
+THEN
+  OnExecInitialize := OK;
+  RETURN;
+END_IF
+
+// End initialization process if no channel connected
+IF( _parCfg.iChannel = XNULL )
+THEN
+  OnExecInitialize := OK;
+  RETURN;
+END_IF
+
+// This method is always called between transition from NOT_READY to READY and also in case of a cancel.
+
+// initialize 
+OnExecInitialize := _parCfg.iChannel.Init();
+
+IF ( OnExecInitialize < OK )
+THEN
+  // Error while initialize
+ _lastError := _parCfg.iChannel.LastError;
+  SetExtEvent(OpconEventClass.ERROR, _lastError.Number, _lastError.AddText, _lastError.ObjectID, Lock := FALSE);
+ _eventFlag := TRUE;
+  
+  OnExecInitialize := OK;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecRun" Id="{54f3afb3-9807-4586-bcb4-42651a90761b}">
+      <Declaration><![CDATA[/// OVERRIDE Execution run
+METHOD PROTECTED OnExecRun : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  /// Last execution state 
+  LastExecState : OpconExecState;
+END_VAR
+VAR
+  _lastError : OpconDeviceError;
+END_VAR
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Update timers 
+_timerDcm();
+
+// Handle dummy command mode 
+IF (_stdUnitData.DcmFlag)
+THEN
+  IF (_timerDcm.Q)
+  THEN
+    _timerDcm(IN := FALSE);
+    OnExecRun := OK;
+  ELSE
+    OnExecRun := RUNNING;
+  END_IF
+  RETURN;
+END_IF
+
+// Get last error
+_lastError := _parCfg.iChannel.LastError;
+
+CASE(_commandWork)
+OF
+  
+  // Get Version
+  AgilexNeroCmd.GET_VERSION :
+
+    OnExecRun := _parCfg.iChannel.GetVersion(rParCmd := _parCmd.GetVersion, rOutCmd := OutCmd.GetVersion);
+  
+  // Init Communication
+  AgilexNeroCmd.INIT_COM :
+
+     OnExecRun := _parCfg.iChannel.InitCom(rParCmd := _parCmd.InitCom, rOutCmd := OutCmd.initCom);
+
+  // Get Config
+  AgilexNeroCmd.GET_CONFIG :
+
+     OnExecRun := _parCfg.iChannel.GetConfig(rParCmd := _parCmd.GetConfig, rOutCmd := OutCmd.GetConfig);
+  
+  // Connect
+  AgilexNeroCmd.CONNECT :
+
+     OnExecRun := _parCfg.iChannel.ConnectArm(rParCmd := _parCmd.ConnectArm, rOutCmd := OutCmd.ConnectArm);
+  
+  // Disconnect
+  AgilexNeroCmd.DISCONNECT :
+     OnExecRun := _parCfg.iChannel.DisconnectArm(rParCmd := _parCmd.DisconnectArm, rOutCmd := OutCmd.DisconnectArm);
+  
+  // Enable
+  AgilexNeroCmd.ENABLE :
+
+     OnExecRun := _parCfg.iChannel.Enable(rParCmd := _parCmd.Enable, rOutCmd := OutCmd.Enable);
+  
+  // Disable
+  AgilexNeroCmd.DISABLE :
+
+     OnExecRun := _parCfg.iChannel.Disable(rParCmd := _parCmd.Disable,  rOutCmd := OutCmd.Disable);
+  
+  // E Stop
+  AgilexNeroCmd.E_STOP :
+
+     OnExecRun := _parCfg.iChannel.EStop(rParCmd := _parCmd.EStop, rOutCmd := OutCmd.EStop);
+  // Reset
+  AgilexNeroCmd.RESET_ROBOT :
+
+     OnExecRun := _parCfg.iChannel.ResetRobot(rParCmd := _parCmd.ResetRobot, rOutCmd := OutCmd.ResetRobot);
+  
+  // Set Speed Percent
+  AgilexNeroCmd.SET_SPEED_PERCENT :
+
+     OnExecRun := _parCfg.iChannel.SetSpeedPercent(rParCmd := _parCmd.SetSpeedPercent, rOutCmd := OutCmd.SetSpeedPercent);
+  
+  // Set Motion Mode
+  AgilexNeroCmd.SET_MOTION_MODE :
+
+     OnExecRun := _parCfg.iChannel.SetMotionMode(rParCmd := _parCmd.SetMotionMode,  rOutCmd := OutCmd.SetMotionMode);
+  
+  // Move J
+  AgilexNeroCmd.MOVE_J :
+
+     OnExecRun := _parCfg.iChannel.MoveJ(rParCmd := _parCmd.MoveJ, rOutCmd := OutCmd.MoveJ);
+  
+  // Move Js
+  AgilexNeroCmd.MOVE_JS :
+
+     OnExecRun := _parCfg.iChannel.MoveJs(rParCmd := _parCmd.MoveJs, rOutCmd := OutCmd.MoveJs);
+  
+  // Move P
+  AgilexNeroCmd.MOVE_P :
+
+     OnExecRun := _parCfg.iChannel.MoveP(rParCmd := _parCmd.MoveP, rOutCmd := OutCmd.MoveP);
+  
+  // Move L
+  AgilexNeroCmd.MOVE_L :
+
+     OnExecRun := _parCfg.iChannel.MoveL(rParCmd := _parCmd.MoveL, rOutCmd := OutCmd.MoveL);
+  
+  // Move C
+  AgilexNeroCmd.MOVE_C :
+
+     OnExecRun := _parCfg.iChannel.MoveC(rParCmd := _parCmd.MoveC, rOutCmd := OutCmd.MoveC);
+  
+  // Wait Motion Done
+  AgilexNeroCmd.WAIT_MOTION_DONE :
+
+     OnExecRun := _parCfg.iChannel.WaitMotionDone(rParCmd := _parCmd.WaitMotionDone, rOutCmd := OutCmd.WaitMotionDone);
+  
+  // Get Command State
+  AgilexNeroCmd.GET_COMMAND_STATE :
+
+     OnExecRun := _parCfg.iChannel.GetCommandState(rParCmd := _parCmd.GetCommandState, rOutCmd := OutCmd.GetCommandState);
+  
+  // Get Arm Status
+  AgilexNeroCmd.GET_ARM_STATUS :
+
+     OnExecRun := _parCfg.iChannel.GetArmStatus(rParCmd := _parCmd.GetArmStatus, rOutCmd := OutCmd.GetArmStatus);
+  
+  // Get Joint Angles
+  AgilexNeroCmd.GET_JOINT_ANGLES :
+
+     OnExecRun := _parCfg.iChannel.GetJointAngles(rParCmd := _parCmd.GetJointAngles, rOutCmd := OutCmd.GetJointAngles);
+  
+  // Get Flange Pose
+  AgilexNeroCmd.GET_FLANGE_POSE :
+
+     OnExecRun := _parCfg.iChannel.GetFlangePose(rParCmd := _parCmd.GetFlangePose, rOutCmd := OutCmd.GetFlangePose);
+  
+  // Set Tcp Offset
+  AgilexNeroCmd.SET_TCP_OFFSET :
+
+     OnExecRun := _parCfg.iChannel.SetTcpOffset(rParCmd := _parCmd.SetTcpOffset, rOutCmd := OutCmd.SetTcpOffset);
+  
+  // Get Tcp Pose
+  AgilexNeroCmd.GET_TCP_POSE :
+
+     OnExecRun := _parCfg.iChannel.GetTcpPose(rParCmd := _parCmd.GetTcpPose, rOutCmd := OutCmd.GetTcpPose);
+  
+  // Get Firmware
+  AgilexNeroCmd.GET_FIRMWARE :
+
+     OnExecRun := _parCfg.iChannel.GetFirmware(rParCmd := _parCmd.GetFirmware, rOutCmd := OutCmd.GetFirmware);
+  
+  // Get Joint Enable Status
+  AgilexNeroCmd.GET_JOINT_ENABLE_STATUS :
+
+     OnExecRun := _parCfg.iChannel.GetJointEnableStatus(rParCmd := _parCmd.GetJointEnableStatus, rOutCmd := OutCmd.GetJointEnableStatus);
+  
+  // Get Joints Enable Status List
+  AgilexNeroCmd.GET_JOINTS_ENABLE_STATUS_LIST :
+
+     OnExecRun := _parCfg.iChannel.GetJointsEnableStatusList(rParCmd := _parCmd.GetJointsEnableStatusList, rOutCmd := OutCmd.GetJointsEnableStatusList);
+  
+  // Get Fps
+  AgilexNeroCmd.GET_FPS :
+  
+     OnExecRun := _parCfg.iChannel.GetFps(rParCmd := _parCmd.GetFps, rOutCmd := OutCmd.GetFps);
+
+  // Is Ok
+  AgilexNeroCmd.IS_OK :
+
+     OnExecRun := _parCfg.iChannel.IsOk(rParCmd := _parCmd.IsOk, rOutCmd := OutCmd.IsOk);
+  
+  // Get Driver States
+  AgilexNeroCmd.GET_DRIVER_STATES :
+
+     OnExecRun := _parCfg.iChannel.GetDriverStates(rParCmd := _parCmd.GetDriverStates, rOutCmd := OutCmd.GetDriverStates);
+  
+  // Get Motor States
+  AgilexNeroCmd.GET_MOTOR_STATES :
+
+     OnExecRun := _parCfg.iChannel.GetMotorStates(rParCmd := _parCmd.GetMotorStates, rOutCmd := OutCmd.GetMotorStates);
+  
+  // Get Leader Joint Angles
+  AgilexNeroCmd.GET_LEADER_JOINT_ANGLES :
+  
+     OnExecRun := _parCfg.iChannel.GetLeaderJointAngles(rParCmd := _parCmd.GetLeaderJointAngles, rOutCmd := OutCmd.GetLeaderJointAngles);
+
+  // Get Flange2Tcp Pose
+  AgilexNeroCmd.GET_FLANGE2TCP_POSE :
+  
+     OnExecRun := _parCfg.iChannel.GetFlange2TcpPose(rParCmd := _parCmd.GetFlange2TcpPose, rOutCmd := OutCmd.GetFlange2TcpPose);
+
+  // Get Tcp2Flange Pose
+  AgilexNeroCmd.GET_TCP2FLANGE_POSE :
+
+     OnExecRun := _parCfg.iChannel.GetTcp2FlangePose(rParCmd := _parCmd.GetTcp2FlangePose, rOutCmd := OutCmd.GetTcp2FlangePose);
+  
+  // Fk
+  AgilexNeroCmd.FK :
+
+     OnExecRun := _parCfg.iChannel.Fk(rParCmd := _parCmd.Fk, rOutCmd := OutCmd.Fk);
+  
+  // Move Mit
+  AgilexNeroCmd.MOVE_MIT :
+
+     OnExecRun := _parCfg.iChannel.MoveMit(rParCmd := _parCmd.MoveMit, rOutCmd := OutCmd.MoveMit);
+  
+  // Set Auto Motion Mode
+  AgilexNeroCmd.SET_AUTO_MOTION_MODE :
+  
+     OnExecRun := _parCfg.iChannel.SetAutoMotionMode(rParCmd := _parCmd.SetAutoMotionMode, rOutCmd := OutCmd.SetAutoMotionMode);
+
+  // Set Joint Limits Enabled
+  AgilexNeroCmd.SET_JOINT_LIMITS_ENABLED :
+  
+     OnExecRun := _parCfg.iChannel.SetJointLimitsEnabled(rParCmd := _parCmd.SetJointLimitsEnabled, rOutCmd := OutCmd.SetJointLimitsEnabled);
+
+  // Set Normal Mode
+  AgilexNeroCmd.SET_NORMAL_MODE :
+
+     OnExecRun := _parCfg.iChannel.SetNormalMode(rParCmd := _parCmd.SetNormalMode, rOutCmd := OutCmd.SetNormalMode);
+  
+  // Set Leader Mode
+  AgilexNeroCmd.SET_LEADER_MODE :
+
+     OnExecRun := _parCfg.iChannel.SetLeaderMode(rParCmd := _parCmd.SetLeaderMode, rOutCmd := OutCmd.SetLeaderMode);
+  
+  // Set Follower Mode
+  AgilexNeroCmd.SET_FOLLOWER_MODE :
+
+     OnExecRun := _parCfg.iChannel.SetFollowerMode(rParCmd := _parCmd.SetFollowerMode, rOutCmd := OutCmd.SetFollowerMode);
+  
+  // Init Effector
+  AgilexNeroCmd.INIT_EFFECTOR :
+
+     OnExecRun := _parCfg.iChannel.InitEffector(rParCmd := _parCmd.InitEffector, rOutCmd := OutCmd.InitEffector);
+  
+  // Gripper Disable
+  AgilexNeroCmd.GRIPPER_DISABLE :
+
+     OnExecRun := _parCfg.iChannel.GripperDisable(rParCmd := _parCmd.GripperDisable, rOutCmd := OutCmd.GripperDisable);
+  
+  // Gripper Calibrate
+  AgilexNeroCmd.GRIPPER_CALIBRATE :
+
+     OnExecRun := _parCfg.iChannel.GripperCalibrate(rParCmd := _parCmd.GripperCalibrate, rOutCmd := OutCmd.GripperCalibrate);
+  
+  // Gripper Move M
+  AgilexNeroCmd.GRIPPER_MOVE_M :
+
+     OnExecRun := _parCfg.iChannel.GripperMoveM(rParCmd := _parCmd.GripperMoveM, rOutCmd := OutCmd.GripperMoveM);
+  
+  // Gripper Move Deg
+  AgilexNeroCmd.GRIPPER_MOVE_DEG :
+
+     OnExecRun := _parCfg.iChannel.GripperMoveDeg(rParCmd := _parCmd.GripperMoveDeg, rOutCmd := OutCmd.GripperMoveDeg);
+  
+  // Gripper Get Status
+  AgilexNeroCmd.GRIPPER_GET_STATUS :
+ 
+    OnExecRun := _parCfg.iChannel.GripperGetStatus(rParCmd := _parCmd.GripperGetStatus, rOutCmd := OutCmd.GripperGetStatus);
+  
+  // Gripper Get Ctrl States
+  AgilexNeroCmd.GRIPPER_GET_CTRL_STATES :
+  
+    OnExecRun := _parCfg.iChannel.GripperGetCtrlStates(rParCmd := _parCmd.GripperGetCtrlStates, rOutCmd := OutCmd.GripperGetCtrlStates);
+
+  // Gripper Set Teaching Param
+  AgilexNeroCmd.GRIPPER_SET_TEACHING_PARAM :
+
+    OnExecRun := _parCfg.iChannel.GripperSetTeachingParam(rParCmd := _parCmd.GripperSetTeachingParam, rOutCmd := OutCmd.GripperSetTeachingParam);
+  
+  // Gripper Get Teaching Param
+  AgilexNeroCmd.GRIPPER_GET_TEACHING_PARAM :
+
+    OnExecRun := _parCfg.iChannel.GripperGetTeachingParam(rParCmd := _parCmd.GripperGetTeachingParam, rOutCmd := OutCmd.GripperGetTeachingParam);
+  
+  // Revo2 Position Ctrl
+  AgilexNeroCmd.REVO2_POSITION_CTRL :
+  
+    OnExecRun := _parCfg.iChannel.Revo2PositionCtrl( rParCmd := _parCmd.Revo2PositionCtrl, rOutCmd := OutCmd.Revo2PositionCtrl);
+
+  // Revo2 Position Time Ctrl
+  AgilexNeroCmd.REVO2_POSITION_TIME_CTRL :
+
+    OnExecRun := _parCfg.iChannel.Revo2PositionTimeCtrl(rParCmd := _parCmd.Revo2PositionTimeCtrl, rOutCmd := OutCmd.Revo2PositionTimeCtrl);
+  
+  // Revo2 Get Hand Status
+  AgilexNeroCmd.REVO2_GET_HAND_STATUS :
+
+    OnExecRun := _parCfg.iChannel.Revo2GetHandStatus(rParCmd := _parCmd.Revo2GetHandStatus, rOutCmd := OutCmd.Revo2GetHandStatus);
+  
+  // Revo2 Get Finger Pos
+  AgilexNeroCmd.REVO2_GET_FINGER_POS :
+
+    OnExecRun := _parCfg.iChannel.Revo2GetFingerPos(rParCmd := _parCmd.Revo2GetFingerPos, rOutCmd := OutCmd.Revo2GetFingerPos);
+  
+  // Revo2 Get Finger Current
+  AgilexNeroCmd.REVO2_GET_FINGER_CURRENT :
+
+    OnExecRun := _parCfg.iChannel.Revo2GetFingerCurrent( rParCmd := _parCmd.Revo2GetFingerCurrent, rOutCmd := OutCmd.Revo2GetFingerCurrent);
+  
+  // Revo2 Get Finger Spd
+  AgilexNeroCmd.REVO2_GET_FINGER_SPD :
+
+    OnExecRun := _parCfg.iChannel.Revo2GetFingerSpd(rParCmd := _parCmd.Revo2GetFingerSpd, rOutCmd := OutCmd.Revo2GetFingerSpd);
+  
+  // Move Cpv Pos
+  AgilexNeroCmd.MOVE_CPV_POS :
+
+    OnExecRun := _parCfg.iChannel.MoveCpvPos(rParCmd := _parCmd.MoveCpvPos, rOutCmd := OutCmd.MoveCpvPos);
+  
+  // Move Cpv Vel
+  AgilexNeroCmd.MOVE_CPV_VEL :
+
+    OnExecRun := _parCfg.iChannel.MoveCpvVel(rParCmd := _parCmd.MoveCpvVel, rOutCmd := OutCmd.MoveCpvVel);
+  
+  // Get Cpv Pos
+  AgilexNeroCmd.GET_CPV_POS :
+
+    OnExecRun := _parCfg.iChannel.GetCpvPos(rParCmd := _parCmd.GetCpvPos, rOutCmd := OutCmd.GetCpvPos);
+      
+  // Get Cpv Vel
+  AgilexNeroCmd.GET_CPV_VEL :
+
+    OnExecRun := _parCfg.iChannel.GetCpvVel(rParCmd := _parCmd.GetCpvVel, rOutCmd := OutCmd.GetCpvVel);
+  
+  // Get Cpv Acc
+  AgilexNeroCmd.GET_CPV_ACC :
+
+    OnExecRun := _parCfg.iChannel.GetCpvAcc(rParCmd := _parCmd.GetCpvAcc, rOutCmd := OutCmd.GetCpvAcc);
+  
+  // Get Cpv Dcc
+  AgilexNeroCmd.GET_CPV_DCC :
+
+    OnExecRun := _parCfg.iChannel.GetCpvDcc(rParCmd := _parCmd.GetCpvDcc, rOutCmd := OutCmd.GetCpvDcc);
+  
+  // Get Cpv Cv
+  AgilexNeroCmd.GET_CPV_CV :
+
+    OnExecRun := _parCfg.iChannel.GetCpvCv(rParCmd := _parCmd.GetCpvCv, rOutCmd := OutCmd.GetCpvCv);
+  
+  // Get Cpv Pp
+  AgilexNeroCmd.GET_CPV_PP :
+
+    OnExecRun := _parCfg.iChannel.GetCpvPp(rParCmd := _parCmd.GetCpvPp, rOutCmd := OutCmd.GetCpvPp);
+  
+  // Get Cpv Kp
+  AgilexNeroCmd.GET_CPV_KP :
+
+    OnExecRun := _parCfg.iChannel.GetCpvKp(rParCmd := _parCmd.GetCpvKp, rOutCmd := OutCmd.GetCpvKp);
+  
+  // Get Cpv Ki
+  AgilexNeroCmd.GET_CPV_KI :
+
+    OnExecRun := _parCfg.iChannel.GetCpvKi(rParCmd := _parCmd.GetCpvKi, rOutCmd := OutCmd.GetCpvKi);
+  
+  // Set Cpv Acc
+  AgilexNeroCmd.SET_CPV_ACC :
+
+    OnExecRun := _parCfg.iChannel.SetCpvAcc(rParCmd := _parCmd.SetCpvAcc, rOutCmd := OutCmd.SetCpvAcc);
+  
+  // Set Cpv Dcc
+  AgilexNeroCmd.SET_CPV_DCC :
+
+    OnExecRun := _parCfg.iChannel.SetCpvDcc(rParCmd := _parCmd.SetCpvDcc, rOutCmd := OutCmd.SetCpvDcc);
+  
+  // Set Cpv Cv
+  AgilexNeroCmd.SET_CPV_CV :
+
+    OnExecRun := _parCfg.iChannel.SetCpvCv(rParCmd := _parCmd.SetCpvCv, rOutCmd := OutCmd.SetCpvCv);
+  
+  // Set Cpv Pp
+  AgilexNeroCmd.SET_CPV_PP :
+  
+    OnExecRun := _parCfg.iChannel.SetCpvPp(rParCmd := _parCmd.SetCpvPp, rOutCmd := OutCmd.SetCpvPp);
+
+  // Set Cpv Kp
+  AgilexNeroCmd.SET_CPV_KP :
+
+    OnExecRun := _parCfg.iChannel.SetCpvKp(rParCmd := _parCmd.SetCpvKp, rOutCmd := OutCmd.SetCpvKp);
+  
+  // Set Cpv Ki
+  AgilexNeroCmd.SET_CPV_KI :
+
+    OnExecRun := _parCfg.iChannel.SetCpvKi(rParCmd := _parCmd.SetCpvKi, rOutCmd := OutCmd.SetCpvKi);
+  
+  // Get Joint Angle Vel Limits
+  AgilexNeroCmd.GET_JOINT_ANGLE_VEL_LIMITS :
+
+    OnExecRun := _parCfg.iChannel.GetJointAngleVelLimits(rParCmd := _parCmd.GetJointAngleVelLimits, rOutCmd := OutCmd.GetJointAngleVelLimits);
+  
+  // Get Joint Acc Limits
+  AgilexNeroCmd.GET_JOINT_ACC_LIMITS :
+  
+    OnExecRun := _parCfg.iChannel.GetJointAccLimits(rParCmd := _parCmd.GetJointAccLimits, rOutCmd := OutCmd.GetJointAccLimits);
+
+  // Get Flange Vel Acc Limits
+  AgilexNeroCmd.GET_FLANGE_VEL_ACC_LIMITS :
+
+    OnExecRun := _parCfg.iChannel.GetFlangeVelAccLimits(rParCmd := _parCmd.GetFlangeVelAccLimits, rOutCmd := OutCmd.GetFlangeVelAccLimits);
+  
+  // Get Crash Protection Rating
+  AgilexNeroCmd.GET_CRASH_PROTECTION_RATING :
+
+    OnExecRun := _parCfg.iChannel.GetCrashProtectionRating(rParCmd := _parCmd.GetCrashProtectionRating, rOutCmd := OutCmd.GetCrashProtectionRating);
+  
+  // Calibrate Joint
+  AgilexNeroCmd.CALIBRATE_JOINT :
+
+    OnExecRun := _parCfg.iChannel.CalibrateJoint(rParCmd := _parCmd.CalibrateJoint, rOutCmd := OutCmd.CalibrateJoint);
+  
+  // Clear Joint Error
+  AgilexNeroCmd.CLEAR_JOINT_ERROR :
+
+    OnExecRun := _parCfg.iChannel.ClearJointError(rParCmd := _parCmd.ClearJointError, rOutCmd := OutCmd.ClearJointError);
+  
+  // Set Joint Angle Vel Limits
+  AgilexNeroCmd.SET_JOINT_ANGLE_VEL_LIMITS :
+
+    OnExecRun := _parCfg.iChannel.SetJointAngleVelLimits(rParCmd := _parCmd.SetJointAngleVelLimits, rOutCmd := OutCmd.SetJointAngleVelLimits);
+  
+  // Set Joint Acc Limits
+  AgilexNeroCmd.SET_JOINT_ACC_LIMITS :
+
+    OnExecRun := _parCfg.iChannel.SetJointAccLimits(rParCmd := _parCmd.SetJointAccLimits, rOutCmd := OutCmd.SetJointAccLimits);
+  
+  // Set Flange Vel Acc Limits
+  AgilexNeroCmd.SET_FLANGE_VEL_ACC_LIMITS :
+
+    OnExecRun := _parCfg.iChannel.SetFlangeVelAccLimits(rParCmd := _parCmd.SetFlangeVelAccLimits, rOutCmd := OutCmd.SetFlangeVelAccLimits);
+  
+  // Set Crash Protection Rating
+  AgilexNeroCmd.SET_CRASH_PROTECTION_RATING :
+
+    OnExecRun := _parCfg.iChannel.SetCrashProtectionRating(rParCmd := _parCmd.SetCrashProtectionRating, rOutCmd := OutCmd.SetCrashProtectionRating);
+  
+  ELSE
+    SetExtEvent(OpconEventClass.ERROR, AgilexNeroyEvents.ERR_CMD_PAR_CMD, concat('Command = ',DINT_TO_STRING(_command)),AgilexNeroConstants.OOID, Lock := FALSE);
+    RETURN;
+END_CASE
+
+IF ( OnExecRun < OK )
+THEN
+  OnExecRun := RUNNING;
+  
+  IF ( _lastError.Number < OK ) 
+  THEN
+    SetExtEvent(OpconEventClass.ERROR, _lastError.Number, _lastError.AddText,_lastError.ObjectID, Lock := FALSE);
+   _eventFlag := TRUE;
+    OnExecRun := OK;
+  END_IF
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecStart" Id="{86677a41-614c-418f-a3e6-49a6e83e35b2}">
+      <Declaration><![CDATA[/// OVERRIDE Start execution
+METHOD PROTECTED OnExecStart
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  /// Must be set to TRUE to issue critical error
+  rCriticalError    : REFERENCE TO BOOL;
+  /// skip running state (allows a direct state change from READY to DONE)
+  rSkipRunningState : REFERENCE TO BOOL;
+  // Last execution state 
+  LastExecState     : OpconExecState;
+  /// Pointer to ATD user data (cast to specific user data)
+  pAtdUserData      : POINTER TO BYTE;
+  /// Length of ATD user data
+  AtdUserDataLen    : SIZE_T;
+END_VAR
+VAR
+  /// Pointer cast ATD data 
+  _pAtd : POINTER TO OpConAtdRecordUserPara := pAtdUserData;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Reset outputs
+OpconMemSet(ADR(OutCmd),0,SIZEOF(OutCmd));
+
+// Reset internal step counter
+_step := 0;
+
+// set ATD data
+_pAtd^.Command  := _command; // Device order  (order of FB)
+
+// Handle dummy command mode 
+IF (_stdUnitData.DcmFlag)
+THEN
+  // Start timer for timeout
+  OpconSetTimeout( T#1S, _timerDcm );
+  RETURN;
+END_IF
+
+
+// Check for valid command
+CASE(_command)
+OF
+  // Get Version
+  AgilexNeroCmd.GET_VERSION :;
+
+  // Init Communication
+  AgilexNeroCmd.INIT_COM :;
+
+  // Get Config
+  AgilexNeroCmd.GET_CONFIG :;
+
+  // Connect
+  AgilexNeroCmd.CONNECT :;
+
+  // Disconnect
+  AgilexNeroCmd.DISCONNECT :;
+  
+  // Enable
+  AgilexNeroCmd.ENABLE :
+
+    // Check command parameter : ParCmd.Enable.JointIndex
+    IF (( ParCmd.Enable.JointIndex < 0 ) OR
+       (( ParCmd.Enable.JointIndex > 7 ) AND ( ParCmd.Enable.JointIndex < 255 ))) // 255 = All
+    THEN
+      SetExtEvent(OpconEventClass.ERROR, AgilexNeroyEvents.ERR_CMD_PAR_XXX, CONCAT('ParCmd.Enable.JointIndex=', DINT_TO_STRING(ParCmd.Enable.JointIndex)) ,AgilexNeroConstants.OOID, Lock := FALSE);
+     _eventFlag := TRUE;
+    END_IF     
+     
+  // Disable
+  AgilexNeroCmd.DISABLE :
+
+    // Check command parameter : ParCmd.Disable.JointIndex
+    IF (( ParCmd.Disable.JointIndex < 1 ) OR
+       (( ParCmd.Disable.JointIndex > 7 ) AND ( ParCmd.Disable.JointIndex < 255 ))) // 255 = All
+    THEN
+      SetExtEvent(OpconEventClass.ERROR, AgilexNeroyEvents.ERR_CMD_PAR_XXX, CONCAT('ParCmd.Disable.JointIndex=', DINT_TO_STRING(ParCmd.Disable.JointIndex)) ,AgilexNeroConstants.OOID, Lock := FALSE);
+     _eventFlag := TRUE;
+    END_IF
+  
+  // E Stop
+  AgilexNeroCmd.E_STOP :;
+
+  // Reset
+  AgilexNeroCmd.RESET_ROBOT :;
+
+  
+  // Set Speed Percent
+  AgilexNeroCmd.SET_SPEED_PERCENT :
+
+    // Check command parameter : ParCmd.SetSpeedPercent.Percent
+    IF (( ParCmd.SetSpeedPercent.Percent <   1 ) OR
+        ( ParCmd.SetSpeedPercent.Percent > 100 )) 
+    THEN
+      SetExtEvent(OpconEventClass.ERROR, AgilexNeroyEvents.ERR_CMD_PAR_XXX, CONCAT('ParCmd.SetSpeedPercent.Percent=', DINT_TO_STRING(ParCmd.SetSpeedPercent.Percent)) ,AgilexNeroConstants.OOID, Lock := FALSE);
+     _eventFlag := TRUE;
+    END_IF
+
+  
+  // Set Motion Mode
+  AgilexNeroCmd.SET_MOTION_MODE :
+
+      ParCmd.SetMotionMode;
+  
+  // Move J
+  AgilexNeroCmd.MOVE_J :
+
+     ParCmd.MoveJ;
+  
+  // Move Js
+  AgilexNeroCmd.MOVE_JS :
+
+     ParCmd.MoveJs;
+  
+  // Move P
+  AgilexNeroCmd.MOVE_P :
+
+     ParCmd.MoveP;
+  
+  // Move L
+  AgilexNeroCmd.MOVE_L :
+
+     ParCmd.MoveL;
+  
+  // Move C
+  AgilexNeroCmd.MOVE_C :
+
+     ParCmd.MoveC;
+  
+  // Wait Motion Done
+  AgilexNeroCmd.WAIT_MOTION_DONE :
+
+     ParCmd.WaitMotionDone;
+  
+  // Get Command State
+  AgilexNeroCmd.GET_COMMAND_STATE :
+
+     ParCmd.GetCommandState;
+  
+  // Get Arm Status
+  AgilexNeroCmd.GET_ARM_STATUS :
+
+     ParCmd.GetArmStatus;
+  
+  // Get Joint Angles
+  AgilexNeroCmd.GET_JOINT_ANGLES :
+
+     ParCmd.GetJointAngles;
+  
+  // Get Flange Pose
+  AgilexNeroCmd.GET_FLANGE_POSE :
+
+     ParCmd.GetFlangePose;
+  
+  // Set Tcp Offset
+  AgilexNeroCmd.SET_TCP_OFFSET :
+
+     ParCmd.SetTcpOffset;
+  
+  // Get Tcp Pose
+  AgilexNeroCmd.GET_TCP_POSE :
+
+     ParCmd.GetTcpPose;
+  
+  // Get Firmware
+  AgilexNeroCmd.GET_FIRMWARE :
+
+     ParCmd.GetFirmware;
+  
+  // Get Joint Enable Status
+  AgilexNeroCmd.GET_JOINT_ENABLE_STATUS :
+
+     ParCmd.GetJointEnableStatus;
+  
+  // Get Joints Enable Status List
+  AgilexNeroCmd.GET_JOINTS_ENABLE_STATUS_LIST :
+
+     ParCmd.GetJointsEnableStatusList;
+  
+  // Get Fps
+  AgilexNeroCmd.GET_FPS :
+  
+     ParCmd.GetFps;
+
+  // Is Ok
+  AgilexNeroCmd.IS_OK :
+
+     ParCmd.IsOk;
+  
+  // Get Driver States
+  AgilexNeroCmd.GET_DRIVER_STATES :
+
+     ParCmd.GetDriverStates;
+  
+  // Get Motor States
+  AgilexNeroCmd.GET_MOTOR_STATES :
+
+     ParCmd.GetMotorStates;
+  
+  // Get Leader Joint Angles
+  AgilexNeroCmd.GET_LEADER_JOINT_ANGLES :
+  
+     ParCmd.GetLeaderJointAngles;
+
+  // Get Flange2Tcp Pose
+  AgilexNeroCmd.GET_FLANGE2TCP_POSE :
+  
+     ParCmd.GetFlange2TcpPose;
+
+  // Get Tcp2Flange Pose
+  AgilexNeroCmd.GET_TCP2FLANGE_POSE :
+
+     ParCmd.GetTcp2FlangePose;
+  
+  // Fk
+  AgilexNeroCmd.FK :
+
+     ParCmd.Fk;
+  
+  // Move Mit
+  AgilexNeroCmd.MOVE_MIT :
+
+     ParCmd.MoveMit;
+  
+  // Set Auto Motion Mode
+  AgilexNeroCmd.SET_AUTO_MOTION_MODE :
+  
+     ParCmd.SetAutoMotionMode;
+
+  // Set Joint Limits Enabled
+  AgilexNeroCmd.SET_JOINT_LIMITS_ENABLED :
+  
+     ParCmd.SetJointLimitsEnabled;
+
+  // Set Normal Mode
+  AgilexNeroCmd.SET_NORMAL_MODE :
+
+     ParCmd.SetNormalMode;
+  
+  // Set Leader Mode
+  AgilexNeroCmd.SET_LEADER_MODE :
+
+     ParCmd.SetLeaderMode;
+  
+  // Set Follower Mode
+  AgilexNeroCmd.SET_FOLLOWER_MODE :
+
+     ParCmd.SetFollowerMode;
+  
+  // Init Effector
+  AgilexNeroCmd.INIT_EFFECTOR :
+
+     ParCmd.InitEffector;
+  
+  // Gripper Disable
+  AgilexNeroCmd.GRIPPER_DISABLE :
+
+     ParCmd.GripperDisable;
+  
+  // Gripper Calibrate
+  AgilexNeroCmd.GRIPPER_CALIBRATE :
+
+     ParCmd.GripperCalibrate;
+  
+  // Gripper Move M
+  AgilexNeroCmd.GRIPPER_MOVE_M :
+
+     ParCmd.GripperMoveM;
+  
+  // Gripper Move Deg
+  AgilexNeroCmd.GRIPPER_MOVE_DEG :
+
+     ParCmd.GripperMoveDeg;
+  
+  // Gripper Get Status
+  AgilexNeroCmd.GRIPPER_GET_STATUS :
+ 
+    ParCmd.GripperGetStatus;
+  
+  // Gripper Get Ctrl States
+  AgilexNeroCmd.GRIPPER_GET_CTRL_STATES :
+  
+    ParCmd.GripperGetCtrlStates;
+
+  // Gripper Set Teaching Param
+  AgilexNeroCmd.GRIPPER_SET_TEACHING_PARAM :
+
+    ParCmd.GripperSetTeachingParam;
+  
+  // Gripper Get Teaching Param
+  AgilexNeroCmd.GRIPPER_GET_TEACHING_PARAM :
+
+    ParCmd.GripperGetTeachingParam;
+  
+  // Revo2 Position Ctrl
+  AgilexNeroCmd.REVO2_POSITION_CTRL :
+  
+    ParCmd.Revo2PositionCtrl;
+
+  // Revo2 Position Time Ctrl
+  AgilexNeroCmd.REVO2_POSITION_TIME_CTRL :
+
+    ParCmd.Revo2PositionTimeCtrl;
+  
+  // Revo2 Get Hand Status
+  AgilexNeroCmd.REVO2_GET_HAND_STATUS :
+
+    ParCmd.Revo2GetHandStatus;
+  
+  // Revo2 Get Finger Pos
+  AgilexNeroCmd.REVO2_GET_FINGER_POS :
+
+    ParCmd.Revo2GetFingerPos;
+  
+  // Revo2 Get Finger Current
+  AgilexNeroCmd.REVO2_GET_FINGER_CURRENT :
+
+    ParCmd.Revo2GetFingerCurrent;
+  
+  // Revo2 Get Finger Spd
+  AgilexNeroCmd.REVO2_GET_FINGER_SPD :
+
+    ParCmd.Revo2GetFingerSpd;
+  
+  // Move Cpv Pos
+  AgilexNeroCmd.MOVE_CPV_POS :
+
+    ParCmd.MoveCpvPos;
+  
+  // Move Cpv Vel
+  AgilexNeroCmd.MOVE_CPV_VEL :
+
+    ParCmd.MoveCpvVel;
+  
+  // Get Cpv Pos
+  AgilexNeroCmd.GET_CPV_POS :
+
+    ParCmd.GetCpvPos;
+      
+  // Get Cpv Vel
+  AgilexNeroCmd.GET_CPV_VEL :
+
+    ParCmd.GetCpvVel;
+  
+  // Get Cpv Acc
+  AgilexNeroCmd.GET_CPV_ACC :
+
+    ParCmd.GetCpvAcc;
+  
+  // Get Cpv Dcc
+  AgilexNeroCmd.GET_CPV_DCC :
+
+    ParCmd.GetCpvDcc;
+  
+  // Get Cpv Cv
+  AgilexNeroCmd.GET_CPV_CV :
+
+    ParCmd.GetCpvCv;
+  
+  // Get Cpv Pp
+  AgilexNeroCmd.GET_CPV_PP :
+
+    ParCmd.GetCpvPp;
+  
+  // Get Cpv Kp
+  AgilexNeroCmd.GET_CPV_KP :
+
+    ParCmd.GetCpvKp;
+  
+  // Get Cpv Ki
+  AgilexNeroCmd.GET_CPV_KI :
+
+    ParCmd.GetCpvKi := ParCmd.GetCpvKi;
+  
+  // Set Cpv Acc
+  AgilexNeroCmd.SET_CPV_ACC :
+
+    ParCmd.SetCpvAcc;
+  
+  // Set Cpv Dcc
+  AgilexNeroCmd.SET_CPV_DCC :
+
+    ParCmd.SetCpvDcc;
+  
+  // Set Cpv Cv
+  AgilexNeroCmd.SET_CPV_CV :
+
+    ParCmd.SetCpvCv;
+  
+  // Set Cpv Pp
+  AgilexNeroCmd.SET_CPV_PP :
+  
+    ParCmd.SetCpvPp;
+
+  // Set Cpv Kp
+  AgilexNeroCmd.SET_CPV_KP :
+
+    ParCmd.SetCpvKp;
+  
+  // Set Cpv Ki
+  AgilexNeroCmd.SET_CPV_KI :
+
+    ParCmd.SetCpvKi;
+  
+  // Get Joint Angle Vel Limits
+  AgilexNeroCmd.GET_JOINT_ANGLE_VEL_LIMITS :
+
+    ParCmd.GetJointAngleVelLimits;
+  
+  // Get Joint Acc Limits
+  AgilexNeroCmd.GET_JOINT_ACC_LIMITS :
+  
+    ParCmd.GetJointAccLimits;
+
+  // Get Flange Vel Acc Limits
+  AgilexNeroCmd.GET_FLANGE_VEL_ACC_LIMITS :
+
+    ParCmd.GetFlangeVelAccLimits;
+  
+  // Get Crash Protection Rating
+  AgilexNeroCmd.GET_CRASH_PROTECTION_RATING :
+
+    ParCmd.GetCrashProtectionRating;
+  
+  // Calibrate Joint
+  AgilexNeroCmd.CALIBRATE_JOINT :
+
+    ParCmd.CalibrateJoint;
+  
+  // Clear Joint Error
+  AgilexNeroCmd.CLEAR_JOINT_ERROR :
+
+    ParCmd.ClearJointError;
+  
+  // Set Joint Angle Vel Limits
+  AgilexNeroCmd.SET_JOINT_ANGLE_VEL_LIMITS :
+
+    ParCmd.SetJointAngleVelLimits;
+  
+  // Set Joint Acc Limits
+  AgilexNeroCmd.SET_JOINT_ACC_LIMITS :
+
+    ParCmd.SetJointAccLimits;
+  
+  // Set Flange Vel Acc Limits
+  AgilexNeroCmd.SET_FLANGE_VEL_ACC_LIMITS :
+
+    ParCmd.SetFlangeVelAccLimits;
+  
+  // Set Crash Protection Rating
+  AgilexNeroCmd.SET_CRASH_PROTECTION_RATING :
+
+    ParCmd.SetCrashProtectionRating;
+
+  ELSE
+    SetExtEvent(OpconEventClass.ERROR, AgilexNeroyEvents.ERR_CMD_PAR_CMD, concat('Command = ',DINT_TO_STRING(_command)),AgilexNeroConstants.OOID, Lock := FALSE);
+   _eventFlag := TRUE;
+    RETURN;
+END_CASE
+
+// Copy parameters to internal structures
+_parCmd      := ParCmd;
+_commandWork := _command;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnUnitDisabledEnter" Id="{3d08f632-b82b-43c7-8084-b0d04fb7c45d}">
+      <Declaration><![CDATA[/// OVERRIDE Leave OPERATIONAL state
+METHOD PROTECTED OnUnitDisabledEnter : DINT
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnUnitDisabledEnter := RUNNING;
+
+// Handle dummy command mode 
+IF (_stdUnitData.DcmFlag)
+THEN
+  OnUnitDisabledEnter := OK;
+  RETURN;
+END_IF
+
+// Check configuration parameters
+IF( _parCfg.iChannel = XNULL )
+THEN
+  OnUnitDisabledEnter := OK;
+  RETURN;
+END_IF
+
+// Close connection
+OnUnitDisabledEnter := _parCfg.iChannel.Close();
+
+IF ( OnUnitDisabledEnter < OK )
+THEN
+  // Error while closing the connection
+ _lastError := _parCfg.iChannel.LastError;
+  SetExtEvent(OpconEventClass.ERROR, _lastError.Number, _lastError.AddText, _lastError.ObjectID, Lock := FALSE);
+ _eventFlag := TRUE;
+  
+  OnUnitDisabledEnter := OK;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnUnitDisabledLeave" Id="{309a3665-454c-4f60-b65e-1aab1ea52015}">
+      <Declaration><![CDATA[/// OVERRIDE Enter OPERATIONAL state
+METHOD PROTECTED OnUnitDisabledLeave : DINT
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnUnitDisabledLeave();
+
+OnUnitDisabledLeave := RUNNING;
+
+// Handle dummy command mode 
+IF (_stdUnitData.DcmFlag = TRUE)
+THEN
+  OnUnitDisabledLeave := OK;
+  RETURN;
+END_IF
+
+// Check configuration parameters
+IF (ParCfg.iChannel = XNULL)
+THEN
+  SetEvent(OpconEventClass.ERROR, AgilexNeroyEvents.ERR_CFG_PAR_CHANNEL, '', Lock := FALSE);
+
+  // Set ErrorFlag
+ _eventFlag := TRUE;
+
+  OnUnitDisabledLeave := -1;
+  RETURN;
+END_IF
+
+// Copy configuration parameters
+_parCfg := ParCfg;
+
+// Open connection
+OnUnitDisabledLeave := _parCfg.iChannel.Open();
+
+IF ( OnUnitDisabledLeave < OK)
+THEN
+  // Error while opening the connection    
+ _lastError := _parCfg.iChannel.LastError;
+  SetExtEvent(OpconEventClass.ERROR, _lastError.Number, _lastError.AddText, _lastError.ObjectID, Lock := FALSE);
+ _eventFlag := TRUE;
+
+  OnUnitDisabledLeave := OK;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnUnitInitialize" Id="{0f72a231-10fa-484e-8d96-e42115633b74}">
+      <Declaration><![CDATA[/// OVERRIDE Unit Initialization
+METHOD PROTECTED OnUnitInitialize
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  /// reason of this method's call
+  Reason : OpconUnitInitReason;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+CASE ( Reason) OF
+  OpconUnitInitReason.STARTUP:
+  
+    //Set object ID
+    _stdObjectData.ObjectId := AgilexNeroConstants.OOID;
+	   
+    // Unit requires initialization
+    _stdExecUnitData.InitRequired := TRUE;
+
+  OpconUnitInitReason.ONLINE_CHANGE:
+    // Handle online change here
+	;
+	
+END_CASE
+
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnUnitOperational" Id="{67e95aec-cb6d-4621-9e1c-fdf8caa49bae}">
+      <Declaration><![CDATA[/// OVERRIDE OPERATIONAL call
+METHOD PROTECTED OnUnitOperational : DINT
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnUnitOperational := SUPER^.OnUnitOperational();
+
+IF ( _parCfg.iChannel <> XNULL)
+THEN
+  OutImm := _parCfg.IChannel.OutImm;
+  
+ _lastError := _parCfg.iChannel.LastError; 
+  
+  IF (( _lastError.Number < OK    ) AND
+      ( _eventFlag        = FALSE ))
+  THEN
+    SetExtEvent(OpconEventClass.ERROR, _lastError.Number, _lastError.AddText,_lastError.ObjectID, Lock := FALSE);
+   _eventFlag := TRUE;
+  END_IF
+
+ELSE
+  OpconMemSet(ADR(OutImm), 0, SIZEOF(OutImm));
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

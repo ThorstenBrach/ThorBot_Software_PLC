@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Logger Base" refId="91F007B1-BC75-4D4D-8491-84940534B766" version="1.0.4.0" formatVersion="1" toolVersions="4.7" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_7.xsd">
+	<Misc>
+		<Platform name="Nexeed Automation"/>
+		<Type name="_Basic"/>
+		<Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+		<Vendor name="Nexeed Automation Team"/>
+		<Visibility value="Never"/>
+		<Interface name="None"/>
+		<Description textDe="Basisinterface für Logging" textEn="Base interface for logging"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+    </SupportedPlcTypes>
+	</Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8"  version="1.0" />
+    </BaseRefIds>     
+  </Common>
+  <Content>
+    <Types>
+      <Enum name="The enums from the LIB" link="Types\Enumerations.osd" refId="CB62D1D2-F7B8-4D16-98DF-3F4A01C03368"/>
+    </Types>
+    <PlcContent>
+      <Library name="NxLoggerBase" link="Library\Library.osd" refId="6A5593AC-F7DC-4430-8149-37DB268A63AC"/>
+    </PlcContent>
+  </Content>
+</Object>

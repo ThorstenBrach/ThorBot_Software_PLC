@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrIsEmpty" Id="{cb84ce54-c538-45e0-8c90-24fcf66974f4}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns true if the string is ''
+FUNCTION StrIsEmpty : BOOL
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrIsEmpty := Str = '';]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

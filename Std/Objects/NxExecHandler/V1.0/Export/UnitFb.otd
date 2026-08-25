@@ -1,0 +1,76 @@
+﻿<* FunctionBlock name="<%=@this.Name%>" extends="<%=@this.BaseType%>" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+<* DeclarationEnd *>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnApplyParameters" type="VOID" accessSpecifier="PROTECTED" comment="Set/copy parameters to internal symbols, children, chains and addons" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+CASE Reason OF
+
+  OpconApplyParReason.STARTUP:
+    // executed once after PLC start
+
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time the unit state changes to OPERATIONAL (e.g. for ParCfg)
+
+  OpconApplyParReason.EXECUTION_STARTED:
+    // executed once every time execution of unit is started (e.g. for ParCmd)
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change (e.g. reinitialization of pointers and references)
+
+  OpconApplyParReason.IMMEDIATELY:
+    // executed every cycle (e.g. for ParImm)
+
+END_CASE
+
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnApplyOutputs" type="VOID" accessSpecifier="PROTECTED" comment="Set output values of this handler" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// reason of this method's call
+  Reason : OpconApplyOutputsReason;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+CASE Reason
+OF
+  OpconApplyOutputsReason.EXECUTION_DONE:
+    // executed when a command finished (e.g. for OutCmd)
+
+  OpconApplyOutputsReason.IMMEDIATELY:
+    // executed every cycle (e.g. for immediate outputs)
+  
+    // Home position calculation (parsed)
+    IsInHomePosition := FALSE;
+	
+END_CASE
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnCheckDataConsistency" type="OpconDataConsistency" accessSpecifier="PROTECTED" *>
+<* DeclarationEnd *>
+// Initialize return value
+OnCheckDataConsistency := OpconDataConsistency.DATA_CONSISTENT;
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnInitHierarchy" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="true" *>
+<* DeclarationEnd *>
+<% foreach (var child in @ownerObject.ChildUnits){%>
+    // Add <%=child.Name%>
+    <%=child.UnitInstance.FullName%>.InstanceID := <%=child.InstanceId%>;
+    <%=child.UnitInstance.FullName%>.AddExtension(<%=child.ExtensionInstance.FullName%>);
+    AddUnit(<%=child.UnitInstance.FullName%>);
+
+<% }%>
+// Add modes
+<% foreach (var mode in @ownerObject.ProjectModes){%>
+    AddMode(<%=mode.CodeEntityInstance.FullName%><% *luId* %>, <%=mode.EnumItem.FullName%>);
+<% }%>
+
+// Add Add-ons
+<% foreach (var addOn in @ownerObject.AddOns){%>
+    AddAddOn(<%=addOn.UnitInstance.FullName%>);
+<% }%>

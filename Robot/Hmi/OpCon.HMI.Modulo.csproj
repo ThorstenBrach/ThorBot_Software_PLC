@@ -1,0 +1,167 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B11836DE-44D1-49AA-9FAF-5F450B5E2B43}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Bosch.OpCon.HMI.Modulo</RootNamespace>
+    <AssemblyName>OpCon.HMI.Modulo</AssemblyName>
+    <TargetFrameworkVersion>v2.0</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Std\HMImodulo_V4_0\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Std\HMImodulo_V4_0\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\Std\HMImodulo_V4_0\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisLogFile>bin\Debug\OpConHMIModulo.exe.CodeAnalysisLog.xml</CodeAnalysisLogFile>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisRuleDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <OutputPath>..\..\Std\HMImodulo_V4_0\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisLogFile>bin\Release\OpCon.HMI.Modulo.exe.CodeAnalysisLog.xml</CodeAnalysisLogFile>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisRuleDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+    <CodeAnalysisFailOnMissingRules>false</CodeAnalysisFailOnMissingRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OpCon.HMI.Interfaces">
+      <HintPath>..\..\Std\Hmi_V5_11\OpCon.HMI.Interfaces.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="OpCon.HMI.Modulo.Forms">
+      <HintPath>..\..\Std\Hmi_V5_11\OpCon.HMI.Modulo.Forms.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="OpCon.HMI.Modulo.Shared">
+      <HintPath>..\..\Std\Hmi_V5_11\OpCon.HMI.Modulo.Shared.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="OpCon.HMI.Modulo.StdWindows">
+      <HintPath>..\..\Std\Hmi_V5_11\OpCon.HMI.Modulo.StdWindows.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="OpCon.MeasComm.Client">
+      <HintPath>..\..\Std\Hmi_V5_11\OpCon.MeasComm.Client.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="OpCon.MeasComm.ItemProvider">
+      <HintPath>..\..\Std\Hmi_V5_11\OpCon.MeasComm.ItemProvider.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="OpCon.HMI.Modulo.Design">
+      <HintPath>..\..\Std\Hmi_V5_11\OpCon.HMI.Modulo.Design.dll</HintPath>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="VisiWinNET.Embedded.Systems">
+      <Private>True</Private>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+    <Reference Include="VisiWinNET.Embedded.Forms">
+      <Private>True</Private>
+      <CopyLocal>True</CopyLocal>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SmartForms\f74ba700-ea44-4180-b14f-cd62aacd7e69\Operation.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\42299fdc-66e4-48eb-88bf-8c6fceea496d\Servo.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\8ee12d78-f7aa-4a5f-a75e-b2ecb54cc504\Operation.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\14934496-6415-42d4-9b1f-89824d653176\JogJ.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\14934496-6415-42d4-9b1f-89824d653176\Teach.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\14934496-6415-42d4-9b1f-89824d653176\Status.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\926f5fbb-a26f-4026-adeb-64ade37ff783\StatusTile.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\926f5fbb-a26f-4026-adeb-64ade37ff783\StatusTile.resources">
+      <DependentUpon>StatusTile.sfc</DependentUpon>
+    </Content>
+    <Content Include="SmartForms\ebc21ee2-cbc0-4344-87c9-47ba51028174\Control.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\14934496-6415-42d4-9b1f-89824d653176\JogL.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\c9f19e06-2fb4-4e78-8dc5-2068de9d8849\Velocitymode1.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\cc4558ef-de9a-4b30-b8d2-96cb48edc7ca\JogL.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\cc4558ef-de9a-4b30-b8d2-96cb48edc7ca\JogJ.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\cc4558ef-de9a-4b30-b8d2-96cb48edc7ca\Teach.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\cc4558ef-de9a-4b30-b8d2-96cb48edc7ca\Status.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+    <Content Include="SmartForms\ad35c5e3-2e58-4967-b6af-6fd59739e4c3\Control.sfc">
+      <SubType>SmartForm</SubType>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <ProjectExtensions>
+    <VisualStudio xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+      <UserProperties VisiWinNETRuntimeType="Compact" VisiWinNETVersion="6.5" VisiWinNETProjectName="OpCon.HMI.Modulo" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetCrashProtectionRating" Id="{fcf84bd0-2ca4-4fcb-9024-f70001ce0ecc}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetCrashProtectionRating :
+STRUCT
+  /// CRASH component 1
+  crash1 : DINT;
+  /// CRASH component 2
+  crash2 : DINT;
+  /// CRASH component 3
+  crash3 : DINT;
+  /// CRASH component 4
+  crash4 : DINT;
+  /// CRASH component 5
+  crash5 : DINT;
+  /// CRASH component 6
+  crash6 : DINT;
+  /// CRASH component 7
+  crash7 : DINT;
+  /// Feedback rate in hertz
+  Hz     : LREAL;
+  /// Message timestamp
+  MsgTs  : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

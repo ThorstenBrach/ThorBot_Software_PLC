@@ -1,0 +1,40 @@
+<%para EAD7B6D9-1106-46EA-A604-789140CE3791; Filepath %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="LightGray" Size="1200, 616" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <GroupBox wfml:ID="GroupBox1" BackColor="White" Location="8, 8" Size="900, 589" TabIndex="2161">
+        <property.Border Style="None" />
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button3" SecondaryBtn="True" ImageBorderPadding="8" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button3.Image" ImageDown="@SFCRes:Mod_Button3.ImageDown" Location="558, 529" Size="56, 56" TabIndex="2275">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.LoggingUpdateTable" />
+          </Mod_Button>
+          <Mod_Label wfml:ID="Mod_Label2" Location="224, 541" Size="126, 32" TabIndex="2162">
+            <property.LocalizedText TextPrefix="LoggerLevel" TextGroup="ProgrammableRobot" Text="LoggerLevel" TextOn="LoggerLevel" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_TextFileViewer wfml:ID="Mod_TextFileViewer1" FilePath="<%=Filepath.Value%>\Logging\Logging.txt" BackColor="White" Font="Bosch Sans Regular, 8pt" Location="8, 54" Size="882, 467" TabIndex="2165">
+            <property.VWItemSelectedLine Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.LoggingLinesInFile" />
+            <property.VWItemReload Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.LoggingUpdateTable" />
+          </Mod_TextFileViewer>
+          <Mod_Switch wfml:ID="Mod_Switch1" TextAlign="MiddleLeft" Location="8, 529" Size="217, 56" TabIndex="2163">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.LoggingActive" />
+            <property.LocalizedText TextPrefix="LoggerActive" TextGroup="ProgrammableRobot" Text="LoggerActive" TextOn="LoggerActive" />
+          </Mod_Switch>
+          <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" Location="8, 14" Size="404, 32" TabIndex="2161">
+            <property.LocalizedText TextPrefix="Logger" TextGroup="ProgrammableRobot" Text="Logger" TextOn="Logger" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ComboBox wfml:ID="Mod_ComboBox1" EnumName="OpconLoggerLogLevel" EnumMaxValue="4" Location="360, 530" Size="168, 56" TabIndex="2160">
+            <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.LoggingLevel" />
+          </Mod_ComboBox>
+          <Mod_Button wfml:ID="Mod_Button1" ImageBorderPadding="8" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" Location="669, 529" Size="224, 56" TabIndex="2144">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.CloseLoggingView" />
+            <property.LocalizedText TextPrefix="ApplyAndClose" TextGroup="ProgrammableRobot" Text="ApplyAndClose" TextOn="ApplyAndClose" />
+          </Mod_Button>
+        </property.Controls>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

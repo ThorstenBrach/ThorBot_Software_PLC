@@ -1,0 +1,526 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="BodyExtension" Id="{a1022284-17da-45f0-9192-5023cf223e09}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for BodyUnit
+FUNCTION_BLOCK BodyExtension EXTENDS OpconCmdHandlerExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  ExecTest       : BOOL;
+  ExecHome       : BOOL;
+  ExecPick       : BOOL;
+  ExecPickAfter  : BOOL;
+  ExecPlace      : BOOL;
+  ExecPlaceAfter : BOOL;
+END_VAR
+VAR_OUTPUT
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseTest        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningTest        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeTest       : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseHome        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningHome        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeHome       : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleasePick        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningPick        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimePick       : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleasePickAfter   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningPickAfter   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimePickAfter  : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleasePlace       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningPlace       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimePlace      : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleasePlaceAfter  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningPlaceAfter  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimePlaceAfter : TIME;
+END_VAR
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// Rising edge of any manual function of this unit
+  {attribute 'OPC.UA.DA' := '0'}
+  _manStartR : R_TRIG;
+  /// Reference to unit of this extension
+  {attribute 'OPC.UA.DA' := '0'}
+  _rUnit     : REFERENCE TO BodyUnit;
+  /// Stepping variable for case chain of manual functions
+  {attribute 'OPC.UA.DA' := '0'}
+  _step      : DWORD;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="ManHome" Id="{1e2701d4-f28d-42ed-8335-abe66815d104}">
+      <Declaration><![CDATA[/// Manual function Home sequence
+METHOD PROTECTED ManHome : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManHome := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := BodyCmd.HOME;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimeHome     := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManHome        := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManPick" Id="{c6c389a2-40f1-48ca-988d-1571b5fefffa}">
+      <Declaration><![CDATA[/// Manual function Pick sequence
+METHOD PROTECTED ManPick : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManPick := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := BodyCmd.PICK;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimePick     := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManPick        := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManPickAfter" Id="{c47baa46-df74-4ff0-99f6-e9ac20d48f75}">
+      <Declaration><![CDATA[/// Manual function PickAfter sequence
+METHOD PROTECTED ManPickAfter : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManPickAfter := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := BodyCmd.PICK_AFTER;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimePickAfter := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute  := FALSE;
+      _step           := 0;
+      ManPickAfter    := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManPlace" Id="{2a2dedb8-a47f-4dfc-b057-2a68434a835e}">
+      <Declaration><![CDATA[/// Manual function Place sequence
+METHOD PROTECTED ManPlace : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManPlace := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := BodyCmd.PLACE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimePlace    := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManPlace       := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManPlaceAfter" Id="{4f3eaf58-46e2-4171-bdf7-288861a97a78}">
+      <Declaration><![CDATA[/// Manual function PlaceAfter sequence
+METHOD PROTECTED ManPlaceAfter : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManPlaceAfter := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := BodyCmd.PLACE_AFTER;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimePlaceAfter := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute   := FALSE;
+      _step            := 0;
+      ManPlaceAfter    := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManTest" Id="{983fbb0e-89bd-4d1e-a65b-2a58145a524d}">
+      <Declaration><![CDATA[/// Manual function Test sequence
+METHOD PROTECTED ManTest : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManTest := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := BodyCmd.TEST;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimeTest     := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManTest        := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{4db47c51-f3eb-46d6-960d-00f580400b15}">
+      <Declaration><![CDATA[/// Cyclic actions
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO BodyUnit;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit, CommonManRelease, ActiveToken, OnlineChange);
+////<END_OES_CODE>}}}
+
+// Place any application code here that shall be executed with every cycle of this extension
+// (note: the extension might not be called every PLC cycle!)
+;
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManFinish" Id="{671c13b4-cb9f-4a44-896b-e52f1a5a34a8}">
+      <Declaration><![CDATA[/// Finish manual functions
+METHOD PROTECTED OnManFinish
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="ResetFlags">{{{
+_onManFinish := OK;
+
+// Call base
+SUPER^.OnManFinish();
+
+// Reset active flags
+RunningTest       := FALSE;
+RunningHome       := FALSE;
+RunningPick       := FALSE;
+RunningPickAfter  := FALSE;
+RunningPlace      := FALSE;
+RunningPlaceAfter := FALSE;
+
+// Reset Exec if state delay elapsed
+IF( NOT _stdUnitExtData.ManStateDelayActive )
+THEN
+  ExecTest       := FALSE;
+  ExecHome       := FALSE;
+  ExecPick       := FALSE;
+  ExecPickAfter  := FALSE;
+  ExecPlace      := FALSE;
+  ExecPlaceAfter := FALSE;
+END_IF
+
+// Wait Exec of all functions is reset by external application
+IF( ExecTest       ) OR
+  ( ExecHome       ) OR
+  ( ExecPick       ) OR
+  ( ExecPickAfter  ) OR
+  ( ExecPlace      ) OR
+  ( ExecPlaceAfter )
+THEN
+  _onManFinish := RUNNING;
+END_IF
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRelease" Id="{f4500cff-54f8-4594-8ece-b0e7c19352ec}">
+      <Declaration><![CDATA[/// Release conditions for manual functions of Body
+METHOD PROTECTED OnManRelease
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+// Release condition for manual function "Test"
+ReleaseTest :=       CommonManRelease AND // manual functions generally allowed
+                     TRUE;               // add your conditions here
+
+// Release condition for manual function "Home"
+ReleaseHome :=       CommonManRelease AND // manual functions generally allowed
+                     TRUE;               // add your conditions here
+
+// Release condition for manual function "Pick"
+ReleasePick :=       CommonManRelease AND // manual functions generally allowed
+                     TRUE;               // add your conditions here
+
+// Release condition for manual function "PickAfter"
+ReleasePickAfter :=  CommonManRelease AND // manual functions generally allowed
+                     TRUE;               // add your conditions here
+
+// Release condition for manual function "Place"
+ReleasePlace :=      CommonManRelease AND // manual functions generally allowed
+                     TRUE;               // add your conditions here
+
+// Release condition for manual function "PlaceAfter"
+ReleasePlaceAfter := CommonManRelease AND // manual functions generally allowed
+                     TRUE;               // add your conditions here
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRun" Id="{9d0a11e2-3b4c-429d-94bb-3a2a0be01837}">
+      <Declaration><![CDATA[/// Run manual functions
+METHOD PROTECTED OnManRun : DINT
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnManRun := SUPER^.OnManRun(Cancel);
+
+// Handle cancel or lost connection to external application
+IF( Cancel                           ) OR
+  ( _stdUnitExtData.RemoteCallerLost )
+THEN
+  ExecTest       := FALSE;
+  ExecHome       := FALSE;
+  ExecPick       := FALSE;
+  ExecPickAfter  := FALSE;
+  ExecPlace      := FALSE;
+  ExecPlaceAfter := FALSE;
+END_IF
+
+// Call manual function "Test"
+IF( RunningTest )
+THEN
+  OnManRun := ManTest(Cancel);
+END_IF
+
+// Call manual function "Home"
+IF( RunningHome )
+THEN
+  OnManRun := ManHome(Cancel);
+END_IF
+
+// Call manual function "Pick"
+IF( RunningPick )
+THEN
+  OnManRun := ManPick(Cancel);
+END_IF
+
+// Call manual function "PickAfter"
+IF( RunningPickAfter )
+THEN
+  OnManRun := ManPickAfter(Cancel);
+END_IF
+
+// Call manual function "Place"
+IF( RunningPlace )
+THEN
+  OnManRun := ManPlace(Cancel);
+END_IF
+
+// Call manual function "PlaceAfter"
+IF( RunningPlaceAfter )
+THEN
+  OnManRun := ManPlaceAfter(Cancel);
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManStart" Id="{dedfb97e-124d-4ad9-b4dd-4a0896c7300c}">
+      <Declaration><![CDATA[/// Start manual functions
+METHOD PROTECTED OnManStart : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="Start manual functions">{{{
+OnManStart := RUNNING;
+
+// Start manual function "Test"
+IF( ExecTest          ) AND
+  ( ReleaseTest       )
+THEN
+  RunningTest       := TRUE;
+  OnManStart        := OK;
+END_IF
+
+// Start manual function "Home"
+IF( ExecHome          ) AND
+  ( ReleaseHome       )
+THEN
+  RunningHome       := TRUE;
+  OnManStart        := OK;
+END_IF
+
+// Start manual function "Pick"
+IF( ExecPick          ) AND
+  ( ReleasePick       )
+THEN
+  RunningPick       := TRUE;
+  OnManStart        := OK;
+END_IF
+
+// Start manual function "PickAfter"
+IF( ExecPickAfter     ) AND
+  ( ReleasePickAfter  )
+THEN
+  RunningPickAfter  := TRUE;
+  OnManStart        := OK;
+END_IF
+
+// Start manual function "Place"
+IF( ExecPlace         ) AND
+  ( ReleasePlace      )
+THEN
+  RunningPlace      := TRUE;
+  OnManStart        := OK;
+END_IF
+
+// Start manual function "PlaceAfter"
+IF( ExecPlaceAfter    ) AND
+  ( ReleasePlaceAfter )
+THEN
+  RunningPlaceAfter := TRUE;
+  OnManStart        := OK;
+END_IF
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

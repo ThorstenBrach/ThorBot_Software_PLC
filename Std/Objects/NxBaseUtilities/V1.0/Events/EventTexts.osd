@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A4680366-013E-11E1-8619-000423132FC8">
+      <EventText id="1">
+        <Text lcid="1031" value="Max. Anzahl der Wiederholungsversuche erreicht (WaitAddonDoneOrRepeat)." />
+        <Text lcid="1033" value="Max. number of repeat attempts reached (WaitAddonDoneOrRepeat)." />
+      </EventText>
+      <EventText id="2">
+        <Text lcid="1031" value="Programmierfehler: WaitAddonDone wird mit unerwartetem ExecState aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitAddonDone is called with unexpected ExecState." />
+      </EventText>
+      <EventText id="3">
+        <Text lcid="1031" value="Programmierfehler: WaitAddonDone wird mit Execute=FALSE aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitAddonDone is called with Execute=FALSE." />
+      </EventText>
+      <EventText id="4">
+        <Text lcid="1031" value="Programmierfehler: WaitAddonDone wird mit ExecState READY aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitAddonDone is called with ExecState READY." />
+      </EventText>
+      <EventText id="5">
+        <Text lcid="1031" value="Max. Anzahl der Wiederholungsversuche erreicht (WaitUnitDoneOrRepeat)." />
+        <Text lcid="1033" value="Max. number of repeat attempts reached (WaitUnitDoneOrRepeat)." />
+      </EventText>
+      <EventText id="6">
+        <Text lcid="1031" value="Programmierfehler: WaitUnitDone wird mit unerwartetem ExecState aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitUnitDone is called with unexpected ExecState." />
+      </EventText>
+      <EventText id="7">
+        <Text lcid="1031" value="Programmierfehler: WaitUnitDone wird mit Execute=FALSE aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitUnitDone is called with Execute=FALSE." />
+      </EventText>
+      <EventText id="8">
+        <Text lcid="1031" value="Programmierfehler: WaitUnitDone wird mit ExecState READY aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitUnitDone is called with ExecState READY." />
+      </EventText>
+      <EventText id="9">
+        <Text lcid="1031" value="Programmierfehler: WaitSubchainDone wird mit unerwartetem ExecState aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitSubchainDone is called with unexpected ExecState." />
+      </EventText>
+      <EventText id="10">
+        <Text lcid="1031" value="Programmierfehler: WaitSubchainDone wird mit Execute=FALSE aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitSubchainDone is called with Execute=FALSE." />
+      </EventText>
+      <EventText id="11">
+        <Text lcid="1031" value="Programmierfehler: WaitSubchainDone wird mit ExecState READY aufgerufen." />
+        <Text lcid="1033" value="Programming error: WaitSubchainDone is called with ExecState READY." />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

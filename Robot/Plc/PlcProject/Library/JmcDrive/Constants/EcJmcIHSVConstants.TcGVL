@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="EcJmcIHSVConstants" Id="{79854e67-63e3-4846-8abc-38a2c6373c50}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+  /// Object ID 
+  OOID : OOID_T := OpconObjectIdFromString( '2C25A3B5-3B63-4DB8-B464-4C35087A27DA' );   
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">   
+	<TypesDef def="1.0">
+    <CodeEntity name="ProgrammableRobotWizardManagerRobotPointList" baseType="ProgrammableRobotWizardManagerTemplate">
+      <Item name="StartStep"                                                varType="INT" />	
+      <Item name="SelectedRobotPointListNumberOfRobotPoints"                varType="UDINT" />
+      <Item name="SelectedRobotPointListReferenceCoordinateSystemName"      varType="STRING" />
+      <Item name="SelectedRobotPointListToolName"                           varType="STRING" />
+      <Item name="SelectedRobotPointListComment"                            varType="STRING" />
+      <Item name="TestButtonEnabled"                                        varType="BOOL" />
+	  <Item name="DirectEditButtonEnabled"                                  varType="BOOL" />  
+    </CodeEntity>
+    
+    
+    <CodeEntity name="ProgrammableRobotWizardRobotPointList">
+      <Item name="RobotPointList"                                       structRef="ProgrammableRobotRobotPointList" />
+      <Item name="RobotPointListName"                                   varType="STRING" />
+      <Item name="RobotPointListCurrentName"                            varType="STRING" />
+      <Item name="RobotPointListId"                                     varType="STRING" />
+      <Item name="RobotPointListHardDiskPath"                           varType="STRING" />
+      <Item name="_stepReference"                                       structRef="ProgrammableRobotWizardStepRobotPointListRefCoordSystem" />
+      <Item name="_stepTool"                                            structRef="ProgrammableRobotWizardStepRobotPointListTool" />
+      <Item name="_stepEditor"                                          structRef="ProgrammableRobotWizardStepRobotPointListEditor" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRobotPointListRefCoordSystem">
+      <Item name="UseRcs"                                               varType="BOOL" />
+      <Item name="UseNotRcs"                                            varType="BOOL" />
+      <Item name="EnableReuseRefSystemButton"                           varType="BOOL" />
+      <Item name="NameRobotReferenceCoordinateSystem"                   varType="STRING" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRobotPointListTool">
+      <Item name="UseToolFlange"                                        varType="BOOL" />
+      <Item name="UseNotToolFlange"                                     varType="BOOL" />
+      <Item name="EnableReuseToolButton"                                varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRobotPointListEditor">
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"          varType="DINT" />
+    </CodeEntity>
+    
+	</TypesDef>
+</OpconStdDefinition>

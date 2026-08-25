@@ -1,0 +1,137 @@
+﻿<* FunctionBlock name="<%=@this.Name%>" extends="<%=@this.BaseType%>" comment="<%= string.IsNullOrEmpty(@this.Comment) ? "Extension for " + @ownerObject.UnitCodeEntity.Name : @this.Comment %>" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+<% bool btc = @configurationRoot.PlcType == Bosch.OpCon.Engineering.ControlSystems.Interfaces.PlcType.BTC; %>
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// Rising edge of any manual function of this unit
+<% if (btc) { %>
+  {attribute 'OPC.UA.DA' := '0'}
+<% } %>
+  _manStartR : R_TRIG;
+  /// Reference to unit of this extension
+<% if (btc) { %>
+  {attribute 'OPC.UA.DA' := '0'}
+<% } %>
+  _rUnit     : REFERENCE TO <%=@ownerObject.UnitCodeEntity.Name%>;
+  /// Stepping variable for case chain of manual functions
+<% if (btc) { %>
+  {attribute 'OPC.UA.DA' := '0'}
+<% } %>
+  _step      : DWORD;        
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnCommonManRelease" type="BOOL" accessSpecifier="PROTECTED" comment="Determine common release condition for all nodes below this mode handler" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Currently active operation mode
+  ModeId : BYTE;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+// Set the common release conditions for manual functions (e.g. safety doors closed, ...)
+OnCommonManRelease := ( NOT <%=@ownerObject.UnitInstance.FullName%>.ManualFunctionRunning );
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnModeChanged" type="VOID" accessSpecifier="PROTECTED" comment="Called once each time operation mode changes" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Currently active operation mode
+  ModeId : BYTE;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="Button visibility">{{{
+
+// Set visibility of HMI buttons
+<% if (@ownerObject.Modes.Count > 0) {%>
+CASE ModeId
+OF
+<% foreach (var mode in @ownerObject.Modes){%>
+  <%=mode.EnumItem.FullName%>:
+    StopVisible           := <%=mode.StopVisible.ToString().ToUpper()%>;  
+    StartVisible          := <%=mode.StartVisible.ToString().ToUpper()%>; 
+    StepVisible           := <%=mode.StepVisible.ToString().ToUpper()%>;
+    RunEmptyVisible       := <%=mode.RunEmptyVisible.ToString().ToUpper()%>;
+    ManualFunctionsActive := <%=mode.ManFuncsActive.ToString().ToUpper()%>;
+
+<%}%>
+  ELSE
+    StopVisible           := FALSE;  
+    StartVisible          := FALSE; 
+    StepVisible           := FALSE;
+    RunEmptyVisible       := FALSE;
+    ManualFunctionsActive := FALSE;
+END_CASE
+<% }%>
+////<END_OES_CODE>}}}
+<% // ------------------------------------------------------------------------------------------------------------%>
+<% if (@ownerObject.Modes.Count > 0) {%>
+<* method name="OnModeRelease" type="BOOL" accessSpecifier="PROTECTED" comment="Release condition for currently active mode" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Currently active operation mode
+  ModeId : BYTE;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+// Return the release conditions for the active operation mode here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+<% if (@ownerObject.Modes.Count > 0) {%>
+
+CASE ModeId
+OF
+<% foreach (var mode in @ownerObject.Modes){%>
+  <%=mode.EnumItem.FullName%>:
+    OnModeRelease := FALSE;
+
+<% }%>
+  ELSE
+    OnModeRelease := FALSE;
+END_CASE
+<% }%>
+<% }%>
+<% if (@ownerObject.ProjectManualFunctions.Count > 0) { %>
+<% // MAN MOVE ------------------------------------------------------------------------------------------------------------%>
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions){%>
+<%= manualFunction.ExecutionCode%>
+<% }%>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnCall" type="VOID" accessSpecifier="PROTECTED" comment="Cyclic actions" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO <%=@ownerObject.UnitCodeEntity.Name%>;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit, CommonManRelease, ActiveToken, OnlineChange);
+////<END_OES_CODE>}}}
+
+// Place any application code here that shall be executed with every cycle of this extension
+// (note: the extension might not be called every PLC cycle!)
+;
+<% // ------------------------------------------------------------------------------------------------------------%>
+<%T= ?system?_Common\ExtensionOnManFinished.otd %>
+<%T= ?system?_Common\ExtensionOnManRelease.otd %>
+<%T= ?system?_Common\ExtensionOnManRun.otd %>
+<%T= ?system?_Common\ExtensionOnManStart.otd %>
+<% }%>

@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="IpAgilexNeroParCmd" Id="{07a7c99c-364b-40cb-ab9e-dbb4d29ade1c}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmd :
+STRUCT
+  /// ExampleCmd
+  ExampleCmd                : IpAgilexNeroParCmdExampleCmd;
+  /// GET_VERSION
+  GetVersion                : IpAgilexNeroParCmdGetVersion;
+  /// INIT
+  InitCom                   : IpAgilexNeroParCmdInitCom;
+  /// GET_CONFIG
+  GetConfig                 : IpAgilexNeroParCmdGetConfig;
+  /// CONNECT
+  ConnectArm                : IpAgilexNeroParCmdConnectArm;
+  /// DISCONNECT
+  DisconnectArm             : IpAgilexNeroParCmdDisconnectArm;
+  /// ENABLE
+  Enable                    : IpAgilexNeroParCmdEnable;
+  /// DISABLE
+  Disable                   : IpAgilexNeroParCmdDisable;
+  /// E_STOP
+  EStop                     : IpAgilexNeroParCmdEStop;
+  /// RESET ROBOT
+  ResetRobot                : IpAgilexNeroParCmdResetRobot;
+  /// SET_SPEED_PERCENT
+  SetSpeedPercent           : IpAgilexNeroParCmdSetSpeedPercent;
+  /// SET_MOTION_MODE
+  SetMotionMode             : IpAgilexNeroParCmdSetMotionMode;
+  /// MOVE_J
+  MoveJ                     : IpAgilexNeroParCmdMoveJ;
+  /// MOVE_JS
+  MoveJs                    : IpAgilexNeroParCmdMoveJs;
+  /// MOVE_P
+  MoveP                     : IpAgilexNeroParCmdMoveP;
+  /// MOVE_L
+  MoveL                     : IpAgilexNeroParCmdMoveL;
+  /// MOVE_C
+  MoveC                     : IpAgilexNeroParCmdMoveC;
+  /// WAIT_MOTION_DONE
+  WaitMotionDone            : IpAgilexNeroParCmdWaitMotionDone;
+  /// GET_COMMAND_STATE
+  GetCommandState           : IpAgilexNeroParCmdGetCommandState;
+  /// GET_ARM_STATUS
+  GetArmStatus              : IpAgilexNeroParCmdGetArmStatus;
+  /// GET_JOINT_ANGLES
+  GetJointAngles            : IpAgilexNeroParCmdGetJointAngles;
+  /// GET_FLANGE_POSE
+  GetFlangePose             : IpAgilexNeroParCmdGetFlangePose;
+  /// SET_TCP_OFFSET
+  SetTcpOffset              : IpAgilexNeroParCmdSetTcpOffset;
+  /// GET_TCP_POSE
+  GetTcpPose                : IpAgilexNeroParCmdGetTcpPose;
+  /// GET_FIRMWARE
+  GetFirmware               : IpAgilexNeroParCmdGetFirmware;
+  /// GET_JOINT_ENABLE_STATUS
+  GetJointEnableStatus      : IpAgilexNeroParCmdGetJointEnableStatus;
+  /// GET_JOINTS_ENABLE_STATUS_LIST
+  GetJointsEnableStatusList : IpAgilexNeroParCmdGetJointsEnableStatusList;
+  /// GET_FPS
+  GetFps                    : IpAgilexNeroParCmdGetFps;
+  /// IS_OK
+  IsOk                      : IpAgilexNeroParCmdIsOk;
+  /// GET_DRIVER_STATES
+  GetDriverStates           : IpAgilexNeroParCmdGetDriverStates;
+  /// GET_MOTOR_STATES
+  GetMotorStates            : IpAgilexNeroParCmdGetMotorStates;
+  /// GET_LEADER_JOINT_ANGLES
+  GetLeaderJointAngles      : IpAgilexNeroParCmdGetLeaderJointAngles;
+  /// GET_FLANGE2TCP_POSE
+  GetFlange2TcpPose         : IpAgilexNeroParCmdGetFlange2TcpPose;
+  /// GET_TCP2FLANGE_POSE
+  GetTcp2FlangePose         : IpAgilexNeroParCmdGetTcp2FlangePose;
+  /// FK
+  Fk                        : IpAgilexNeroParCmdFk;
+  /// MOVE_MIT
+  MoveMit                   : IpAgilexNeroParCmdMoveMit;
+  /// SET_AUTO_MOTION_MODE
+  SetAutoMotionMode         : IpAgilexNeroParCmdSetAutoMotionMode;
+  /// SET_JOINT_LIMITS_ENABLED
+  SetJointLimitsEnabled     : IpAgilexNeroParCmdSetJointLimitsEnabled;
+  /// SET_NORMAL_MODE
+  SetNormalMode             : IpAgilexNeroParCmdSetNormalMode;
+  /// SET_LEADER_MODE
+  SetLeaderMode             : IpAgilexNeroParCmdSetLeaderMode;
+  /// SET_FOLLOWER_MODE
+  SetFollowerMode           : IpAgilexNeroParCmdSetFollowerMode;
+  /// INIT_EFFECTOR
+  InitEffector              : IpAgilexNeroParCmdInitEffector;
+  /// GRIPPER_DISABLE
+  GripperDisable            : IpAgilexNeroParCmdGripperDisable;
+  /// GRIPPER_CALIBRATE
+  GripperCalibrate          : IpAgilexNeroParCmdGripperCalibrate;
+  /// GRIPPER_MOVE_M
+  GripperMoveM              : IpAgilexNeroParCmdGripperMoveM;
+  /// GRIPPER_MOVE_DEG
+  GripperMoveDeg            : IpAgilexNeroParCmdGripperMoveDeg;
+  /// GRIPPER_GET_STATUS
+  GripperGetStatus          : IpAgilexNeroParCmdGripperGetStatus;
+  /// GRIPPER_GET_CTRL_STATES
+  GripperGetCtrlStates      : IpAgilexNeroParCmdGripperGetCtrlStates;
+  /// GRIPPER_SET_TEACHING_PARAM
+  GripperSetTeachingParam   : IpAgilexNeroParCmdGripperSetTeachingParam;
+  /// GRIPPER_GET_TEACHING_PARAM
+  GripperGetTeachingParam   : IpAgilexNeroParCmdGripperGetTeachingParam;
+  /// REVO2_POSITION_CTRL
+  Revo2PositionCtrl         : IpAgilexNeroParCmdRevo2PositionCtrl;
+  /// REVO2_POSITION_TIME_CTRL
+  Revo2PositionTimeCtrl     : IpAgilexNeroParCmdRevo2PositionTimeCtrl;
+  /// REVO2_GET_HAND_STATUS
+  Revo2GetHandStatus        : IpAgilexNeroParCmdRevo2GetHandStatus;
+  /// REVO2_GET_FINGER_POS
+  Revo2GetFingerPos         : IpAgilexNeroParCmdRevo2GetFingerPos;
+  /// REVO2_GET_FINGER_CURRENT
+  Revo2GetFingerCurrent     : IpAgilexNeroParCmdRevo2GetFingerCurrent;
+  /// REVO2_GET_FINGER_SPD
+  Revo2GetFingerSpd         : IpAgilexNeroParCmdRevo2GetFingerSpd;
+  /// MOVE_CPV_POS
+  MoveCpvPos                : IpAgilexNeroParCmdMoveCpvPos;
+  /// MOVE_CPV_VEL
+  MoveCpvVel                : IpAgilexNeroParCmdMoveCpvVel;
+  /// GET_CPV_POS
+  GetCpvPos                 : IpAgilexNeroParCmdGetCpvPos;
+  /// GET_CPV_VEL
+  GetCpvVel                 : IpAgilexNeroParCmdGetCpvVel;
+  /// GET_CPV_ACC
+  GetCpvAcc                 : IpAgilexNeroParCmdGetCpvAcc;
+  /// GET_CPV_DCC
+  GetCpvDcc                 : IpAgilexNeroParCmdGetCpvDcc;
+  /// GET_CPV_CV
+  GetCpvCv                  : IpAgilexNeroParCmdGetCpvCv;
+  /// GET_CPV_PP
+  GetCpvPp                  : IpAgilexNeroParCmdGetCpvPp;
+  /// GET_CPV_KP
+  GetCpvKp                  : IpAgilexNeroParCmdGetCpvKp;
+  /// GET_CPV_KI
+  GetCpvKi                  : IpAgilexNeroParCmdGetCpvKi;
+  /// SET_CPV_ACC
+  SetCpvAcc                 : IpAgilexNeroParCmdSetCpvAcc;
+  /// SET_CPV_DCC
+  SetCpvDcc                 : IpAgilexNeroParCmdSetCpvDcc;
+  /// SET_CPV_CV
+  SetCpvCv                  : IpAgilexNeroParCmdSetCpvCv;
+  /// SET_CPV_PP
+  SetCpvPp                  : IpAgilexNeroParCmdSetCpvPp;
+  /// SET_CPV_KP
+  SetCpvKp                  : IpAgilexNeroParCmdSetCpvKp;
+  /// SET_CPV_KI
+  SetCpvKi                  : IpAgilexNeroParCmdSetCpvKi;
+  /// GET_JOINT_ANGLE_VEL_LIMITS
+  GetJointAngleVelLimits    : IpAgilexNeroParCmdGetJointAngleVelLimits;
+  /// GET_JOINT_ACC_LIMITS
+  GetJointAccLimits         : IpAgilexNeroParCmdGetJointAccLimits;
+  /// GET_FLANGE_VEL_ACC_LIMITS
+  GetFlangeVelAccLimits     : IpAgilexNeroParCmdGetFlangeVelAccLimits;
+  /// GET_CRASH_PROTECTION_RATING
+  GetCrashProtectionRating  : IpAgilexNeroParCmdGetCrashProtectionRating;
+  /// CALIBRATE_JOINT
+  CalibrateJoint            : IpAgilexNeroParCmdCalibrateJoint;
+  /// CLEAR_JOINT_ERROR
+  ClearJointError           : IpAgilexNeroParCmdClearJointError;
+  /// SET_JOINT_ANGLE_VEL_LIMITS
+  SetJointAngleVelLimits    : IpAgilexNeroParCmdSetJointAngleVelLimits;
+  /// SET_JOINT_ACC_LIMITS
+  SetJointAccLimits         : IpAgilexNeroParCmdSetJointAccLimits;
+  /// SET_FLANGE_VEL_ACC_LIMITS
+  SetFlangeVelAccLimits     : IpAgilexNeroParCmdSetFlangeVelAccLimits;
+  /// SET_CRASH_PROTECTION_RATING
+  SetCrashProtectionRating  : IpAgilexNeroParCmdSetCrashProtectionRating;
+  /// GET_ROBOT_STATUS
+  GetRobotState             : IpAgilexNeroParCmdGetRobotState;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

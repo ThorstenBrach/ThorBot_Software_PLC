@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdSetFlangeVelAccLimits" Id="{a46cef90-bef4-4130-9278-796996247a86}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdSetFlangeVelAccLimits :
+STRUCT
+  /// Maximum linear velocity
+  MaxLinearVel  : LREAL;
+  /// Maximum angular velocity
+  MaxAngularVel : LREAL;
+  /// Maximum linear acceleration
+  MaxLinearAcc  : LREAL;
+  /// Maximum angular acceleration
+  MaxAngularAcc : LREAL;
+  /// Timeout in seconds
+  TimeoutSec    : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

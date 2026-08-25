@@ -1,0 +1,43 @@
+<%para StaubliCS9uniValPlc|F87BE9AE-5F2F-44EF-9D28-5ECF51A176E8; RobotType%>
+<%para StaubliCS9uniValPlc|ADA255A1-D533-48B0-9939-9167735CC985; LastPointInListNonBlended%>
+<%para 34792EBF-B972-4FC8-8EBD-DCCB3766B54A; ProcessData%>
+<%para C2B22E13-0F6F-4B09-B378-F7F426FC1F15; SafeReferencingTimeout%>
+<%bool HasProcessDataModule = false;%>
+
+<% if (RobotType.Value == 1) {%>
+    // type of staeubli robot  
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.RobotType := ProgrammableRobotRobotType.SIX_AXIS;
+<%}
+else 
+{%>
+    // type of staeubli robot    
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.RobotType := ProgrammableRobotRobotType.SCARA;
+<%}%>
+
+<% if (LastPointInListNonBlended.Value) {%>
+    // LastPointInListNonBlended  
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.LastPointInListNonBlended := TRUE;
+<%}
+else 
+{%>
+    // LastPointInListNonBlended    
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.LastPointInListNonBlended := FALSE;
+<%}%>
+
+    // SafeReferencingTimeout    
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.SafeReferencingTimeout := DWORD_TO_TIME(1000 * <%=SafeReferencingTimeout.Value%>);
+
+<%foreach (Bosch.OpCon.Engineering.ControlSystems.PeripheralUnitDrop item in @this.ChildUnits){%>
+<%if (item.DeviceTypeId.Equals("1412_40|131073")){%>
+<%HasProcessDataModule = true;%>
+    // assigning staubli CS9 in- and outputs from device
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.Input  <% *luAssign* %> := ADR (<%=item.PeripheralInstance.Name%>.Input);
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.Output <% *luAssign* %> := ADR (<%=item.PeripheralInstance.Name%>.Output);
+<%}%>
+<%}%>
+
+<%if(HasProcessDataModule == false){%>
+    // assigning staubli CS9 in- and outputs  from module
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.Input  <% *luAssign* %> := ADR (<%=ProcessData.FullName%>.Input);
+    <%=@this.PeripheralInstance.FullName%>.ParCfg.Output <% *luAssign* %> := ADR (<%=ProcessData.FullName%>.Output);
+<%}%>

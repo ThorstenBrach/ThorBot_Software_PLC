@@ -1,0 +1,7 @@
+﻿<%para 2898C12D-6042-4323-9007-70B702ABA573; PortNo %>
+<%para 7C1727CF-A714-4E69-B193-0251722E1F3B; MaxDatabaseEntries %>
+<Connection>
+  <Port><%=PortNo.Value %></Port>
+  <EventTextsFilePath>Events.xml</EventTextsFilePath>
+  <MaxEntriesAllowed><%= MaxDatabaseEntries.Value %></MaxEntriesAllowed>
+</Connection>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="IdManagerBase" refId="4C13BF1F-924A-450E-88DB-56E0102E26B3" version="1.3.6.0" formatVersion="1" toolVersions="4.6" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_10.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textDe="Id-Verwaltung von Dateien" textEn="Id management of data"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBaseSysDep"     refLink="A467FB0E-013E-11E1-8619-000423132FC8" version="1.0" />
+      <BaseRefId name="NxFileSysDep"     refLink="A467FB12-013E-11E1-8619-000423132FC8" version="1.0" />
+    </BaseRefIds>
+    <Documentation link="Documentation\NexeedIdManagerBase_TechnicalManual_DE.chm"/>
+  </Common>
+  <Content>
+    <PlcContent>
+      <Library name="IdManager" link="Library\Library.osd" refId="0DD56FEC-3228-417D-BCA0-580C62665BC9"/>
+    </PlcContent>
+  </Content>
+</Object>

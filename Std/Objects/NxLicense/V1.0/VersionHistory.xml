@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.2.0" date="2024-06-14">
+    <ChangeItem category="Translation" text="Czech translations added" textDe="Tschechische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2023-12-04">
+    <ChangeItem category="Maintenance" text="Version history changed" textDe="Versionshistorie geändert"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2023-06-27">
+    <ChangeItem category="NewRelease" text="Initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

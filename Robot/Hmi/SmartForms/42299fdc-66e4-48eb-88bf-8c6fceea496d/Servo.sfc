@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="944, 592" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_ComboBox wfml:ID="Mod_ComboBox1" UseTokenHandling="True" EnumName="DeviceTorqueMode" EnumMaxValue="3" EnumMinValue="1" Location="357, 4" Size="169, 56" TabIndex="11">
+        <property.VWItemSelectedIndex Name="Ch1.L1.WaveShareBoard.Extension.ParCmd.WriteTorqueEnable.Mode" />
+      </Mod_ComboBox>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" UseItemText="True" RegionLayout="LabelLeft" Location="357, 196" Size="169, 56">
+        <property.VWItem Name="Ch1.L1.WaveShareBoard.Extension.OutCmd.ReadPresentPosition.Position" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarIn wfml:ID="Mod_VarIn7" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="180, 196" Size="169, 56" TabIndex="10">
+        <property.VWItem Name="Ch1.L1.WaveShareBoard.Extension.ParCmd.ReadPresentPosition.ServoID" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn6" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="357, 132" Size="169, 56" TabIndex="9">
+        <property.VWItem Name="Ch1.L1.WaveShareBoard.Extension.ParCmd.WriteGoalPosition.Position" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn5" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="180, 132" Size="169, 56" TabIndex="8">
+        <property.VWItem Name="Ch1.L1.WaveShareBoard.Extension.ParCmd.WriteGoalPosition.ServoID" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn4" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="357, 68" Size="169, 56" TabIndex="7">
+        <property.VWItem Name="Ch1.L1.WaveShareBoard.Extension.ParCmd.WriteGoalSpeed.Speed" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn3" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="180, 68" Size="169, 56" TabIndex="6">
+        <property.VWItem Name="Ch1.L1.WaveShareBoard.Extension.ParCmd.WriteGoalSpeed.ServoID" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="180, 4" Size="169, 56" TabIndex="4">
+        <property.VWItem Name="Ch1.L1.WaveShareBoard.Extension.ParCmd.WriteTorqueEnable.ServoID" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey4" ManualFunctionName="ReadPresentPosition" Location="4, 196" Size="168, 56" TabIndex="3" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey3" ManualFunctionName="WriteGoalPosition" Location="4, 132" Size="168, 56" TabIndex="2" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="WriteGoalSpeed" Location="4, 68" Size="168, 56" TabIndex="1" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="WriteTorqueEnable" Location="4, 4" Size="168, 56" TabIndex="0" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

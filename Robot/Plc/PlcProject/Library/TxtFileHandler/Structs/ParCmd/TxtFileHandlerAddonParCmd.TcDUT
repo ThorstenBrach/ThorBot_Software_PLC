@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="TxtFileHandlerAddonParCmd" Id="{1a7033b2-3f3d-45d6-a229-3fc8412cd7d4}">
+    <Declaration><![CDATA[TYPE TxtFileHandlerAddonParCmd :
+STRUCT
+  /// Create file
+  CreateFile : TxtFileHandlerAddonParCmdCreateFile;
+  /// Read File
+  ReadFile   : TxtFileHandlerAddonParCmdReadFile;
+  /// Write File
+  WriteFile  : TxtFileHandlerAddonParCmdWriteFile;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

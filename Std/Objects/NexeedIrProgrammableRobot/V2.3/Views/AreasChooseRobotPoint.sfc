@@ -1,0 +1,190 @@
+<%para 916BBDC8-A1AA-417F-B544-14D81C93F60C; WizardArea %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label4" TextAlign="TopLeft" Font="Bosch Sans Regular, 12pt" Location="0, 92" Size="544, 84" TabIndex="2482">
+        <property.LocalizedText TextPrefix="DescriptionAreaChooseVariantPointRelation" TextGroup="ProgrammableRobot" Text="DescriptionAreaChooseVariantPointRelation" TextOn="DescriptionAreaChooseVariantPointRelation" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button1" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOff" Location="706, 92" Size="156, 56" TabIndex="2478">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemMonitor Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.VariantPointRelationListIndex" />
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.VariantPointRelation" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="ListIndex" TextGroup="ProgrammableRobot" Text="ListIndex" TextOn="ListIndex" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button2" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="552, 92" Size="156, 56" TabIndex="2477">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemMonitor Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.VariantPointRelationPointId" />
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.VariantPointRelation" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="PointId" TextGroup="ProgrammableRobot" Text="PointId" TextOn="PointId" />
+      </Mod_Button>
+      <Mod_VarOut wfml:ID="Mod_VarOut10" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="489, 232" Size="112, 32">
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointId" />
+        <property.Unit SizeRatio="0.1" TextAlign="Left">
+          <property.Text Text="|" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Regular, 12pt">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.VariantPointRelationPointId" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+      <GroupBox wfml:ID="GroupBox1" Location="563, 293" Size="184, 150" TabIndex="2468">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewJointActive" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_VarOut wfml:ID="Mod_VarOut1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 0" Size="168, 25">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointValues.TargetPos.X" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.18" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="X" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut4" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 50" Size="168, 25">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointValues.TargetPos.Z" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.18" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Z" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut5" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 25" Size="168, 25">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointValues.TargetPos.Y" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.18" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Y" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut6" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 125" Size="168, 25">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointValues.TargetPos.RZ" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.18" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RZ" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut7" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 75" Size="168, 25">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointValues.TargetPos.RX" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.18" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RX" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut8" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 100" Size="168, 25">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointValues.TargetPos.RY" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.18" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RY" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+        </property.Controls>
+      </GroupBox>
+      <Mod_Grid wfml:ID="Mod_Grid2" RowHeight="30" Font="Bosch Sans Bold, 12pt" Location="367, 196" Size="64, 328" TabIndex="2467">
+        <property.Columns>
+          <GridColumnInfo Resizeable="False" Width="60" EnumMaxValue="0" EnumMinValue="0">
+            <property.LocalizedTitle Text="Point" TextGroup="ProgrammableRobot" />
+            <property.VWItemColumnData Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.ListIndices" />
+          </GridColumnInfo>
+        </property.Columns>
+        <property.VWItemSelectedRow Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointIndex" />
+        <property.VWItemVisibleRows Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.NumberRobotPointsInSelectedList" />
+      </Mod_Grid>
+      <Mod_Label wfml:ID="Mod_Label2" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="872, 32" TabIndex="2463">
+        <property.LocalizedText TextPrefix="ChooseCheckPoint" TextGroup="ProgrammableRobot" Text="ChooseCheckPoint" TextOn="ChooseCheckPoint" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" TextAlign="TopLeft" Font="Bosch Sans Regular, 12pt" Location="0, 48" Size="872, 32" TabIndex="2464">
+        <property.LocalizedText TextPrefix="ChooseCheckPointDescription" TextGroup="ProgrammableRobot" Text="ChooseCheckPointDescription" TextOn="ChooseCheckPointDescription" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" Font="Bosch Sans Regular, 12pt" TextAlign="Left" RegionLayout="LabelLeft" Location="605, 232" Size="202, 32">
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointValues.Comment" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Regular, 12pt">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="489, 232" Size="112, 32">
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedRobotPointIndexDisplay" />
+        <property.Unit SizeRatio="0.1" TextAlign="Left">
+          <property.Text Text="|" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Regular, 12pt">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.VariantPointRelationListIndex" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 12pt" Location="488, 196" Size="171, 32" TabIndex="2462">
+        <property.LocalizedText TextPrefix="SelectedPoint" TextGroup="ProgrammableRobot" Text="SelectedPoint" TextOn="SelectedPoint" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Grid wfml:ID="Mod_Grid1" ScrollBars="Indicators" RowHeight="48" Location="4, 196" Size="314, 328" TabIndex="1">
+        <property.Columns>
+          <GridColumnInfo Width="100" EnumMaxValue="0" EnumMinValue="0">
+            <property.LocalizedTitle Text="RobotPointLists" TextGroup="ProgrammableRobot" />
+            <property.VWItemColumnData Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.RobotPointListNames" />
+          </GridColumnInfo>
+        </property.Columns>
+        <property.VWItemSelectedRow Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.SelectedTableIndex" />
+        <property.VWItemVisibleRows Name="<%=WizardArea.HmiFullName%>._stepChooseRobotPoint.NumberRobotPointLists" />
+      </Mod_Grid>
+    </property.Controls>
+  </SmartControl>
+</wfml>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!-- Unit -->
+		<CodeEntity name="UserGuidanceWizardAddOn" baseType="OpconAddOnBase"/>
+	</TypesDef>
+</OpconStdDefinition>

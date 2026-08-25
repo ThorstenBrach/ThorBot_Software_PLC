@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcIHSVRecv" Id="{0b65a5e2-337b-453d-b760-8baa25803788}">
+    <Declaration><![CDATA[TYPE EcJmcIHSVRecv :
+STRUCT
+  /// Error Code
+  ErrorCode              : UINT;
+  /// Status Word
+  StatusWord             : EcJmcIHSVStatusWord;
+  /// Operation Mode
+  OpModeDisplay          : EcJmcIHSVOpMode;
+  /// Actual Position
+  ActualPosition         : DINT;
+  /// Actual Velocity
+  ActualVelocity         : DINT;
+  /// Touch Probe Status
+  TouchProbeStatus       : UINT;
+  /// Touch Probe position value at position 1
+  TouchProbePos1PosValue : DINT;
+  /// Touch Probe position value at position 2
+  TouchProbePos2PosValue : DINT;
+  /// Digital Inputs
+  DigitalInputs          : DWORD;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

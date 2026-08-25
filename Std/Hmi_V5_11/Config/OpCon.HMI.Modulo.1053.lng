@@ -1,0 +1,459 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="Visa PLC-data" />
+                  <Text Name="BackButton" Text="Tillbaka" />
+                  <Text Name="SaveButton" Text="Spara" />
+                  <Text Name="SaveAsButton" Text="Spara som..." />
+                  <Text Name="FileLoadHeader" Text="Läs in datasats" />
+                  <Text Name="FileMismatch" Text="Fil passar inte till konfiguration!" />
+                  <Text Name="FileSaveAsHeader" Text="Spara datasats som" />
+                  <Text Name="OpcMismatch" Text="PLC-datasats passar inte till konfiguration!" />
+                  <Text Name="OverwriteQuestion" Text="Den här filen finns redan. Skriva över?" />
+                  <Text Name="YesButton" Text="Ja" />
+                  <Text Name="NoButton" Text="Nej" />
+                  <Text Name="SaveChangesQuestion" Text="Filen ändrades. Spara?" />
+                  <Text Name="Cancel" Text="Avbryt" />
+                  <Text Name="CancelButton" Text="Avbryt" />
+                  <Text Name="DataEditor" Text="Dataeditor" />
+                  <Text Name="OkButton" Text="OK" />
+                  <Text Name="ManualMenuHeading" Text="Manuell drift" />
+                  <Text Name="BasPosHeading" Text="Utgångsläge" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Fältbussdiagnos" />
+                  <Text Name="FieldbusReady" Text="Fältbuss redo" />
+                  <Text Name="MasterReady" Text="Bussmaster redo" />
+                  <Text Name="AllSlavesOk" Text="Alla Slaves OK" />
+                  <Text Name="CloseButton" Text="Stänga" />
+                  <Text Name="Running" Text="Igång" />
+                  <Text Name="Fault" Text="Fel" />
+                  <Text Name="Disabled" Text="avmarkerad" />
+                  <Text Name="StartCondition" Text="Startvillkor" />
+                  <Text Name="NoConfig" Text="Ingen konfiguration hittades" />
+                  <Text Name="ReleaseCondition" Text="Aktiveringsvillkor" />
+                  <Text Name="Expand" Text="Visa\nalla" />
+                  <Text Name="SmartExpansion" Text="Endast\nsaknade" />
+                  <Text Name="Activate" Text="Aktivera" />
+                  <Text Name="IoDiagnostics" Text="IO-diagnos" />
+                  <Text Name="FindButton" Text="Sök..." />
+                  <Text Name="ShowButton" Text="Indikeringar" />
+                  <Text Name="ClearButton" Text="Återställ\ninmatning" />
+                  <Text Name="NotFound" Text="Hittades inte" />
+                  <Text Name="Diag" Text="Diagnos" />
+                  <Text Name="ConfigFlt" Text="Konfig-fel" />
+                  <Text Name="Error" Text="Fel" />
+                  <Text Name="FltNo" Text="Nummer" />
+                  <Text Name="CleanScreenMessage" Text="Rengör bildskärm" />
+                  <Text Name="RemainingTime" Text="Återstående tid:" />
+                  <Text Name="Seconds" Text="Sek." />
+                  <Text Name="UserManagement_NewPassword" Text="Nytt lösenord" />
+                  <Text Name="UserManagement_OldPassword" Text="Gammalt lösenord" />
+                  <Text Name="UserManagement_LogOn" Text="Logga in" />
+                  <Text Name="UserManagement_LogOff" Text="Logga ut" />
+                  <Text Name="UserManagement_Password" Text="Lösenord" />
+                  <Text Name="UserManagement" Text="Användarhantering" />
+                  <Text Name="UserManagement_ChangePassword" Text="Ändra lösenord" />
+                  <Text Name="UserManagement_User" Text="Användare" />
+                  <Text Name="UserManagement_UserName" Text="Användarnamn" />
+                  <Text Name="UserManagement_Twice" Text="(2 gånger)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Vill du verkligen radera denna användare?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Skapa användare" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Bearbeta användare" />
+                  <Text Name="UserManagement_Rights" Text="Behörigheter" />
+                  <Text Name="UserManagement_DataAccess" Text="Dataeditor åtkomst" />
+                  <Text Name="Shift" Text="Skikt" />
+                  <Text Name="Count" Text="Stycken" />
+                  <Text Name="Percent" Text="Procent" />
+                  <Text Name="Begin" Text="Start" />
+                  <Text Name="End" Text="Slut" />
+                  <Text Name="Target" Text="Börvärde" />
+                  <Text Name="Sum" Text="Summa" />
+                  <Text Name="Io" Text="OK" />
+                  <Text Name="Nio" Text="IOK sammanlagt" />
+                  <Text Name="TypesButton" Text="Senast\nriggade\ntyper" />
+                  <Text Name="TypeNo" Text="Typnummer" />
+                  <Text Name="TimeSpan" Text="Tidsperiod" />
+                  <Text Name="ActivateButton" Text="Aktivera" />
+                  <Text Name="PanelInactive" Text="Panel inaktiv!" />
+                  <Text Name="PanelLocked" Text="Panel spärrad!" />
+                  <Text Name="ActivePanel" Text="Aktiv panel:" />
+                  <Text Name="RecentTypes" Text="Senaste riggade typer" />
+                  <Text Name="ShiftCounter" Text="Skikträknare" />
+                  <Text Name="DisplayText" Text="Text" />
+                  <Text Name="Device" Text="Apparat" />
+                  <Text Name="Source" Text="Källa" />
+                  <Text Name="WaitForOMC" Text="Anslut med OMC-Server ..." />
+                  <Text Name="IgnoreButton" Text="Ignorera" />
+                  <Text Name="RetryButton" Text="Upprepa" />
+                  <Text Name="AlarmDetails" Text="Larmdetaljer" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Stegkedjediagnos" />
+                  <Text Name="EventHistoryWinHeading" Text="Felhistorik" />
+                  <Text Name="FilterButton" Text="Filter" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Minuter till automatisk utloggning (0 = aldrig)" />
+                  <Text Name="Messages" Text="Meddelanden" />
+                  <Text Name="HideSubUnitMessages" Text="Släcka meddelanden från underordnade objekt" />
+                  <Text Name="ShowSubUnitMessages" Text="Visa meddelanden från underordnade objekt" />
+                  <Text Name="InstanceId" Text="Instans-ID" />
+                  <Text Name="Texts" Text="Texter" />
+                  <Text Name="General" Text="Systemtext:" />
+                  <Text Name="InstanceSpecific" Text="Instansspecifikt:" />
+                  <Text Name="Enhanced" Text="Användartext:" />
+                  <Text Name="SituationSpecific" Text="Situationsspecifikt (t.ex. kedja eller steg):" />
+                  <Text Name="MessageDetails" Text="Meddelandedetaljer" />
+                  <Text Name="ChainInfo" Text="Stegkedje-informationer" />
+                  <Text Name="ChainOwner" Text="Kedjeägare:" />
+                  <Text Name="ChainNo" Text="Kedja:" />
+                  <Text Name="StepNo" Text="Stegnummer:" />
+                  <Text Name="TimeStamp" Text="Tidsstämpel:" />
+                  <Text Name="ObjectType" Text="Objekttyp:" />
+                  <Text Name="EventNo" Text="Eventnummer:" />
+                  <Text Name="TechInfo" Text="Teknisk information" />
+                  <Text Name="AdditionalText" Text="Tilläggstext:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Denna åtgärd kräver administratörsrättigheter. Mata in lösenord:" />
+                  <Text Name="UserManagement_Users" Text="Användare" />
+                  <Text Name="UserManagement_DeleteUser" Text="Radera användare" />
+                  <Text Name="MachineOperation" Text="Maskinhantering" />
+                  <Text Name="VersionInfo" Text="Versionsinformation" />
+                  <Text Name="FileInUse" Text="Filen kan inte öppnas, eftersom den för tillfället bearbetas av en annan HMI!" />
+                  <Text Name="FileListError" Text="Fel vid laddning av fillistan!" />
+                  <Text Name="CreateArchiveError" Text="Fel vid skapandet av kopian i arkivet!" />
+                  <Text Name="Online" Text="Online" />
+                  <Text Name="FileFormatError" Text="Ogiltigt filformat!" />
+                  <Text Name="FileAccessError" Text="Fel när filen laddades!" />
+                  <Text Name="NextError" Text="Nästa fel" />
+                  <Text Name="SearchIO" Text="Söker E/A..." />
+                  <Text Name="SearchPeripheral" Text="Söker apparat..." />
+                  <Text Name="PeripheralState" Text="Apparatstatus" />
+                  <Text Name="IOState" Text="E/A-status" />
+                  <Text Name="NoComm" Text="Ingen kommunikation" />
+                  <Text Name="MissingLink" Text="Saknad länk vid porten" />
+                  <Text Name="LinkWithoutComm" Text="Länk utan komm. vid porten" />
+                  <Text Name="UnknownLink" Text="Okänd länk vid porten" />
+                  <Text Name="StateCheckActive" Text="Statusövervakning aktiv" />
+                  <Text Name="Type" Text="Typ:" />
+                  <Text Name="Name" Text="Namn:" />
+                  <Text Name="Address" Text="Adress:" />
+                  <Text Name="BusMasterOk" Text="Busmaster OK" />
+                  <Text Name="BusReady" Text="Bus klar" />
+                  <Text Name="SlavesOk" Text="Slavar OK" />
+                  <Text Name="ConfSlaves" Text="Konfigurerade slavar:" />
+                  <Text Name="NbrSlaves" Text="Identifierade slavar:" />
+                  <Text Name="Counter" Text="Räknare" />
+                  <Text Name="NoStateCheck" Text="Statusövervakning stöds ej!" />
+                  <Text Name="Cursors" Text="Mäta upp" />
+                  <Text Name="Print" Text="Skriva ut..." />
+                  <Text Name="Export" Text="Export..." />
+                  <Text Name="Reload" Text="Ladda på nytt" />
+                  <Text Name="Localization" Text="Lokalisering:" />
+                  <Text Name="OperationReleaseDenied" Text="Begäran avvisades för" />
+                  <Text Name="OperationRequest" Text="Vänta på operatörsrättigheter för" />
+                  <Text Name="OpReleaseReq" Text="Operatörsrättigheter begärda för" />
+                  <Text Name="Permit" Text="Acceptera" />
+                  <Text Name="Deny" Text="Avvisa" />
+                  <Text Name="CurrentUser" Text="Aktuell användare" />
+                  <Text Name="Language" Text="Språk" />
+                  <Text Name="DurationManualFunct" Text="Visa varaktighet manuella funktioner" />
+                  <Text Name="PrintScreen" Text="Skriva ut bildskärmsdump" />
+                  <Text Name="SaveScreen" Text="Spara bildskärmsdump" />
+                  <Text Name="LockScreen" Text="Bildskärmsspärr" />
+                  <Text Name="EndHmi" Text="Avsluta HMI" />
+                  <Text Name="Settings" Text="Inställningar" />
+                  <Text Name="SystemFunctions" Text="Systemfunktioner" />
+                  <Text Name="OpenApps" Text="Visa laddade appar" />
+                  <Text Name="ScreenshotSaved" Text="Bildskärmsdump sparades." />
+                  <Text Name="LicenseInfos" Text="Lisensinformationer" />
+                  <Text Name="Application" Text="Applikation" />
+                  <Text Name="Objects" Text="Objekt" />
+                  <Text Name="GeneralInfo" Text="Allmänt" />
+                  <Text Name="Version" Text="Version" />
+                  <Text Name="CloseAll" Text="Stänga alla" />
+                  <Text Name="LoadedApps" Text="Laddade appar" />
+                  <Text Name="NoLoadedApps" Text="Inga appar laddade" />
+                  <Text Name="ShowUserRight" Text="Skapa användarrättigheter" />
+                  <Text Name="ScreenLocked" Text="Bildskärm spärrad." />
+                  <Text Name="ScreenUnlockedIn" Text="Upphävning av spärren i" />
+                  <Text Name="DeleteUser" Text="Vill du verkligen radera &quot;{0}&quot;?" />
+                  <Text Name="Actions" Text="Åtgärder" />
+                  <Text Name="RepeatPassword" Text="Upprepa lösenord" />
+                  <Text Name="ShowUser" Text="Visa användare" />
+                  <Text Name="NewUser" Text="Skapa ny användare" />
+                  <Text Name="PwChanged" Text="Lösenordet ändrades." />
+                  <Text Name="UserAdded" Text="&quot;{0}&quot; skapades framgångsrikt." />
+                  <Text Name="NewUserHeader" Text="Ny användare" />
+                  <Text Name="UserRights" Text="Användarrättigheter" />
+                  <Text Name="AppStopsResponding" Text="Appen reagerar inte längre." />
+                  <Text Name="NoLanguageSelected" Text="Inget språk valt" />
+                  <Text Name="SetStartView" Text="Spara aktiv vy som startvy" />
+                  <Text Name="NoStartViewSet" Text="För tillfället ingen startvy vald" />
+                  <Text Name="StartView" Text="Startvy" />
+                  <Text Name="plcRuntimeInStop" Text="PLC-löptiden har stoppats!" />
+                  <Text Name="plcRuntimesInStop" Text="Följande PLC-löptider har stoppats:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Ingen anslutning till PLC-löptid!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Ingen anslutning till följande PLC-löptider:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Ingen anslutning till OMC-servern!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Ingen anslutning till följande OMC-servrar:" />
+                  <Text Name="Hints" Text="Instruktioner och tips" />
+                  <Text Name="Hint" Text="Instruktion" />
+                  <Text Name="HintsToSolution" Text="Instruktioner för meddelandet" />
+                  <Text Name="HintTitle" Text="Rubrik" />
+                  <Text Name="HintComment" Text="Kommentar" />
+                  <Text Name="NoHintsFound" Text="Inga instruktioner hittades!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Anslutning till kunskapsdatabasen misslyckades!" />
+                  <Text Name="SaveHintsOk" Text="Instruktionerna sparades!" />
+                  <Text Name="SaveHintsHeader" Text="Kunskapsdatabas" />
+                  <Text Name="SaveHintsFailed" Text="Instruktionerna sparades inte!" />
+                  <Text Name="SaveHintChanges" Text="Vill du spara ändringarna?" />
+                  <Text Name="HintTranslation" Text="Vill du översätta instruktionen till aktuellt språk?" />
+                  <Text Name="Translation" Text="Översättning" />
+                  <Text Name="ActiveStep" Text="Aktivt steg" />
+                  <Text Name="SubChain" Text="Subkedja" />
+                  <Text Name="Mode" Text="Driftstyp" />
+                  <Text Name="Command" Text="Kommando" />
+                  <Text Name="LastActiveSequence" Text="Sista aktiva sekvens" />
+                  <Text Name="FileIsReadonly" Text="Det gick inte att spara. Filen är skrivskyddad!" />
+                  <Text Name="ExitHmi" Text="Vill du stänga HMI?" />
+                  <Text Name="QuestionExitHmi" Text="Vill du stänga av HMI?" />
+                  <Text Name="ScreenshotTool" Text="Skärmklippverktyg" />
+                  <Text Name="Create" Text="Skapa" />
+                  <Text Name="FrequentlyUsed" Text="Används ofta" />
+                  <Text Name="Operation" Text="Användning" />
+                  <Text Name="Misc" Text="Övrigt" />
+                  <Text Name="System" Text="System" />
+                  <Text Name="Apps" Text="Appar" />
+                  <Text Name="Devices" Text="Enheter" />
+                  <Text Name="NoLicense" Text="Ingen licens hittades för Control Plus. Kontrollera licensinformationen. " />
+                  <Text Name="More" Text="Mer" />
+                  <Text Name="Functions" Text="Funktioner" />
+                  <Text Name="Machine" Text="Maskin" />
+                  <Text Name="Status" Text="Status" />
+                  <Text Name="CloseAppDialog_Header" Text="Vill du stänga appen?" />
+                  <Text Name="CloseAppDialog" Text="Vill du verkligen stänga appen? Appen är inte längre aktiv i bakgrunden på enheten förrän du öppnar den igen." />
+                  <Text Name="Administration" Text="Administration" />
+                  <Text Name="Station" Text="Station" />
+                  <Text Name="Module" Text="Modulnamn" />
+                  <Text Name="PerformanceClass" Text="Prestandaklass:" />
+                  <Text Name="HardwareId" Text="Maskinvaru-ID:" />
+                  <Text Name="FeatureName" Text="Funktionsnamn" />
+                  <Text Name="ExpirationDate" Text="Förfallodatum" />
+                  <Text Name="LicServerUnavailable" Text="Ingen tillgänglig licensserver." />
+                  <Text Name="PartsInComparision" Text="Skillnad mot" />
+                  <Text Name="Good" Text="Bra" />
+                  <Text Name="Bad" Text="Dålig" />
+                  <Text Name="CommLost" Text="Det finns ingen anslutning till tjänsten" />
+                  <Text Name="WaitForData" Text="Väntar på data" />
+                  <Text Name="CurrentTarget" Text="aktuellt mål" />
+                  <Text Name="Average" Text="Medelvärde" />
+                  <Text Name="TargetCycle" Text="Mål" />
+                  <Text Name="CurrentCycle" Text="Aktuell cykel" />
+                  <Text Name="Minutes" Text="minuter" />
+                  <Text Name="TheLast" Text="senaste" />
+                  <Text Name="CycleTimeOverrunIn" Text="Överskrider om" />
+                  <Text Name="CycleTime" Text="Cykeltid" />
+                  <Text Name="PartCounter" Text="Delräknare" />
+                  <Text Name="CurrentlyNoMessages" Text="Inga meddelanden aktiva" />
+                  <Text Name="Simulation" Text="Simulering" />
+                  <Text Name="SimStateMismatch" Text="Simuleringsstatusen för HMI-konfigurationen matchar inte det PLC-program som är igång " />
+                  <Text Name="SimConfigError" Text="HMI-konfigurationen är i simuleringsläget men det gick inte att fastställa simuleringsstatus för PLC-programmet" />
+                  <Text Name="SelectFolder" Text="Välj mapp" />
+                  <Text Name="FallbackOnStatus" Text="Vid inaktivitet återgår du till statussidan" />
+                  <Text Name="NoLicenseText" Text="Ingen licens" />
+                  <Text Name="NoShiftMode" Text="Ingen växelmodell har definierats!" />
+                  <Text Name="ResetFreqUserData" Text="Återställ historik" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Vill du verkligen återställa historiken?" />
+                  <Text Name="Search" Text="Sök" />
+                  <Text Name="SearchInAllCategories" Text="Sök i alla kategorier" />
+                  <Text Name="SearchResult" Text="Sökresultat" />
+                  <Text Name="SelectAll" Text="Välj alla" />
+                  <Text Name="Close3DNav" Text="Stäng av 3D-navigering" />
+                  <Text Name="DeviceTypes" Text="Enhetstyper" />
+                  <Text Name="PerfClassError" Text="Prestandaklassen för Control plus-licensen är otillräcklig för den avkända maskinvaran!" />
+                  <Text Name="NoCpLicFound" Text="Ingen Control plus-licens har hittats!" />
+                  <Text Name="LogFile" Text="Loggfil" />
+                  <Text Name="Designator" Text="Igenkänningskod:" />
+                  <Text Name="Discard" Text="Kasta" />
+                  <Text Name="ProjectVersion" Text="Projektversion:" />
+                  <Text Name="VersionMismatch" Text="Versionsavvikelse mellan HMI-konfiguration och PLC-program" />
+                  <Text Name="ShowEventHistory" Text="Visa meddelandehistorik" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="220" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="187" />
+                      <Text Name="cmd0_12" Text="219" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="89" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="221" />
+                      <Text Name="cmd1_11" Text="186" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="192" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="191" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="90" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="189" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="½\n§" />
+                  <Text Name="cmd0_01" Text="!\n1" />
+                  <Text Name="cmd0_02" Text="&quot;\n2  @" />
+                  <Text Name="cmd0_03" Text="#\n3   £" />
+                  <Text Name="cmd0_04" Text="¤\n4   $" />
+                  <Text Name="cmd0_05" Text="%\n5   €" />
+                  <Text Name="cmd0_06" Text="&amp;\n6" />
+                  <Text Name="cmd0_07" Text="/\n7   {" />
+                  <Text Name="cmd0_08" Text="(\n8   [" />
+                  <Text Name="cmd0_09" Text=")\n9   ]" />
+                  <Text Name="cmd0_10" Text="=\n0   }" />
+                  <Text Name="cmd0_11" Text="?\n+   \" />
+                  <Text Name="cmd0_12" Text="`\n´" />
+                  <Text Name="cmd1_00" Text="Q" />
+                  <Text Name="cmd1_01" Text="W" />
+                  <Text Name="cmd1_02" Text="E\n     €" />
+                  <Text Name="cmd1_03" Text="R" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Y" />
+                  <Text Name="cmd1_06" Text="U" />
+                  <Text Name="cmd1_07" Text="I" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="Å" />
+                  <Text Name="cmd1_11" Text="^\n¨  ~" />
+                  <Text Name="cmd2_00" Text="A" />
+                  <Text Name="cmd2_01" Text="S" />
+                  <Text Name="cmd2_02" Text="D" />
+                  <Text Name="cmd2_03" Text="F" />
+                  <Text Name="cmd2_04" Text="G" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J" />
+                  <Text Name="cmd2_07" Text="K" />
+                  <Text Name="cmd2_08" Text="L" />
+                  <Text Name="cmd2_09" Text="Ö" />
+                  <Text Name="cmd2_10" Text="Ä" />
+                  <Text Name="cmd2_11" Text="*\n'" />
+                  <Text Name="cmd3_00" Text="&gt;\n&lt;   |" />
+                  <Text Name="cmd3_01" Text="Z" />
+                  <Text Name="cmd3_02" Text="X" />
+                  <Text Name="cmd3_03" Text="C" />
+                  <Text Name="cmd3_04" Text="V" />
+                  <Text Name="cmd3_05" Text="B" />
+                  <Text Name="cmd3_06" Text="N" />
+                  <Text Name="cmd3_07" Text="M\n     µ" />
+                  <Text Name="cmd3_08" Text=";\n," />
+                  <Text Name="cmd3_09" Text=":\n." />
+                  <Text Name="cmd3_10" Text="_\n-" />
+                  <Text Name="cmdEnter" Text="Avkastning" />
+                  <Text Name="cmdSpace" Text="Rymden" />
+                  <Text Name="tabDecInput" Text="Numeric" />
+                  <Text Name="tabDirectInput" Text="Inkrementell" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="yy-MM-dd" />
+                  <Text Name="LongDate" Text="yyyy-MM-dd" />
+                  <Text Name="NamedShortDate" Text="ddd, d MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="yy-M-d" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

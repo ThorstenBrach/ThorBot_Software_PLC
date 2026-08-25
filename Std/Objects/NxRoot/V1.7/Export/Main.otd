@@ -1,0 +1,110 @@
+﻿<%para 4C6C7E5F-3CA8-43C5-8D43-6FACEA3D1D97; PlcTargetType %>
+<% // ATTENTION: This file has no template character when the base plc project includes the MAIN program already!! %>
+<% bool btc = @configurationRoot.PlcType == Bosch.OpCon.Engineering.ControlSystems.Interfaces.PlcType.BTC; %>
+<* Program name="<%= @this.Name %>" path="<%= @this.Path %>"<%=GetPragmaString(@this.Pragma, btc)%>comment="Main entry point"*>
+<%T= CodeEntityDeclaration.otd %>
+VAR
+  _first : BOOL;
+END_VAR
+<* DeclarationEnd *>
+
+// Start cycle measurement
+RootNode.OnCycleStart();
+
+IF( NOT _first )
+THEN
+  ////<OES_CODE MergeId="First cycle">{{{
+  
+  // Dummy call to enable online monitoring inside of StateOverview
+  StateOverview();
+  
+  // Dummy call to enable compiler errors in CheckLibParams
+  CheckLibParams();
+  
+  // Initialize topmost unit
+  <%= @configurationRoot.RootUnit.UnitInstance.FullName %>.AddExtension(<%= @configurationRoot.RootUnit.ExtensionInstance.FullName %>);
+  <%= @configurationRoot.RootUnit.UnitInstance.FullName %>.InstanceID := <%= @configurationRoot.RootUnit.InstanceId%>;
+<% foreach (var dictEntry in @configurationRoot.RootUnit.InternalElementExtensionInstances) {
+     if (dictEntry.Value != null) { %>
+  <%= @configurationRoot.RootUnit.UnitInstance.FullName %>.AddSubExtension(<%=dictEntry.Key%>, <%=dictEntry.Value.FullName%>);
+<% } %>
+<% } %>
+  
+  // Set time provider
+  RootNode.TimeProvider := SysTimeRtc;
+  
+  // Add topmost unit
+  RootNode.AddUnit(<%= @configurationRoot.RootUnit.UnitInstance.FullName %>); 
+<% if (@configurationRoot.RootPeripheral.PeripheralInstance != null) {%>
+  
+  // Add topmost peripheral
+  RootNode.AddPeripheral(<%= @configurationRoot.RootPeripheral.PeripheralInstance.FullName %>);
+  <%= @configurationRoot.RootPeripheral.PeripheralInstance.FullName %>();
+<% }%>
+<% if ((@configurationRoot.RootUnit.ApplyParametersStartupCode       != String.Empty) ||
+       (@configurationRoot.RootUnit.ApplyParametersConfigurationCode != String.Empty)) {%>
+  
+  // Apply startup and configuration parameters (ParCfg)
+<%=@configurationRoot.RootUnit.ApplyParametersStartupCode%>
+<%=@configurationRoot.RootUnit.ApplyParametersConfigurationCode%>
+<% }%>
+  ////<END_OES_CODE>}}}
+  
+  
+  // Uncomment following line to enable dummy command mode
+  // RootNode.DcmOn();
+  
+  _first := TRUE;
+END_IF
+
+////<OES_CODE MergeId="Call root">{{{
+<% if (@configurationRoot.RootUnit.ApplyParametersOnlineChangeCode != String.Empty) {%>
+// Reinitialization after Online Change (not executed in case of fast online change, see documentation)
+IF( OpconOnlineChangeDetectFlags[RootNode.RootDataIndex] )
+THEN
+<%=@configurationRoot.RootUnit.ApplyParametersOnlineChangeCode%>
+END_IF
+
+<% }%>
+<% if (@configurationRoot.RootUnit.ApplyParametersConfigurationCode != String.Empty) {%>
+// Apply configuration parameters (ParCfg)
+IF( <%= @configurationRoot.RootUnit.UnitInstance.FullName %>.UnitState = OpconUnitState.DISABLED_LEAVE )
+THEN
+<%=@configurationRoot.RootUnit.ApplyParametersConfigurationCode%>
+END_IF
+
+<% }%>
+RootNode();
+<% if (@configurationRoot.ProjectObjects.ContainsKey("A467FBF0-013E-11E1-8619-000423132FC8")) { %>
+OpconQcdComm();
+<% } %>
+<% if (PlcTargetType.Value == 1) { %>
+// Call 1 second UPS FB instance
+_sups();
+<% } %>
+////<END_OES_CODE>}}}
+
+// Finish cycle measurement
+RootNode.OnCycleEnd();
+<%CodeMemberStart
+
+string GetPragmaString(string pragma, bool btc)
+{
+  string retVal = " ";
+  if (!string.IsNullOrEmpty(pragma) || btc)
+  {
+    retVal += "pragma=\"";
+    if (btc)
+    {
+      retVal += "attribute 'TcCallAfterOutputUpdate'";
+      if (!string.IsNullOrEmpty(pragma))
+        retVal += "|";
+    }
+    if (!string.IsNullOrEmpty(pragma))
+      retVal += pragma;
+    retVal += "\" ";
+  }
+  return retVal;
+}
+
+CodeMemberEnd%>

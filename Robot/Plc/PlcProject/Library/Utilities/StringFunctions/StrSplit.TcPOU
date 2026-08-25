@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrSplit" Id="{f241677a-7103-4839-a421-901675ebfda3}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Splits a string by a separator and returns an array with the separated elements and the number of elements
+FUNCTION StrSplit : INT
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string with the split character(s)
+  SubStr   : STRING(255);
+  /// Returns the splittet string array
+  StrArray : REFERENCE TO ARRAY [1..255] OF STRING(255);
+END_VAR
+VAR
+   /// current array index 
+  _idx : INT := 1;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF (__ISVALIDREF(StrArray))
+THEN
+  WHILE (FIND(Str, SubStr) > 0)
+  DO  
+    StrArray[_idx] := LEFT(Str, FIND(Str, SubStr) - 1);
+    Str := RIGHT(Str, LEN(Str) - FIND(Str, SubStr) - LEN(SubStr) +1); 
+   _idx := _idx + 1;
+  END_WHILE
+  
+  StrArray[_idx] := Str;
+  
+  StrSplit := _idx;
+ELSE
+  StrSplit := 0;
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

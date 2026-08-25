@@ -1,0 +1,716 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="ProgrammableRobot" refId="A46802E9-013E-11E1-8619-000423132FC8" version="2.3.1.0" formatVersion="1" toolVersions="5.3" hierarchyNodeType="Unit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\NexeedAutomationObjectSchema_V5_1.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation" />
+    <Type name="Robotics" />
+    <Picture path="Common\Picture.jpg" />
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com" />
+    <Vendor name="Nexeed Automation Team" />
+    <Visibility value="Always" />
+    <Interface name="None" />
+    <Description textDe="Allgemeine Unit zur Ansteuerung eines Roboters" textEn="Common unit for a robot" />
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes" />
+      <PlcType name="RIL" supported="Yes" />
+      <PlcType name="CXA" supported="Yes" />
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NexeedIrProgrammableRobotBase" refLink="A46802EA-013E-11E1-8619-000423132FC8" version="2.3" />
+      <Include name="NexeedUserGuidanceWizardAddOn" refLink="0D8ECBD3-7047-474C-A799-64B6EF933457" version="1.1.1" />
+      <Include name="NxTxtLoggerAddon" refLink="8C7CB6E6-90CE-490C-823A-22CA1477E8A0" versions="1.1|1.2" />
+      <Include name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.80" />
+      <Include name="NxLicense" refLink="A46802D8-013E-11E1-8619-000423132FC8" version="1.0" />
+    </BaseRefIds>
+    <UseAs>
+      <Unit refLink="7A47E75B-2F86-44E5-95B4-D4B5BA14EE13" />
+      <Extension refLink="346C7995-2E87-44D6-9C5A-992DCF78C851" />
+      <!-- Command enum in PLC-->
+      <SequenceEnum enumRef="ProgrammableRobotCmd" />
+    </UseAs>
+    <Documentation link="Documentation\NexeedIrProgrammableRobot_TechnicalManual_EN.chm" linkDe="Documentation\NexeedIrProgrammableRobot_TechnicalManual_DE.chm" />
+    <Templates>
+      <ApplyParametersStartup name="Export\StartupParams.otd" />
+      <ApplyParametersOnlineChange name="Export\OnlineChange.otd" />
+    </Templates>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code entities from the LIB" link="Types\CodeEntities.osd" refId="722E81FA-CED4-400D-BC86-B3086E26E627" />
+      <CodeEntity name="Code entities for basic view elements" link="Types\CodeEntitiesBaseElements.osd" refId="3BE222E1-17F4-4DAB-A36D-AAD7AA08502E" />
+      <CodeEntity name="Code entities for robot point list wizard" link="Types\CodeEntitiesRobotPointList.osd" refId="3253F00B-FCF2-476A-AF1A-262B77909143" />
+      <CodeEntity name="Code entities for reference coordinate system wizard" link="Types\CodeEntitiesReferenceCoordinateSystem.osd" refId="3A36BA1F-2428-48FC-B670-F9EE67F6DF8C" />
+      <CodeEntity name="Code entities for pallets" link="Types\CodeEntitiesPallet.osd" refId="2488A5A2-695E-4FD0-9BC4-63B5AF99629F" />
+      <CodeEntity name="Code entities for tools" link="Types\CodeEntitiesTools.osd" refId="1FCBE513-FAF4-483A-A5BB-B6BA1F3198C1" />
+      <CodeEntity name="Code entities for areas" link="Types\CodeEntitiesArea.osd" refId="2290FAEA-C874-4817-848E-136E8B28D2ED" />
+      <CodeEntity name="Unit" baseType="ProgrammableRobotUnit" codeTemplate="Export\UnitFb.otd" refId="2FE6538E-5693-40C4-91C2-19D2BF870C5C" />
+      <CodeEntity name="Extension" baseType="ProgrammableRobotExtension" codeTemplate="Export\ExtensionFb.otd" refId="8FE9FBEF-3CC9-415F-8181-00380E9B1EF9" />
+      <Structure name="The structures from the lib" link="Types\Structures.osd" refId="19B0316A-F80A-4D69-AD07-808EABF080ED" />
+      <Enum name="The enums from the LIB" link="Types\Enumerations.osd" refId="44F16466-FD93-441E-9BC3-A5F99AF57F75" />
+      <Enum name="HelpEnum" refId="BBE46259-91B1-495A-8CD2-89940EDB6565" varType="UDINT">
+        <EnumItem name="UNDEFINED" index="1000" />
+        <Condition refLink="2112C4CE-0132-440A-9BF1-53A1F56DD395" comparator="EqualTo" value="True" />
+      </Enum>
+      <Enum name="NestGripper1Enum" refId="EA9F4298-B9A7-4CB5-874E-44BBB84F8A6E" varType="UDINT">
+        <EnumItem name="UNDEFINED" index="2000" />
+        <Operator type="And">
+          <Condition refLink="2112C4CE-0132-440A-9BF1-53A1F56DD395" comparator="EqualTo" value="True" />
+          <Condition refLink="C77BDE34-BDDA-4141-9DF6-99CB9021DBE2" comparator="GreaterOrEqual" value="1" />
+        </Operator>
+      </Enum>
+      <Enum name="NestGripper2Enum" refId="19C8871D-66D3-44E6-8D9E-91D2049CFA4E" varType="UDINT">
+        <EnumItem name="UNDEFINED" index="3000" />
+        <Operator type="And">
+          <Condition refLink="2112C4CE-0132-440A-9BF1-53A1F56DD395" comparator="EqualTo" value="True" />
+          <Condition refLink="C77BDE34-BDDA-4141-9DF6-99CB9021DBE2" comparator="GreaterOrEqual" value="2" />
+        </Operator>
+      </Enum>
+      <Enum name="NestGripper3Enum" refId="A5F33CE6-CFD6-4E82-A01F-172432A66E3C" varType="UDINT">
+        <EnumItem name="UNDEFINED" index="4000" />
+        <Operator type="And">
+          <Condition refLink="2112C4CE-0132-440A-9BF1-53A1F56DD395" comparator="EqualTo" value="True" />
+          <Condition refLink="C77BDE34-BDDA-4141-9DF6-99CB9021DBE2" comparator="GreaterOrEqual" value="3" />
+        </Operator>
+      </Enum>
+    </Types>
+    <Variables>
+      <Variable name="Unit" refLink="2FE6538E-5693-40C4-91C2-19D2BF870C5C" refId="7A47E75B-2F86-44E5-95B4-D4B5BA14EE13" />
+      <Variable name="Extension" refLink="8FE9FBEF-3CC9-415F-8181-00380E9B1EF9" refId="346C7995-2E87-44D6-9C5A-992DCF78C851" />
+      <Variable name="Variables" link="Variables\Variables.osd" refId="2CA3CFB8-CF8A-4F6F-AE7D-1F0C3AD67AF5" />
+      <Variable name="WizardBaseElements" structRef="ProgrammableRobotViewBase" refId="ED20D123-45E4-41FD-A182-81D90A16D34F" />
+      <Variable name="WizardManagerRobotPointList" structRef="ProgrammableRobotWizardManagerRobotPointList" refId="4223A168-687B-4EC4-B9E5-4BEAE6D9B0D2" />
+      <Variable name="WizardRobotPointList" structRef="ProgrammableRobotWizardRobotPointList" refId="290C7402-F034-4A62-8A96-E04D6438769E" />
+      <Variable name="WizardManagerRefCoordSystem" structRef="ProgrammableRobotWizardManagerRefCoordSystem" refId="42DDA7C3-78B2-4F9E-881C-52C7C87FE2BE" />
+      <Variable name="WizardRefCoordSystem" structRef="ProgrammableRobotWizardRefCoordSystem" refId="ECDD8E10-593E-4536-9A19-2E7CA1AA6341" />
+      <Variable name="WizardManagerPallet" structRef="ProgrammableRobotWizardManagerPallet" refId="397A1DAC-D17C-47D7-AF56-D76968775C12" />
+      <Variable name="WizardPallet" structRef="ProgrammableRobotWizardPallet" refId="F119E000-FA77-48F0-B19B-D18A9FF26CDD" />
+      <Variable name="WizardManagerTool" structRef="ProgrammableRobotWizardManagerTool" refId="10BB7B59-6001-495C-9B54-E8EBE81AB670" />
+      <Variable name="WizardTool" structRef="ProgrammableRobotWizardTool" refId="593122EF-C416-496B-B0A8-79F806AEFB60" />
+      <Variable name="WizardManagerArea" structRef="ProgrammableRobotWizardManagerArea" refId="5B1C7A10-82EE-4043-B217-ADBA04424A12" />
+      <Variable name="WizardArea" structRef="ProgrammableRobotWizardArea" refId="916BBDC8-A1AA-417F-B544-14D81C93F60C" />
+    </Variables>
+    <Sequences>
+      <!-- Communication commands-->
+      <Command name="Initialize" commandId="1" refId="CC87CF92-9793-4909-B82F-F97A4851E595">
+        <Description>
+          <Text lcid="1031" value="Initialisiere Roboter" />
+          <Text lcid="1033" value="Initialize robot" />
+          <Text lcid="1029" value="Initicializace robota" />
+          <Text lcid="1038" value="Robot inicializálás"/>					
+          <Text lcid="2070" value="Inicializa o robô" />
+        </Description>
+      </Command>
+      <Command name="Shutdown" commandId="2" refId="10409A0A-0F0D-4BBB-8635-C32F57787F14">
+        <Description>
+          <Text lcid="1029" value="Ukončit komunikaci s robotem" />
+          <Text lcid="1031" value="Schließe Kommunikationsverbindung" />
+          <Text lcid="1033" value="Close communication" />
+          <Text lcid="1038" value="Kommunikáció lezárása"/>								
+          <Text lcid="2070" value="Fecho ligação de comunicação" />
+        </Description>
+      </Command>
+      <Command name="SetRobotControllerOperationMode" commandId="3" refId="EDBDCED5-97BE-4E54-8F30-4FF4296E85B8">
+        <Description>
+          <Text lcid="1029" value="Nastavit provozní režim řízení robota" />
+          <Text lcid="1031" value="Setze Betriebsart" />
+          <Text lcid="1033" value="Set opeation mode" />
+          <Text lcid="1038" value="Üzemmód beállítása"/>
+          <Text lcid="2070" value="Define o modo de operação" />
+        </Description>
+      </Command>
+      <Command name="SetArmPower" commandId="4" refId="3F3681F8-402E-43E8-9099-BD28C41E7D80">
+        <Description>
+          <Text lcid="1029" value="Zapnout napájení ramene" />
+          <Text lcid="1031" value="Setze Armleistung" />
+          <Text lcid="1033" value="Set arm power" />
+          <Text lcid="1038" value="Karteljesítmény bekapcsolása"/>	  
+          <Text lcid="2070" value="Define potência do braço" />
+        </Description>
+      </Command>
+      <!-- Parameter commands -->
+      <Command name="GetPosition" commandId="10" refId="37843D9A-2EA1-4B67-9009-054753BB47E0">
+        <Description>
+          <Text lcid="1029" value="Přečíst aktuální souřadnice na přírobě robota" />
+          <Text lcid="1031" value="Lese Flangekoordinaten." />
+          <Text lcid="1033" value="Read flange coordinates." />
+          <Text lcid="1038" value="Peremkoordináta olvasás"/>
+          <Text lcid="2070" value="Lê as coordenadas do flange." />
+        </Description>
+      </Command>
+      <Command name="GetJointAngles" commandId="11" refId="25B37A76-1971-40DC-AC73-04B13DD7C02E">
+        <Description>
+          <Text lcid="1029" value="Přečíst aktuální úhly kloubů robota" />
+          <Text lcid="1031" value="Lese Roboterachswinkel." />
+          <Text lcid="1033" value="Read robot joint angles." />
+          <Text lcid="1038" value="Robot tengelyszög olvasás"/>
+          <Text lcid="2070" value="Lê ângulo do eixo do robô." />
+        </Description>
+      </Command>
+      <Command name="GetForwardKinematics" commandId="12" refId="7A950FA8-ED87-4CCF-9AF8-BD8E37558821">
+        <Description>
+          <Text lcid="1029" value="Spočítat dopřednou kinematiku" />
+          <Text lcid="1031" value="Berechne Vorwärtskinematik" />
+          <Text lcid="1033" value="Calculate forward kinematics" />
+          <Text lcid="1038" value="Előremenő kinematika számítás"/>	  
+          <Text lcid="2070" value="Calcula a cinemática de avanço" />
+        </Description>
+      </Command>
+      <Command name="GetInverseKinematics" commandId="13" refId="BB71C774-78CB-487C-8FD9-3CB4638810FD">
+        <Description>
+          <Text lcid="1029" value="Spočítat inverzní kinematiku" />
+          <Text lcid="1031" value="Berechne Rückwärtskinematik" />
+          <Text lcid="1033" value="Calculate inverse kinematics" />
+          <Text lcid="1038" value="Inverz kinematika számítás"/>	  
+          <Text lcid="2070" value="Calcula a cinemática inversa" />
+        </Description>
+      </Command>
+      <Command name="GetTcpPosition" commandId="14" refId="3021E756-2283-4A44-9051-B94728EFB497">
+        <Description>
+          <Text lcid="1029" value="Přečíst aktuální kartézské součadnice nástroje (TCP)." />
+          <Text lcid="1031" value="Lese TCP-Koordinaten." />
+          <Text lcid="1033" value="Read TCP coordinates." />
+          <Text lcid="1038" value="TCP-koordináták olvasása"/>
+          <Text lcid="2070" value="Lê as coordenadas TCP." />
+        </Description>
+      </Command>
+      <!-- Movement commands standard-->
+      <Command name="ExecuteRobotPoint" commandId="20" refId="44A0120E-1AC1-4D95-9203-E14FBE3DC735">
+        <Description>
+          <Text lcid="1029" value="Spustit pohyb do cílového bodu." />
+          <Text lcid="1031" value="Fahre Roboterpunkt." />
+          <Text lcid="1033" value="Execute robot point." />
+          <Text lcid="1038" value="Robotpont végrehajtás"/>
+          <Text lcid="2070" value="Desloca ponto do robô." />	  
+        </Description>
+      </Command>
+      <Command name="ExecuteRobotPath" commandId="21" refId="18816A5E-D8D8-4AB8-A203-9D2707A5948B">
+        <Description>
+          <Text lcid="1029" value="Spustit list bodů sekvenčně." />
+          <Text lcid="1031" value="Fahre Roboterpunkteliste." />
+          <Text lcid="1033" value="Execute robot point list." />
+          <Text lcid="1038" value="Robot pontlista végrehajtás"/>
+          <Text lcid="2070" value="Desloca lista de pontos do robô." />
+        </Description>
+      </Command>
+      <Command name="ExecuteRobotPathByIdentifier" commandId="22" refId="ABB1737F-D639-4219-83CB-320C8353EB7E">
+        <Description>
+          <Text lcid="1029" value="Spustit seznam bodů sekvenčně. Seznam je volán dle identifikátoru." />
+          <Text lcid="1031" value="Fahre Roboterpunkteliste über Identifier." />
+          <Text lcid="1033" value="Execute robot point list by identifier." />
+          <Text lcid="1038" value="Robot pontlista végrehajtás azonosító alapján"/>
+          <Text lcid="2070" value="Desloca lista de pontos do robô através do identificador." />
+        </Description>
+      </Command>
+      <Command name="ExecuteRobotPathByRobotPointList" commandId="23" refId="241519CC-1274-465B-ABF6-C846A30BDA76">
+        <Description>
+          <Text lcid="1029" value="Spustit seznam bodů sekvečně. Seznam je volán dle struktury seznamu bodů." />
+          <Text lcid="1031" value="Fahre Roboterpunkteliste über Struktur." />
+          <Text lcid="1033" value="Execute robot point by structure." />
+          <Text lcid="1038" value="Robot pontlista végrehajtás struktúra alapján"/>
+          <Text lcid="2070" value="Desloca lista de pontos do robô através da estrutura." />
+        </Description>
+      </Command>
+      <!-- Movement commands special-->
+      <Command name="ExecuteContinuousCartesian" commandId="30" refId="B1DC77D9-ACD6-4848-BCC3-7B8322FBE013">
+        <Description>
+          <Text lcid="1029" value="Spustit souvislý pohyb." />
+          <Text lcid="1031" value="Fahre kontinuierliche Bewegung. " />
+          <Text lcid="1033" value="Execute continuous movement." />
+          <Text lcid="1038" value="Folyamatos mozgás végrehajtás"/>	  
+          <Text lcid="2070" value="Desloca movimento contínuo. " />
+        </Description>
+      </Command>
+      <Command name="ExecuteContinuousJoints" commandId="31" refId="D64E2DB5-7338-4001-83C2-C098BB4440D7">
+        <Description>
+          <Text lcid="1029" value="Spustit souvislý pohyb kloubů." />
+          <Text lcid="1031" value="Fahre kontinuierliche Achsbewegung. " />
+          <Text lcid="1033" value="Execute continuous movement of joints." />
+          <Text lcid="1038" value="Folyamatos tengelymozgás végrehajtás"/>	  
+          <Text lcid="2070" value="Desloca movimento contínuo do eixo. " />
+        </Description>
+      </Command>
+      <Command name="ExecuteTcp" commandId="32" refId="0B90050D-7FF5-442C-81B2-B8A1283B3474">
+        <Description>
+          <Text lcid="1029" value="Spustit pohyb relativní k TCP." />
+          <Text lcid="1031" value="Fahre TCP-Bewegung." />
+          <Text lcid="1033" value="Execute TCP movement." />
+	         <Text lcid="1038" value="TCP mozgás végrehajtás"/>
+          <Text lcid="2070" value="Desloca movimento TCP." />
+        </Description>
+      </Command>
+      <Command name="RunRobotProgram" commandId="33" refId="A9C1C8BE-F360-42AF-947C-E6B54B768B54">
+        <Description>
+          <Text lcid="1029" value="Spustit interní program v roboutu." />
+          <Text lcid="1031" value="Führe internes Roboterprogramm aus." />
+          <Text lcid="1033" value="Execute internal robot program." />
+	        <Text lcid="1038" value="Belső robotprogram végrehajtás"/>
+          <Text lcid="2070" value="Executa o programa interno do robô." />
+        </Description>
+      </Command>
+      <Command name="ExecuteBrakeTest" commandId="34" refId="F0C48FC3-B749-46A6-BAE0-F2302BE928C3">
+        <Description>
+          <Text lcid="1029" value="Spustit test brzdy." />
+          <Text lcid="1031" value="Führe Bremsentest aus." />
+          <Text lcid="1033" value="Execute brake test." />
+	        <Text lcid="1038" value="Fékellenőrzés végrehajtás"/>
+          <Text lcid="2070" value="Executa um teste dos travões." />
+        </Description>
+      </Command>
+      <Command name="ExecuteSafeRef" commandId="35" refId="F62F509E-1984-4D50-8A8E-318863D721FA">
+        <Description>
+          <Text lcid="1029" value="Spustit bezpečný referenční pohyb." />
+          <Text lcid="1031" value="Führe sichere Referenzfahrt aus." />
+          <Text lcid="1033" value="Execute safe reference movement." />
+          <Text lcid="1038" value="Biztonsági referenciamenet végrehajtás"/>
+          <Text lcid="2070" value="Executa deslocação de referência segura." />
+        </Description>
+      </Command>
+      <Command name="ExecuteTemplatePosToPos" commandId="36" refId="FC0A6AD1-B7AF-4853-81D6-6BD5D27B060B">
+        <Description>
+          <Text lcid="1029" value="Spusit pohyb z pozice do pozice podle šablony aplikace." />
+          <Text lcid="1031" value="Fahre Template PosToPos-Bewegung." />
+          <Text lcid="1033" value="Execute template PosToPos movement." />
+          <Text lcid="1038" value="Sablon PosToPos mozgás végrehajtás"/>
+          <Text lcid="2070" value="Desloca modelo movimento PosToPos." />
+        </Description>
+      </Command>
+      <Command name="ExecuteTemplateAreaToPos" commandId="37" refId="8ABE8664-AD75-4F09-A974-6BB529E3009F">
+        <Description>
+          <Text lcid="1029" value="Spustit pohyb z oblasti do pozice podle šablony aplikace." />
+          <Text lcid="1031" value="Fahre Template AreaToPos-Bewegung." />
+          <Text lcid="1033" value="Execute AreaToPos movement." />
+          <Text lcid="1038" value="Sablon AreaToPos mozgás végrehajtás"/>
+          <Text lcid="2070" value="Desloca modelo Movimento AreaToPos." />
+        </Description>
+      </Command>
+      <Command name="ExecuteContinuousAdditionalAxes" commandId="38" refId="A79062D6-2DF5-4502-9132-98CC3BBE5851">
+        <Description>
+          <Text lcid="1029" value="Spustit souvislý pohyb dalších os." />
+          <Text lcid="1031" value="Fahre kontinuierliche Zusatzachsbewegung. " />
+          <Text lcid="1033" value="Execute continuous additional axes movement." />
+	        <Text lcid="1038" value="Folyamatos kiegészítőtengely mozgás végrehajtás"/>
+          <Text lcid="2070" value="Desloca movimento contínuo do eixo adicional. " />
+        </Description>
+      </Command>
+      <!-- Path commands -->
+      <Command name="LoadRobotPointList" commandId="40" refId="D1BFD108-B902-460C-84EE-A1CE13BC1A15">
+        <Description>
+          <Text lcid="1029" value="Nahrát cestu ze souboru." />
+          <Text lcid="1031" value="Lade einen Pfad aus einer Datei." />
+          <Text lcid="1033" value="Load path from file." />
+	        <Text lcid="1038" value="Elérési út olvasása file-ból"/>
+          <Text lcid="2070" value="Carrega um caminho a partir de um ficheiro." />
+        </Description>
+      </Command>
+      <Command name="SaveRobotPointList" commandId="41" refId="C8D1A1E9-78ED-467C-840A-EB885E8C5A97">
+        <Description>
+          <Text lcid="1029" value="Uložit cestu do souboru" />
+          <Text lcid="1031" value="Speichere Pfad in Datei" />
+          <Text lcid="1033" value="Save path into file" />
+	        <Text lcid="1038" value="Elérési út mentése file-ba"/>
+          <Text lcid="2070" value="Guarda caminho no ficheiro" />
+        </Description>
+      </Command>
+      <!-- Coordinate system commands -->
+      <Command name="LoadReferenceCoordinateSystem" commandId="50" refId="596DC5EC-9A11-4321-B4ED-805D51001340">
+        <Description>
+          <Text lcid="1029" value="Nahrát referenční souřadný systém" />
+          <Text lcid="1031" value="Lade Referenzkoordinatensystem" />
+          <Text lcid="1033" value="Load reference coordinate system" />
+          <Text lcid="1038" value="Referencia koordinátarendszer betöltése"/>
+          <Text lcid="2070" value="Carrega sistema de coordenadas de referência" />
+        </Description>
+      </Command>
+      <Command name="SaveReferenceCoordinateSystem" commandId="51" refId="0C4E906D-52F8-424F-8D75-52E643151103">
+        <Description>
+          <Text lcid="1029" value="Uložit referenční souřadný systém" />
+          <Text lcid="1031" value="Speichere Referenzkoordinatensystem" />
+          <Text lcid="1033" value="Save reference coordinate system" />
+          <Text lcid="1038" value="Referencia koordinátarendszer mentése"/>
+          <Text lcid="2070" value="Guarda sistema de coordenadas de referência" />
+        </Description>
+      </Command>
+      <Command name="SetReferenceCoordinateSystem" commandId="52" refId="498970CB-AACF-4302-BD26-639EAEED3464">
+        <Description>
+          <Text lcid="1029" value="Změnit hodnoty v referenčním souřadném systému" />
+          <Text lcid="1031" value="Ändere Werte des Referenzkoordinatensystem" />
+          <Text lcid="1033" value="Change values of reference coordinate system" />
+	        <Text lcid="1038" value="Referencia koordinátarendszer értékeinek módosítása"/>
+          <Text lcid="2070" value="Altera valores do sistema de coordenadas de referência" />
+        </Description>
+      </Command>
+      <!-- Palletizing commands -->
+      <Command name="LoadPallet" commandId="60" refId="E07EDE2E-248B-4D89-B3A1-ED79F74725FC">
+        <Description>
+          <Text lcid="1029" value="Nahrát 2d soubor paletky, který potřebuje 3 body k vytvoření paletky." />
+          <Text lcid="1031" value="Lade eine 2d Paletten-Datei, welche 3 Punkte zur Palettenerzeugung benötigt." />
+          <Text lcid="1033" value="Load a 2d pallet file, which needs 3 points to create pallet." />
+	        <Text lcid="1038" value="2d paletta betöltése, aminek 3 pontra van szüksége a létrehozáshoz"/>
+          <Text lcid="2070" value="Carrega um ficheiro de palete 2d que requer 3 pontos para a criação da palete." />
+        </Description>
+      </Command>
+      <Command name="SavePallet" commandId="61" refId="6D57F462-E079-44E8-BC71-820D6A268A44">
+        <Description>
+          <Text lcid="1029" value="Uložit 2d soubor paletky, který potřebuje 3 body k vytvoření paletky." />
+          <Text lcid="1031" value="Speichere eine 2d Paletten-Datei, welche 3 Punkte zur Palettenerzeugung benötigt." />
+          <Text lcid="1033" value="Save a 2d pallet file, which needs 3 points to create pallet." />
+          <Text lcid="1038" value="2d paletta mentése, aminek 3 pontra van szüksége a létrehozáshoz"/>
+          <Text lcid="2070" value="Guardar um ficheiro de palete 2d que requer 3 pontos para a criação da palete." />
+        </Description>
+      </Command>
+      <!-- Tool commands-->
+      <Command name="SaveTool" commandId="70" refId="945CA62D-2D1E-4655-BE54-8D0F59D05646">
+        <Description>
+          <Text lcid="1029" value="Uložit nástroj" />
+          <Text lcid="1031" value="Speichere Tool." />
+          <Text lcid="1033" value="Save tool." />
+          <Text lcid="1038" value="Szerszám mentése"/>
+          <Text lcid="2070" value="Guarda ferramenta." />
+        </Description>
+      </Command>
+      <Command name="SetToolPayload" commandId="71" refId="88708879-F97A-4FF7-A064-F606D75D4C9E">
+        <Description>
+          <Text lcid="1029" value="Nastavit zatížení nástroje." />
+          <Text lcid="1031" value="Setze Lastdaten des Tools." />
+          <Text lcid="1033" value="Set tool payload." />
+	        <Text lcid="1038" value="Szerszám hasznos teher beállítás"/>
+          <Text lcid="2070" value="Define os dados de carga da ferramenta." />
+        </Description>
+      </Command>
+    </Sequences>
+    <ManualFunctions allowRemoteAccess="true">
+      <ManualFunction name="SetArmPower" refId="C2CF5082-C5CB-44BB-8428-977E891DBBAB">
+        <Command refLink="3F3681F8-402E-43E8-9099-BD28C41E7D80" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteRobotPoint" refId="5BC9E487-0BDB-450C-9B4B-8F039C02DD14">
+        <Command refLink="44A0120E-1AC1-4D95-9203-E14FBE3DC735" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteRobotPath" refId="392FA0A2-BD31-443F-8033-7BDFBC87ABED">
+        <Command refLink="18816A5E-D8D8-4AB8-A203-9D2707A5948B" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteContinuousCartesian" refId="64E33F87-F941-4345-AB75-5550EBCA46EB">
+        <Command refLink="B1DC77D9-ACD6-4848-BCC3-7B8322FBE013" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteContinuousJoints" refId="CAB84FD0-D7D6-45FF-A64A-DC762E0FE4B1">
+        <Command refLink="D64E2DB5-7338-4001-83C2-C098BB4440D7" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteContinuousAdditionalAxes" refId="4A381C2F-862D-440C-B669-4345C8B9D6C5">
+        <Command refLink="A79062D6-2DF5-4502-9132-98CC3BBE5851" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteTcp" refId="C001DE80-0AD9-4FA0-BFA3-2AA6249A9753">
+        <Command refLink="0B90050D-7FF5-442C-81B2-B8A1283B3474" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteRobotPathByIdentifier" refId="9D81E57B-D354-469F-B9D5-60CA137DC8B5">
+        <Command refLink="ABB1737F-D639-4219-83CB-320C8353EB7E" />
+      </ManualFunction>
+      <ManualFunction name="ExecuteRobotPathByRobotPointList" refId="AC164B9F-DC32-4D9D-B8BE-A07EE8D96E7D">
+        <Command refLink="241519CC-1274-465B-ABF6-C846A30BDA76" />
+      </ManualFunction>
+      <ManualFunction name="UserPosition1" refId="30A65381-6F18-4156-B1D1-43C458831C60" />
+      <ManualFunction name="UserPosition2" refId="F56E8FB8-52F0-4211-BB4A-7B515B07EA45" />
+      <ManualFunction name="UserPosition3" refId="DCAC0563-DD1D-4A8E-8A8F-8E3A0C436A9C" />
+      <ManualFunction name="ExecuteApplicationList" refId="BFD959D1-BD62-4BE7-88C1-D5F8F673D134">
+        <Condition refLink="4E756AE0-05E0-466E-84AD-0D5B76A9E1BC" comparator="EqualTo" value="TRUE" />
+      </ManualFunction>
+    </ManualFunctions>
+    <Events>
+      <EventText name="Texts for event messages" link="Events\EventTexts.osd" refId="05198F1C-F195-46A7-9DA5-3B3F6DD510FF" />
+    </Events>
+    <Hmi>
+      <View name="Header" file="Views\Header.sfc" selectable="False" refId="B7B358CE-D2B8-44C2-BCF6-F2189752DB4B">
+      </View>
+      <View name="Overview" file="Views\Overview.sfc " selectable="True" refId="0FE2BBC3-1BE6-41BD-9EED-905ADA10B810">
+        <Description>
+          <Text lcid="1029" value="Přehled" />
+          <Text lcid="1031" value="Übersicht" />
+          <Text lcid="1033" value="Overview" />
+          <Text lcid="1038" value="Áttekintés"/>
+          <Text lcid="2070" value="Vista geral" />
+        </Description>
+      </View>
+      <View name="Overview_State" file="Views\Overview_State.sfc" selectable="False" refId="43F87FB7-1650-48E0-8C42-8228256AD716">
+      </View>
+      <View name="Overview_Logging" file="Views\Overview_Logging.sfc" selectable="False" refId="B2B90340-7700-4B1C-A12F-E66EA969E064">
+      </View>
+      <View name="Overview_Service" file="Views\Overview_Service.sfc" selectable="False" refId="D3E40D40-B7C5-4CD0-B079-F94E44ADDC17">
+      </View>
+      <View name="Overview_ErrorDiagnosis" file="Views\Overview_ErrorDiagnosis.sfc" selectable="False" refId="6945E8FB-5DD1-4D17-822A-39C1274680B8">
+      </View>
+      <View name="Base_RobotPointListEditorDetails" file="Views\Base_RobotPointListEditorDetails.sfc " selectable="False" refId="84CC3C60-71AD-436C-B507-D2D50628D49F">
+      </View>
+      <View name="Base_RobotPointListEditorSimple" file="Views\Base_RobotPointListEditorSimple.sfc " selectable="False" refId="03E68698-12D2-4FD6-B284-0C570C858ABB">
+      </View>
+      <View name="Base_RobotPointListEditor" file="Views\Base_RobotPointListEditor.sfc " selectable="False" refId="72FEF776-5AC6-476A-A9D7-7F3F0AE91B95">
+      </View>
+      <View name="Base_EditorOffsetFunction" file="Views\Base_EditorOffsetFunction.sfc " selectable="False" refId="FF6A7055-3B5E-4A57-9A68-0573F704DAF5">
+      </View>
+      <View name="Base_WizardFrame" file="Views\Base_WizardFrame.sfc " selectable="False" refId="77C65E9B-5719-4194-A040-2B28FF16B426">
+      </View>
+      <View name="Base_WizardFrameV2" file="Views\Base_WizardFrameV2.sfc " selectable="False" refId="43AEC5AA-477D-4B79-843D-D2944B23E748">
+      </View>
+      <View name="Base_SelectValidRefSystem" file="Views\Base_SelectValidRefSystem.sfc " selectable="False" refId="9646C03B-29DB-437D-850F-0D4F5E990EDE">
+      </View>
+      <View name="Base_PalletLevelPicture" file="Views\Base_PalletLevelPicture.sfc " selectable="False" refId="FD28DE05-CCEB-49C2-8D32-A0F977BEAA82">
+      </View>
+      <View name="Base_WizardInformation" file="Views\Base_WizardInformation.sfc " selectable="False" refId="8FFB72C6-77A7-447B-8510-8692A49D1B62">
+      </View>
+      <View name="Base_SelectTool" file="Views\Base_SelectTool.sfc " selectable="False" refId="8625A0AF-1D5C-4609-9D66-EB0AA1654D97">
+      </View>
+      <View name="RobotControl" file="Views\RobotControl.sfc" selectable="True" refId="C5F4E11C-3DC1-4A5F-8020-DEBF787A5A46">
+        <Description>
+          <Text lcid="1029" value="Ovládání" />
+          <Text lcid="1031" value="Steuerung" />
+          <Text lcid="1033" value="Control" />
+	        <Text lcid="1038" value="Vezérlés"/>
+          <Text lcid="2070" value="Comando" />
+        </Description>
+      </View>
+      <View name="RobotControlCompact" file="Views\RobotControlCompact.sfc" selectable="False" refId="DE7A46C1-908E-40F9-9201-4220FB91A8D6">
+      </View>
+      <View name="RobotControlCompactBase" file="Views\RobotControlCompactBase.sfc" selectable="False" refId="5195E048-B704-4DD6-976D-93337F16D72E">
+      </View>
+      <View name="RobotControlCompactBaseMode" file="Views\RobotControlCompactBaseMode.sfc" selectable="False" refId="23B2C4E6-F300-4D11-A70A-038CF161491E">
+      </View>
+      <View name="RobotControlCompactBaseType" file="Views\RobotControlCompactBaseType.sfc" selectable="False" refId="78D43151-A1B6-4BBD-A64A-5B6812EFFAB4">
+      </View>
+      <View name="RobotControlBasicCartesianContinuous" file="Views\RobotControlBasicCartesianContinuous.sfc" selectable="False" refId="C19AF6F5-F215-4E89-A03E-6F6C6AFDC21A">
+      </View>
+      <View name="RobotControlBasicCartesianContinuousRcs" file="Views\RobotControlBasicCartesianContinuousRcs.sfc" selectable="False" refId="73D76613-4C24-4BD0-B91C-EBAC4F413CC9">
+      </View>
+      <View name="RobotControlBasicCartesianStep" file="Views\RobotControlBasicCartesianStep.sfc" selectable="False" refId="D0058546-4626-483E-8B09-F0D474C7EA7C">
+      </View>
+      <View name="RobotControlBasicCartesianStepRcs" file="Views\RobotControlBasicCartesianStepRcs.sfc" selectable="False" refId="D30AF92C-C24E-4C69-8880-1C1F4B62BA3F">
+      </View>
+      <View name="RobotControlBasicJointsContinuous" file="Views\RobotControlBasicJointsContinuous.sfc" selectable="False" refId="11811188-F1AF-4682-814C-1B156FFE36AE">
+      </View>
+      <View name="RobotControlBasicJointsStep" file="Views\RobotControlBasicJointsStep.sfc" selectable="False" refId="0048E3C8-2616-4BA0-AD08-12CB206C1FFA">
+      </View>
+      <View name="RobotControlBasicPoses" file="Views\RobotControlBasicPoses.sfc" selectable="False" refId="444EE4BB-B211-48B2-96AB-B92591A59F2C">
+      </View>
+      <View name="RobotControlBasicTcpContinuous" file="Views\RobotControlBasicTcpContinuous.sfc" selectable="False" refId="7821FA40-19D5-4813-8DB7-AF8B9DFB09F1">
+      </View>
+      <View name="RobotControlBasicTcpStep" file="Views\RobotControlBasicTcpStep.sfc" selectable="False" refId="29FD9F70-FE40-425D-A890-0EB3A4A32D54">
+      </View>
+      <View name="RobotControlBasicAdditionalAxesStep" file="Views\RobotControlBasicAdditionalAxesStep.sfc" selectable="False" refId="503C3BEC-3497-4AB9-A12B-A0C9DEF1E1CF">
+      </View>
+      <View name="RobotControlBasicAdditionalAxesContinuous" file="Views\RobotControlBasicAdditionalAxesContinuous.sfc" selectable="False" refId="18D14E96-E723-4D02-87EF-852DC1FD4BA8">
+      </View>
+      <View name="ApplicationTemplate" file="Views\ApplicationTemplate.sfc" selectable="True" refId="CFF3E0E8-A685-49D2-87B5-3E0539473535" visibilityVar="TemplateViewVisible" useAsMachineTile="True">
+        <Description>
+          <Text lcid="1029" value="Šablona aplikace" />
+          <Text lcid="1031" value="Applikationsvorlage" />
+          <Text lcid="1033" value="Application template" />
+          <Text lcid="1038" value="Applikációsablon"/>
+          <Text lcid="2070" value="Modelo de aplicação" />
+        </Description>
+      </View>
+      <View name="ApplicationList" file="Views\ApplicationList.sfc" selectable="True" refId="B1485240-0030-473C-A8F5-D464A8179A60" useAsMachineTile="True" >
+        <Condition refLink="4E756AE0-05E0-466E-84AD-0D5B76A9E1BC" comparator="EqualTo" value="TRUE" />
+        <Description>
+          <Text lcid="1031" value="Applikationsliste" />
+          <Text lcid="1033" value="Application list" />
+        </Description>
+      </View>
+      <View name="RobotPointLists" file="Views\RobotPointLists.sfc" selectable="True" refId="EBC1AA9F-4875-4A07-A2D8-56F53B268218">
+        <Description>
+          <Text lcid="1029" value="Seznam bodů robota" />
+          <Text lcid="1031" value="Roboterpunktelisten" />
+          <Text lcid="1033" value="Robot point lists" />
+          <Text lcid="1038" value="Robotpont listák"/>
+          <Text lcid="2070" value="Listas de pontos do robô" />
+        </Description>
+      </View>
+      <View name="RobotPointListsConfigurator" file="Views\RobotPointListsConfigurator.sfc" selectable="False" refId="C8CDCEC4-9124-429B-8012-0E11B2AD5373">
+      </View>
+      <View name="RobotPointListsConfiguratorV2" file="Views\RobotPointListsConfiguratorV2.sfc" selectable="False" refId="E30C026E-424D-4699-84EE-9F98254EBAA7">
+      </View>
+      <View name="RobotPointListsManager" file="Views\RobotPointListsManager.sfc" selectable="False" refId="A42F760F-3A3A-4584-B06F-BA7A925CFEAE">
+      </View>
+      <View name="RobotPointListsTool" file="Views\RobotPointListsTool.sfc" selectable="False" refId="FFB3C0E7-2DC3-40A0-8ED0-7EE6E5643E66">
+      </View>
+      <View name="RobotPointListsName" file="Views\RobotPointListsName.sfc" selectable="False" refId="F4F88BFC-2DE7-46A2-86A1-B7BBB090A818">
+      </View>
+      <View name="RobotPointListsEditorPointDetails" file="Views\RobotPointListsEditorPointDetails.sfc" selectable="False" refId="191ADBD3-796D-4BFD-9CCA-951BD7C0D76D">
+      </View>
+      <View name="RobotPointListsReferenceCoordinateSystem" file="Views\RobotPointListsReferenceCoordinateSystem.sfc" selectable="False" refId="F6C0172A-97FD-4C33-9CB0-577E5FE12661">
+      </View>
+      <View name="RobotPointListsEditor" file="Views\RobotPointListsEditor.sfc" selectable="False" refId="F12A0D94-1D25-424B-8FF5-844C0C23967E">
+      </View>
+      <View name="RobotPointListsEditorOffsetFunction" file="Views\RobotPointListsEditorOffsetFunction.sfc" selectable="False" refId="68B9F4F7-B2B4-4074-A109-6E316C8F6A14">
+      </View>
+      <View name="ReferenceCoordinateSystems" file="Views\ReferenceCoordinateSystems.sfc" selectable="True" refId="C967D231-B3E4-4A69-BE62-2DA1995B88A1">
+        <Description>
+          <Text lcid="1029" value="Souřadný systém" />
+          <Text lcid="1031" value="Koordinatensysteme" />
+          <Text lcid="1033" value="Coordinate systems" />
+          <Text lcid="1038" value="Koordinátarendszerek"/>
+          <Text lcid="2070" value="Sistemas de coordenadas" />
+        </Description>
+      </View>
+      <View name="ReferenceCoordinateSystemsConfigurator" file="Views\ReferenceCoordinateSystemsConfigurator.sfc" selectable="False" refId="47BDDBA7-3B66-4E76-AE5E-6F848BB03629">
+      </View>
+      <View name="ReferenceCoordinateSystemsConfiguratorV2" file="Views\ReferenceCoordinateSystemsConfiguratorV2.sfc" selectable="False" refId="EA93E3C7-84D5-460C-9706-8FA073A3606F">
+      </View>
+      <View name="ReferenceCoordinateSystemsManager" file="Views\ReferenceCoordinateSystemsManager.sfc" selectable="False" refId="92902323-90EE-4A41-B1F7-A40E8F76C41F">
+      </View>
+      <View name="ReferenceCoordinateSystemsTool" file="Views\ReferenceCoordinateSystemsTool.sfc" selectable="False" refId="C3C3AC10-3951-4855-A922-2C732C6A5358">
+      </View>
+      <View name="ReferenceCoordinateSystemsEditOption3Points" file="Views\ReferenceCoordinateSystemsEditOption3Points.sfc" selectable="False" refId="AF4E1C76-BBCA-4088-AA58-D2346D9DF16C">
+      </View>
+      <View name="ReferenceCoordinateSystemsEditorOffsetFunction" file="Views\ReferenceCoordinateSystemsEditorOffsetFunction.sfc" selectable="False" refId="7F4E2B20-1F69-4771-B225-36067E22E4E5">
+      </View>
+      <View name="ReferenceCoordinateSystemsEditOptionCurrentPosition" file="Views\ReferenceCoordinateSystemsEditOptionCurrentPosition.sfc" selectable="False" refId="BD1C0167-421D-4EAA-81CF-36E49755E23C">
+      </View>
+      <View name="ReferenceCoordinateSystemsName" file="Views\ReferenceCoordinateSystemsName.sfc" selectable="False" refId="86051C3E-4E81-4F5C-B286-661AC9E09154">
+      </View>
+      <View name="ReferenceCoordinateSystemsBase" file="Views\ReferenceCoordinateSystemsBase.sfc" selectable="False" refId="E8C2EB38-9098-4ED6-8F9B-CF870D0DAFE7">
+      </View>
+      <View name="ReferenceCoordinateSystemsEditOptions" file="Views\ReferenceCoordinateSystemsEditOptions.sfc" selectable="False" refId="4712F8BA-91DC-4128-AE04-236E8B626E88">
+      </View>
+      <View name="ReferenceCoordinateSystemsEditOption3PointsDetails" file="Views\ReferenceCoordinateSystemsEditOption3PointsDetails.sfc" selectable="False" refId="BCFB5A3B-8510-438E-B4DC-7FFACD4E6195">
+      </View>
+      <View name="ReferenceCoordinateSystemsTest" file="Views\ReferenceCoordinateSystemsTest.sfc" selectable="False" refId="81FEBAD9-E96D-48C4-AB95-889A27454375">
+      </View>
+      <View name="ReferenceCoordinateSystemsEditOptionManual" file="Views\ReferenceCoordinateSystemsEditOptionManual.sfc" selectable="False" refId="EEBB76CA-D358-41E9-8F3C-59C30B55BF15">
+      </View>
+      <View name="Pallets" file="Views\Pallets.sfc" selectable="True" refId="B18CB3FE-6C1E-45B4-86B1-5B71A75DBEAB">
+        <Description>
+          <Text lcid="1029" value="Paletky" />
+          <Text lcid="1031" value="Paletten" />
+          <Text lcid="1033" value="Pallets" />
+	        <Text lcid="1038" value="Paletták"/>
+          <Text lcid="2070" value="Paletes" />
+        </Description>
+      </View>
+      <View name="PalletsManager" file="Views\PalletsManager.sfc" selectable="False" refId="FF9C41A4-E9E9-4C66-B21C-669E4A18097F">
+      </View>
+      <View name="PalletsTool" file="Views\PalletsTool.sfc" selectable="False" refId="24D8885D-9362-4D95-86E3-9131D347B554">
+      </View>
+      <View name="PalletsConfigurator" file="Views\PalletsConfigurator.sfc" selectable="False" refId="E63F0F9A-D858-41AA-A4AA-57349E495ADC">
+      </View>
+      <View name="PalletsConfiguratorV2" file="Views\PalletsConfiguratorV2.sfc" selectable="False" refId="458C76F3-0E5B-43B2-83B6-F8500129375D">
+      </View>
+      <View name="PalletsReferenceCoordinateSystem" file="Views\PalletsReferenceCoordinateSystem.sfc" selectable="False" refId="B2DA6815-A631-49B2-9857-494F0A37FC31">
+      </View>
+      <View name="PalletsEditOptions" file="Views\PalletsEditOptions.sfc" selectable="False" refId="673040D2-740B-402B-AC0B-16B74F02DD1F">
+      </View>
+      <View name="PalletsTeach1Dim" file="Views\PalletsTeach1Dim.sfc" selectable="False" refId="9FBE3A96-7388-42FD-A45C-266EAD0E07B8">
+      </View>
+      <View name="PalletsTeach2Dim" file="Views\PalletsTeach2Dim.sfc" selectable="False" refId="E83009E5-5909-4E9C-B980-305DA9F4347F">
+      </View>
+      <View name="PalletsTeach3Dim" file="Views\PalletsTeach3Dim.sfc" selectable="False" refId="ADD6D65D-4AA9-4D8F-9591-AE722B4CE980">
+      </View>
+      <View name="PalletsTeach1DimDetails" file="Views\PalletsTeach1DimDetails.sfc" selectable="False" refId="5EAF841A-56EF-47E6-A42C-828702CE42ED">
+      </View>
+      <View name="PalletsTeach2DimDetails" file="Views\PalletsTeach2DimDetails.sfc" selectable="False" refId="7EE95605-E3D6-4A09-A036-27B441C1BBDA">
+      </View>
+      <View name="PalletsTeach3DimDetails" file="Views\PalletsTeach3DimDetails.sfc" selectable="False" refId="D372957A-F861-403D-96B7-9AF8650C8C20">
+      </View>
+      <View name="PalletsName" file="Views\PalletsName.sfc" selectable="False" refId="E611EE84-097C-4EFB-BD5D-E6ED964308C1">
+      </View>
+      <View name="PalletsGenerate" file="Views\PalletsGenerate.sfc" selectable="False" refId="FECD524C-B4AA-4A1D-ACD4-67D8BA49C2AA">
+      </View>
+      <View name="PalletsTest" file="Views\PalletsTest.sfc" selectable="False" refId="A6D11224-DC86-437B-987D-212957AF2195">
+      </View>
+      <View name="PalletsEditorOffsetFunction" file="Views\PalletsEditorOffsetFunction.sfc" selectable="False" refId="C0578C1E-3AAF-44E8-8B10-B899E9131763">
+      </View>
+      <View name="Tools" file="Views\Tools.sfc" selectable="True" refId="EB0F2922-2E49-4403-A4D0-91BE1C7BF711" visibilityVar="ToolManagerVisible" useAsMachineTile="True">
+        <Description>
+          <Text lcid="1029" value="Nástroje" />
+          <Text lcid="1031" value="Tools" />
+          <Text lcid="1033" value="Tools" />
+	        <Text lcid="1038" value="Szerszámok"/>
+          <Text lcid="2070" value="Ferramentas" />
+          </Description>
+      </View>
+      <View name="ToolsConfigurator" file="Views\ToolsConfigurator.sfc" selectable="False" refId="709A6BCD-DAF3-4B38-8A5D-723A5DE0302F">
+      </View>
+      <View name="ToolsConfiguratorV2" file="Views\ToolsConfiguratorV2.sfc" selectable="False" refId="06E13662-52DD-4A76-815C-05E987C94582">
+      </View>
+      <View name="ToolsManager" file="Views\ToolsManager.sfc" selectable="False" refId="C72C82A5-AC7E-45D6-85A5-4BE12E7AF54D">
+      </View>
+      <View name="ToolsName" file="Views\ToolsName.sfc" selectable="False" refId="ABD24EAE-ECBA-4841-B9FD-25548D75BFB6">
+      </View>
+      <View name="ToolsCoordinatesEdit" file="Views\ToolsCoordinatesEdit.sfc" selectable="False" refId="51C2B84F-F531-4AC4-AA0F-D3E380D44082">
+      </View>
+      <View name="ToolsPayloadEdit" file="Views\ToolsPayloadEdit.sfc" selectable="False" refId="4D1EF542-F38A-44B1-A200-5433020EF065">
+      </View>
+      <View name="Areas" file="Views\Areas.sfc" selectable="True" refId="670C505A-2477-4CA8-BB79-AC669E9B34B3">
+        <Description>
+          <Text lcid="1029" value="Oblasti" />
+          <Text lcid="1031" value="Räume" />
+          <Text lcid="1033" value="Areas" />
+	        <Text lcid="1038" value="Területek"/>
+          <Text lcid="2070" value="Divisões" />
+        </Description>
+      </View>
+      <View name="AreasManager" file="Views\AreasManager.sfc" selectable="False" refId="CDEA55A3-844A-451D-A1AB-D41C5880F4BD">
+      </View>
+      <View name="AreasConfigurator" file="Views\AreasConfigurator.sfc" selectable="False" refId="9DA45EDA-CECB-4952-88C8-8200698FFD2E">
+      </View>
+      <View name="AreasConfiguratorV2" file="Views\AreasConfiguratorV2.sfc" selectable="False" refId="3C7C12E9-B370-489F-9C8D-6614E88AAC07">
+      </View>
+      <View name="AreasName" file="Views\AreasName.sfc" selectable="False" refId="06ED0798-F82F-44E3-A23D-5F2857993CF6">
+      </View>
+      <View name="AreasTool" file="Views\AreasTool.sfc" selectable="False" refId="B5EF8CD5-CF83-42B4-98FE-9A508E95C925">
+      </View>
+      <View name="AreasChooseRobotPoint" file="Views\AreasChooseRobotPoint.sfc" selectable="False" refId="665000B7-0332-4EAA-9AFE-FBF775F55AAA">
+      </View>
+      <View name="AreasEditCommon" file="Views\AreasEditCommon.sfc" selectable="False" refId="9C7B2766-995B-43FB-B996-16CDE191D37E">
+      </View>
+      <View name="AreasEditAreaTcp" file="Views\AreasEditAreaTcp.sfc" selectable="False" refId="AD3C6AC3-6107-4B0A-A12A-485C282506FC">
+      </View>
+      <View name="AreaReferenceCoordinateSystem" file="Views\AreaReferenceCoordinateSystem.sfc" selectable="False" refId="EE7BC282-64FE-48D5-A78B-8A1A6F50D32F">
+      </View>
+      <View name="AreasEditAreaRefSystem" file="Views\AreasEditAreaRefSystem.sfc" selectable="False" refId="0B21C016-44A3-4344-8E01-F34F3B98A5DE">
+      </View>
+      <View name="AreasTest" file="Views\AreasTest.sfc" selectable="False" refId="B5C18936-DAE0-4FD0-8E31-A464BE592961">
+      </View>
+      <View name="WaitDialog" file="Views\WaitDialog.sfc" selectable="False" refId="34B23E43-23A5-416E-8D77-96622BE1B94E">
+      </View>
+      <View name="CompactStateOverview" file="Views\CompactStateOverview.sfc" selectable="False" refId="4C1FD209-6868-4D8C-A6E5-DD52C26A2053">
+      </View>
+      <HmiText name="Text" link="Texts\Texts.osd" refId="2406410D-3AA3-4062-8B0E-6333F2CEA219" />
+    </Hmi>
+    <PlcContent>
+      <Library name="ProgrammableRobot" link="Library\Library.osd" refId="84528062-9DA7-4F30-A04B-D55D33594D8E" />
+    </PlcContent>
+  </Content>
+  <Parameters>
+    <Port name="Robot channel for basic robot functions" refId="6996D6C9-D6C7-42A2-9543-F47AB7461189" textDe="Roboterhardware" textEn="Robot hardware">
+      <Types>
+        <Type name="IProgrammableRobotBase" />
+      </Types>
+    </Port>
+    <!--General-->
+    <ParameterValue name="File structure path" refId="EAD7B6D9-1106-46EA-A604-789140CE3791" hierarchy="General" initialValue="D:\OpconData\Robot" varType="STRING" textDe="Pfad für Roboterdateiablage" textEn="Path to robot file structure" subtreeInstanceSpecific="true" />
+    <ParameterValue name="Ignore double sent points" refId="BE561E5A-E0AC-407A-BDAB-DFE054BF0040" hierarchy="General" varType="BOOL" textDe="Ignoriere doppelt gesendete Punkte" textEn="Ignore double send points" subtreeInstanceSpecific="true" />
+    <ParameterValue name="Prohibit zero position of joint angles" refId="B3C47CB0-28FA-48B6-972A-84AA4F9FE0C3" hierarchy="General" varType="BOOL" textDe="Verbiete die Achsfahrt zur Achsnullstellung (Ausnahme Punktfahrten über HMI)" textEn="Prohibit joint movement to the joints zero position (exception: single point movements via HMI)" subtreeInstanceSpecific="true" />
+    <!--Application robot point list view-->
+    <ParameterValue name="Activate Robot Point List View" refId="4E756AE0-05E0-466E-84AD-0D5B76A9E1BC" hierarchy="ApplicationRobotPointList" varType="BOOL" textDe="" textEn="" subtreeInstanceSpecific="true" />
+    <ParameterVariable name="Robot Point List for View" refId="119FECAB-3ADE-4834-93B7-DE5DC6E895FA" hierarchy="ApplicationRobotPointList" subtreeInstanceSpecific="true" varType="VOID" typeName="ProgrammableRobotRobotPointList"  optional="false" textDe="" textEn="">
+      <Condition refLink="4E756AE0-05E0-466E-84AD-0D5B76A9E1BC" comparator="EqualTo" value="TRUE" />
+    </ParameterVariable>
+    <!--Template-->
+    <ParameterValue name="ActivateTemplate" refId="2112C4CE-0132-440A-9BF1-53A1F56DD395" hierarchy="Template" varType="BOOL" initialValue="FALSE" textDe="Aktiviere Applikationsschema" textEn="Activate application template" />
+    <ParameterValue name="Number of nest enumerations" refId="C77BDE34-BDDA-4141-9DF6-99CB9021DBE2" hierarchy="Template" varType="INT" initialValue="1" minValue="1" maxValue="3" textDe="Anzahl zu nutzender Nestenumerationen (Anzahl der Greifer)" textEn="Number of used nest enumerations (number of gripper)">
+      <Condition refLink="2112C4CE-0132-440A-9BF1-53A1F56DD395" comparator="EqualTo" value="TRUE" />
+    </ParameterValue>
+    <ParameterValue name="Generate and monitor application robot point lists" refId="535C3FC5-4F60-4985-8C54-CF49074CAE6F" hierarchy="Template" varType="BOOL" initialValue="TRUE" textDe="Erstelle und überwache Roboterpunktelisten für Applikationsvorlage" textEn="Generate and monitor application template robot point lists">
+      <Condition refLink="2112C4CE-0132-440A-9BF1-53A1F56DD395" comparator="EqualTo" value="TRUE" />
+    </ParameterValue>
+    <!--ExternalTask-->    
+    <ParameterValue name="Generate program FB" refId="0A0802D4-33D1-4112-8768-EDD2E5DC82E4" hierarchy="ExternalTask" varType="BOOL" initialValue="TRUE" textDe="Erstelle den Program-FB für die andere Task" textEn="Generate program FB for other task">
+    </ParameterValue>
+    <ParameterValue name="Name program FB" refId="71C2A16D-9687-4914-A79B-14A27878C0E4" hierarchy="ExternalTask" varType="STRING" initialValue="PROG_ROB_EXT" textDe="Name des Program-FB's für die ausgelagerten Aufgaben" textEn="Name of the program FB for the outsourced tasks" >
+      <Condition refLink="0A0802D4-33D1-4112-8768-EDD2E5DC82E4" comparator="EqualTo" value="TRUE" />
+    </ParameterValue>
+    <ParameterValue name="Activate external Area check" refId="23CD1760-8ABA-450A-9270-76ED18189E59" hierarchy="ExternalTask" varType="BOOL" initialValue="FALSE" textDe="Auslagern der über Wizards angelegte Raumprüfungen auf eine andere Task" textEn="Outsourcing the area checks created via wizards to another task" >
+    </ParameterValue>
+    <ParameterValue name="Activate external template path building" refId="EA06D323-02B3-4E18-8577-956662C89B2D" hierarchy="ExternalTask" varType="BOOL" initialValue="FALSE" textDe="Auslagern des Template-Pfadbaus auf eine andere Task" textEn="Outsourcing the template path building to another task" >
+    </ParameterValue>
+    <ParameterValue name="Activate external logging" refId="2359950E-EB55-44D7-8F59-73CF7FB6C2A4" hierarchy="ExternalTask" varType="BOOL" initialValue="FALSE" textDe="Auslagern des Loggings in eine andere Task" textEn="Outsourcing the logging to another task" >
+    </ParameterValue>
+  </Parameters>
+</Object>

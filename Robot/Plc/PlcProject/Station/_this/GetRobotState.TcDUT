@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="GetRobotState" Id="{7efcfe8d-983d-4eb1-a248-44b93e0e795f}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE GetRobotState :
+STRUCT
+  /// Arm Status
+  MotionStatus  : AgilexNeroMotionStatus;
+  /// ArmStatus
+  ArmStatus     : AgilexNeroArmStatus;
+  /// ModeFeedback
+  ModeFeedback  : AgilexNeroModeFeedback;
+  /// TrajectoryNum
+  TrajectoryNum : DWORD;
+  /// ErrCode
+  ErrCode       : DINT;
+  /// Health flag
+  IsOk          : BOOL;
+  /// Joint Enable Status [1..7]
+  Enabled       : ARRAY [1..7] OF BOOL;
+  /// Driver States  
+  DrvVol        : ARRAY [1..7] OF REAL;
+  /// Drv1FocTemp [1..7]   
+  DrvFocTemp    : ARRAY [1..7] OF REAL;
+  /// Drv1MotTemp [1..7]
+  DrvMotTemp    : ARRAY [1..7] OF REAL;
+  /// Drv1BusCur  [1..7]
+  DrvBusCur     : ARRAY [1..7] OF REAL;
+  /// Motor States
+  MotPos        : ARRAY [1..7] OF REAL;
+  /// Mot1Vel     [1..7]
+  MotVel        : ARRAY [1..7] OF REAL;
+  /// Mot1Cur     [1..7]
+  MotCur        : ARRAY [1..7] OF REAL;
+  /// Mot1Torq     [1..7]
+  MotTorq       : ARRAY [1..7] OF REAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,29 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="LightGray" Size="1152, 600" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <GroupBox wfml:ID="GroupBox1" BackColor="White" ForeColor="White" Location="85, 52" Size="739, 479" TabIndex="4">
+        <property.Border Style="GroupBox" />
+        <property.Controls>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox1" Location="283, 100" Size="181, 256" TabIndex="4">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+        </property.Controls>
+        <Mod_VarOut wfml:ID="Mod_VarOut1" TextAlign="Center" Location="100, 350" Size="500, 56">
+          <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWaitDialog.WaitDialogText" />
+          <property.Unit SizeRatio="0.25" TextAlign="Center">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.Label ForeColor="Black" TextAlign="Left">
+            <property.Border Style="None" />
+          </property.Label>
+          <property.Border Style="None" />
+        </Mod_VarOut>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdGetTcp2FlangePose" Id="{7e15d912-f640-43f6-bd83-ea5a1e298b94}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGetTcp2FlangePose :
+STRUCT
+  /// X Position
+  X : LREAL;
+  /// Y Position
+  Y : LREAL;
+  /// Z Position
+  Z : LREAL;
+  /// Rx angle
+  Rx : LREAL;
+  /// Ry angle
+  Ry : LREAL;
+  /// Rz angle
+  Rz : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+    <Structure name="ProgrammableRobotTool">
+      <Item name="ToolValues"                            	structRef="ProgrammableRobotToolValues" />
+      <Item name="Comment"                          			varType="STRING" />
+    </Structure>
+    
+    <Structure name="ProgrammableRobotCartesianCoordinatesDeviation">
+      <Item name="X_Plus_Dev"                            				  varType="LREAL" />
+      <Item name="X_Minus_Dev"                            				varType="LREAL" />
+      <Item name="Y_Plus_Dev"                            				  varType="LREAL" />
+      <Item name="Y_Minus_Dev"                            				varType="LREAL" />
+      <Item name="Z_Plus_Dev"                            				  varType="LREAL" />
+      <Item name="Z_Minus_Dev"                            				varType="LREAL" />
+      <Item name="RX_Plus_Dev"                            				varType="LREAL" />
+      <Item name="RX_Minus_Dev"                            				varType="LREAL" />
+      <Item name="RY_Plus_Dev"                            				varType="LREAL" />
+      <Item name="RY_Minus_Dev"                            				varType="LREAL" />
+      <Item name="RZ_Plus_Dev"                            				varType="LREAL" />
+      <Item name="RZ_Minus_Dev"                            				varType="LREAL" />
+    </Structure>
+
+    <!-- Par structures .........................................................    -->
+
+    <Structure name="ProgrammableRobotParImm">
+      <Item name="PauseRobot"                       varType="BOOL" />
+      <Item name="AbortMovement"                    varType="BOOL" />
+      <Item name="Override"                         varType="REAL" />
+      <Item name="MaxOverride"                      varType="REAL" />      
+    </Structure>
+
+    <Structure name="ProgrammableRobotParCmd">
+      <Item name="ExecuteRobotPoint"                  structRef="ProgrammableRobotParCmdExecuteRobotPoint" />
+      <Item name="ExecuteRobotPathByIdentifier"       structRef="ProgrammableRobotParCmdExecuteRobotPathByIdentifier" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotParCmdExecuteRobotPoint">
+      <Item name="RobotPoint"      structRef="ProgrammableRobotRobotPoint" />
+      <Item name="AsyncExecution"  varType="BOOL" />
+    </Structure>
+    
+    <Structure name="ProgrammableRobotParCmdExecuteRobotPathByIdentifier">
+      <Item name="RobotPointListIdentifier"    varType="STRING" />
+      <Item name="StartIndex"                  varType="UDINT" />
+      <Item name="EndIndex"                    varType="UDINT" />
+    </Structure>    
+    <!-- Out structures .........................................................    -->
+    
+    
+    <Structure name="ProgrammableRobotOutImm">
+      <Item name="RobotParameter"                         structRef="ProgrammableRobotParameters" />
+      <Item name="RobotState"                             structRef="ProgrammableRobotState" />
+      <Item name="CurrentTargetPointInPath"               varType="UDINT" />
+      <Item name="CurrentRcsCoordinates"                  structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="CurrentUcsCoordinates"                  structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="SafetyDiagnosis"                        structRef="ProgrammableRobotSafetyDiagnosis" />
+    </Structure>
+    
+    <Structure name="ProgrammableRobotSafetyDiagnosis">
+      <Item name="RequestBreakTest"                       varType="BOOL" />
+      <Item name="RequestSafeRef"                         varType="BOOL" />
+    </Structure>
+   
+    <!-- DIAGNOSIS -->
+    <Structure name="ProgrammableRobotDiagnosis">
+      <Item name="HelperErrorList"                        structRef="ProgrammableRobotHelpErrorList" />
+      <Item name="TotalPerformance"                       varType="UDINT" />
+      <Item name="TotalPerformanceRelative"               varType="LREAL" />
+    </Structure>
+
+    <Structure name="ProgrammableRobotHelpErrorList">
+      <Item name="List"                        structRef="ProgrammableRobotHelpErrorListEntry" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_HELPER_ERROR_LIST_ENTRIES" exportMembers="False"	/>
+    </Structure>
+
+    <Structure name="ProgrammableRobotHelpErrorListEntry">
+      <Item name="TimeStamp"                    varType="DT" />
+      <Item name="Error"                        varType="INT" />
+    </Structure>
+    
+
+    <!-- VIEW HANDLING-->
+    <Structure name="ProgrammableRobotViewGlobal">
+      <Item name="SetOverrideByVisulization"                                varType="BOOL" />   
+      <Item name="StepListVisible"                                          varType="BOOL" />
+      <Item name="StepNavigationVisible"                                    varType="BOOL" />
+      <Item name="WizardIsRunning"                                          varType="BOOL" />
+    </Structure>
+      
+
+	  <Structure name="ProgrammableRobotViewRobotControlManager">
+      <!--  Inputs in visualisation (from User) ............................................... -->
+
+      <!--  Outputs in visualisation (from PLC) ............................................... -->
+      <!-- File handling in HMI -->
+      <Item name="ReferenceCoordinateSystemSelectionVisible"                varType="BOOL" />	  
+      <Item name="SelectedReferenceCoordinateSystemName"                    varType="STRING" />
+      <Item name="SelectedReferenceCoordinateSystemId"                    	varType="STRING" />
+      <Item name="SelectableReferenceCoordinateSystems"                     varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_REF_COORD_SYSTEMS" exportMembers="False"	/>
+      <Item name="SelectableReferenceCoordinateSystemIds"                   varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_REF_COORD_SYSTEMS" exportMembers="False"	/>
+      <Item name="ToolSelectionVisible"                						          varType="BOOL" />	
+	    <Item name="SelectedToolName"                                 		    varType="STRING" />
+      <Item name="SelectedToolId"                            				        varType="STRING" />
+	    <Item name="SelectableTools"                     						          varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_TOOLS" exportMembers="False"	/>
+      <Item name="SelectableToolIds"                   						          varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_TOOLS" exportMembers="False"	/>
+    
+      <!--  In- and Outputs in visualisation (from User and PLC) .............................. -->
+      <Item name="SelectedReferenceCoordinateSystem"                 		varType="INT" />
+	    <Item name="SelectedTool"                 							          varType="INT" />
+    </Structure>
+	     
+    <Structure name="ProgrammableRobotWizardStructure">
+      <Item name="SelectedWizardStepViewName"           varType="STRING" />
+      <Item name="WizardControlStructure"               structRef="UserGuidanceWizardAddOnParImm" />
+      <Item name="StepLabelEnumAvailable"               enumRef="ProgrammableRobotStepLabelEnum" minLim_Dim1="0" maxLim_Dim1="20" exportMembers="False"/>
+      <Item name="SelectedWizardStep"                   varType="INT" />
+      <Item name="SelectedWizardStepViewName"           varType="STRING" />
+      <Item name="StepLabelEnum"                        enumRef="ProgrammableRobotStepLabelEnum" minLim_Dim1="0" maxLim_Dim1="20" exportMembers="False"/>
+      <Item name="SelectedAvailableWizardStep"          varType="INT" />
+      <Item name="NumberOfSteps"                        varType="INT" />
+      <Item name="NextButtonEnabled"                    varType="BOOL" />
+      <Item name="PreviousButtonEnabled"                varType="BOOL" />
+      <Item name="CancelButtonEnabled"                  varType="BOOL" />
+      <Item name="SaveAndExitButtonEnabled"             varType="BOOL" />
+
+      <Item name="AvailableStepsBoolArray"              varType="BOOL" minLim_Dim1="0" maxLim_Dim1="20" exportMembers="False"/>
+      <Item name="PassedStepsBoolArray"                 varType="BOOL" minLim_Dim1="0" maxLim_Dim1="20" exportMembers="False"/>
+
+      <Item name="StepNavigationVisible"                varType="BOOL" />
+      <Item name="StepListVisible"                      varType="BOOL" />  
+    </Structure>
+
+    
+    <Structure name="ProgrammableRobotViewOverview">
+      <Item name="CurrentViewName"                      varType="STRING" />
+      <Item name="OpenLoggingView"                      varType="BOOL" />
+      <Item name="CloseLoggingView"                     varType="BOOL" />
+      <Item name="LoggingActive"                        varType="BOOL" />
+      <Item name="LoggingLevel"                         enumRef="OpconLoggerLogLevel" />
+      <Item name="LoggingLinesInFile"                   varType="UDINT" />
+      <Item name="LoggingUpdateTable"                   varType="BOOL" />
+      <Item name="OpenServiceView"                      varType="BOOL" />
+      <Item name="CloseServiceView"                     varType="BOOL" />
+      <Item name="OpenErrorDiagnosisView"               varType="BOOL" />
+      <Item name="CloseErrorDiagnosisView"              varType="BOOL" />
+      <Item name="Toggle200ms"                          varType="BOOL" />
+    </Structure>
+
+
+  </TypesDef>
+</OpconStdDefinition>

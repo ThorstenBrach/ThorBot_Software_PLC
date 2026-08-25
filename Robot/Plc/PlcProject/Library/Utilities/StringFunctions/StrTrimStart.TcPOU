@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrTrimStart" Id="{b4e2c508-2a59-4d57-a32c-bfd2cb93f7bc}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the given string without leading whitespaces
+FUNCTION StrTrimStart : STRING(255)
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[WHILE (StrStartsWith(Str,' ' ))
+DO  
+  Str := RIGHT(STR,LEN(Str)-1); 
+END_WHILE
+
+StrTrimStart := Str;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

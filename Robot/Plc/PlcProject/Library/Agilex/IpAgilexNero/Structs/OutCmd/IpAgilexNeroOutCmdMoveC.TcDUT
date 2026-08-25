@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdMoveC" Id="{60246275-fd72-41bc-88d3-9657f7a03330}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdMoveC :
+STRUCT
+  /// Motion ID
+  MotionID : DINT;
+  /// Queue size
+  QueueSize : DINT;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

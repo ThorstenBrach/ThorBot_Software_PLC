@@ -1,0 +1,1079 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB8E-013E-11E1-8619-000423132FC8">
+      <!-- ******************************************************************* -->
+      <!-- Wrapper errors                                                      -->
+      <!-- ******************************************************************* -->
+      <EventText id="1">
+        <Text lcid="1031" value="CoeSdoInit() zu viele Daten für internen Puffer (BufferLen &gt; 8)" />
+        <Text lcid="1033" value="CoeSdoInit() too much data for internal buffer (BufferLen &gt; 8)" />
+        <Text lcid="1038" value="CoeSdoInit() túl sok adat a belső buffer számára (BufferLen &gt; 8)" />
+        <Text lcid="1029" value="CoeSdoInit() příliš mnoho dat pro interní buffer (BufferLen &gt; 8)" />
+        <Text lcid="1036" value="CoeSdoInit() saturation de la mémoire tampon (BufferLen &gt; 8)" />
+        <Text lcid="2074" value="CoeSdoInit() ima previše podataka za interni bafer (BufferLen &gt; 8)" />
+        <Text lcid="2052" value="CoeSdoInit() 内部缓冲区数据过多 (BufferLen &gt; 8)" />
+        <Text lcid="2070" value="CoeSdoInit() demasiados dados para tampão interno (BufferLen &gt; 8)" />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- Addon errors                                                        -->
+      <!-- ******************************************************************* -->
+      <EventText id="2">
+        <Text lcid="1031" value="Ungültiger Konfigurationsparameter (ParCfg.iOpconEcMaster = XNULL)." />
+        <Text lcid="1033" value="Invalid configuration parameter (ParCfg.iOpconEcMaster = XNULL)." />
+        <Text lcid="1038" value="Érvénytelen konfigurációs paraméter (ParCfg.iOpconEcMaster = XNULL)." />
+        <Text lcid="1029" value="Neplatný konfigurační parametr (ParCfg.iOpconEcMaster = XNULL)." />
+        <Text lcid="1036" value="Paramètre de configuration non valide (ParCfg.iOpconEcMaster = XNULL)." />
+        <Text lcid="2074" value="Nevažeći parametar konfiguracije (ParCfg.iOpconEcMaster = XNULL)." />
+        <Text lcid="2052" value="配置参数无效 (ParCfg.iOpconEcMaster = XNULL)." />
+        <Text lcid="2070" value="Parâmetro de configuração inválido (ParCfg.iOpconEcMaster = XNULL)." />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- detection disabled warnings                                         -->
+      <!-- ******************************************************************* -->
+      <EventText id="3">
+        <Text lcid="1031" value="WcState-Erkennung abgeschaltet!" />
+        <Text lcid="1033" value="WcState detection disabled!" />
+        <Text lcid="1029" value="Kontrola stavu WcState vypnuta!" />
+        <Text lcid="1038" value="WcState detektálás letiltva!" />
+        <Text lcid="2074" value="Detekcija WcState je isključena!" />
+        <Text lcid="2052" value="WcState检测被禁用" />
+        <Text lcid="2070" value="Deteção de WcState desligada!" />
+      </EventText>
+      <EventText id="4">
+        <Text lcid="1031" value="CRC-Status-Erkennung abgeschaltet!" />
+        <Text lcid="1033" value="CRC state detection disabled!" />
+        <Text lcid="1029" value="Kontrola stavu CRC vypnuta!" />
+        <Text lcid="1038" value="CRC state detektálás letiltva!" />
+        <Text lcid="2074" value="Detekcija CRC statusa je isključena!" />
+        <Text lcid="2052" value="CRC State检测被禁用" />
+        <Text lcid="2070" value="Deteção de estado CRC desligada!" />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- not supported/configuration errors                                  -->
+      <!-- ******************************************************************* -->
+      <EventText id="5">
+        <Text lcid="1031" value="Die Anzahl der konfigurierten Slave entspricht nicht der Anzahl der Slaves im OES!" />
+        <Text lcid="1033" value="The count of the configured slaves does not match the count of slaves in OES!" />
+        <Text lcid="1029" value="Počet nakonfigurovaných Slave zařízení neodpovídá počtu Slave zařízení v OES!" />
+        <Text lcid="1038" value="A konfigurált slave-ek száma nem egyezik az OES-ben található slave-ek számával!" />
+        <Text lcid="2074" value="Broj konfigurisanih podređenih uređaja ne odgovara broju podređenih uređaja u OES!" />
+        <Text lcid="2052" value="已组态的从站数与ControlPlusStudio中的从站数不匹配！" />
+        <Text lcid="2070" value="O número dos slaves configurados não corresponde ao número de slaves no OES!" />
+      </EventText>
+      <EventText id="6">
+        <Text lcid="1031" value="Diese Masterfunktionalität wird vom Zielsystem nicht unterstützt." />
+        <Text lcid="1033" value="This master-functionality is not supported by the targetsystem." />
+        <Text lcid="1029" value="Tato funkce Masteru není podporována cílovým systémem." />
+        <Text lcid="1038" value="Ezt a master-funkciót a célrendszer nem támogatja." />
+        <Text lcid="2074" value="Ciljni sistem ne podržava ovu funkcionalnost nadređenog uređaja." />
+        <Text lcid="2052" value="当前系统不支持这个主站功能" />
+        <Text lcid="2070" value="Esta funcionalidade master não é suportada pelo sistema de destino." />
+      </EventText>
+      <EventText id="7">
+        <Text lcid="1031" value="Diese Slavefunktionalität wird vom Zielsystem nicht unterstützt." />
+        <Text lcid="1033" value="This slave-functionality is not supported by the targetsystem." />
+        <Text lcid="1029" value="Tato funkce Slave není podporována cílovým systémem." />
+        <Text lcid="1038" value="Ezt a slave-funkciót a célrendszer nem támogatja." />
+        <Text lcid="2074" value="Ciljni sistem ne podržava ovu funkcionalnost podređenog uređaja." />
+        <Text lcid="2052" value="当前系统不支持这个从站功能" />
+        <Text lcid="2070" value="Esta funcionalidade slave não é suportada pelo sistema de destino." />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- SoE command wrapper errors                                          -->
+      <!-- ******************************************************************* -->
+      <EventText id="8">
+        <Text lcid="1031" value="Ungültiger Konfigurationsparameter (ParCfg.iEcSlave = XNULL)." />
+        <Text lcid="1033" value="Invalid configuration parameter (ParCfg.iEcSlave = XNULL)." />
+        <Text lcid="1038" value="Érvénytelen konfigurációs paraméter (ParCfg.iEcSlave = XNULL)." />
+        <Text lcid="1029" value="Neplatný konfigurační parametr (ParCfg.iEcSlave = XNULL)." />
+        <Text lcid="1036" value="Paramètre de configuration non valide (ParCfg.iEcSlave = XNULL)." />
+        <Text lcid="2074" value="Nevažeći parametar konfiguracije (ParCfg.iEcSlave = XNULL)." />
+        <Text lcid="2052" value="配置参数无效 (ParCfg.iEcSlave = XNULL) " />
+        <Text lcid="2070" value="Parâmetro de configuração inválido (ParCfg.iEcSlave = XNULL)." />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- Master errors                                                       -->
+      <!-- ******************************************************************* -->
+      <EventText id="10">
+        <Text lcid="1031" value="Verbindungsfehler EtherCAT-Hauptadapter. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="Link error EtherCAT main adapter. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT kapcsolat hiba a fő adapteren. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="Chyba spojení s hlavním adaptérem EtherCAT. Prosím zkontrolujte kabely/spojení." />
+        <Text lcid="1036" value="Erreur de connexion à l'adaptateur principal EtherCAT. Veuillez vérifier les connexions/câbles EtherCAT." />
+        <Text lcid="2074" value="Greška pri povezivanju sa glavnim EtherCAT adapterom. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT主适配器连接错误，请检查EtherCAT线缆或连接" />
+        <Text lcid="2070" value="Erro de ligação Adaptador principal EtherCAT. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="11">
+        <Text lcid="1031" value="Verbindungsfehler EtherCAT-Redundanzadapter. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="Link error EtherCAT redundancy adapter. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT kapcsolat hiba a redundáns adapteren. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="Chyba spojení s EtherCAT redundantním adaptérem. Prosím zkontrolujte kabely/spojení." />
+        <Text lcid="1036" value="Erreur de connexion à l'adaptateur de redondance EtherCAT. Veuillez contrôler le câble/les connexions EtherCAT." />
+        <Text lcid="2074" value="Greška pri povezivanju sa redundantnim EtherCAT adapterom. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT冗余适配器连接错误，请检查EtherCAT线缆或连接" />
+        <Text lcid="2070" value="Erro de ligação Adaptador redundante EtherCAT. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="12">
+        <Text lcid="1031" value="Ein EtherCAT-Frame wurde verloren (Redundanz-Mode). Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="Missing one EtherCAT frame (redundancy mode). Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="Elveszett EtherCAT adatkeret (redundáns mód). Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="Chybějící jeden EtherCAT rámec (mód redundance). Prosím zkontrolujte kabely/spojení." />
+        <Text lcid="1036" value="Un frame EtherCAT a été perdu (mode redondance). Veuillez vérifier les connexions/câbles EtherCAT." />
+        <Text lcid="2074" value="Izgubljen je jedan EtherCAT okvir (režim redundantnosti. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="一个EtherCAT帧丢失(冗余模式)，请检查EtherCAT线缆或连接" />
+        <Text lcid="2070" value="Perdeu-se um EtherCAT-Frame (modo de redundância). Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="13">
+        <Text lcid="1031" value="DC nicht synchronisiert." />
+        <Text lcid="1033" value="DC not in sync." />
+        <Text lcid="1038" value="DC nincs szinkron módban." />
+        <Text lcid="1029" value="DC není synchronizováno." />
+        <Text lcid="1036" value="DC non synchronisé." />
+        <Text lcid="2074" value="DC nije sinhronizovan." />
+        <Text lcid="2052" value="DC没有同步" />
+        <Text lcid="2070" value="DC não sincronizado." />
+      </EventText>
+      <EventText id="20">
+        <Text lcid="1031" value="Bad pool caller detected (slave related firmware). Method is not called cyclic." />
+        <Text lcid="1033" value="Bad pool caller detected (slave related firmware). Method is not called cyclic." />
+        <Text lcid="1038" value="Hibás pool hívó észlelés (slave-hez kapcsolódó firmware). A metódus nincs ciklikusan meghívva." />
+        <Text lcid="1029" value="Detekován vadný pool caller (dle firmwaru slave). Metoda není volána cyklicky." />
+        <Text lcid="1036" value="Bad pool caller detected (slave related firmware - firmware associé à esclave). Method is not called cyclic (la méthode n'est pas appelée cyclique)." />
+        <Text lcid="2074" value="Detektovan je neispravan pozivač skladišta (firmver koji se odnosi na podređeni uređaj). Metod nije nazvan cikličnim." />
+        <Text lcid="2052" value="检测到坏的Pool Caller(从站相关固件)，方法没有被周期性调用" />
+        <Text lcid="2070" value="Bad pool caller detected (slave related firmware). Method is not called cyclic." />
+      </EventText>
+      <EventText id="21">
+        <Text lcid="1031" value="Bad pool caller detected (CoE SDO). Method is not called cyclic." />
+        <Text lcid="1033" value="Bad pool caller detected (CoE SDO). Method is not called cyclic." />
+        <Text lcid="1038" value="Hibás pool hívó észlelés (CoE SDO). A metódus nincs ciklikusan meghívva." />
+        <Text lcid="1029" value="Detekován vadný pool caller (CoE SDO). Metoda není volána cyklicky." />
+        <Text lcid="1036" value="Bad pool caller detected (CoE SDO). Method is not called cyclic (la méthode n'est pas appelée cyclique)." />
+        <Text lcid="2074" value="Detektovan je neispravan pozivač skladišta (CoE SDO). Metod nije nazvan cikličnim." />
+        <Text lcid="2052" value="检测到坏的Pool Caller(CoE SDO)，方法没有被周期性调用" />
+        <Text lcid="2070" value="Bad pool caller detected (CoE SDO). Method is not called cyclic." />
+      </EventText>
+      <EventText id="22">
+        <Text lcid="1031" value="Bad pool caller detected (SoE). Method is not called cyclic." />
+        <Text lcid="1033" value="Bad pool caller detected (SoE). Method is not called cyclic." />
+        <Text lcid="1038" value="Hibás pool hívó észlelés (SoE). A metódus nincs ciklikusan meghívva." />
+        <Text lcid="1029" value="Detekován vadný pool caller (SoE). Metoda není volána cyklicky." />
+        <Text lcid="1036" value="Bad pool caller detected (mauvais appelant de pool détecté) (SoE). Method is not called cyclic (la méthode n'est pas appelée cyclique)." />
+        <Text lcid="2074" value="Detektovan je neispravan pozivač skladišta (SoE). Metod nije nazvan cikličnim." />
+        <Text lcid="2052" value="检测到坏的Pool Caller(SoE)，方法没有被周期性调用" />
+        <Text lcid="2070" value="Bad pool caller detected (SoE). Method is not called cyclic." />
+      </EventText>
+      <EventText id="23">
+        <Text lcid="1031" value="Lost Frame(s) erkannt ({1})." />
+        <Text lcid="1033" value="Lost Frame(s) detected ({1})." />
+        <Text lcid="1038" value="Elvesztett adatkeret(ek) ({1})." />
+        <Text lcid="1029" value="Detekována ztráta rámce(ů) ({1})." />
+        <Text lcid="1036" value="Lost Frame(s) détecté ({1})." />
+        <Text lcid="2074" value="Detektovani su izgubljeni okviri ({1})." />
+        <Text lcid="2052" value="检测到丢帧 ({1})" />
+        <Text lcid="2070" value="Detetado Lost Frame(s) ({1})." />
+      </EventText>
+      <EventText id="24">
+        <Text lcid="1031" value="Lost Queued Frame(s) erkannt ({1})." />
+        <Text lcid="1033" value="Lost Queued Frame(s) detected ({1})." />
+        <Text lcid="1038" value="Elvesztett adatkeret sor(ok) ({1})." />
+        <Text lcid="1029" value="Detekována ztráta fronty rámce(ů) ({1})." />
+        <Text lcid="1036" value="Lost Queued Frame(s) détecté ({1})." />
+        <Text lcid="2074" value="Detektovani su izgubljeni okviri na čekanju ({1})." />
+        <Text lcid="2052" value="检测到队列帧丢失 ({1})" />
+        <Text lcid="2070" value="Detetado Lost Queued Frame(s) ({1})." />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- Slave errors                                                        -->
+      <!-- ******************************************************************* -->
+      <EventText id="30">
+        <Text lcid="1031" value="Fehler in Zustandsmaschine im EtherCAT-Slave '{0}'." />
+        <Text lcid="1033" value="Statemachine error in EtherCAT slave '{0}'." />
+        <Text lcid="1038" value="Állapotgép hiba a(z) '{0}' EtherCAT slave - ben." />
+        <Text lcid="1029" value="Chyba stavového automatu v EtherCAT Slave '{0}'." />
+        <Text lcid="1036" value="Erreur dans la machine d'état de l'esclave EtherCAT '{0}'." />
+        <Text lcid="2074" value="Greška mašine stanja na EtherCAT podređenom uređaju '{0}'." />
+        <Text lcid="2052" value="EtherCAT从站'{0}' 状态机错误" />
+        <Text lcid="2070" value="Erro na máquina de estado no slave EtherCAT '{0}'." />
+      </EventText>
+      <EventText id="31">
+        <Text lcid="1031" value="Ungültige Vendor Id, Product Code, Revision No or Serial No. im EtherCAT-Slave '{0}'. Bitte EtherCAT-Konfiguration/Hardware/Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="Invalid Vendor Id, Product Code, Revision No or Serial No. in EtherCAT slave '{0}'. Please check EtherCAT configuration/hardware/cable/connections." />
+        <Text lcid="1038" value="Érvénytelen szállító, termékkód, revíziós vagy széria szám a(z) '{0}' EtherCAT slave - ben. Ellenőrízze az EtherCAT konfigurációt/ hardware - t/ kábelezést/ csatlakozási pontokat." />
+        <Text lcid="1029" value="Neplatné Vendor Id, Product Code, Revision No. nebo Serial No. v EtherCAT slave '{0}'. Prosím zkontrolujte EtherCAT konfgiuraci/hardware/kabely/spojení." />
+        <Text lcid="1036" value="ID fournisseur, code produit, numéro de révision ou numéro de série non valide dans l'esclave EtherCAT '{0}'. Veuillez contrôler la configuration/le matériel/le câble/les connexions EtherCAT." />
+        <Text lcid="2074" value="Nevažeći Vendor Id, Product Code, Revision No ili Serial No. na EtherCAT podređenom uređaju '{0}'. Proverite EtherCAT konfiguraciju/hardver/kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}' Vendor Id,Product Code,Revision No或者Serial No无效，请检查EtherCAT配置/硬件/线缆/连接" />
+        <Text lcid="2070" value="Vendor Id, Product Code, Revision No ou Serial No. inválido no slave EtherCAT '{0}'. Verificar configuração/hardware/cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="32">
+        <Text lcid="1031" value="Fehler beim Senden von Initialisierungskommandos an EtherCAT-Slave '{0}'." />
+        <Text lcid="1033" value="Error occured while sending initialization commands to EtherCAT slave '{0}'." />
+        <Text lcid="1038" value="Hiba történt az inicializáló parancs '{0}' EtherCAT slave eszközre történő küldése során." />
+        <Text lcid="1029" value="Chyba během odesílání inicializačních povelů pro EtherCAT slave '{0}'." />
+        <Text lcid="1036" value="Erreur survenue lors de l'envoi de commandes d'initialisation à EtherCAT esclave '{0}'." />
+        <Text lcid="2074" value="Greška pri slanju komande za inicijalizaciju na EtherCAT podređeni uređaj '{0}'." />
+        <Text lcid="2052" value="发送初始或命令到从站'{0}'时发生错误" />
+        <Text lcid="2070" value="Erro no envio de comandos de inicialização ao slave EtherCAT '{0}'." />
+      </EventText>
+      <EventText id="40">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Keine Kommunikation mit EtherCAT-Slave. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': No communication with the EtherCAT slave. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Nincs kommunikáció az EtherCAT slave eszközzel. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Není komunikace s EtherCAT slave. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}' : pas de communication avec l'esclave EtherCAT. Vérifiez le câble/la connexion EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Nema komunikacije sa EtherCAT podređenim uređajem. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 无法与该从站建立通讯，请检查EtherCAT线缆/连接" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': sem comunicação com o Slave EtherCAT. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="41">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}' bis '{1}' : Keine Kommunikation mit den EtherCAT-Slaves'. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}' to '{1}' : No communication with the EtherCAT slaves'. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}' - től '{1}' - ig: Nincs kommunikáció az EtherCAT slave eszközökkel. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}' až '{1}' : Není komunikace s EtherCAT slaves. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}' à '{1}': aucune communication avec les esclaves EtherCAT. Veuillez vérifier les connexions/câbles EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaji od '{0}' do '{1}': Nema komunikacije sa EtherCAT podređenim uređajima. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}' 到 '{1}' : 无法与该从站建立通讯，请检查EtherCAT线缆/连接" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}' a '{1}' : sem comunicação com os slaves EtherCAT. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="42">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehler an Port X. Der Port ist verbunden, es ist aber keine Kommunikation ist möglich." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Error at port X. The port has a link, but no communication is possible." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Hiba az X porton. Van kapcsolat a porttal, de nincs kommunikáció." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chyba na Portu X. Port je připojen, ale komunikace není možná." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': erreur au niveau du port X. Le port est connecté, mais aucune communication n'est possible." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Greška na portu X. Port je povezan, ali komunikacija nije moguća." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口 X 报错，端口有链接但无法建立通讯" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': erro na porta X. A porta está ligada, mas não é possível a comunicação." />
+      </EventText>
+      <EventText id="43">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehler an Port A. Der Port ist verbunden, es ist aber keine Kommunikation ist möglich." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Error at port A. The port has a link, but no communication is possible." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Hiba az A porton. Van kapcsolat a porttal, de nincs kommunikáció." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chyba na Portu A. Port je připojen, ale komunikace není možná." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': port A erroné. Le port est connecté, mais aucune connexion n'est possible." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Greška na portu A. Port je povezan, ali komunikacija nije moguća." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口 A 报错，端口有链接但无法建立通讯" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': erro na porta A. A porta está ligada, mas não é possível a comunicação." />
+      </EventText>
+      <EventText id="44">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehler an Port B. Der Port ist verbunden, es ist aber keine Kommunikation ist möglich." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Error at port B. The port has a link, but no communication is possible." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Hiba a B porton. Van kapcsolat a porttal, de nincs kommunikáció." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chyba na Portu B. Port je připojen, ale komunikace není možná." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': erreur sur le port B. Le port est connecté mais aucune communication n'est possible." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Greška na portu B. Port je povezan, ali komunikacija nije moguća." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口 B 报错，端口有链接但无法建立通讯" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Erro na porta B. A porta está ligada, mas não é possível a comunicação." />
+      </EventText>
+      <EventText id="45">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehler an Port C. Der Port ist verbunden, es ist aber keine Kommunikation ist möglich." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Error at port C. The port has a link, but no communication is possible." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Hiba a C porton. Van kapcsolat a porttal, de nincs kommunikáció." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chyba na Portu C. Port je připojen, ale komunikace není možná." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}' : Erreur sur port C. Le port est connecté mais aucune communication n'est possible." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Greška na portu C. Port je povezan, ali komunikacija nije moguća." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口 C 报错，端口有链接但无法建立通讯" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Erro na porta C. A porta está ligada, mas não é possível a comunicação." />
+      </EventText>
+      <EventText id="46">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehler an Port D. Der Port ist verbunden, es ist aber keine Kommunikation ist möglich." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Error at port D. The port has a link, but no communication is possible." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Hiba a D porton. Van kapcsolat a porttal, de nincs kommunikáció." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chyba na Portu D. Port je připojen, ale komunikace není možná." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': port D erroné. Le port est connecté, mais aucune connexion n'est possible." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Greška na portu D. Port je povezan, ali komunikacija nije moguća." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口 D 报错，端口有链接但无法建立通讯" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Erro na porta D. A porta está ligada, mas não é possível a comunicação." />
+      </EventText>
+      <EventText id="47">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehlende Verbindung an Port X. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Missing link at port X. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Nincs kapcsolat az X porttal. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chybějící spojení na Portu X. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion erronée au port X. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Ne postoji veza sa portom X. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口X没有链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Não há ligação à porta X. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="48">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehlende Verbindung an Port A. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Missing link at port A. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Nincs kapcsolat az A porttal. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chybějící spojení na Portu A. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion manquante sur le port A. Veuillez contrôler le câble/les connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Ne postoji veza sa portom A. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口A没有链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Não há ligação à porta A. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="49">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehlende Verbindung an Port B. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Missing link at port B. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Nincs kapcsolat a B porttal. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chybějící spojení na Portu B. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion erronée au port B. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Ne postoji veza sa portom B. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口B没有链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Não há ligação à porta B. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="50">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehlende Verbindung an Port C. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Missing link at port C. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Nincs kapcsolat a C porttal. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chybějící spojení na Portu C. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion erronée au port C. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Ne postoji veza sa portom C. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口C没有链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Não há ligação à porta C. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="51">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Fehlende Verbindung an Port D. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Missing link at port D. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Nincs kapcsolat a D porttal. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Chybějící spojení na Portu D. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion erronée au port D. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Ne postoji veza sa portom D. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口D没有链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Não há ligação à porta D. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="52">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche Verbindung an Port X. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional link at port X. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További kapcsolat az X porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další spojení na Portu X. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire au port X. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna veza sa portom X. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口X有多余链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional à porta X. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="53">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche Verbindung an Port A. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional link at port A. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További kapcsolat az A porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další spojení na Portu A. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire au port A. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna veza sa portom A. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口A有多余链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional à porta A. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="54">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche Verbindung an Port B. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional link at port B. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További kapcsolat a B porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další spojení na Portu B. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire au port B. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna veza sa portom B. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口B有多余链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional à porta B. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="55">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche Verbindung an Port C. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional link at port C. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További kapcsolat a C porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další spojení na Portu C. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire au port C. Vérifiez le câble/la connexion EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna veza sa portom C. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口C有多余链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional à porta C. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="56">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche Verbindung an Port D. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional link at port D. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További kapcsolat a D porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další spojení na Portu D. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire au port D. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna veza sa portom D. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口D有多余链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional à porta D. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="57">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche oder fehlende Verbindung an Port X. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional or missing link at port X. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További vagy hiányzó kapcsolat az X porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další nebo chybějící spojení na Portu X. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire ou erronée au port X. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna ili nepostojeća veza sa portom X. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口X有多余或缺失的链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional em falta à porta X. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="58">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche oder fehlende Verbindung an Port A. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional or missing link at port A. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További vagy hiányzó kapcsolat az A porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další nebo chybějící spojení na Portu A. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire ou manquante sur le port C. Veuillez contrôler le câble/les connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna ili nepostojeća veza sa portom A. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口A有多余或缺失的链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional em falta à porta A. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="59">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche oder fehlende Verbindung an Port B. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional or missing link at port B. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További vagy hiányzó kapcsolat a B porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další nebo chybějící spojení na Portu B. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire ou erronée au port B. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna ili nepostojeća veza sa portom B. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口B有多余或缺失的链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional em falta à porta B. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="60">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche oder fehlende Verbindung an Port C. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional or missing link at port C. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További vagy hiányzó kapcsolat a C porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další nebo chybějící spojení na Portu C. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion supplémentaire ou manquante sur le port C. Veuillez contrôler le câble/les connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna ili nepostojeća veza sa portom C. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口C有多余或缺失的链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional em falta à porta C. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="61">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Zusätzliche oder fehlende Verbindung an Port D. Bitte EtherCAT-Kabel/Verbindungen prüfen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Additional or missing link at port D. Please check EtherCAT cables/connections." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': További vagy hiányzó kapcsolat a D porton. Ellenőrizze az EtherCAT kábelezést/csatlakozási pontokat." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Další nebo chybějící spojení na Portu D. Prosím zkontrolujte EtherCAT kabely/spojení." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': connexion au port D supplémentaire ou manquante. Veuillez vérifier les câbles/connexions EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Dodatna ili nepostojeća veza sa portom D. Proverite EtherCAT kabl/veze." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 端口D有多余或缺失的链接。请检查EtherCAT电缆/连接。 " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Ligação adicional em falta à porta D. Verificar cabos/ligações EtherCAT." />
+      </EventText>
+      <EventText id="70">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave hat den Endzustand INIT nicht erreicht." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave did not reach final state INIT." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave eszköz nincs a kért INIT állapotban." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave nedosáhl konečného stavu INIT." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': l'esclave n'a pas atteint l'état final INIT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj nije dospeo u krajnje stanje INIT." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站无法到达最终状态INIT " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Slave não alcançou o estado final INIT." />
+      </EventText>
+      <EventText id="71">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave hat den Endzustand PREOP nicht erreicht." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave did not reach final state PREOP." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave eszköz nincs a kért PREOP állapotban." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave nedosáhl konečného stavu PREOP." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': l'esclave n'a pas atteint l'état final PREOP." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj nije dospeo u krajnje stanje PREOP." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站无法到达最终状态PREOP " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Slave não alcançou o estado final PREOP." />
+      </EventText>
+      <EventText id="72">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave hat den Endzustand BOOTSTRAP nicht erreicht." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave did not reach final state BOOTSTRAP." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave eszköz nincs a kért BOOTSTRAP állapotban." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave nedosáhl konečného stavu BOOTSTRAP." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': l'esclave n'a pas atteint l'état final BOOTSTRAP." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj nije dospeo u krajnje stanje BOOTSTRAP." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站无法到达最终状态BOOTSTRAP " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Slave não alcançou o estado final BOOTSTRAP." />
+      </EventText>
+      <EventText id="73">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave hat den Endzustand SAFEOP nicht erreicht." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave did not reach final state SAFEOP." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave eszköz nincs a kért SAFEOP állapotban." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave nedosáhl konečného stavu SAFEOP." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': l'esclave n'a pas atteint l'état final SAFEOP." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj nije dospeo u krajnje stanje SAFEOP." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站无法到达最终状态SAFEOP " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Slave não alcançou o estado final SAFEOP." />
+      </EventText>
+      <EventText id="74">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave hat den Endzustand OP nicht erreicht." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave did not reach final state OP." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave eszköz nincs a kért OP állapotban." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave nedosáhl konečného stavu OP." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': l'esclave n'a pas atteint l'état final OP." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj nije dospeo u krajnje stanje OP." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站无法到达最终状态OP " />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Slave não alcançou o estado final OP." />
+      </EventText>
+      <EventText id="75">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave-FB unterstützt diesen Endzustand nicht, der erforderliche Endzustand ist INIT. Bitte die EtherCAT-Konfiguration korrigieren (final state)." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave FB does not support final state, required final state is INIT. Please correct the EtherCAT configuration." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave FB nem támogatja a kért INIT állapotot. Ellenőrizze az EtherCAT konfigurációt." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave FB nepodporuje konečný stav, požadovaný konečný stav je INIT. Prosím upravte EtherCAT konfiguraci." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': FB esclave ne prend pas en charge cet état final. L'état final nécessaire est INIT. Veuillez corriger la configuration EtherCAT (final state)." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj FB ne podržava ovo krajnje stanje; neophodno krajnje stanje je INIT. Ispravite konfiguraciju EtherCAT (final state)." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站FB不支持该最终状态，所需的最终状态为INIT，请更正EtherCAT配置(final state)" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': FB slave não suporta este estado final, o estado final necessário é INIT. Corrigir a configuração EtherCAT (final state)." />
+      </EventText>
+      <EventText id="76">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave-FB unterstützt diesen Endzustand nicht, der erforderliche Endzustand ist PREOP. Bitte die EtherCAT-Konfiguration korrigieren (final state)." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave FB does not support final state, required final state is PREOP. Please correct the EtherCAT configuration." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave FB nem támogatja a kért PREOP állapotot. Ellenőrizze az EtherCAT konfigurációt." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave FB nepodporuje konečný stav, požadovaný konečný stav je PREOP. Prosím upravte EtherCAT konfiguraci." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': FB esclave ne prend pas en charge cet état final, l’état final nécessaire est PREOP. Veuillez corriger la configuration EtherCAT (final state : état final)." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj FB ne podržava ovo krajnje stanje; neophodno krajnje stanje je PREOP. Ispravite konfiguraciju EtherCAT (final state)." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站FB不支持该最终状态，所需的最终状态为PREOP，请更正EtherCAT配置(final state)" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': FB slave não suporta este estado final, o estado final necessário é PREOP. Corrigir a configuração EtherCAT (final state)." />
+      </EventText>
+      <EventText id="77">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave-FB unterstützt diesen Endzustand nicht, der erforderliche Endzustand ist BOOTSTRAP. Bitte die EtherCAT-Konfiguration korrigieren (final state)." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave FB does not support final state, required final state is BOOTSTRAP. Please correct the EtherCAT configuration." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave FB nem támogatja a kért BOOTSTRAP állapotot. Ellenőrizze az EtherCAT konfigurációt." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave FB nepodporuje konečný stav, požadovaný konečný stav je BOOTSTRAP. Prosím upravte EtherCAT konfiguraci." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': FB esclave ne prend pas en charge cet état final. L'état final nécessaire est BOOTSTRAP. Veuillez corriger la configuration EtherCAT (final state)." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj FB ne podržava ovo krajnje stanje; neophodno krajnje stanje je BOOTSTRAP. Ispravite konfiguraciju EtherCAT (final state)." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站FB不支持该最终状态，所需的最终状态为BOOTSTRAP，请更正EtherCAT配置(final state)" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': FB slave não suporta este estado final, o estado final necessário é BOOTSTRAP. Corrigir a configuração EtherCAT (final state)." />
+      </EventText>
+      <EventText id="78">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave-FB unterstützt diesen Endzustand nicht, der erforderliche Endzustand ist SAFEOP. Bitte die EtherCAT-Konfiguration korrigieren (final state)." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave FB does not support final state, required final state is SAFEOP. Please correct the EtherCAT configuration." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave FB nem támogatja a kért SAFEOP állapotot. Ellenőrizze az EtherCAT konfigurációt." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave FB nepodporuje konečný stav, požadovaný konečný stav je SAFEOP. Prosím upravte EtherCAT konfiguraci." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': FB esclave ne prend pas en charge cet état final, l'état final nécessaire est SAFEOP. Veuillez corriger la configuration EtherCAT (final state : état final)." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj FB ne podržava ovo krajnje stanje; neophodno krajnje stanje je SAFEOP. Ispravite konfiguraciju EtherCAT (final state)." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站FB不支持该最终状态，所需的最终状态为SAFEOP，请更正EtherCAT配置(final state)" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': FB slave não suporta este estado final, o estado final necessário é SAFEOP. Corrigir a configuração EtherCAT (final state)." />
+      </EventText>
+      <EventText id="79">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Slave-FB unterstützt diesen Endzustand nicht, der erforderliche Endzustand ist OP. Bitte die EtherCAT-Konfiguration korrigieren (final state)." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Slave FB does not support final state, required final state is OP. Please correct the EtherCAT configuration." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave FB nem támogatja a kért OP állapotot. Ellenőrizze az EtherCAT konfigurációt." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave FB nepodporuje konečný stav, požadovaný konečný stav je OP. Prosím upravte EtherCAT konfiguraci." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': FB esclave ne prend pas en charge cet état final, l'état final nécessaire est OP. Veuillez corriger la configuration EtherCAT (final state : état final)." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj FB ne podržava ovo krajnje stanje; neophodno krajnje stanje je OP. Ispravite konfiguraciju EtherCAT (final state)." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站FB不支持该最终状态，所需的最终状态为OP，请更正EtherCAT配置(final state)" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': FB slave não suporta este estado final, o estado final necessário é OP. Corrigir a configuração EtherCAT (final state)." />
+      </EventText>
+      <EventText id="80">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Der Slave hat den Zustand OP verlassen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': The slave left OP state." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': A slave eszköz elhagyta az OP állapotot." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Slave opustil stav OP." />
+        <Text lcid="1036" value="Esclave EtherCAT '{0}': l'esclave a quitté l'état OP." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Podređeni uređaj je izašao iz stanja OP." />
+        <Text lcid="2052" value="EtherCAT从站'{0}': 从站已离开OP状态" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': O slave saiu do estado OP." />
+      </EventText>
+      <EventText id="81">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}' bis '{1}' : Die Slaves haben den Zustand OP verlassen." />
+        <Text lcid="1033" value="EtherCAT slave '{0}' to '{1}' : The slaves left OP state." />
+        <Text lcid="1038" value="EtherCAT slave '{0}' - tól '{1}' - ig : A slave eszközök elhagyták az OP állapotot." />
+        <Text lcid="1029" value="EtherCAT slave '{0}' až '{1}' : Slaves opustily stav OP." />
+        <Text lcid="1036" value="EtherCAT slave '{0}' à '{1}' : les esclaves n'ont plus le statut OP." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaji od '{0}' do '{1}': Podređeni uređaji su izašli iz stanja OP." />
+        <Text lcid="2052" value="EtherCAT从站'{0}'到'{1}': 从站已离开OP状态" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}' a '{1}' : Os slaves saíram do estado OP." />
+      </EventText>
+      <EventText id="82">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Die EtherCAT-State-Variable ist nicht verlinkt. Bitte die EtherCAT-Konfiguration korrigieren." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': EtherCAT State variable is not linked. Please correct the EtherCAT configuration." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': EtherCAT State változó nincs linkelve. Javítsa az EtherCAT konfigurációt." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': EtherCAT State proměnná není nalinkována. Prosím upravte EtherCAT konfiguraci." />
+        <Text lcid="1036" value="EtherCAT esclave '{0}': La variable d'état EtherCAT n'est pas reliée. Veuillez corriger la configuration EtherCAT." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': EtherCAT promenljiva State nije povezana. Ispravite konfiguraciju EtherCAT." />
+        <Text lcid="2052" value="EtherCAT从站'{0}: EtherCAT State 变量没有链接，请检查EtherCAT配置" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': A variável EtherCAT-State não está ligada. Corrigir a configuração EtherCAT." />
+      </EventText>
+      <EventText id="83">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': Working Counter Fehler erkannt." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': Working counter error detected." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': Working Counter hiba." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Detekována chyba čítače Working counter." />
+        <Text lcid="1036" value="EtherCAT esclave '{0}': Working Counter (compteur de travail) erroné détecté." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Detektovana je greška radnog brojača." />
+        <Text lcid="2052" value="EtherCAT从站'{0}: Working Counter 报错" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Detetado erro Working Counter." />
+      </EventText>
+      <EventText id="84">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': CRC-Fehler an Port A erkannt ({1})." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': CRC error(s) on port A detected ({1})." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': CRC hiba az A porton ({1})." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Detekována chyba CRC na portu A ({1})." />
+        <Text lcid="1036" value="EtherCAT slave '{0}': erreur CRC détectée sur le port A ({1})." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Detektovana je CRC greška na portu A ({1})." />
+        <Text lcid="2052" value="EtherCAT从站'{0}: 端口A CRC报错 ({1})" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Detetado erro CRC na porta A ({1})." />
+      </EventText>
+      <EventText id="85">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': CRC-Fehler an Port B erkannt ({1})." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': CRC error(s) on port B detected ({1})." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': CRC hiba a B porton ({1})." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Detekována chyba CRC na portu B ({1})." />
+        <Text lcid="1036" value="EtherCAT Slave '{0}': erreur CRC détectée sur le port B ({1})." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Detektovana je CRC greška na portu B ({1})." />
+        <Text lcid="2052" value="EtherCAT从站'{0}: 端口B CRC报错 ({1})" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Detetado erro CRC na porta B ({1})." />
+      </EventText>
+      <EventText id="86">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': CRC-Fehler an Port C erkannt ({1})." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': CRC error(s) on port C detected ({1})." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': CRC hiba a C porton ({1})." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Detekována chyba CRC na portu C ({1})." />
+        <Text lcid="1036" value="EtherCAT esclave '{0}': erreur CRC détectée sur le port C ({1})." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Detektovana je CRC greška na portu C ({1})." />
+        <Text lcid="2052" value="EtherCAT从站'{0}: 端口C CRC报错 ({1})" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Detetado erro CRC na porta C ({1})." />
+      </EventText>
+      <EventText id="87">
+        <Text lcid="1031" value="EtherCAT-Slave '{0}': CRC-Fehler an Port D erkannt ({1})." />
+        <Text lcid="1033" value="EtherCAT slave '{0}': CRC error(s) on port D detected ({1})." />
+        <Text lcid="1038" value="EtherCAT slave '{0}': CRC hiba a D porton ({1})." />
+        <Text lcid="1029" value="EtherCAT slave '{0}': Detekována chyba CRC na portu D ({1})." />
+        <Text lcid="1036" value="EtherCAT esclave '{0}': erreur CRC détectée sur le port D ({1})." />
+        <Text lcid="2074" value="EtherCAT podređeni uređaj '{0}': Detektovana je CRC greška na portu D ({1})." />
+        <Text lcid="2052" value="EtherCAT从站'{0}: 端口D CRC报错 ({1})" />
+        <Text lcid="2070" value="Slave EtherCAT '{0}': Detetado erro CRC na porta D ({1})." />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- SoE procedure command handling error codes                          -->
+      <!-- ******************************************************************* -->
+      <EventText id="90">
+        <!-- OCEC_S_ERR_SOE_NOT_COMMAND -->
+        <Text lcid="1031" value="SoE Parameter ist keine Befehlsfolge" />
+        <Text lcid="1033" value="SoE parameter is no procedure command" />
+        <Text lcid="1029" value="SoE parametr není povel procedury." />
+        <Text lcid="1038" value="SoE paraméter nem eljárás parancs" />
+        <Text lcid="2074" value="Parametar SoE ne predstavlja sekvencu naredbi" />
+        <Text lcid="2052" value="SoE参数不是命令序列 " />
+        <Text lcid="2070" value="Parâmetro SoE não é uma cadeia de instruções" />
+      </EventText>
+      <EventText id="91">
+        <!-- OCEC_S_ERR_SOE_INV_CMDSTATE -->
+        <Text lcid="1031" value="SoE Befehlsfolge : ungültiger Kommandostatus empfangen" />
+        <Text lcid="1033" value="SoE procedure command : invalid command state received" />
+        <Text lcid="1029" value="SoE povel procedury : přijat neplatný stav povelu." />
+        <Text lcid="1038" value="SoE eljárás parancs : érvénytelen fogadott parancs állapot" />
+        <Text lcid="2074" value="SoE sekvenca naredbi: primljen je nevažeći status komande" />
+        <Text lcid="2052" value="SoE命令序列： 接收到无效命令状态" />
+        <Text lcid="2070" value="cadeia de instruções SoE: recebido estado de comando inválido" />
+      </EventText>
+      <EventText id="92">
+        <!-- OCEC_S_ERR_SOE_TIMEOUT_SETCMD -->
+        <Text lcid="1031" value="SoE Befehlsfolge : Timeout beim Setzen des Kommandos" />
+        <Text lcid="1033" value="SoE procedure command : timeout on command set" />
+        <Text lcid="1029" value="SoE povel procedury: překročení času na nastavení povelu" />
+        <Text lcid="1038" value="SoE eljárás parancs : 'set' parancs időtúllépés" />
+        <Text lcid="2074" value="SoE sekvenca naredbi: istek kontrolnog vremena pri postavljanju komande" />
+        <Text lcid="2052" value="SoE命令序列： 命令设置超时" />
+        <Text lcid="2070" value="cadeia de instruções SoE: timeout ao definir o comando" />
+      </EventText>
+      <EventText id="93">
+        <!-- OCEC_S_ERR_SOE_TIMEOUT_CANCELCMD -->
+        <Text lcid="1031" value="SoE Befehlsfolge : Timeout beim Abbruch des Kommandos" />
+        <Text lcid="1033" value="SoE procedure command : timeout on command cancel" />
+        <Text lcid="1029" value="SoE povel procedury: překročení času na přerušení povelu" />
+        <Text lcid="1038" value="SoE eljárás parancs : 'cancel' parancs időtúllépés" />
+        <Text lcid="2074" value="SoE sekvenca naredbi: istek kontrolnog vremena pri prekidu komande" />
+        <Text lcid="2052" value="SoE命令序列： 命令撤销超时" />
+        <Text lcid="2070" value="cadeia de instruções comandos SoE: timeout ao cancelar o comando" />
+      </EventText>
+      <!-- ******************************************************************* -->
+      <!-- Standard SoE error codes                                            -->
+      <!-- ******************************************************************* -->
+      <EventText id="100">
+        <!-- SoE error element 1 (IDN) : 0x1001/4097 - No IDN -->
+        <Text lcid="1031" value="SoE Fehler Element 1 (IDN) : 0x1001/4097 - Keine ID-Nummer" />
+        <Text lcid="1033" value="SoE error element 1 (IDN) : 0x1001/4097 - No IDN" />
+        <Text lcid="1029" value="SoE porucha elementu 1 (IDN) : 0x1001/4097 - chybí IDN" />
+        <Text lcid="1038" value="SoE hibaelem 1 (IDN) : 0x1001/4097 - Nincs ID szám" />
+        <Text lcid="2074" value="SoE greška elementa 1 (IDN) : 0x1001/4097 - nema ID broja" />
+        <Text lcid="2052" value="SoE错误单元1 (IDN) : 0x1001/4097 - 没有 IDN" />
+        <Text lcid="2070" value="Erro SoE Elemento 1 (IDN) : 0x1001/4097 - Sem número ID" />
+      </EventText>
+      <EventText id="101">
+        <!-- SoE error element 1 (IDN) : 0x1009/4105 - Invalid access to element 1 -->
+        <Text lcid="1031" value="SoE Fehler Element 1 (IDN) : 0x1009/4105 - Ungültiger Zugriff auf Element 1" />
+        <Text lcid="1033" value="SoE error element 1 (IDN) : 0x1009/4105 - Invalid access to element 1" />
+        <Text lcid="1029" value="SoE porucha elementu 1 (IDN) : 0x1009/4105 - neplatný přístup k elementu 1" />
+        <Text lcid="1038" value="SoE hibaelem 1 (IDN) : 0x1009/4105 - Érvénytelen hozzáférés az 1. elemhez" />
+        <Text lcid="2074" value="SoE greška elementa 1 (IDN) : 0x1009/4105 - nevažeći pristup elementu 1" />
+        <Text lcid="2052" value="SoE错误单元1 (IDN) : 0x1009/4105 - 无法访问单元1" />
+        <Text lcid="2070" value="Erro SoE Elemento 1 (IDN) : 0x1009/4105 - Acesso inválido ao elemento 1" />
+      </EventText>
+      <EventText id="110">
+        <!-- SoE error element 2 (Name) : 0x2001/8193 - No name -->
+        <Text lcid="1031" value="SoE Fehler Element 2 (Name) : 0x2001/8193 - Kein Name" />
+        <Text lcid="1033" value="SoE error element 2 (Name) : 0x2001/8193 - No name" />
+        <Text lcid="1029" value="SoE porucha elementu 2 (Jméno) : 0x2001/8193 - chybí jméno" />
+        <Text lcid="1038" value="SoE hibaelem 2 (Név) : 0x2001/8193 - Nincs név" />
+        <Text lcid="2074" value="SoE greška elementa 2 (naziv) : 0x2001/8193 - nema naziva" />
+        <Text lcid="2052" value="SoE错误单元2 (Name) : 0x2001/8193 - 没有 Name" />
+        <Text lcid="2070" value="Erro SoE Elemento 2 (Nome) : 0x2001/8193 - Nenhum nome" />
+      </EventText>
+      <EventText id="111">
+        <!-- SoE error element 2 (Name) : 0x2002/8194 - Name transmission too short -->
+        <Text lcid="1031" value="SoE Fehler Element 2 (Name) : 0x2002/8194 - Übertragungfehler, Name zu kurz" />
+        <Text lcid="1033" value="SoE error element 2 (Name) : 0x2002/8194 - Name transmission too short" />
+        <Text lcid="1029" value="SoE porucha elementu 2 (Jméno) : 0x2002/9194 - chyba přenosu, krátké jméno" />
+        <Text lcid="1038" value="SoE hibaelem 2 (Név) : 0x2002/8194 - Átviteli hiba, a név túl rövid" />
+        <Text lcid="2074" value="SoE greška elementa 2 (naziv) : 0x2002/8194 - greška pri prenosu, prekratak naziv" />
+        <Text lcid="2052" value="SoE错误单元2 (Name) : 0x2002/8194 - 传输错误，Name太短" />
+        <Text lcid="2070" value="Erro SoE Elemento 2 (Nome) : 0x2002/8194 - Erro de transmissão, nome demasiado curto" />
+      </EventText>
+      <EventText id="112">
+        <!-- SoE error element 2 (Name) : 0x2003/8195 - Name transmission too long -->
+        <Text lcid="1031" value="SoE Fehler Element 2 (Name) : 0x2003/8195 - Übertragungfehler, Name zu lang" />
+        <Text lcid="1033" value="SoE error element 2 (Name) : 0x2003/8195 - Name transmission too long" />
+        <Text lcid="1029" value="SoE chyba elementu 2 (Jméno) : 0x2003/8195 - Chyba přenosu, dlouhé jméno" />
+        <Text lcid="1038" value="SoE hibaelem 2 (Név) : 0x2003/8195 - Átviteli hiba, a név túl hosszú" />
+        <Text lcid="2074" value="SoE greška elementa 2 (naziv) : 0x2003/8195 - greška pri prenosu, predugačak naziv" />
+        <Text lcid="2052" value="SoE错误单元2 (Name) : 0x2003/8195 - 传输错误，Name太长" />
+        <Text lcid="2070" value="Erro SoE Elemento 2 (Nome) : 0x2003/8195 - Erro de transmissão, nome demasiado comprido" />
+      </EventText>
+      <EventText id="113">
+        <!-- SoE error element 2 (Name) : 0x2004/8196 - Name cannot be changed (read only) -->
+        <Text lcid="1031" value="SoE Fehler Element 2 (Name) : 0x2004/8196 - Name kann nicht geändert werden (read only)" />
+        <Text lcid="1033" value="SoE error element 2 (Name) : 0x2004/8196 - Name cannot be changed (read only)" />
+        <Text lcid="1029" value="SoE chyba elementu 2 (Jméno) : 0x2004/8196 - jméno nemůže být změněno (pouze pro čtení)" />
+        <Text lcid="1038" value="SoE hibaelem 2 (Név) : 0x2004/8196 - A név nem módosítható (read only)" />
+        <Text lcid="2074" value="SoE greška elementa 2 (naziv) : 0x2004/8196 - naziv se ne može menjati (samo za čitanje)" />
+        <Text lcid="2052" value="SoE错误单元2 (Name) : 0x2004/8196 - Name无法更改(只读)" />
+        <Text lcid="2070" value="Erro SoE Elemento 2 (Nome) : 0x2004/8196 - Não é possível alterar o nome (read only)" />
+      </EventText>
+      <EventText id="114">
+        <!-- SoE error element 2 (Name) : 0x2005/8197 - Name is write-protected at this time -->
+        <Text lcid="1031" value="SoE Fehler Element 2 (Name) : 0x2005/8197 Name ist zur Zeit schreibgeschützt" />
+        <Text lcid="1033" value="SoE error element 2 (Name) : 0x2005/8197 Name is write-protected at this time" />
+        <Text lcid="1029" value="SoE chyba elementu 2 (Jméno) : 0x2005/8197 Jméno je aktuálně chráněno proti zápisu" />
+        <Text lcid="1038" value="SoE hibaelem 2 (Név) : 0x2005/8197 - A név jelenleg írásvédett" />
+        <Text lcid="2074" value="SoE greška elementa 2 (naziv) : 0x2005/8197 naziv je trenutno zaštićen od pisanja" />
+        <Text lcid="2052" value="SoE错误单元2 (Name) : 0x2005/8197 - 此时Name为写保护" />
+        <Text lcid="2070" value="Erro SoE Elemento 2 (Nome) : 0x2005/8197 O nome está neste momento protegido contra escrita" />
+      </EventText>
+      <EventText id="120">
+        <!-- SoE error element 3 (Attribute) : 0x3002/12290 - Attribute transmission too short -->
+        <Text lcid="1031" value="SoE Fehler Element 3 (Attribut) : 0x3002/12290 - Übertragungsfehler, Attribut zu kurz" />
+        <Text lcid="1033" value="SoE error element 3 (Attribute) : 0x3002/12290 - Attribute transmission too short" />
+        <Text lcid="1029" value="SoE chyba elementu 3 (Atribute) : 0x3002/12290 - Atribut je příliš krátký" />
+        <Text lcid="1038" value="SoE hibaelem 3 (Attribútum) : 0x3002/12290 - Átviteli hiba, az attribútum túl rövid" />
+        <Text lcid="2074" value="SoE greška elementa 3 (atribut) : 0x3002/12290 - greška pri prenosu, atribut je prekratak" />
+        <Text lcid="2052" value="SoE错误单元3 (Attribute) : 0x3002/12290 - 传输错误，Attribute太短" />
+        <Text lcid="2070" value="Erro SoE Elemento 3 (Atributo) : 0x3002/12290 - Erro de transmissão, o atributo é demasiado curto" />
+      </EventText>
+      <EventText id="121">
+        <!-- SoE error element 3 (Attribute) : 0x3003/12291 - Attribute transmission too long -->
+        <Text lcid="1031" value="SoE Fehler Element 3 (Attribut) : 0x3003/12291 - Übertragungsfehler, Attribut zu lang" />
+        <Text lcid="1033" value="SoE error element 3 (Attribute) : 0x3003/12291 - Attribute transmission too long" />
+        <Text lcid="1029" value="SoE chyba elementu 3 (Atribut) : 0x3003/12291 - Atribut je příliš dlouhý" />
+        <Text lcid="1038" value="SoE hibaelem 3 (Attribútum) : 0x3003/12291 - Átviteli hiba, az attribútum túl hosszú" />
+        <Text lcid="2074" value="SoE greška elementa 3 (atribut) : 0x3003/12291 - greška pri prenosu, atribut je predugačak" />
+        <Text lcid="2052" value="SoE错误单元3 (Attribute) : 0x3003/12291 - 传输错误，Attribute太长" />
+        <Text lcid="2070" value="Erro SoE Elemento 3 (Atributo) : 0x3003/12291 - Erro de transmissão, o atributo é demasiado comprido" />
+      </EventText>
+      <EventText id="122">
+        <!-- SoE error element 3 (Attribute) : 0x3004/12292 - Attribute cannot be changed (read only) -->
+        <Text lcid="1031" value="SoE Fehler Element 3 (Attribut) : 0x3004/12292 - Attribut kann nicht geändert werden (read only)" />
+        <Text lcid="1033" value="SoE error element 3 (Attribute) : 0x3004/12292 - Attribute cannot be changed (read only)" />
+        <Text lcid="1029" value="SoE chyba elementu 3 (Attribut) : 0x3004/12292 - Atribut nemůže být změněn (pouze pro čtení)" />
+        <Text lcid="1038" value="SoE hibaelem 3 (Attribútum) : 0x3004/12292 - Az attribútum nem módosítható (read only)" />
+        <Text lcid="2074" value="SoE greška elementa 3 (atribut) : 0x3004/12292 - atribut se ne može menjati (samo za čitanje)" />
+        <Text lcid="2052" value="SoE错误单元3 (Attribute) : 0x3004/12292 - Attribute无法更改(只读)" />
+        <Text lcid="2070" value="Erro SoE Elemento 3 (Atributo) : 0x3004/12292 - Não é possível alterar o atributo (read only)" />
+      </EventText>
+      <EventText id="123">
+        <!-- SoE error element 3 (Attribute) : 0x3005/12293 - Attribute is write-protected at this time -->
+        <Text lcid="1031" value="SoE Fehler Element 3 (Attribut) : 0x3005/12293 - Attribut ist zur Zeit schreibgeschützt" />
+        <Text lcid="1033" value="SoE error element 3 (Attribute) : 0x3005/12293 - Attribute is write-protected at this time" />
+        <Text lcid="1029" value="SoE chyba elementu 3 (Atribut) : 0x3005/12293 - Atribut je chráněn proti zápisu" />
+        <Text lcid="1038" value="SoE hibaelem 3 (Attribútum) : 0x3005/12293 - Az attribútum jelenleg írásvédett" />
+        <Text lcid="2074" value="SoE greška elementa 3 (atribut) : 0x3005/12293 - atribut je trenutno zaštićen od pisanja" />
+        <Text lcid="2052" value="SoE错误单元3 (Attribute) : 0x3005/12293 - 此时Attribute为写保护" />
+        <Text lcid="2070" value="Erro SoE Elemento 3 (Atributo) : 0x3005/12293 - O atributo está neste momento protegido contra escrita" />
+      </EventText>
+      <EventText id="130">
+        <!-- SoE error element 4 (Unit) : 0x4001/16385 - No units -->
+        <Text lcid="1031" value="SoE Fehler Element 4 (Unit) : 0x4001/16385 - Keine UNIT" />
+        <Text lcid="1033" value="SoE error element 4 (Unit) : 0x4001/16385 - No units" />
+        <Text lcid="1029" value="SoE chyba elementu 4 (Unit) : 0x4001/16385 - Žádné units" />
+        <Text lcid="1038" value="SoE hibaelem 4 (Mértékegység) : 0x4001/16385 - Nincs mértékegység" />
+        <Text lcid="2074" value="SoE greška elementa 4 (jedinica) : 0x4001/16385 - nema parametra UNIT" />
+        <Text lcid="2052" value="SoE错误单元4 (Unit) : 0x4001/16385 - 不是UNIT" />
+        <Text lcid="2070" value="Erro SoE Elemento 4 (Unit) : 0x4001/16385 - Nenhuma UNIT" />
+      </EventText>
+      <EventText id="131">
+        <!-- SoE error element 4 (Unit) : 0x4002/16386 - Unit transmission too short -->
+        <Text lcid="1031" value="SoE Fehler Element 4 (Unit) : 0x4002/16386 - Übertragungsfehler, UNIT zu kurz" />
+        <Text lcid="1033" value="SoE error element 4 (Unit) : 0x4002/16386 - Unit transmission too short" />
+        <Text lcid="1029" value="SoE chyba elementu 4 (Unit) : 0x4002/16386 - Chyba přenosu, příliš krátká Unit" />
+        <Text lcid="1038" value="SoE hibaelem 4 (Mértékegység) : 0x4002/16386 - Átviteli hiba, a mértékegység túl rövid" />
+        <Text lcid="2074" value="SoE greška elementa 4 (jedinica) : 0x4002/16386 - greška pri prenosu, UNIT prekratak" />
+        <Text lcid="2052" value="SoE错误单元4 (Unit) : 0x4002/16386 - 传输错误，UNIT太短" />
+        <Text lcid="2070" value="Erro SoE Elemento 4 (Unit) : 0x4002/16386 - Erro de transmissão UNIT demasiado curto" />
+      </EventText>
+      <EventText id="132">
+        <!-- SoE error element 4 (Unit) : 0x4003/16387 - Unit transmission too long -->
+        <Text lcid="1031" value="SoE Fehler Element 4 (Unit) : 0x4003/16387 - Übertragungsfehler, UNIT zu lang" />
+        <Text lcid="1033" value="SoE error element 4 (Unit) : 0x4003/16387 - Unit transmission too long" />
+        <Text lcid="1029" value="SoE chyba elementu 4 (Unit) : 0x4003/16387 - Chyba přenosu, příliš dlouhá Unit" />
+        <Text lcid="1038" value="SoE hibaelem 4 (Mértékegység) : 0x4003/16387 - Átviteli hiba, a mértékegység túl hosszú" />
+        <Text lcid="2074" value="SoE greška elementa 4 (jedinica) : 0x4003/16387 - greška pri prenosu, UNIT predugačak" />
+        <Text lcid="2052" value="SoE错误单元4 (Unit) : 0x4003/16387 - 传输错误，UNIT太长" />
+        <Text lcid="2070" value="Erro SoE Elemento 4 (Unit) : 0x4003/16387 - Erro de transmissão UNIT demasiado comprido" />
+      </EventText>
+      <EventText id="133">
+        <!-- SoE error element 4 (Unit) : 0x4004/16388 - Unit cannot be changed (read only) -->
+        <Text lcid="1031" value="SoE Fehler Element 4 (Unit) : 0x4004/16388 - UNIT kann nicht verändert werden (read only)" />
+        <Text lcid="1033" value="SoE error element 4 (Unit) : 0x4004/16388 - Unit cannot be changed (read only)" />
+        <Text lcid="1029" value="SoE chyba elementu 4 (Unit) : 0x4004/16388 - Unit nemůže být změněna (pouze pro čtení)" />
+        <Text lcid="1038" value="SoE hibaelem 4 (Mértékegység) : 0x4004/16388 - A mértékegység nem módosítható (read only)" />
+        <Text lcid="2074" value="SoE greška elementa 4 (jedinica) : 0x4004/16388 - UNIT se ne može menjati (samo za čitanje)" />
+        <Text lcid="2052" value="SoE错误单元4 (Unit) : 0x4004/16388 - UNIT无法更改(只读)" />
+        <Text lcid="2070" value="Erro SoE Elemento 4 (Unit) : 0x4004/16388 - Não é possível alterar a UNIT (read only)" />
+      </EventText>
+      <EventText id="134">
+        <!-- SoE error element 4 (Unit) : 0x4005/16389 - Unit is write-protected at this time -->
+        <Text lcid="1031" value="SoE Fehler Element 4 (Unit) : 0x4005/16389 - UNIT ist zur Zeit schreibgeschützt" />
+        <Text lcid="1033" value="SoE error element 4 (Unit) : 0x4005/16389 - Unit is write-protected at this time" />
+        <Text lcid="1029" value="SoE chyba elementu 4 (Unit) : 0x4005/16389 - Unit je aktuálně chráněna proti zápisu" />
+        <Text lcid="1038" value="SoE hibaelem 4 (Mértékegység) : 0x4005/16389 - A mértékegység jelenleg írásvédett" />
+        <Text lcid="2074" value="SoE greška elementa 4 (jedinica) : 0x4005/16389 - UNIT je trenutno zaštićen od pisanja" />
+        <Text lcid="2052" value="SoE错误单元4 (Unit) : 0x4005/16389 - 此时UNIT为写保护" />
+        <Text lcid="2070" value="Erro SoE Elemento 4 (Unit) : 0x4005/16389 - A UNIT está neste momento protegida contra escrita" />
+      </EventText>
+      <EventText id="140">
+        <!-- SoE error element 5 (Minimum input value) : 0x5001/20481 - No minimum input value -->
+        <Text lcid="1031" value="SoE Fehler Element 5 (Min-Wert) : 0x5001/20481 - Kein Min-Wert" />
+        <Text lcid="1033" value="SoE error element 5 (Min. input value) : 0x5001/20481 - No minimum input value" />
+        <Text lcid="1029" value="SoE chyba elementu 5 (Min. vstupní hodnota) : 0x5001/20481 - Chybějící minimální vstupní hodnota" />
+        <Text lcid="1038" value="SoE hibaelem 5 (Min. bemeneti érték) : 0x5001/20481 - Nincs minimális bemeneti érték" />
+        <Text lcid="2074" value="SoE greška elementa 5 (min. vrednost) : 0x5001/20481 - nema min. vrednosti" />
+        <Text lcid="2052" value="SoE错误单元5 (Min. input value) : 0x5001/20481 - 没有Min. input value" />
+        <Text lcid="2070" value="Erro SoE Elemento 5 (Valor mín.) : 0x5001/20481 - Nenhum valor mín." />
+      </EventText>
+      <EventText id="141">
+        <!-- SoE error element 5 (Minimum input value) : 0x5002/20482 - Minimum input value transmission too short -->
+        <Text lcid="1031" value="SoE Fehler Element 5 (Min-Wert) : 0x5002/20482 - Übertragungsfehler, Min-Wert zu kurz" />
+        <Text lcid="1033" value="SoE error element 5 (Min. input value) : 0x5002/20482 - Min. input value transmission too short" />
+        <Text lcid="1029" value="SoE chyba elementu 5 (Min. vstupní hodnota) : 0x5002/20482 - Chyba přenosu, příliš krátká min. vstupní hodnota" />
+        <Text lcid="1038" value="SoE hibaelem 5 (Min. bemeneti érték) : 0x5002/20482 - Átviteli hiba, a minimális bemeneti érték túl rövid" />
+        <Text lcid="2074" value="SoE greška elementa 5 (min. vrednost) : 0x5002/20482 - greška pri prenosu, min. vrednost prekratka" />
+        <Text lcid="2052" value="SoE错误单元5 (Min. input value) : 0x5002/20482 - 传输错误，Min. input value太短" />
+        <Text lcid="2070" value="Erro SoE Elemento 5 (Valor mín.) : 0x5002/20482 - O valor mín. é demasiado curto" />
+      </EventText>
+      <EventText id="142">
+        <!-- SoE error element 5 (Minimum input value) : 0x5003/20483 - Minimum input value transmission too long -->
+        <Text lcid="1031" value="SoE Fehler Element 5 (Min-Wert) : 0x5003/20483 - Übertragungsfehler, Min-Wert zu lang" />
+        <Text lcid="1033" value="SoE error element 5 (Min. input value) : 0x5003/20483 - Min. input value transmission too long" />
+        <Text lcid="1029" value="SoE chyba elementu 5 (Min. vstupní hodnota) : 0x5003/20483 - Chyba přenosu, min. vstupní hodnota je příliš dlouhá" />
+        <Text lcid="1038" value="SoE hibaelem 5 (Min. bemeneti érték) : 0x5003/20483 - Átviteli hiba, a minimális bemeneti érték túl hosszú" />
+        <Text lcid="2074" value="SoE greška elementa 5 (min. vrednost) : 0x5003/20483 - greška pri prenosu, min. vrednost predugačka" />
+        <Text lcid="2052" value="SoE错误单元5 (Min. input value) : 0x5003/20483 - 传输错误，Min. input value太长" />
+        <Text lcid="2070" value="Erro SoE Elemento 5 (Valor mín.) : 0x5003/20483 - Erro de transmissão, o valor mín. é demasiado comprido" />
+      </EventText>
+      <EventText id="143">
+        <!-- SoE error element 5 (Minimum input value) : 0x5004/20484 - Minimum input value cannot be changed (read only) -->
+        <Text lcid="1031" value="SoE Fehler Element 5 (Min-Wert) : 0x5004/20484 - Min-Wert kann nicht geändert werden (read only)" />
+        <Text lcid="1033" value="SoE error element 5 (Min. input value) : 0x5004/20484 - Min. input value cannot be changed (read only)" />
+        <Text lcid="1029" value="SoE chyba elementu 5 (Min. vstupní hodnota) : 0x5004/20484 - Min. vstupní hodnota nem§že být změněna (pouze pro čtení)" />
+        <Text lcid="1038" value="SoE hibaelem 5 (Min. bemeneti érték) : 0x5004/20484 - A minimális bemeneti érték nem módosítható (read only)" />
+        <Text lcid="2074" value="SoE greška elementa 5 (min. vrednost) : 0x5004/20484 - min. vrednost se ne može menjati (samo za čitanje)" />
+        <Text lcid="2052" value="SoE错误单元5 (Min. input value) : 0x5004/20484 - Min. input value无法更改(只读)" />
+        <Text lcid="2070" value="Erro SoE Elemento 5 (Valor mín.) : 0x5004/20484 - Não é possível alterar o valor mín. (read only)" />
+      </EventText>
+      <EventText id="144">
+        <!-- SoE error element 5 (Minimum input value) : 0x5005/20485 - Minimum input value is write-protected at this time -->
+        <Text lcid="1031" value="SoE Fehler Element 5 (Min-Wert) : 0x5005/20485 - Min-Wert ist zur Zeit schreibgeschützt" />
+        <Text lcid="1033" value="SoE error element 5 (Min. input value) : 0x5005/20485 - Min. input value is write-protected at this time" />
+        <Text lcid="1029" value="SoE chyba elementu 5 (Min. vstupní hodnota) : 0x5005/20485 - Min. vstupní hodnota je aktuálně chráněna proti zápisu" />
+        <Text lcid="1038" value="SoE hibaelem 5 (Min. bemeneti érték) : 0x5005/20485 - A minimális bemeneti érték jelenleg írásvédett" />
+        <Text lcid="2074" value="SoE greška elementa 5 (min. vrednost) : 0x5005/20485 - min. vrednost je trenutno zaštićena od pisanja" />
+        <Text lcid="2052" value="SoE错误单元5 (Min. input value) : 0x5005/20485 - 此时Min. input value为写保护" />
+        <Text lcid="2070" value="Erro SoE Elemento 5 (Valor mín.) : 0x5005/20485 - O valor mín. está neste momento protegido contra escrita" />
+      </EventText>
+      <EventText id="150">
+        <!-- SoE error element 6 (Maximum input value) : 0x6001/24577 - No maximum input value -->
+        <Text lcid="1031" value="SoE Fehler Element 6 (Max-Wert) : 0x6001/24577 -  Kein Max-Wert" />
+        <Text lcid="1033" value="SoE error element 6 (Max. input value) : 0x6001/24577 -  No maximum input value" />
+        <Text lcid="1029" value="SoE chyba elementu 6 (Max. vstupní hodnota) : 0x6001/24577 -  Chybějící vstupní hodnota" />
+        <Text lcid="1038" value="SoE hibaelem 6 (Max. bemeneti érték) : 0x6001/24577 - Nincs maximális bemeneti érték" />
+        <Text lcid="2074" value="SoE greška elementa 6 (maks. vrednost) : 0x6001/24577 - nema maks. vrednosti" />
+        <Text lcid="2052" value="SoE错误单元6 (Max. input value) : 0x6001/24577 - 没有Max. input value" />
+        <Text lcid="2070" value="Erro SoE Elemento 6 (Valor máx.) : 0x6001/24577 - Nenhum valor máx." />
+      </EventText>
+      <EventText id="151">
+        <!-- SoE error element 6 (Maximum input value) : 0x6002/24578 - Maximum input value transmission too short -->
+        <Text lcid="1031" value="SoE Fehler Element 6 (Max-Wert) : 0x6002/24578 - Übertragungsfehler, Max-Wert zu kurz" />
+        <Text lcid="1033" value="SoE error element 6 (Max. input value) : 0x6002/24578 - Max. input value transmission too short" />
+        <Text lcid="1029" value="SoE chyba elementu 6 (Max. vstupní hodnota) : 0x6002/24578 - Chyba přenosu, max. vstupní hodnota je příliš krátká" />
+        <Text lcid="1038" value="SoE hibaelem 6 (Max. bemeneti érték) : 0x6002/24578 - Átviteli hiba, a maximális bemeneti érték túl rövid" />
+        <Text lcid="2074" value="SoE greška elementa 6 (maks. vrednost) : 0x6002/24578 - greška pri prenosu, maks. vrednost prekratka" />
+        <Text lcid="2052" value="SoE错误单元6 (Max. input value) : 0x6002/24578 - 传输错误，Max. input value太短" />
+        <Text lcid="2070" value="Erro SoE Elemento 6 (Valor máx.) : 0x6002/24578 - Erro de transmissão, o valor máx. é demasiado curto" />
+      </EventText>
+      <EventText id="152">
+        <!-- SoE error element 6 (Maximum input value) : 0x6003/24579 - Maximum input value transmission too long -->
+        <Text lcid="1031" value="SoE Fehler Element 6 (Max-Wert) : 0x6003/24579 - Übertragungsfehler, Max-Wert zu lang" />
+        <Text lcid="1033" value="SoE error element 6 (Max. input value) : 0x6003/24579 - Max. input value transmission too long" />
+        <Text lcid="1029" value="SoE chyba elementu 6 (Max. vstupní hodnota) : 0x6003/24579 - Chyba přenosu, max. vstupní hodnota je příliš dlouhá" />
+        <Text lcid="1038" value="SoE hibaelem 6 (Max. bemeneti érték) : 0x6003/24579 - Átviteli hiba, a maximális bemeneti érték túl hosszú" />
+        <Text lcid="2074" value="SoE greška elementa 6 (maks. vrednost) : 0x6003/24579 - greška pri prenosu, maks. vrednost predugačka" />
+        <Text lcid="2052" value="SoE错误单元6 (Max. input value) : 0x6003/24579 - 传输错误，Max. input value太长" />
+        <Text lcid="2070" value="Erro SoE Elemento 6 (Valor máx.) : 0x6003/24579 - Erro de transmissão, o valor máx. é demasiado comprido" />
+      </EventText>
+      <EventText id="153">
+        <!-- SoE error element 6 (Maximum input value) : 0x6004/24580 - Maximum input value cannot be changed (read only) -->
+        <Text lcid="1031" value="SoE Fehler Element 6 (Max-Wert) : 0x6004/24580 - Max-Wert kann nicht geändert werden (read only)" />
+        <Text lcid="1033" value="SoE error element 6 (Max. input value) : 0x6004/24580 - Max. input value cannot be changed (read only)" />
+        <Text lcid="1029" value="SoE chyba elementu 6 (Max. vstupní hodnota) : 0x6004/24580 - Max. vstupní hodnota nemůže být změněna (pouze pro čtení)" />
+        <Text lcid="1038" value="SoE hibaelem 6 (Max. bemeneti érték) : 0x6004/24580 - A maximális bemeneti érték nem módosítható (read only)" />
+        <Text lcid="2074" value="SoE greška elementa 6 (maks. vrednost) : 0x6004/24580 - maks. vrednost se ne može menjati (samo za čitanje)" />
+        <Text lcid="2052" value="SoE错误单元6 (Max. input value) : 0x6004/24580 - Max. input value无法更改(只读)" />
+        <Text lcid="2070" value="Erro SoE Elemento 6 (Valor máx.) : 0x6004/24580 - Não é possível alterar o valor máx. (read only)" />
+      </EventText>
+      <EventText id="154">
+        <!-- SoE error element 6 (Maximum input value) : 0x6005/24581 - Maximum input value is write-protected at this time -->
+        <Text lcid="1031" value="SoE Fehler Element 6 (Max-Wert) : 0x6005/24581 -  Max-Wert ist zur Zeit schreibgeschützt" />
+        <Text lcid="1033" value="SoE error element 6 (Max. input value) : 0x6005/24581 -  Max. input value is write-protected at this time" />
+        <Text lcid="1029" value="SoE chyba elementu 6 (Max. vstupní hodnota) : 0x6005/24581 -  Max. vstupní hodnota je aktuálně chránena proti zápisu" />
+        <Text lcid="1038" value="SoE hibaelem 6 (Max. bemeneti érték) : 0x6005/24581 - A maximális bemeneti érték jelenleg írásvédett" />
+        <Text lcid="2074" value="SoE greška elementa 6 (maks. vrednost) : 0x6005/24581 - maks. vrednost je trenutno zaštićena od pisanja" />
+        <Text lcid="2052" value="SoE错误单元6 (Max. input value) : 0x6005/24581 - 此时Max. input value为写保护" />
+        <Text lcid="2070" value="Erro SoE Elemento 6 (Valor máx.) : 0x6005/24581 - O valor máx. está neste momento protegido contra escrita" />
+      </EventText>
+      <EventText id="160">
+        <!-- SoE error element 7 (Operation data) : 0x7002/28674 - Operation data transmission too short -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7002/28674 - Übertragungsfehler, Betriebsdatum zu kurz" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7002/28674 - Operation data transmission too short" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7002/28674 - Chyba přenosu. Provozní data příliš krátká" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7002/28674 - Átviteli hiba, a működési adat túl rövid" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7002/28674 - greška pri prenosu, datum rada prekratak" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7002/28674 - 传输错误，Operation data太短" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7002/28674 - Erro de transmissão, a data de operação é demasiado curta" />
+      </EventText>
+      <EventText id="161">
+        <!-- SoE error element 7 (Operation data) : 0x7003/28675 - Operation data transmission too long -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7003/28675 - Übertragungsfehler, Betriebsdatum zu lang" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7003/28675 - operation data transmission too long" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7003/28675 - Chyba přenosu. Provozní data jsou příliš dlouhá" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7003/28675 - Átviteli hiba, a működési adat túl hosszú" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7003/28675 - greška pri prenosu, datum rada predugačak" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7003/28675 - 传输错误，Operation data太长" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7003/28675 - Erro de transmissão, a data de operação é demasiado comprida" />
+      </EventText>
+      <EventText id="162">
+        <!-- SoE error element 7 (Operation data) : 0x7004/28676 - Operation data cannot be changed (read only) -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7004/28676 - Betriebsdatum nicht änderbar (read only)" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7004/28676 - Operation data cannot be changed (read only)" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7004/28676 - Provozní data nemohou být změněna (pouze pro čtení)" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7004/28676 - A működési adat nem módosítható (read only)" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7004/28676 - datum rada se ne može menjati (samo za čitanje)" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7004/28676 - Operation data无法更改(只读)" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7004/28676 - Não é possível alterar a data de operação (read only)" />
+      </EventText>
+      <EventText id="163">
+        <!-- SoE error element 7 (Operation data) : 0x7005/28677 - Operation data is write-protected at this time (reason: communication phase or mode) -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7005/28677 - Betriebsdatum ist zur Zeit schreibgeschützt" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7005/28677 - Operation data is write-protected at this time" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7005/28677 - Provozní data jsou aktuálně chráněna proti zápisu" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7005/28677 - A működési adat jelenleg írásvédett" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7005/28677 - datum rada je trenutno zaštićen od pisanja" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7005/28677 - 此时Operation data为写保护" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7005/28677 - A data de operação está neste momento protegida contra escrita" />
+      </EventText>
+      <EventText id="164">
+        <!-- SoE error element 7 (Operation data) : 0x7006/28678 - Operation data is smaller than the minimum input value -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7006/28678 - Betriebsdatum ist kleiner als Min-Wert" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7006/28678 - Operation data is smaller than the min input value" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7006/28678 - Provozní data jsou menší než minimální vstupní hodnota" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7006/28678 - A működési adat kisebb mint a minimális bemeneti érték" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7006/28678 - datum rada je manji od min. vrednosti" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7006/28678 - Operation data小于Min input value" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7006/28678 - A data de operação é inferior ao valor mín." />
+      </EventText>
+      <EventText id="165">
+        <!-- SoE error element 7 (Operation data) : 0x7007/28679 - Operation data is greater than the maximum input value -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7007/28679 - Betriebsdatum ist größer als Max-Wert" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7007/28679 - Operation data is greater than the max input value" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7007/28679 - Provozní data jsou větší než maximální vstupní hodnota" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7007/28679 - A működési adat nagyobb mint a minimális bemeneti érték" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7007/28679 - datum rada je veći od maks. vrednosti" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7007/28679 - Operation data大于Max input value" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7007/28679 - A data de operação é superior ao valor máx." />
+      </EventText>
+      <EventText id="166">
+        <!-- SoE error element 7 (Operation data) : 0x7008/28680 - Invalid operation data (e.g. IDN not supported, invalid bit number, invalid bit combination, invalid list length) -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7008/28680 - Ungültiges Betriebsdatum" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7008/28680 - Invalid operation data" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7008/28680 - Neplatná provozní data" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7008/28680 - Érvénytelen működési adat" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7008/28680 - nevažeći datum rada" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7008/28680 - Operation data无效" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7008/28680 - Data de operação inválida" />
+      </EventText>
+      <EventText id="167">
+        <!-- SoE error element 7 (Operation data) : 0x7009/28681 - Operation data write protected by a password -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7009/28681 - Betriebsdatum ist schreibgeschützt (Passwort)" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7009/28681 - Operation data write-protected by a password" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7009/28681 - Provozní data jsou chráněna heslem proti zápisu" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7009/28681 - A működési adat jelenleg írásvédett (jelszó)" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7009/28681 - datum rada je zaštićen od pisanja (lozinka)" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7009/28681 - Operation data被密码写保护" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7009/28681 - A data de operação está protegida contra escrita (palavra-passe)" />
+      </EventText>
+      <EventText id="168">
+        <!-- SoE error element 7 (Operation data) : 0x700A/28682 - Operation data is write protected, it is configured cyclically (IDN is configured in the MDT or AT. Therefore writing via the service channel is not allowed). -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x700A/28682 - Betriebsdatum ist schreibgeschützt (zykl. konf.)" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x700A/28682 - Operation data is write-protected (cycl. conf)" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x700A/28682 - Provozní data jsou chráněna proti zápisu (cykl. konf.)" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x700A/28682 - A működési adat jelenleg írásvédett (ciklikusan konfigurált)" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x700A/28682 - datum rada je zaštićen od pisanja (cikl. konf.)" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x700A/28682 - Operation data被写保护(cycl. conf)" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x700A/28682 - A data de operação está protegida contra escrita (conf. cícl.)" />
+      </EventText>
+      <EventText id="169">
+        <!-- SoE error element 7 (Operation data) : 0x700B/28683 - Invalid indirect addressing (e.g., data container, list handling) -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x700B/28683 - Ungültige Adressierung (Datencontainer, Liste)" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x700B/28683 - Invalid indirect addr., (data container, list)" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x700B/28683 - Neplatné nepřímé adresování (Data container, list)" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x700B/28683 - Érvénytelen címzés (adatkonténer, lista)" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x700B/28683 - nevažeće adresiranje (kontejner za podatke, lista)" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x700B/28683 - 无效间接寻址, (例如data container, list)" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x700B/28683 - Endereçamento inválido (contentor de dados, lista)" />
+      </EventText>
+      <EventText id="170">
+        <!-- SoE error element 7 (Operation data) : 0x700C/28684 - Operation data is write protected, due to other settings (e.g., parameter, operation mode, drive enable, drive on etc.) -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x700C/28684 - Betriebsdatum ist schreibgeschützt (anderweitig)" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x700C/28684 - Operation data is write-protected (other settings)" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x700C/28684 - PRovozní data jsou chráněna proti zápisu (jiné nastavení)" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x700C/28684 - A működési adat jelenleg írásvédett (egyéb beálítások)" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x700C/28684 - datum rada je zaštićen od pisanja (drugo)" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x700C/28684 - Operation data被写保护(other settings)" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x700C/28684 - A data de operação está protegida contra escrita (de outro modo)" />
+      </EventText>
+      <EventText id="171">
+        <!-- SoE error element 7 (Operation data) : 0x7010/28688 - Procedure command already active -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7010/28688 - Befehlsfolge bereits aktiv" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7010/28688 - Procedure command already active" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7010/28688 - Povel pro proceduru je již aktivní" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7010/28688 - Az eljárás parancs már aktív" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7010/28688 - sekvenca naredbi je već aktivna" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7010/28688 - 命令序列已经激活" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7010/28688 - Cadeia de instruções já ativa" />
+      </EventText>
+      <EventText id="172">
+        <!-- SoE error element 7 (Operation data) : 0x7011/28689 - Procedure command not interruptible -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7011/28689 - Befehlsfolge nicht unterbrechbar" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7011/28689 - Procedure command not interruptible" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7011/28689 - Povel pro proceduru není přerušitelný" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7011/28689 - Az eljárás parancs nem szakítható meg" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7011/28689 - sekvenca naredbi ne može da se prekida" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7011/28689 - 命令序列不能被中断" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7011/28689 - Cadeia de instruções não pode ser interrompida" />
+      </EventText>
+      <EventText id="173">
+        <!-- SoE error element 7 (Operation data) : 0x7012/28690 - Procedure command at this time not executable (e.g., in this phase the procedure command cannot be activated) -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7012/28690 - Befehlsfolge zur Zeit nicht ausführbar" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7012/28690 - Procedure command at this time not executable" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7012/28690 - Povel pro proceduru není momentálně spustitelný" />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7012/28690 - Az eljárás parancs jelenleg nem hajtható végre" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7012/28690 - sekvenca naredbi trenutno ne može da se izvrši" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7012/28690 - 命令序列此时不可执行" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7012/28690 - Cadeia de instruções neste momento não executável" />
+      </EventText>
+      <EventText id="174">
+        <!-- SoE error element 7 (Operation data) : 0x7013/28691 - Procedure command not executable (invalid or false parameters) -->
+        <Text lcid="1031" value="SoE Fehler Element 7 (Betriebsdatum) : 0x7013/28691 - Befehlsfolge nicht ausführbar, Param. ungültig" />
+        <Text lcid="1033" value="SoE error element 7 (Operation data) : 0x7013/28691 - Procedure command not executable" />
+        <Text lcid="1029" value="SoE chyba elementu 7 (Provozní data) : 0x7013/28691 - Povel pro proceduru není spustitelný." />
+        <Text lcid="1038" value="SoE hibaelem 7 (Működési adatok) : 0x7013/28691 - Az eljárás parancs nem hajtható végre" />
+        <Text lcid="2074" value="SoE greška elementa 7 (datum rada) : 0x7013/28691 - sekvenca naredbi ne može da se izvrši, param. nevažeći" />
+        <Text lcid="2052" value="SoE错误单元7 (Operation data) : 0x7013/28691 - 命令序列不可执行，参数无效" />
+        <Text lcid="2070" value="Erro SoE Elemento 7 (Data de operação) : 0x7013/28691 - Cadeia de instruções não executável, parâmetro inválido" />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

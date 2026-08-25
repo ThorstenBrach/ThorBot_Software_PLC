@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB03-013E-11E1-8619-000423132FC8">
+      <EventText id="100">
+        <Text lcid="1031" value="Interner Fehler in UnitFSM. OpCon-Entwicklung kontaktieren." />
+        <Text lcid="1033" value="Internal fault in UnitFSM. Contect OpCon development" />
+        <Text lcid="3082" value="Error interno en UnitFSM. Contacta con el soporte de OpCon" />
+        <Text lcid="1029" value="Interní chyba v UnitFSM. Kontaktujte OpCon vývojáře" />
+        <Text lcid="1038" value="Belső hiba a UnitFMS - ben. Lépjen kapcsolatba az OpCon fejlesztéssel." />
+        <Text lcid="1036" value="Erreur interne dans UnitFSM. Contacter le développement d'OpCon." />
+        <Text lcid="2074" value="Interna greška u UnitFSM. Stupite u kontakt sa OpCon timom za razvoj." />
+        <Text lcid="2052" value="UnitFSM内部错误，联系Nexeed开发团队" />
+        <Text lcid="2070" value="Erro interno no UnitFSM. Contactar o desenvolvimento OpCon." />
+      </EventText>
+      <EventText id="101">
+        <Text lcid="1031" value="Ungültiger UnitStateRequest." />
+        <Text lcid="1033" value="Invalid UnitStateRequest." />
+        <Text lcid="3082" value="UnitStateRequest no válida." />
+        <Text lcid="1029" value="Neplatný požadavek na stav jednotky" />
+        <Text lcid="1038" value="Érvénytelen Unit állapot kérés" />
+        <Text lcid="1036" value="UnitStateRequest non valide." />
+        <Text lcid="2074" value="Nevažeći UnitStateRequest." />
+        <Text lcid="2052" value="UnitStateRequest无效" />
+        <Text lcid="2070" value="UnitStateRequest inválido." />
+      </EventText>
+      <EventText id="102">
+        <Text lcid="1031" value="Programmierfehler: WaitIo oder WaitBool mit ungültigem Parameter {0} aufgerufen" />
+        <Text lcid="1033" value="Coding error: WaitIo or WaitBool called with invalid parameter {0}" />
+        <Text lcid="3082" value="Error de codificación: WaitIo o WaitBool llamado con parámetro inválido {0}" />
+        <Text lcid="1029" value="Chyba kódování: WaitIo nebo WaitBool voláno s neplatným parametrem {0}" />
+        <Text lcid="1038" value="Kódolási hiba: WaitIo vagy WaitBool hívása érvénytelen paraméterrel {0}" />
+        <Text lcid="1036" value="Erreur de codage : WaitIo ou WaitBool appelé avec un paramètre invalide {0}" />
+        <Text lcid="2074" value="Chyba kódovania: WaitIo alebo WaitBool volané s neplatným parametrom {0}" />
+        <Text lcid="2052" value="编码错误。调用WaitIo或WaitBool时参数无效{0}" />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

@@ -1,0 +1,459 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="Afişare date PLC" />
+                  <Text Name="BackButton" Text="Înapoi" />
+                  <Text Name="SaveButton" Text="Salvare" />
+                  <Text Name="SaveAsButton" Text="Salvare ca..." />
+                  <Text Name="FileLoadHeader" Text="Încărcare set de date" />
+                  <Text Name="FileMismatch" Text="Fişierul nu se potriveşte cu configuraţia!" />
+                  <Text Name="FileSaveAsHeader" Text="Salvare set de date ca" />
+                  <Text Name="OpcMismatch" Text="Setul de date PLC nu se potriveşte cu configuraţia!" />
+                  <Text Name="OverwriteQuestion" Text="Acest fişier există deja. Îl suprascrieţi?" />
+                  <Text Name="YesButton" Text="Da" />
+                  <Text Name="NoButton" Text="Nu" />
+                  <Text Name="SaveChangesQuestion" Text="Fişierul a fost modificat. Salvaţi?" />
+                  <Text Name="Cancel" Text="Întrerupere" />
+                  <Text Name="CancelButton" Text="Întrerupere" />
+                  <Text Name="DataEditor" Text="Editor date" />
+                  <Text Name="OkButton" Text="OK" />
+                  <Text Name="ManualMenuHeading" Text="Regim manual" />
+                  <Text Name="BasPosHeading" Text="Poziţie de plecare" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Diagnoză magistrală de date" />
+                  <Text Name="FieldbusReady" Text="Magistrală de date pregătită" />
+                  <Text Name="MasterReady" Text="Busmaster pregătit" />
+                  <Text Name="AllSlavesOk" Text="Toate unităţile secundare OK" />
+                  <Text Name="CloseButton" Text="Închidere" />
+                  <Text Name="Running" Text="în curs" />
+                  <Text Name="Fault" Text="Eroare" />
+                  <Text Name="Disabled" Text="selectat" />
+                  <Text Name="StartCondition" Text="Condiţie de start" />
+                  <Text Name="NoConfig" Text="Nu a fost găsită nicio configuraţie" />
+                  <Text Name="ReleaseCondition" Text="Condiţie de eliberare" />
+                  <Text Name="Expand" Text="Afişare\ntotală" />
+                  <Text Name="SmartExpansion" Text="Numai\ncele lipsă" />
+                  <Text Name="Activate" Text="Activare" />
+                  <Text Name="IoDiagnostics" Text="Diagnoza IO" />
+                  <Text Name="FindButton" Text="Căutare..." />
+                  <Text Name="ShowButton" Text="Afişare" />
+                  <Text Name="ClearButton" Text="Resetare\nintroducere" />
+                  <Text Name="NotFound" Text="Nu a fost găsit" />
+                  <Text Name="Diag" Text="Diagnoză" />
+                  <Text Name="ConfigFlt" Text="Eroare de configurare" />
+                  <Text Name="Error" Text="Eroare" />
+                  <Text Name="FltNo" Text="Număr" />
+                  <Text Name="CleanScreenMessage" Text="Curăţare ecran" />
+                  <Text Name="RemainingTime" Text="Timp rămas:" />
+                  <Text Name="Seconds" Text="sec." />
+                  <Text Name="UserManagement_NewPassword" Text="Parola nouă" />
+                  <Text Name="UserManagement_OldPassword" Text="Parola veche" />
+                  <Text Name="UserManagement_LogOn" Text="Înregistrare" />
+                  <Text Name="UserManagement_LogOff" Text="Revocare" />
+                  <Text Name="UserManagement_Password" Text="Parolă" />
+                  <Text Name="UserManagement" Text="Administrare utilizatori" />
+                  <Text Name="UserManagement_ChangePassword" Text="Modificare parolă" />
+                  <Text Name="UserManagement_User" Text="Utilizator" />
+                  <Text Name="UserManagement_UserName" Text="Nume utilizator" />
+                  <Text Name="UserManagement_Twice" Text="(de 2 ori)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Doriţi, într-adevăr, să ştergeţi acest utilizator?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Creare utilizator" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Prelucrare utilizator" />
+                  <Text Name="UserManagement_Rights" Text="Drepturi" />
+                  <Text Name="UserManagement_DataAccess" Text="Acces editor date" />
+                  <Text Name="Shift" Text="Schimb" />
+                  <Text Name="Count" Text="Piesă" />
+                  <Text Name="Percent" Text="Procent" />
+                  <Text Name="Begin" Text="Început" />
+                  <Text Name="End" Text="Sfârşit" />
+                  <Text Name="Target" Text="Nominal" />
+                  <Text Name="Sum" Text="Sumă" />
+                  <Text Name="Io" Text="IO" />
+                  <Text Name="Nio" Text="NIO totale" />
+                  <Text Name="TypesButton" Text="Tipuri\nechipate\nîn ultimul timp" />
+                  <Text Name="TypeNo" Text="Număr de tip" />
+                  <Text Name="TimeSpan" Text="Interval" />
+                  <Text Name="ActivateButton" Text="Activare" />
+                  <Text Name="PanelInactive" Text="Panou inactiv!" />
+                  <Text Name="PanelLocked" Text="Panou blocat!" />
+                  <Text Name="ActivePanel" Text="Panou activ:" />
+                  <Text Name="RecentTypes" Text="Tipuri echipate în ultimul timp" />
+                  <Text Name="ShiftCounter" Text="Contor schimburi" />
+                  <Text Name="DisplayText" Text="Text" />
+                  <Text Name="Device" Text="Aparat" />
+                  <Text Name="Source" Text="Sursă" />
+                  <Text Name="WaitForOMC" Text="Conectare cu serverul OMC..." />
+                  <Text Name="IgnoreButton" Text="Ignorare" />
+                  <Text Name="RetryButton" Text="Repetare" />
+                  <Text Name="AlarmDetails" Text="Detalii alarmă" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Diagnoză lanţuri de secvenţe" />
+                  <Text Name="EventHistoryWinHeading" Text="Istoric al erorilor" />
+                  <Text Name="FilterButton" Text="Filtru" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Minute până la revocarea automată (0 = niciodată)" />
+                  <Text Name="Messages" Text="Mesaje" />
+                  <Text Name="HideSubUnitMessages" Text="Ascundere mesaje de la obiectele de rang inferior" />
+                  <Text Name="ShowSubUnitMessages" Text="Afişare mesaje de la obiectele de rang inferior" />
+                  <Text Name="InstanceId" Text="ID instanţă" />
+                  <Text Name="Texts" Text="Texte" />
+                  <Text Name="General" Text="Text sistem:" />
+                  <Text Name="InstanceSpecific" Text="Specific instanţei:" />
+                  <Text Name="Enhanced" Text="Text utilizator:" />
+                  <Text Name="SituationSpecific" Text="Specific situaţiei (de ex. lanţ sau pas):" />
+                  <Text Name="MessageDetails" Text="Detalii mesaj" />
+                  <Text Name="ChainInfo" Text="Informaţii lanţ de paşi" />
+                  <Text Name="ChainOwner" Text="Deţinător lanţ:" />
+                  <Text Name="ChainNo" Text="Lanţ:" />
+                  <Text Name="StepNo" Text="Număr pas:" />
+                  <Text Name="TimeStamp" Text="Etichetă de timp:" />
+                  <Text Name="ObjectType" Text="Tip obiect:" />
+                  <Text Name="EventNo" Text="Număr eveniment:" />
+                  <Text Name="TechInfo" Text="Informaţie tehnică" />
+                  <Text Name="AdditionalText" Text="Text suplimentar:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Această acţiune necesită drepturi de administrator. Vă rugăm să introduceţi parola:" />
+                  <Text Name="UserManagement_Users" Text="Utilizator" />
+                  <Text Name="UserManagement_DeleteUser" Text="Ştergere utilizator" />
+                  <Text Name="MachineOperation" Text="Operare maşină" />
+                  <Text Name="VersionInfo" Text="Informaţie versiune" />
+                  <Text Name="FileInUse" Text="Fişierul nu poate fi deschis, deoarece este editat momentan de un alt HMI!" />
+                  <Text Name="FileListError" Text="Eroare la încărcarea listei de fişiere!" />
+                  <Text Name="CreateArchiveError" Text="Eroare la crearea copiei în arhivă!" />
+                  <Text Name="Online" Text="Online" />
+                  <Text Name="FileFormatError" Text="Format de fişier nevalabil!" />
+                  <Text Name="FileAccessError" Text="Eroare la încărcarea fişierului!" />
+                  <Text Name="NextError" Text="Următoarea eroare" />
+                  <Text Name="SearchIO" Text="Căutare I/O..." />
+                  <Text Name="SearchPeripheral" Text="Căutare aparat..." />
+                  <Text Name="PeripheralState" Text="Stare aparat" />
+                  <Text Name="IOState" Text="Stare I/O" />
+                  <Text Name="NoComm" Text="Lipsă comunicaţie" />
+                  <Text Name="MissingLink" Text="Link lipsă la port" />
+                  <Text Name="LinkWithoutComm" Text="Link fără com. la port" />
+                  <Text Name="UnknownLink" Text="Link necunoscut la port" />
+                  <Text Name="StateCheckActive" Text="Monitorizarea stării activă" />
+                  <Text Name="Type" Text="Tip:" />
+                  <Text Name="Name" Text="Nume:" />
+                  <Text Name="Address" Text="Adresă:" />
+                  <Text Name="BusMasterOk" Text="Busmaster OK" />
+                  <Text Name="BusReady" Text="Bus pregătit" />
+                  <Text Name="SlavesOk" Text="Slaves OK" />
+                  <Text Name="ConfSlaves" Text="Slaves configurate:" />
+                  <Text Name="NbrSlaves" Text="Slaves detectate:" />
+                  <Text Name="Counter" Text="Contor" />
+                  <Text Name="NoStateCheck" Text="Monitorizarea stării incompatibilă!" />
+                  <Text Name="Cursors" Text="Măsurare" />
+                  <Text Name="Print" Text="Tipărire..." />
+                  <Text Name="Export" Text="Export..." />
+                  <Text Name="Reload" Text="Reîncărcare" />
+                  <Text Name="Localization" Text="Localizare:" />
+                  <Text Name="OperationReleaseDenied" Text="Solicitarea a fost refuzată pentru" />
+                  <Text Name="OperationRequest" Text="Aşteptare drept de operare pentru" />
+                  <Text Name="OpReleaseReq" Text="Drept de operare solicitat pentru" />
+                  <Text Name="Permit" Text="Acceptare" />
+                  <Text Name="Deny" Text="Refuzare" />
+                  <Text Name="CurrentUser" Text="Utilizator actual" />
+                  <Text Name="Language" Text="Limbă" />
+                  <Text Name="DurationManualFunct" Text="Afișați durata funcțiilor manuale" />
+                  <Text Name="PrintScreen" Text="Tipărire Screenshot" />
+                  <Text Name="SaveScreen" Text="Salvare screenshot" />
+                  <Text Name="LockScreen" Text="Blocaj ecran" />
+                  <Text Name="EndHmi" Text="Încheiere HMI" />
+                  <Text Name="Settings" Text="Setări" />
+                  <Text Name="SystemFunctions" Text="Funcţii de sistem" />
+                  <Text Name="OpenApps" Text="Afişare aplicaţii încărcate" />
+                  <Text Name="ScreenshotSaved" Text="Screenshot-ul a fost salvat." />
+                  <Text Name="LicenseInfos" Text="Informaţii licenţă" />
+                  <Text Name="Application" Text="Aplicaţie" />
+                  <Text Name="Objects" Text="Obiecte" />
+                  <Text Name="GeneralInfo" Text="Generalităţi" />
+                  <Text Name="Version" Text="Versiune" />
+                  <Text Name="CloseAll" Text="Închidere toate" />
+                  <Text Name="LoadedApps" Text="Aplicaţii încărcate" />
+                  <Text Name="NoLoadedApps" Text="Nicio aplicaţie încărcată" />
+                  <Text Name="ShowUserRight" Text="Afişare drepturi de utilizator" />
+                  <Text Name="ScreenLocked" Text="Ecran blocat." />
+                  <Text Name="ScreenUnlockedIn" Text="Anularea blocajului în" />
+                  <Text Name="DeleteUser" Text="Doriţi într-adevăr să ştergeţi &quot;{0}&quot;?" />
+                  <Text Name="Actions" Text="Acţiuni" />
+                  <Text Name="RepeatPassword" Text="Repetare parolă" />
+                  <Text Name="ShowUser" Text="Afişare utilizator" />
+                  <Text Name="NewUser" Text="Creare utilizator nou" />
+                  <Text Name="PwChanged" Text="Parola a fost modificată." />
+                  <Text Name="UserAdded" Text="&quot;{0}&quot; a fost creat în mod reuşit." />
+                  <Text Name="NewUserHeader" Text="Utilizator nou" />
+                  <Text Name="UserRights" Text="Drepturi de utilizator" />
+                  <Text Name="AppStopsResponding" Text="Aplicaţia nu mai reacţionează." />
+                  <Text Name="NoLanguageSelected" Text="Nicio limbă selectată" />
+                  <Text Name="SetStartView" Text="Salvare ecran grafic activ ca ecran de pornire" />
+                  <Text Name="NoStartViewSet" Text="Momentan niciun ecran de pornire selectat" />
+                  <Text Name="StartView" Text="Ecran de pornire" />
+                  <Text Name="plcRuntimeInStop" Text="Timpul de funcţionare PLC este oprit!" />
+                  <Text Name="plcRuntimesInStop" Text="Următorii timpi de funcţionare PLC sunt opriţi:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Lipsă legătură la timpul de funcţionare PLC!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Lipsă legătură la următorii timpi de funcţionare PLC:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Lipsă legătură la serverul OMC!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Lipsă legătură la următoarele servere OMC:" />
+                  <Text Name="Hints" Text="Indicaţii &amp; recomandări" />
+                  <Text Name="Hint" Text="Indicaţie" />
+                  <Text Name="HintsToSolution" Text="Indicaţii referitoare la mesaj" />
+                  <Text Name="HintTitle" Text="Titlu" />
+                  <Text Name="HintComment" Text="Comentariu" />
+                  <Text Name="NoHintsFound" Text="Nicio indicaţie găsită!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Legătura cu baza de date ştiinţifică eşuată!" />
+                  <Text Name="SaveHintsOk" Text="Indicaţiile au fost salvate în mod reuşit!" />
+                  <Text Name="SaveHintsHeader" Text="Baza de date ştiinţifică" />
+                  <Text Name="SaveHintsFailed" Text="Salvarea indicaţiilor a eşuat!" />
+                  <Text Name="SaveHintChanges" Text="Doriţi să salvaţi modificările?" />
+                  <Text Name="HintTranslation" Text="Doriţi să traduceţi indicaţia în limba actuală?" />
+                  <Text Name="Translation" Text="Traducere" />
+                  <Text Name="ActiveStep" Text="Pas activ" />
+                  <Text Name="SubChain" Text="Sublanţ" />
+                  <Text Name="Mode" Text="Regim de funcţionare" />
+                  <Text Name="Command" Text="Comandă" />
+                  <Text Name="LastActiveSequence" Text="Ultimul lanţ de paşi activ" />
+                  <Text Name="FileIsReadonly" Text="Salvare nereusita. Fisierul este numai pentru citire." />
+                  <Text Name="ExitHmi" Text="Inchidere HMI?" />
+                  <Text Name="QuestionExitHmi" Text="Vrei sa opresti HMI-ul?" />
+                  <Text Name="ScreenshotTool" Text="Instrument capturi de ecran" />
+                  <Text Name="Create" Text="Creare" />
+                  <Text Name="FrequentlyUsed" Text="Utilizat frecvent" />
+                  <Text Name="Operation" Text="Operaţie" />
+                  <Text Name="Misc" Text="Diverse" />
+                  <Text Name="System" Text="Sistem" />
+                  <Text Name="Apps" Text="Aplicaţii" />
+                  <Text Name="Devices" Text="Dispozitive" />
+                  <Text Name="NoLicense" Text="Nu s-a găsit nicio licenţă pentru Control plus. Verificaţi informaţiile legate de licenţă. " />
+                  <Text Name="More" Text="Mai multe" />
+                  <Text Name="Functions" Text="Funcţii" />
+                  <Text Name="Machine" Text="Maşină" />
+                  <Text Name="Status" Text="Stare" />
+                  <Text Name="CloseAppDialog_Header" Text="Închideţi aplicaţia?" />
+                  <Text Name="CloseAppDialog" Text="Sigur doriţi să ieşiţi din aplicaţie? Aplicaţia nu va mai rula în fundal pe dispozitivul dvs. până când nu o deschideţi din nou." />
+                  <Text Name="Administration" Text="Administrare" />
+                  <Text Name="Station" Text="Staţie" />
+                  <Text Name="Module" Text="Nume modul" />
+                  <Text Name="PerformanceClass" Text="Clasă de performanţă:" />
+                  <Text Name="HardwareId" Text="ID hardware:" />
+                  <Text Name="FeatureName" Text="Nume caracteristică" />
+                  <Text Name="ExpirationDate" Text="Data expirării" />
+                  <Text Name="LicServerUnavailable" Text="Nu este disponibil niciun server de licenţă!" />
+                  <Text Name="PartsInComparision" Text="Diferența față" />
+                  <Text Name="Good" Text="Bună" />
+                  <Text Name="Bad" Text="Slabă" />
+                  <Text Name="CommLost" Text="Lipsă conexiune cu serviciul" />
+                  <Text Name="WaitForData" Text="Se aşteaptă datele" />
+                  <Text Name="CurrentTarget" Text="de ţinta actuală" />
+                  <Text Name="Average" Text="Medie" />
+                  <Text Name="TargetCycle" Text="Țintă" />
+                  <Text Name="CurrentCycle" Text="Ciclul curent" />
+                  <Text Name="Minutes" Text="minute" />
+                  <Text Name="TheLast" Text="ultimul" />
+                  <Text Name="CycleTimeOverrunIn" Text="Depăşire în" />
+                  <Text Name="CycleTime" Text="Durată ciclu" />
+                  <Text Name="PartCounter" Text="Contorizator piese" />
+                  <Text Name="CurrentlyNoMessages" Text="Niciun mesaj activ" />
+                  <Text Name="Simulation" Text="Simulare" />
+                  <Text Name="SimStateMismatch" Text="Starea simulării configuraţiei HMI nu corespunde cu programul PLC care rulează" />
+                  <Text Name="SimConfigError" Text="Configuraţia HMI se află în modul simulare, dar starea simulării PLC nu poate fi determinată" />
+                  <Text Name="SelectFolder" Text="Selectare folder" />
+                  <Text Name="FallbackOnStatus" Text="În caz de inactivitate, reveniţi la pagina cu starea" />
+                  <Text Name="NoLicenseText" Text="Nicio licenţă" />
+                  <Text Name="NoShiftMode" Text="Nu s-a definit niciun model de deplasare!" />
+                  <Text Name="ResetFreqUserData" Text="Resetare istoric" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Sigur doriţi să resetaţi istoricul?" />
+                  <Text Name="Search" Text="Căutare" />
+                  <Text Name="SearchInAllCategories" Text="Căutare în toate categoriile" />
+                  <Text Name="SearchResult" Text="Rezultatele căutării" />
+                  <Text Name="SelectAll" Text="Selectare toate" />
+                  <Text Name="Close3DNav" Text="Închidere navigaţie 3D" />
+                  <Text Name="DeviceTypes" Text="Tipuri de dispozitive" />
+                  <Text Name="PerfClassError" Text="Clasa de performanţă a licenţei control plus nu este suficientă pentru hardware-ul detectat!" />
+                  <Text Name="NoCpLicFound" Text="Nu s-a găsit nicio licenţă control plus!" />
+                  <Text Name="LogFile" Text="Fişier jurnal" />
+                  <Text Name="Designator" Text="Indicativ:" />
+                  <Text Name="Discard" Text="Renunțare" />
+                  <Text Name="ProjectVersion" Text="Versiunea proiectului:" />
+                  <Text Name="VersionMismatch" Text="Nepotrivire de versiune între configurația HMI și programul PLC" />
+                  <Text Name="ShowEventHistory" Text="Afișează istoricul mesajelor" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="192" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="189" />
+                      <Text Name="cmd0_12" Text="187" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="89" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="219" />
+                      <Text Name="cmd1_11" Text="221" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="186" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="220" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="90" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="191" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="[\n]" />
+                  <Text Name="cmd0_01" Text="!\n1   ~" />
+                  <Text Name="cmd0_02" Text="&quot;\n2   ˇ" />
+                  <Text Name="cmd0_03" Text="#\n3   ^" />
+                  <Text Name="cmd0_04" Text="¤\n4   ˘" />
+                  <Text Name="cmd0_05" Text="%\n5   °" />
+                  <Text Name="cmd0_06" Text="&amp;\n6   ˛" />
+                  <Text Name="cmd0_07" Text="/\n7   `" />
+                  <Text Name="cmd0_08" Text="(\n8   ·" />
+                  <Text Name="cmd0_09" Text=")\n9   ´" />
+                  <Text Name="cmd0_10" Text="=\n0   ˝" />
+                  <Text Name="cmd0_11" Text="?\n+   ¨" />
+                  <Text Name="cmd0_12" Text="*\n'   ¸" />
+                  <Text Name="cmd1_00" Text="Q\n    \" />
+                  <Text Name="cmd1_01" Text="W\n    |" />
+                  <Text Name="cmd1_02" Text="E" />
+                  <Text Name="cmd1_03" Text="R" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Z" />
+                  <Text Name="cmd1_06" Text="U" />
+                  <Text Name="cmd1_07" Text="I" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="Ă\n     ÷" />
+                  <Text Name="cmd1_11" Text="Î\n     ×" />
+                  <Text Name="cmd2_00" Text="A" />
+                  <Text Name="cmd2_01" Text="S\n     đ" />
+                  <Text Name="cmd2_02" Text="D\n     Đ" />
+                  <Text Name="cmd2_03" Text="F" />
+                  <Text Name="cmd2_04" Text="G" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J" />
+                  <Text Name="cmd2_07" Text="K\n     ł" />
+                  <Text Name="cmd2_08" Text="L\n     Ł" />
+                  <Text Name="cmd2_09" Text="Ş\n     $" />
+                  <Text Name="cmd2_10" Text="Ţ\n     ß" />
+                  <Text Name="cmd2_11" Text="Â\n" />
+                  <Text Name="cmd3_00" Text="&gt;\n&lt;" />
+                  <Text Name="cmd3_01" Text="Y" />
+                  <Text Name="cmd3_02" Text="X" />
+                  <Text Name="cmd3_03" Text="C" />
+                  <Text Name="cmd3_04" Text="V\n    @" />
+                  <Text Name="cmd3_05" Text="B\n     {" />
+                  <Text Name="cmd3_06" Text="N\n     }" />
+                  <Text Name="cmd3_07" Text="M\n     §" />
+                  <Text Name="cmd3_08" Text=";\n,   &lt;" />
+                  <Text Name="cmd3_09" Text=":\n.   &gt;" />
+                  <Text Name="cmd3_10" Text="_\n-" />
+                  <Text Name="cmdEnter" Text="Intrare" />
+                  <Text Name="cmdSpace" Text="Spaţiu" />
+                  <Text Name="tabDecInput" Text="Numeric" />
+                  <Text Name="tabDirectInput" Text="Incrementală" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="dd.MM.yy" />
+                  <Text Name="LongDate" Text="dd.MM.yyyy" />
+                  <Text Name="NamedShortDate" Text="ddd, d MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

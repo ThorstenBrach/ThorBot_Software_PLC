@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="Arm_LJog" Id="{66d81319-0a02-4058-8077-6dca07ad053b}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE Arm_LJog :
+STRUCT
+  /// X+
+  X_Plus     : BOOL;
+  /// X-
+  X_Minus    : BOOL;
+  /// Y+
+  Y_Plus     : BOOL;
+  /// Y-
+  Y_Minus    : BOOL;
+  /// Z+
+  Z_Plus     : BOOL;
+  /// Z-
+  Z_Minus    : BOOL;
+  /// X+
+  Rx_Plus    : BOOL;
+  /// X-
+  Rx_Minus   : BOOL;
+  /// Y+
+  Ry_Plus    : BOOL;
+  /// Y-
+  Ry_Minus   : BOOL;
+  /// Z+
+  Rz_Plus    : BOOL;
+  /// Z-
+  Rz_Minus   : BOOL;
+  /// J1+
+  J1_Plus    : BOOL;
+  /// J1-
+  J1_Minus   : BOOL;
+  /// J1+
+  J2_Plus    : BOOL;
+  /// J1-
+  J2_Minus   : BOOL;
+  /// J1+
+  J3_Plus    : BOOL;
+  /// J1-
+  J3_Minus   : BOOL;
+  /// J1+
+  J4_Plus    : BOOL;
+  /// J1-
+  J4_Minus   : BOOL;
+  /// J1+
+  J5_Plus    : BOOL;
+  /// J1-
+  J5_Minus   : BOOL;
+  /// J1+
+  J6_Plus    : BOOL;
+  /// J1-
+  J6_Minus   : BOOL;
+  /// J1+
+  J7_Plus    : BOOL;
+  /// J1-
+  J7_Minus   : BOOL;
+  /// Schrittweite
+  StepLinear : REAL;
+  /// Schrittweite
+  StepJoint  : REAL;
+  /// Stop
+  Stop       : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

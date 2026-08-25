@@ -1,0 +1,68 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1152, 592" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <GroupBox wfml:ID="GroupBox2" BackColor="239, 239, 240" Location="0, 0" Size="248, 592" TabIndex="668">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepListVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_Grid wfml:ID="Mod_Grid1" HeaderVisible="False" SelectionMode="NoSelection" RowHeight="36" RowCount="10" SelectionBackColor="239, 239, 240" GridColor="239, 239, 240" SelectionForeColor="0, 142, 207" Enabled="False" Font="Bosch Sans Regular, 16px" Location="16, 96" Size="216, 488" TabIndex="6">
+            <property.Columns>
+              <GridColumnInfo ForeColor="DimGray" BackColor="239, 239, 240" Alignment="MiddleLeft" Width="200" EnumName="ProgrammableRobotStepLabelEnum" EnumMaxValue="100" EnumMinValue="0">
+                <property.VWItemColumnData Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepLabelEnumAvailable" />
+              </GridColumnInfo>
+            </property.Columns>
+            <property.VWItemSelectedRow Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.SelectedAvailableWizardStep" />
+          </Mod_Grid>
+        </property.Controls>
+      </GroupBox>
+      <GroupBox wfml:ID="GroupBox3" BackColor="White" ForeColor="239, 239, 240" Location="248, 0" Size="920, 592" TabIndex="667">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="BackColor">
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.SetViewBackColorGrey" />
+            <property.Colors>
+              <Color wfml:argument="White" />
+              <Color wfml:argument="168, 175, 181" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button1" ImageAndTextAligned="True" ImageBorderPadding="16" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" TextAlign="MiddleLeft" Location="728, 536" Size="168, 56" TabIndex="665">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.NextButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.NextStep" />
+            <property.LocalizedText TextPrefix="Next" TextGroup="ProgrammableRobot" Text="Next" TextOn="Next" />
+          </Mod_Button>
+          <Mod_Button wfml:ID="Mod_Button2" SecondaryBtn="True" ImageAndTextAligned="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button2.Image" ImageDown="@SFCRes:Mod_Button2.ImageDown" TextAlign="MiddleLeft" Location="16, 536" Size="168, 56" TabIndex="668">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.SaveAndExitButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.LeaveWizard" />
+            <property.LocalizedText TextPrefix="SaveChangesAndQuitAction" TextGroup="ProgrammableRobot" Text="SaveChangesAndQuitAction" TextOn="SaveChangesAndQuitAction" />
+          </Mod_Button>
+          <Mod_Button wfml:ID="Mod_Button3" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="16" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button3.Image" ImageDown="@SFCRes:Mod_Button3.ImageDown" TextAlign="MiddleLeft" Location="544, 536" Size="168, 56" TabIndex="666">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PreviousButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.PreviousStep" />
+            <property.LocalizedText TextPrefix="Back" TextGroup="ProgrammableRobot" Text="Back" TextOn="Back" />
+          </Mod_Button>
+          <Mod_Button wfml:ID="Mod_Button4" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="13" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button4.Image" ImageDown="@SFCRes:Mod_Button4.ImageDown" TextAlign="MiddleLeft" Location="200, 536" Size="168, 56" TabIndex="667">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.CancelButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.AbortWizard" />
+            <property.LocalizedText TextPrefix="DiscardChangesAndQuitAction" TextGroup="ProgrammableRobot" Text="DiscardChangesAndQuitAction" TextOn="DiscardChangesAndQuitAction" />
+          </Mod_Button>
+          <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" BackColor="White" Location="16, 0" Size="880, 528" TabIndex="0">
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.SelectedWizardStepViewName" PropertyName="SmartControlName" />
+            </property.PropertyBindings>
+          </Mod_SmartControlHost>
+        </property.Controls>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

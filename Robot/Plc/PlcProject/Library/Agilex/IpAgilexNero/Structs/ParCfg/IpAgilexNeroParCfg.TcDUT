@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="IpAgilexNeroParCfg" Id="{90d21dd7-72d2-41f8-8a55-ddb103f5741d}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCfg EXTENDS IpPeripheralBaseParCfg : 
+STRUCT
+  /// Interval for polling device status 
+  IntervalStatus   : TIME := T#200MS;  
+  /// Type of Can interface 
+  CanInterfaceType : STRING := 'AGX_CAN_DO';  
+  /// Channel for Can Interface 
+  CanChannel       : BYTE   := 0;  
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

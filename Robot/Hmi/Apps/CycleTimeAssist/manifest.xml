@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<Manifest>
+	<Apps>
+		<App>
+			<LocalizedNames>
+				<Name text="Cycle Time Assist" lcid="1033" />
+				<Name text="Zykluszeit-Assistent" lcid="1031" />
+			</LocalizedNames>
+			<SerializedIcon />
+			<IconFile>Assist.png</IconFile>
+			<AppAssembly>Bosch.Nexeed.Automation.CycleTimeAssist.dll</AppAssembly>
+			<AppClass>Bosch.Nexeed.Automation.CycleTimeAssist.AppModule</AppClass>
+		</App>
+	</Apps>
+</Manifest>

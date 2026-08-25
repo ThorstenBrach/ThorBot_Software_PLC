@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrStartsWith" Id="{b7590b6c-1b3c-4c49-8186-a055b331e6ac}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns true if the given string starts with the given substring
+FUNCTION StrStartsWith : BOOL
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string
+  SubStr   : STRING(255);
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrStartsWith := ( FIND(Str,SubStr) = 1);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

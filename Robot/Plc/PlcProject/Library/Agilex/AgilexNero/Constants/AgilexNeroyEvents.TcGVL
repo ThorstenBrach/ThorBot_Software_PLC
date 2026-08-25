@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="AgilexNeroyEvents" Id="{fdbcdeab-0147-4264-a2df-d53c45af9707}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+
+VAR_GLOBAL CONSTANT
+  /// Parameter fault: ParCfg.iChannel not set 
+  ERR_CFG_PAR_CHANNEL                 : DINT := -1 ; // no channel interface attached
+  /// Parameter fault: Device was started with invalid command
+  ERR_CMD_PAR_CMD                     : DINT := -2;
+  /// Parameter fault: Device was started with invalid parameter
+  ERR_CMD_PAR_XXX                     : DINT := -3;
+END_VAR
+
+////<END_OES_CODE>}}}
+
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

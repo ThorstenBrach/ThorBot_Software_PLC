@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrEndsWith" Id="{2a18ce55-d94a-40e8-abbc-354a365735d8}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns true if the string starts with the given substring.
+FUNCTION StrEndsWith : BOOL
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string
+  SubStr   : STRING(255);
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrEndsWith := (Right(Str,LEN(SubStr)) = SubStr);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,859 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <Itf Name="IAgilexNero" Id="{8d7f26ed-5541-4a9f-a024-d65119032cc9}">
+    <Declaration><![CDATA[INTERFACE IAgilexNero
+]]></Declaration>
+    <Method Name="CalibrateJoint" Id="{2a78cd5f-5b4a-473b-b305-f20f72c82cbf}">
+      <Declaration><![CDATA[/// Calibrate Joint
+METHOD CalibrateJoint : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdCalibrateJoint;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdCalibrateJoint;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="ClearError" Id="{73a9c600-6824-4c81-9e07-cf8c6333aa9a}">
+      <Declaration><![CDATA[METHOD ClearError : DINT
+VAR_INPUT
+END_VAR
+]]></Declaration>
+    </Method>
+    <Method Name="ClearJointError" Id="{aaed0a1f-dd6f-4a44-a10e-728f506290c0}">
+      <Declaration><![CDATA[/// Clear Joint Error
+METHOD ClearJointError : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdClearJointError;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdClearJointError;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Close" Id="{cfc15afd-956c-4e5d-bc9f-6ebda42f0567}">
+      <Declaration><![CDATA[METHOD Close : DINT
+VAR_INPUT
+END_VAR
+]]></Declaration>
+    </Method>
+    <Method Name="ConnectArm" Id="{e1758fe8-0228-4814-b502-4b0410ee0957}">
+      <Declaration><![CDATA[/// Connect
+METHOD ConnectArm : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdConnectArm;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdConnectArm;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Disable" Id="{24621efd-2547-4344-8c1a-cf2bc2736c9c}">
+      <Declaration><![CDATA[/// Disable
+METHOD Disable : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdDisable;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdDisable;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="DisconnectArm" Id="{8a6eb834-1b8c-4ad6-b934-a7b1332efb9d}">
+      <Declaration><![CDATA[/// Disconnect
+METHOD DisconnectArm : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdDisconnectArm;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdDisconnectArm;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Enable" Id="{6aa80357-428f-48b2-b51b-a9b96e09c95a}">
+      <Declaration><![CDATA[/// Enable
+METHOD Enable : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdEnable;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdEnable;  
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="EStop" Id="{9da6a7a6-062b-4520-8e51-8ffc91b565c7}">
+      <Declaration><![CDATA[/// E Stop
+METHOD EStop : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdEStop;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdEStop;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Fk" Id="{f2a24fca-2fa8-4d38-a4d3-07c017893a18}">
+      <Declaration><![CDATA[/// Fk
+METHOD Fk : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdFk;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdFk;    
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetArmStatus" Id="{b8968ab9-dc67-4f15-8efc-a4f854db6e82}">
+      <Declaration><![CDATA[/// Get Arm Status
+METHOD GetArmStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetArmStatus;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetArmStatus;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCommandState" Id="{0b2478c8-e0e3-4983-97b2-a7e7c75b80ca}">
+      <Declaration><![CDATA[/// Get Command State
+METHOD GetCommandState : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCommandState;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCommandState;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetConfig" Id="{8077d91a-0b4b-460a-8347-7c757620f93e}">
+      <Declaration><![CDATA[/// Get Config
+METHOD GetConfig : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetConfig;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetConfig;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvAcc" Id="{612b011a-6808-410f-911c-a4542a4099c7}">
+      <Declaration><![CDATA[/// Get Cpv Acc
+METHOD GetCpvAcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvAcc;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvAcc;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvCv" Id="{ee59bef0-578e-4a27-ad6e-43945bf96fa7}">
+      <Declaration><![CDATA[/// Get Cpv Cv
+METHOD GetCpvCv : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvCv;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvCv;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvDcc" Id="{e371fd5b-a276-47db-99ed-b73ff9713297}">
+      <Declaration><![CDATA[/// Get Cpv Dcc
+METHOD GetCpvDcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvDcc;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvDcc;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvKi" Id="{ce6a7b1e-e0c3-47b8-83fe-680cffa119a3}">
+      <Declaration><![CDATA[/// Get Cpv Ki
+METHOD GetCpvKi : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvKi;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvKi;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvKp" Id="{548e0635-597b-497e-b0ae-418bca6b7b7d}">
+      <Declaration><![CDATA[/// Get Cpv Kp
+METHOD GetCpvKp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvKp;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvKp;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvPos" Id="{9922cea7-042b-4359-8ca1-fb0c5ce9635b}">
+      <Declaration><![CDATA[/// Get Cpv Pos
+METHOD GetCpvPos : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvPos;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvPos;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvPp" Id="{e1b93b39-ad6a-4999-b7b0-bf7da6e28ae5}">
+      <Declaration><![CDATA[/// Get Cpv Pp
+METHOD GetCpvPp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvPp;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvPp;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCpvVel" Id="{ee5ba18f-8411-42d6-a446-e745fa0e92d5}">
+      <Declaration><![CDATA[/// Get Cpv Vel
+METHOD GetCpvVel : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvVel;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvVel;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetCrashProtectionRating" Id="{0baa7416-026f-4650-aeb3-12fbc9c677ec}">
+      <Declaration><![CDATA[/// Get Crash Protection Rating
+METHOD GetCrashProtectionRating : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCrashProtectionRating;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCrashProtectionRating;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetDriverStates" Id="{75db9844-ad7e-4e67-9c83-2df8c088934a}">
+      <Declaration><![CDATA[/// Get Driver States
+METHOD GetDriverStates : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetDriverStates;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetDriverStates;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetFirmware" Id="{e05dbda2-4fee-4a45-964c-615bc3895cd9}">
+      <Declaration><![CDATA[/// Get Firmware
+METHOD GetFirmware : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFirmware;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFirmware;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetFlange2TcpPose" Id="{5025fa1d-4f1d-441c-8a8e-d1f3c353654e}">
+      <Declaration><![CDATA[/// Get Flange2Tcp Pose
+METHOD GetFlange2TcpPose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFlange2TcpPose;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFlange2TcpPose;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetFlangePose" Id="{e2527b70-2825-4199-8952-eee0285f7368}">
+      <Declaration><![CDATA[/// Get Flange Pose
+METHOD GetFlangePose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFlangePose;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFlangePose;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetFlangeVelAccLimits" Id="{5dc09d3e-2a1c-47c5-a693-dc34893c1fdc}">
+      <Declaration><![CDATA[/// Get Flange Vel Acc Limits
+METHOD GetFlangeVelAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFlangeVelAccLimits;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFlangeVelAccLimits;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetFps" Id="{5da4067f-9f7e-48f0-9a3b-c4561b470228}">
+      <Declaration><![CDATA[/// Get Fps
+METHOD GetFps : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFps;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFps;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetJointAccLimits" Id="{a3512c63-04c4-4e1d-8f11-9946394750fa}">
+      <Declaration><![CDATA[/// Get Joint Acc Limits
+METHOD GetJointAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointAccLimits;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointAccLimits;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetJointAngles" Id="{b5b596e3-1951-42eb-a1d1-b7ecd037a190}">
+      <Declaration><![CDATA[/// Get Joint Angles
+METHOD GetJointAngles : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointAngles;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointAngles;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetJointAngleVelLimits" Id="{5702794b-4775-4b96-b999-3edcb85c0485}">
+      <Declaration><![CDATA[/// Get Joint Angle Vel Limits
+METHOD GetJointAngleVelLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointAngleVelLimits;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointAngleVelLimits;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetJointEnableStatus" Id="{1bd62b1e-9e35-467a-8970-8975bd038167}">
+      <Declaration><![CDATA[/// Get Joint Enable Status
+METHOD GetJointEnableStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointEnableStatus;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointEnableStatus;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetJointsEnableStatusList" Id="{cddd698a-5107-4fc0-870a-a48378ffc9d9}">
+      <Declaration><![CDATA[/// Get Joints Enable Status List
+METHOD GetJointsEnableStatusList : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointsEnableStatusList;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointsEnableStatusList;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetLeaderJointAngles" Id="{8e7f61f8-f39a-4c76-991d-9d2123e72aa9}">
+      <Declaration><![CDATA[/// Get Leader Joint Angles
+METHOD GetLeaderJointAngles : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetLeaderJointAngles;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetLeaderJointAngles;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetMotorStates" Id="{bbfcea8a-0649-41ce-a9d5-0356e4bfb449}">
+      <Declaration><![CDATA[/// Get Motor States
+METHOD GetMotorStates : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetMotorStates;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetMotorStates;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetTcp2FlangePose" Id="{582cc304-d1b4-4c00-9f9a-926146a7110f}">
+      <Declaration><![CDATA[/// Get Tcp2Flange Pose
+METHOD GetTcp2FlangePose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetTcp2FlangePose;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetTcp2FlangePose;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetTcpPose" Id="{db7c0bc1-66bc-4830-8746-8aefc7fbabb8}">
+      <Declaration><![CDATA[/// Get Tcp Pose
+METHOD GetTcpPose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetTcpPose;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetTcpPose;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GetVersion" Id="{8687ea98-91fb-4fb3-86a1-003f9c9638ec}">
+      <Declaration><![CDATA[/// Get Version
+METHOD GetVersion : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetVersion;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetVersion;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperCalibrate" Id="{0d4842db-d6d8-49b1-9de9-cd5c4ae31839}">
+      <Declaration><![CDATA[/// Gripper Calibrate
+METHOD GripperCalibrate : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperCalibrate;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperCalibrate;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperDisable" Id="{128c6845-0267-4b6b-af72-3b5b9fa3b42f}">
+      <Declaration><![CDATA[/// Gripper Disable
+METHOD GripperDisable : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperDisable;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperDisable;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperGetCtrlStates" Id="{74fd21ef-7742-4ab6-b9b1-e8aea74c4af4}">
+      <Declaration><![CDATA[/// Gripper Get Ctrl States
+METHOD GripperGetCtrlStates : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperGetCtrlStates;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperGetCtrlStates;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperGetStatus" Id="{e3e305be-27cd-438a-857b-9b9ac53562ae}">
+      <Declaration><![CDATA[/// Gripper Get Status
+METHOD GripperGetStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperGetStatus;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperGetStatus;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperGetTeachingParam" Id="{ba878d83-580f-4858-ae8a-586faed0cbbb}">
+      <Declaration><![CDATA[/// Gripper Get Teaching Param
+METHOD GripperGetTeachingParam : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperGetTeachingParam;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperGetTeachingParam;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperMoveDeg" Id="{65b545ee-0480-433f-b089-2fa874da1dc2}">
+      <Declaration><![CDATA[/// Gripper Move Deg
+METHOD GripperMoveDeg : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperMoveDeg;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperMoveDeg;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperMoveM" Id="{8ad7766c-71a1-47c7-9f05-199a0dc98f1f}">
+      <Declaration><![CDATA[/// Gripper Move M
+METHOD GripperMoveM : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperMoveM;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperMoveM;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="GripperSetTeachingParam" Id="{8e2b8850-84b5-40a0-a401-329a04e82154}">
+      <Declaration><![CDATA[/// Gripper Set Teaching Param
+METHOD GripperSetTeachingParam : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperSetTeachingParam;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperSetTeachingParam;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Init" Id="{04e860f9-75ee-43ab-a1f5-d08feebbb705}">
+      <Declaration><![CDATA[METHOD Init : DINT
+VAR_INPUT
+END_VAR
+]]></Declaration>
+    </Method>
+    <Method Name="InitCom" Id="{0158ec7c-0968-4af5-b951-f35fe9b548e6}">
+      <Declaration><![CDATA[/// Init
+METHOD InitCom : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdInitCom;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdInitCom;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="InitEffector" Id="{9fa57a7e-d488-4d54-ad08-6b4f66adf381}">
+      <Declaration><![CDATA[/// Init Effector
+METHOD InitEffector : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdInitEffector;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdInitEffector;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="IsOk" Id="{009c51ee-66f4-4360-b5ae-54772943fa6e}">
+      <Declaration><![CDATA[/// Is Ok
+METHOD IsOk : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdIsOk;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdIsOk;
+END_VAR]]></Declaration>
+    </Method>
+    <Property Name="LastError" Id="{d85a72dc-3cba-4509-8da1-63be32ec0144}">
+      <Declaration><![CDATA[PROPERTY LastError : OpconDeviceError]]></Declaration>
+      <Get Name="Get" Id="{ae5061ce-3bc3-4536-957e-362ca14bbde2}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Method Name="MoveC" Id="{b11bb4e2-6cb4-45f4-a57a-b302337394f9}">
+      <Declaration><![CDATA[/// Move C
+METHOD MoveC : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveC;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveC;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveCpvPos" Id="{6e70bc44-fcec-407f-b976-71e240b9940b}">
+      <Declaration><![CDATA[/// Move Cpv Pos
+METHOD MoveCpvPos : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveCpvPos;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveCpvPos;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveCpvVel" Id="{0b44f077-04a4-4960-b13d-a3dc727d92be}">
+      <Declaration><![CDATA[/// Move Cpv Vel
+METHOD MoveCpvVel : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveCpvVel;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveCpvVel;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveJ" Id="{746b53ba-def7-4255-9522-6bad0e917fd7}">
+      <Declaration><![CDATA[/// Move J
+METHOD MoveJ : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveJ;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveJ;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveJs" Id="{feacf6c0-98d3-4e35-934b-4aae6761f9ae}">
+      <Declaration><![CDATA[/// Move Js
+METHOD MoveJs : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveJs;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveJs;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveL" Id="{d7df94bc-d7f1-485b-b597-38025d5a9d47}">
+      <Declaration><![CDATA[/// Move L
+METHOD MoveL : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveL;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveL;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveMit" Id="{3f7e2769-4726-4d62-a815-2b7d83439bb9}">
+      <Declaration><![CDATA[/// Move Mit
+METHOD MoveMit : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveMit;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveMit;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="MoveP" Id="{27b5a521-21d3-4836-bc63-382eb1aca05d}">
+      <Declaration><![CDATA[/// Move P
+METHOD MoveP : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveP;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveP;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Open" Id="{835e04bc-473b-4d92-87b2-732ff6cd8e2a}">
+      <Declaration><![CDATA[METHOD Open : DINT
+VAR_INPUT
+END_VAR
+]]></Declaration>
+    </Method>
+    <Property Name="OutImm" Id="{e99b1a2c-568a-4bb1-b678-7bb391883e9d}">
+      <Declaration><![CDATA[PROPERTY OutImm : AgilexNeroOutImm]]></Declaration>
+      <Get Name="Get" Id="{55730bc3-5ba0-4ff2-891b-6c5ee8373e87}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Method Name="Reset" Id="{45a9d62f-cfe2-4c31-babb-370c96d0605a}">
+      <Declaration><![CDATA[METHOD Reset : DINT
+VAR_INPUT
+END_VAR
+]]></Declaration>
+    </Method>
+    <Method Name="ResetRobot" Id="{82be9883-84da-4320-aac8-d84aaa970c81}">
+      <Declaration><![CDATA[/// Reset
+METHOD ResetRobot : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdResetRobot;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdResetRobot;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Revo2GetFingerCurrent" Id="{56186d1d-110c-4133-831b-67b272913b6d}">
+      <Declaration><![CDATA[/// Revo2 Get Finger Current
+METHOD Revo2GetFingerCurrent : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetFingerCurrent;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetFingerCurrent;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Revo2GetFingerPos" Id="{f51eeb51-608b-4272-b4a9-2b27b49b4c23}">
+      <Declaration><![CDATA[/// Revo2 Get Finger Pos
+METHOD Revo2GetFingerPos : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetFingerPos;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetFingerPos;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Revo2GetFingerSpd" Id="{e6fbbc8e-6ae5-48de-b60f-76b9813d2dae}">
+      <Declaration><![CDATA[/// Revo2 Get Finger Spd
+METHOD Revo2GetFingerSpd : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetFingerSpd;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetFingerSpd;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Revo2GetHandStatus" Id="{b73dbe0a-4561-40e4-8669-a74db78c181f}">
+      <Declaration><![CDATA[/// Revo2 Get Hand Status
+METHOD Revo2GetHandStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetHandStatus;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetHandStatus;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Revo2PositionCtrl" Id="{cb47f97d-4128-46ff-9352-5badae476305}">
+      <Declaration><![CDATA[/// Revo2 Position Ctrl
+METHOD Revo2PositionCtrl : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2PositionCtrl;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2PositionCtrl;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="Revo2PositionTimeCtrl" Id="{586c02d8-bb17-4d71-822b-09bab6857722}">
+      <Declaration><![CDATA[/// Revo2 Position Time Ctrl
+METHOD Revo2PositionTimeCtrl : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2PositionTimeCtrl;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2PositionTimeCtrl;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetAutoMotionMode" Id="{a2fcdcf4-8361-451b-bf52-922ae5768331}">
+      <Declaration><![CDATA[/// Set Auto Motion Mode
+METHOD SetAutoMotionMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetAutoMotionMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetAutoMotionMode;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetCpvAcc" Id="{b33f6701-3b1f-44ff-bb5c-d3bc302840a7}">
+      <Declaration><![CDATA[/// Set Cpv Acc
+METHOD SetCpvAcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvAcc;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvAcc;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetCpvCv" Id="{478eab6e-2578-47c7-beee-5ec4f17b160d}">
+      <Declaration><![CDATA[/// Set Cpv Cv
+METHOD SetCpvCv : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvCv;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvCv;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetCpvDcc" Id="{c72161cd-0cc9-4a9a-a363-b5e97ee5daac}">
+      <Declaration><![CDATA[/// Set Cpv Dcc
+METHOD SetCpvDcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvDcc;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvDcc;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetCpvKi" Id="{4516fd2e-51e0-45cf-a82a-8d6b007552ab}">
+      <Declaration><![CDATA[/// Set Cpv Ki
+METHOD SetCpvKi : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvKi;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvKi;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetCpvKp" Id="{c9c06366-ca61-46bd-903f-ba552f210953}">
+      <Declaration><![CDATA[/// Set Cpv Kp
+METHOD SetCpvKp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvKp;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvKp;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetCpvPp" Id="{3f81c3d2-9d93-48f4-a5ea-74e740ceb674}">
+      <Declaration><![CDATA[/// Set Cpv Pp
+METHOD SetCpvPp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvPp;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvPp;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetCrashProtectionRating" Id="{2d1970ba-b57b-4eb5-bf48-d9a9a141b3f4}">
+      <Declaration><![CDATA[/// Set Crash Protection Rating
+METHOD SetCrashProtectionRating : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCrashProtectionRating;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCrashProtectionRating;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetFlangeVelAccLimits" Id="{07b405d7-e3fc-47b0-8fef-1923d96345e1}">
+      <Declaration><![CDATA[/// Set Flange Vel Acc Limits
+METHOD SetFlangeVelAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetFlangeVelAccLimits;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetFlangeVelAccLimits;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetFollowerMode" Id="{1c8c9ddc-a085-4955-86f3-67c9c1ee2103}">
+      <Declaration><![CDATA[/// Set Follower Mode
+METHOD SetFollowerMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetFollowerMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetFollowerMode;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetJointAccLimits" Id="{551a25b1-a006-411e-9446-65e6fdae2769}">
+      <Declaration><![CDATA[/// Set Joint Acc Limits
+METHOD SetJointAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetJointAccLimits;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetJointAccLimits;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetJointAngleVelLimits" Id="{c81ed44e-ee39-410c-9a73-13ac870aa90f}">
+      <Declaration><![CDATA[/// Set Joint Angle Vel Limits
+METHOD SetJointAngleVelLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetJointAngleVelLimits;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetJointAngleVelLimits;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetJointLimitsEnabled" Id="{b74afaa6-f03a-4adb-911b-efb2f55ade75}">
+      <Declaration><![CDATA[/// Set Joint Limits Enabled
+METHOD SetJointLimitsEnabled : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetJointLimitsEnabled;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetJointLimitsEnabled;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetLeaderMode" Id="{c44e89e5-e22b-4c5b-a31c-dd98c7bb9443}">
+      <Declaration><![CDATA[/// Set Leader Mode
+METHOD SetLeaderMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetLeaderMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetLeaderMode;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetMotionMode" Id="{afcd4b35-9fff-4731-b9c3-8dc3782291e7}">
+      <Declaration><![CDATA[/// Set Motion Mode
+METHOD SetMotionMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetMotionMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetMotionMode;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetNormalMode" Id="{280ab24c-480e-48b3-adb7-56a008fa703b}">
+      <Declaration><![CDATA[/// Set Normal Mode
+METHOD SetNormalMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetNormalMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetNormalMode;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetSpeedPercent" Id="{64cd8d00-d6c9-4550-8af9-95fd818a3987}">
+      <Declaration><![CDATA[/// Set Speed Percent
+METHOD SetSpeedPercent : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetSpeedPercent;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetSpeedPercent;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="SetTcpOffset" Id="{4d1e642c-2215-482a-a83e-f5e0fde8ce70}">
+      <Declaration><![CDATA[/// Set Tcp Offset
+METHOD SetTcpOffset : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetTcpOffset;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetTcpOffset;
+END_VAR]]></Declaration>
+    </Method>
+    <Method Name="WaitMotionDone" Id="{81ad0478-3dff-4b72-a966-8abbc725cf18}">
+      <Declaration><![CDATA[/// Wait Motion Done
+METHOD WaitMotionDone : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdWaitMotionDone;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdWaitMotionDone;
+END_VAR]]></Declaration>
+    </Method>
+  </Itf>
+</TcPlcObject>

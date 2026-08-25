@@ -1,0 +1,3237 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="IpAgilexNero" Id="{a1f37b53-06c1-47f3-bf26-8fcbeed53a97}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK IpAgilexNero EXTENDS TcpPeripheralBase IMPLEMENTS IAgilexNero
+VAR_INPUT
+  /// Configuration parameter
+  ParCfg                      : IpAgilexNeroParCfg;
+END_VAR
+
+VAR
+  /// internal configuration parameter
+ _parCfg                      : IpAgilexNeroParCfg;
+  /// flag for tasks initialization 
+  InitTask                    : BOOL := FALSE;  
+  /// task for send and recive commands
+  TaskMain                    : IpAgilexNeroTask;
+  /// task for read status
+  TaskStatus                  : IpAgilexNeroTask;
+  /// task for read cartesian position
+  TaskGetPosCartesian         : IpAgilexNeroTask;
+  /// SendBuffer for Tcp/IP Communication
+ _sendData                    : IpAgilexNeroSend;
+  /// RecvBuffer for Tcp/IP Communication
+ _recvData                    : IpAgilexNeroRecv;
+  /// intern step for example cmd 
+ _stepExampleCmd              : DINT;
+  /// intern step for reset peripheral
+ _stepResetPeripheral         : DINT;
+  /// internal flag for common error
+ _commonErrorFlag             : BOOL;
+  /// command timer
+ _cmdTimer                    : TON;
+  /// command timeout
+ _cmdTimeout                  : TIME := T#5S; 
+ 
+  /// step counter for open connection ( extended )
+ _stepOpentExt                : DINT;
+  /// step counter for close connection ( extended )
+ _stepCloseExt                : DINT;
+  /// flag that indicates that the USB-CAN Adapter is connected to the robot arm
+ _armConnected                : BOOL;
+ 
+ 
+ _lastMotionCmd               : IpAgilexNeroCmd;
+ _lastTargetPointP            : IpAgilexNeroParCmdMoveP;
+ _lastTargetPointL            : IpAgilexNeroParCmdMoveL;
+ _lastTargetJoint             : IpAgilexNeroParCmdMoveJ;
+ 
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="CalibrateJoint" Id="{ee446386-ceac-4f69-bee3-aa0310bb69a9}">
+      <Declaration><![CDATA[/// Calibrate Joint
+METHOD CalibrateJoint : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdCalibrateJoint;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdCalibrateJoint;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.CalibrateJoint.JointIndex := rParCmd.JointIndex;
+// Execute function
+CalibrateJoint := TaskMain.Execute(Cmd := IpAgilexNeroCmd.CALIBRATE_JOINT);
+
+IF ( CalibrateJoint = OK)
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.CalibrateJoint.Applied;
+END_IF
+
+IF ( CalibrateJoint < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  CalibrateJoint, 
+                      AddText       := 'CalibrateJoint',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ClearJointError" Id="{93ebdf23-e93b-4c04-8d89-0a589b6744ee}">
+      <Declaration><![CDATA[/// Clear Joint Error
+METHOD ClearJointError : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdClearJointError;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdClearJointError;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.ClearJointError.JointIndex := rParCmd.JointIndex;
+// Execute command
+ClearJointError := TaskMain.Execute(Cmd := IpAgilexNeroCmd.CLEAR_JOINT_ERROR);
+
+IF (ClearJointError = OK)
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.ClearJointError.Applied;
+END_IF
+
+IF ( ClearJointError < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  ClearJointError, 
+                      AddText       := 'ClearJointError',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Close" Id="{e17db5ec-d4b0-49ab-91fc-b6556dd8b26f}">
+      <Declaration><![CDATA[METHOD Close : DINT
+VAR
+  /// Internal step counter name
+  _stepName : STRING;    
+  /// Internal return value
+  _retVal   : DINT;
+  /// Internal reference to method return value
+  _rMethod  : REFERENCE TO DINT;
+  /// Internal reference to step counter
+  _rStep    : REFERENCE TO DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_rStep    REF= _stepCloseExt;
+_rMethod  REF= Close;
+_stepName := '_stepCloseExt = ';  
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+CASE _rStep OF
+ 
+  0: // Disconnect can adapter
+     _retVal := TaskMain.Execute(Cmd := IpAgilexNeroCmd.DISCONNECT_ARM);  
+   //_retVal := OK;
+ 
+     IF ( _retVal <> RUNNING )
+     THEN
+       // Set flag for CAN adapter connected
+      _armConnected := FALSE;
+       // set timeout
+       OpconSetTimeout(_cmdTimeout,_cmdTimer);
+       // inc step counter
+      _rStep := _rStep + 1;
+	   END_IF
+
+  1: // Connect can adapter
+    _retVal := SUPER^.Close();
+
+     IF ( _retVal = OK)
+     THEN
+       // Finished OK
+      _rMethod := OK;
+       // Reset step counter   
+      _rStep := 0;
+     ELSE
+       // Timeout handling
+       IF(OpconCheckTimeout(_cmdTimer) = OK)
+       THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := IpPeripheralBaseConstants.OOID,  
+                                       Number        := IpPeripheralBaseEvents.ERR_SOCKET_CLOSE_TIMEOUT, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );
+                                       RETURN;
+       END_IF
+     END_IF  
+
+ELSE
+   // invalid step
+  _rMethod := SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID,  
+                                  Number        := IpAgilexNeroEvents.ERR_PROGRAM_INVALID_STEP, 
+                                  AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                  NativeErrCode := 0,
+                                  EventStdFlags := 0 );      
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ConnectArm" Id="{725415c8-1113-479e-bfb6-0a21c40d5b3b}">
+      <Declaration><![CDATA[/// Connect
+METHOD ConnectArm : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdConnectArm;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdConnectArm;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//TaskMain.ParCmd.ConnectArm := rParCmd;
+
+// Execute command
+ConnectArm := TaskMain.Execute(Cmd := IpAgilexNeroCmd.CONNECT_ARM);
+
+IF ( ConnectArm = OK )
+THEN
+  rOutCmd.Connected := TaskMain.OutCmd.ConnectArm.Connected;
+END_IF
+
+IF ( ConnectArm < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  ConnectArm, 
+                      AddText       := 'ConnectArm',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Disable" Id="{d825f813-a468-4f43-be9e-75255e4574fe}">
+      <Declaration><![CDATA[/// Disable
+METHOD Disable : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdDisable;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdDisable;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.Disable.JointIndex := rParCmd.JointIndex;
+// Execute command
+Disable := TaskMain.Execute(Cmd := IpAgilexNeroCmd.DISABLE);
+
+IF ( Disable = OK )
+THEN
+  rOutCmd.DisableOk := TaskMain.OutCmd.Disable.DisableOk;
+END_IF
+
+IF ( Disable < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := Disable, 
+                      AddText       := 'Disable',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="DisconnectArm" Id="{f5f9107f-3b2c-4bcd-a9e8-3b65d1e5b424}">
+      <Declaration><![CDATA[/// Disconnect
+METHOD DisconnectArm : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdDisconnectArm;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdDisconnectArm;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.DisconnectArm := rParCmd;
+
+// Execute command
+DisconnectArm := TaskMain.Execute(Cmd := IpAgilexNeroCmd.DISCONNECT_ARM);
+
+IF ( DisconnectArm = OK )
+THEN
+  rOutCmd.Connected := TaskMain.OutCmd.DisconnectArm.Connected;
+END_IF
+
+IF ( DisconnectArm < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  DisconnectArm, 
+                      AddText       := 'DisconnectArm',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Enable" Id="{250bb9d7-a21e-4e6f-9f6e-280ad3061305}">
+      <Declaration><![CDATA[/// Enable
+METHOD Enable : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdEnable;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdEnable;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.Enable.JointIndex := rParCmd.JointIndex;
+// Execute command
+Enable := TaskMain.Execute(Cmd := IpAgilexNeroCmd.ENABLE);
+
+IF ( Enable = OK )
+THEN
+ rOutCmd.EnableOk := TaskMain.OutCmd.Enable.EnableOk;
+END_IF
+
+IF ( Enable < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := Enable, 
+                      AddText       := 'Enable',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EStop" Id="{fe0a5fc3-0f0e-4af8-baa3-be92d9b07a51}">
+      <Declaration><![CDATA[/// E Stop
+METHOD EStop : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdEStop;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdEStop;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//TaskMain.ParCmd.EStop := rParCmd;
+
+// Execute Command
+EStop := TaskMain.Execute(Cmd := IpAgilexNeroCmd.E_STOP);
+
+IF ( EStop = OK )
+THEN
+ rOutCmd.EStopSent := TaskMain.OutCmd.EStop.EStopSent;
+END_IF
+
+IF ( EStop < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  EStop, 
+                      AddText       := 'EStop',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Fk" Id="{1086802c-9e8b-4716-a8ba-f58f62dde6cf}">
+      <Declaration><![CDATA[/// Fk
+METHOD Fk : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdFk;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdFk;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.Fk.j1 := rParCmd.j1;
+TaskMain.ParCmd.Fk.j2 := rParCmd.j2;
+TaskMain.ParCmd.Fk.j3 := rParCmd.j3;
+TaskMain.ParCmd.Fk.j4 := rParCmd.j4;
+TaskMain.ParCmd.Fk.j5 := rParCmd.j5;
+TaskMain.ParCmd.Fk.j6 := rParCmd.j6;
+TaskMain.ParCmd.Fk.j7 := rParCmd.j7;
+
+// Execute command
+Fk := TaskMain.Execute(Cmd := IpAgilexNeroCmd.FK);
+
+IF ( Fk = OK )
+THEN
+ rOutCmd.X  := TaskMain.OutCmd.Fk.X;
+ rOutCmd.Y  := TaskMain.OutCmd.Fk.Y;
+ rOutCmd.Z  := TaskMain.OutCmd.Fk.Z;
+ rOutCmd.Rx := TaskMain.OutCmd.Fk.Rx;
+ rOutCmd.Ry := TaskMain.OutCmd.Fk.Ry;
+ rOutCmd.Rz := TaskMain.OutCmd.Fk.Rz;
+END_IF
+
+IF ( Fk < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  Fk, 
+                      AddText       := 'Fk',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetArmStatus" Id="{1d4f6f25-9d06-46d6-a40d-11b104311976}">
+      <Declaration><![CDATA[/// Get Arm Status
+METHOD GetArmStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetArmStatus;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetArmStatus;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Execute Command
+GetArmStatus := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_ARM_STATUS);
+
+IF ( GetArmStatus = OK )
+THEN
+ rOutCmd.ArmStatus     := TaskMain.OutCmd.GetArmStatus.ArmStatus;
+ rOutCmd.ErrCode       := TaskMain.OutCmd.GetArmStatus.ErrCode;
+ rOutCmd.Hz            := TaskMain.OutCmd.GetArmStatus.Hz;
+ rOutCmd.ModeFeedback  := TaskMain.OutCmd.GetArmStatus.ModeFeedback;
+ rOutCmd.MotionStatus  := TaskMain.OutCmd.GetArmStatus.MotionStatus;
+ rOutCmd.MsgTs         := TaskMain.OutCmd.GetArmStatus.MsgTs;
+ rOutCmd.TrajectoryNum := TaskMain.OutCmd.GetArmStatus.TrajectoryNum; 
+END_IF
+
+IF ( GetArmStatus < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetArmStatus, 
+                      AddText       := 'GetArmStatus',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCommandState" Id="{7ef8fe9e-3c03-4e74-8138-3ef844a7c248}">
+      <Declaration><![CDATA[/// Get Command State
+METHOD GetCommandState : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCommandState;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCommandState;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply paramter
+TaskMain.ParCmd.GetCommandState.MotionID := rParCmd.MotionID;
+// Execute Command
+GetCommandState := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_COMMAND_STATE);
+
+IF (GetCommandState = OK)
+THEN
+ rOutCmd.AcceptedAt  := TaskMain.OutCmd.GetCommandState.AcceptedAt;
+ rOutCmd.CompletedAt := TaskMain.OutCmd.GetCommandState.CompletedAt;
+ rOutCmd.MotionID    := TaskMain.OutCmd.GetCommandState.MotionID;
+ rOutCmd.State       := TaskMain.OutCmd.GetCommandState.State;
+END_IF
+
+IF ( GetCommandState < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCommandState, 
+                      AddText       := 'GetCommandState',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetConfig" Id="{08c3675e-eeea-4925-9aac-3195ec986322}">
+      <Declaration><![CDATA[/// Get Config
+METHOD GetConfig : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetConfig;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetConfig;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GetConfig := rParCmd;
+
+// Execute Command
+GetConfig := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CONFIG);
+
+IF ( GetConfig = OK )
+THEN
+ rOutCmd.CanInterface        := TaskMain.OutCmd.GetConfig.CanInterface;
+ rOutCmd.Channel             := TaskMain.OutCmd.GetConfig.Channel;
+ rOutCmd.Connected           := TaskMain.OutCmd.GetConfig.Connected;
+ rOutCmd.Effector            := TaskMain.OutCmd.GetConfig.Effector;
+ rOutCmd.Firmware            := TaskMain.OutCmd.GetConfig.Firmware;
+ rOutCmd.Simulation          := TaskMain.OutCmd.GetConfig.Simulation;
+ rOutCmd.Writable_Channel    := TaskMain.OutCmd.GetConfig.Writable_Channel;
+ rOutCmd.Writable_Interface  := TaskMain.OutCmd.GetConfig.Writable_Interface;
+ rOutCmd.Writable_ServerPort := TaskMain.OutCmd.GetConfig.Writable_ServerPort;
+ rOutCmd.Writable_Simulation := TaskMain.OutCmd.GetConfig.Writable_Simulation;  
+END_IF
+
+IF ( GetConfig < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetConfig, 
+                      AddText       := 'GetConfig',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvAcc" Id="{b6b48a56-1f3a-43c5-94f3-b42e851489c5}">
+      <Declaration><![CDATA[/// Get Cpv Acc
+METHOD GetCpvAcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvAcc;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvAcc;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCpvAcc.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvAcc.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvAcc.TimeoutSec     := rParCmd.TimeoutSec;
+
+// Execute Command
+GetCpvAcc := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_ACC);
+
+IF ( GetCpvAcc = OK )
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvAcc.Value;
+END_IF
+
+IF ( GetCpvAcc < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvAcc, 
+                      AddText       := 'GetCpvAcc',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvCv" Id="{d56c665d-17f8-408c-a6fc-8c1b4b9459d8}">
+      <Declaration><![CDATA[/// Get Cpv Cv
+METHOD GetCpvCv : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvCv;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvCv;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply paramter
+TaskMain.ParCmd.GetCpvCv.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvCv.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvCv.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute Command
+GetCpvCv := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_CV);
+
+IF (GetCpvCv = OK)
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvCv.Value;
+END_IF
+
+IF ( GetCpvCv < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvCv, 
+                      AddText       := 'GetCpvCv',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvDcc" Id="{c019e9a8-5a3c-45ee-a990-7d370b038bc2}">
+      <Declaration><![CDATA[/// Get Cpv Dcc
+METHOD GetCpvDcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvDcc;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvDcc;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCpvDcc.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvDcc.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvDcc.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute command
+GetCpvDcc := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_DCC);
+
+IF (GetCpvDcc = OK)
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvDcc.Value;
+END_IF
+
+IF ( GetCpvDcc < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvDcc, 
+                      AddText       := 'GetCpvDcc',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvKi" Id="{308578fb-dddb-4ae9-abce-da3e19705a7f}">
+      <Declaration><![CDATA[/// Get Cpv Ki
+METHOD GetCpvKi : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvKi;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvKi;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCpvKi.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvKi.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvKi.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute Commnad
+GetCpvKi := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_KI);
+
+IF ( GetCpvKi = OK )
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvKi.Value;
+END_IF
+
+IF ( GetCpvKi < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvKi, 
+                      AddText       := 'GetCpvKi',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvKp" Id="{f232c488-dec8-4dfe-a34d-dd6f1121d279}">
+      <Declaration><![CDATA[/// Get Cpv Kp
+METHOD GetCpvKp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvKp;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvKp;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCpvKp.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvKp.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvKp.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute Command
+GetCpvKp := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_KP);
+
+IF ( GetCpvKp = OK )
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvKp.Value;
+END_IF
+
+IF ( GetCpvKp < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvKp, 
+                      AddText       := 'GetCpvKp',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvPos" Id="{e3fdcdc8-9f53-4eda-86fb-d70e626cc9c8}">
+      <Declaration><![CDATA[/// Get Cpv Pos
+METHOD GetCpvPos : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvPos;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvPos;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCpvPos.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvPos.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvPos.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute command
+GetCpvPos := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_POS);
+
+IF (GetCpvPos = OK)
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvPos.Value;
+END_IF
+
+IF ( GetCpvPos < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvPos, 
+                      AddText       := 'GetCpvPos',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvPp" Id="{7a9bbb1c-b52c-4451-8169-02190e768bb4}">
+      <Declaration><![CDATA[/// Get Cpv Pp
+METHOD GetCpvPp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvPp;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvPp;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCpvPp.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvPp.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvPp.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute commmandc
+GetCpvPp := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_PP);
+
+IF ( GetCpvPp = OK )
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvPp.Value;
+END_IF
+
+IF ( GetCpvPp < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvPp, 
+                      AddText       := 'GetCpvPp',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCpvVel" Id="{8d843176-053b-48af-8938-20ed7c4ba7ab}">
+      <Declaration><![CDATA[/// Get Cpv Vel
+METHOD GetCpvVel : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCpvVel;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCpvVel;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCpvVel.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetCpvVel.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCpvVel.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute Command
+GetCpvVel := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CPV_VEL);
+
+IF ( GetCpvVel = OK )
+THEN
+ rOutCmd.Value := TaskMain.OutCmd.GetCpvVel.Value;
+END_IF
+
+IF ( GetCpvVel < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCpvVel, 
+                      AddText       := 'GetCpvVel',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCrashProtectionRating" Id="{a2420607-fc94-40b9-858b-5f0bf7c522fd}">
+      <Declaration><![CDATA[/// Get Crash Protection Rating
+METHOD GetCrashProtectionRating : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetCrashProtectionRating;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetCrashProtectionRating;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetCrashProtectionRating.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetCrashProtectionRating.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute command
+GetCrashProtectionRating := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_CRASH_PROTECTION_RATING);
+
+IF ( GetCrashProtectionRating = OK )
+THEN
+ rOutCmd.crash1 := TaskMain.OutCmd.GetCrashProtectionRating.crash1;
+ rOutCmd.crash2 := TaskMain.OutCmd.GetCrashProtectionRating.crash2;
+ rOutCmd.crash3 := TaskMain.OutCmd.GetCrashProtectionRating.crash3;
+ rOutCmd.crash4 := TaskMain.OutCmd.GetCrashProtectionRating.crash4;
+ rOutCmd.crash5 := TaskMain.OutCmd.GetCrashProtectionRating.crash5;
+ rOutCmd.crash6 := TaskMain.OutCmd.GetCrashProtectionRating.crash6;
+ rOutCmd.crash7 := TaskMain.OutCmd.GetCrashProtectionRating.crash7;
+ rOutCmd.Hz     := TaskMain.OutCmd.GetCrashProtectionRating.Hz;
+ rOutCmd.MsgTs  := TaskMain.OutCmd.GetCrashProtectionRating.MsgTs;
+END_IF
+
+IF ( GetCrashProtectionRating < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetCrashProtectionRating, 
+                      AddText       := 'GetCrashProtectionRating',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetDriverStates" Id="{015bf889-5367-4012-b8ec-345bd43d4ee6}">
+      <Declaration><![CDATA[/// Get Driver States
+METHOD GetDriverStates : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetDriverStates;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetDriverStates;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetDriverStates.JointIndex := rParCmd.JointIndex;
+// Execute Command
+GetDriverStates := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_DRIVER_STATES);
+
+IF ( GetDriverStates = OK )
+THEN
+ rOutCmd.drv_bus_current := TaskMain.OutCmd.GetDriverStates.drv_bus_current;
+ rOutCmd.drv_foc_temp    := TaskMain.OutCmd.GetDriverStates.drv_foc_temp;
+ rOutCmd.drv_motor_temp  := TaskMain.OutCmd.GetDriverStates.drv_motor_temp;
+ rOutCmd.drv_vol         := TaskMain.OutCmd.GetDriverStates.drv_vol;
+ rOutCmd.Hz              := TaskMain.OutCmd.GetDriverStates.Hz;
+ rOutCmd.MsgTs           := TaskMain.OutCmd.GetDriverStates.MsgTs; 
+END_IF
+
+IF ( GetDriverStates < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetDriverStates, 
+                      AddText       := 'GetDriverStates',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetFirmware" Id="{1d5e323e-c50e-484c-8ece-039dc92d037f}">
+      <Declaration><![CDATA[/// Get Firmware
+METHOD GetFirmware : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFirmware;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFirmware;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GetFirmware := rParCmd;
+
+GetFirmware := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_FIRMWARE);
+
+IF ( GetFirmware = OK)
+THEN
+  rOutCmd.SoftwareVersion := TaskMain.OutCmd.GetFirmware.SoftwareVersion;
+END_IF
+
+IF ( GetFirmware < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetFirmware, 
+                      AddText       := 'GetFirmware',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetFlange2TcpPose" Id="{ddaf0ff8-e2c5-403a-add4-b28e6d0c002a}">
+      <Declaration><![CDATA[/// Get Flange2Tcp Pose
+METHOD GetFlange2TcpPose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFlange2TcpPose;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFlange2TcpPose;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetFlange2TcpPose.X  := rParCmd.X;
+TaskMain.ParCmd.GetFlange2TcpPose.Y  := rParCmd.Y;
+TaskMain.ParCmd.GetFlange2TcpPose.Z  := rParCmd.Z;
+TaskMain.ParCmd.GetFlange2TcpPose.Rx := rParCmd.Rx;
+TaskMain.ParCmd.GetFlange2TcpPose.Ry := rParCmd.Ry;
+TaskMain.ParCmd.GetFlange2TcpPose.Rz := rParCmd.Rz;
+// Execute command
+GetFlange2TcpPose := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_FLANGE2TCP_POSE);
+
+IF ( GetFlange2TcpPose = OK )
+THEN
+ rOutCmd.X  := TaskMain.OutCmd.GetFlange2TcpPose.X ;
+ rOutCmd.Y  := TaskMain.OutCmd.GetFlange2TcpPose.Y ;
+ rOutCmd.Z  := TaskMain.OutCmd.GetFlange2TcpPose.Z ;
+ rOutCmd.Rx := TaskMain.OutCmd.GetFlange2TcpPose.Rx;
+ rOutCmd.Ry := TaskMain.OutCmd.GetFlange2TcpPose.Ry;
+ rOutCmd.Rz := TaskMain.OutCmd.GetFlange2TcpPose.Rz;
+END_IF
+
+IF ( GetFlange2TcpPose < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := GetFlange2TcpPose, 
+                      AddText       := 'GetFlange2TcpPose',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetFlangePose" Id="{780f383c-7cef-4b73-80da-d8deaa54d7e7}">
+      <Declaration><![CDATA[/// Get Flange Pose
+METHOD GetFlangePose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFlangePose;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFlangePose;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//TaskMain.ParCmd.GetFlangePose := rParCmd;
+
+GetFlangePose := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_FLANGE_POSE);
+
+IF ( GetFlangePose = OK)
+THEN
+  rOutCmd.Hz    := TaskMain.OutCmd.GetFlangePose.Hz;
+  rOutCmd.X     := TaskMain.OutCmd.GetFlangePose.X ;
+  rOutCmd.Y     := TaskMain.OutCmd.GetFlangePose.Y ;
+  rOutCmd.Z     := TaskMain.OutCmd.GetFlangePose.Z ;
+  rOutCmd.Rx    := TaskMain.OutCmd.GetFlangePose.Rx;
+  rOutCmd.Ry    := TaskMain.OutCmd.GetFlangePose.Ry;
+  rOutCmd.Rz    := TaskMain.OutCmd.GetFlangePose.Rz;
+  rOutCmd.MsgTs := TaskMain.OutCmd.GetFlangePose.MsgTs;  
+END_IF
+
+IF ( GetFlangePose < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetFlangePose, 
+                      AddText       := 'GetFlangePose',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetFlangeVelAccLimits" Id="{1a042644-2d42-4f99-af39-fbad934d714b}">
+      <Declaration><![CDATA[/// Get Flange Vel Acc Limits
+METHOD GetFlangeVelAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFlangeVelAccLimits;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFlangeVelAccLimits;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply Parameter
+TaskMain.ParCmd.GetFlangeVelAccLimits.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetFlangeVelAccLimits.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute Command
+GetFlangeVelAccLimits := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_FLANGE_VEL_ACC_LIMITS);
+
+IF ( GetFlangeVelAccLimits = OK )
+THEN
+ rOutCmd.Hz                         := TaskMain.OutCmd.GetFlangeVelAccLimits.Hz;
+ rOutCmd.limits_end_max_angular_acc := TaskMain.OutCmd.GetFlangeVelAccLimits.limits_end_max_angular_acc;
+ rOutCmd.limits_end_max_angular_vel := TaskMain.OutCmd.GetFlangeVelAccLimits.limits_end_max_angular_vel;
+ rOutCmd.limits_end_max_linear_acc  := TaskMain.OutCmd.GetFlangeVelAccLimits.limits_end_max_linear_acc;
+ rOutCmd.limits_end_max_linear_vel  := TaskMain.OutCmd.GetFlangeVelAccLimits.limits_end_max_linear_vel;
+ rOutCmd.MsgTs                      := TaskMain.OutCmd.GetFlangeVelAccLimits.MsgTs; 
+END_IF
+
+IF ( GetFlangeVelAccLimits < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetFlangeVelAccLimits, 
+                      AddText       := 'GetFlangeVelAccLimits',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetFps" Id="{34b04c9b-de62-4674-be0c-2d563bea614e}">
+      <Declaration><![CDATA[/// Get Fps
+METHOD GetFps : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetFps;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetFps;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GetFps := rParCmd;
+
+GetFps := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_FPS);
+
+IF ( GetFps = OK)
+THEN
+ rOutCmd.Fps := TaskMain.OutCmd.GetFps.Fps;
+END_IF
+
+IF ( GetFps < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetFps, 
+                      AddText       := 'GetFps',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetJointAccLimits" Id="{e9876479-d197-4e00-9e19-5fc8a4d60ccd}">
+      <Declaration><![CDATA[/// Get Joint Acc Limits
+METHOD GetJointAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointAccLimits;
+  /// Command output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointAccLimits;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetJointAccLimits.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetJointAccLimits.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetJointAccLimits.TimeoutSec     := rParCmd.TimeoutSec;
+// Execute Command
+GetJointAccLimits := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_JOINT_ACC_LIMITS);
+
+IF ( GetJointAccLimits = OK )
+THEN
+ rOutCmd.Hz                   := TaskMain.OutCmd.GetJointAccLimits.Hz;
+ rOutCmd.limits_max_joint_acc := TaskMain.OutCmd.GetJointAccLimits.limits_max_joint_acc;
+ rOutCmd.MsgTs                := TaskMain.OutCmd.GetJointAccLimits.MsgTs;
+ 
+END_IF
+
+IF ( GetJointAccLimits < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetJointAccLimits, 
+                      AddText       := 'GetJointAccLimits',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetJointAngles" Id="{33c305f5-f5fb-4ad9-8249-ea35bd0ce6b6}">
+      <Declaration><![CDATA[/// Get Joint Angles
+METHOD GetJointAngles : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointAngles;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointAngles;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GetJointAngles := rParCmd;
+
+GetJointAngles := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_JOINT_ANGLES);
+
+IF ( GetJointAngles = OK)
+THEN
+  rOutCmd.Hz    := TaskMain.OutCmd.GetJointAngles.Hz;
+  rOutCmd.j1    := TaskMain.OutCmd.GetJointAngles.j1;
+  rOutCmd.j2    := TaskMain.OutCmd.GetJointAngles.j2;
+  rOutCmd.j3    := TaskMain.OutCmd.GetJointAngles.j3;
+  rOutCmd.j4    := TaskMain.OutCmd.GetJointAngles.j4;
+  rOutCmd.j5    := TaskMain.OutCmd.GetJointAngles.j5;
+  rOutCmd.j6    := TaskMain.OutCmd.GetJointAngles.j6;
+  rOutCmd.j7    := TaskMain.OutCmd.GetJointAngles.j7;
+  rOutCmd.MsgTs := TaskMain.OutCmd.GetJointAngles.MsgTs;
+END_IF
+
+IF ( GetJointAngles < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetJointAngles, 
+                      AddText       := 'GetJointAngles',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+RETURN;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetJointAngleVelLimits" Id="{2946d1b1-5d9c-4e25-84dd-880850f5b7b9}">
+      <Declaration><![CDATA[/// Get Joint Angle Vel Limits
+METHOD GetJointAngleVelLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointAngleVelLimits;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointAngleVelLimits;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetJointAngleVelLimits.JointIndex     := rParCmd.JointIndex;
+TaskMain.ParCmd.GetJointAngleVelLimits.MinIntervalSec := rParCmd.MinIntervalSec;
+TaskMain.ParCmd.GetJointAngleVelLimits.TimeoutSec     := rParCmd.TimeoutSec;
+
+// Execute Command
+GetJointAngleVelLimits := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_JOINT_ANGLE_VEL_LIMITS);
+
+IF ( GetJointAngleVelLimits = OK )
+THEN
+ rOutCmd.Hz                      := TaskMain.OutCmd.GetJointAngleVelLimits.Hz;
+ rOutCmd.limits_max_angle_limit  := TaskMain.OutCmd.GetJointAngleVelLimits.limits_max_angle_limit;
+ rOutCmd.limits_max_joint_spd    := TaskMain.OutCmd.GetJointAngleVelLimits.limits_max_joint_spd;
+ rOutCmd.limits_min_angle_limit  := TaskMain.OutCmd.GetJointAngleVelLimits.limits_min_angle_limit;
+ rOutCmd.MsgTs                   := TaskMain.OutCmd.GetJointAngleVelLimits.MsgTs;
+END_IF
+
+IF ( GetJointAngleVelLimits < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := GetJointAngleVelLimits, 
+                      AddText       := 'GetJointAngleVelLimits',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetJointEnableStatus" Id="{1161ee9b-c8a3-4887-acc9-6f8b629986d5}">
+      <Declaration><![CDATA[/// Get Joint Enable Status
+METHOD GetJointEnableStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointEnableStatus;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointEnableStatus;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetJointEnableStatus.JointIndex := rParCmd.JointIndex;
+// Execute Command
+GetJointEnableStatus := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_JOINT_ENABLE_STATUS);
+
+IF ( GetJointEnableStatus = OK )
+THEN
+ rOutCmd.EnableStatus := TaskMain.OutCmd.GetJointEnableStatus.EnableStatus;
+END_IF
+
+IF ( GetJointEnableStatus < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := GetJointEnableStatus, 
+                      AddText       := 'GetJointEnableStatus',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetJointsEnableStatusList" Id="{f94b322e-841d-4982-bbe4-a8a51a6b22ff}">
+      <Declaration><![CDATA[/// Get Joints Enable Status List
+METHOD GetJointsEnableStatusList : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetJointsEnableStatusList;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetJointsEnableStatusList;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//TaskMain.ParCmd.GetJointsEnableStatusList := rParCmd;
+// Execute Command
+GetJointsEnableStatusList := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_JOINTS_ENABLE_STATUS_LIST);
+
+IF (GetJointsEnableStatusList = OK)
+THEN
+  rOutCmd.j1 := TaskMain.OutCmd.GetJointsEnableStatusList.j1;
+  rOutCmd.j2 := TaskMain.OutCmd.GetJointsEnableStatusList.j2;
+  rOutCmd.j3 := TaskMain.OutCmd.GetJointsEnableStatusList.j3;
+  rOutCmd.j4 := TaskMain.OutCmd.GetJointsEnableStatusList.j4;
+  rOutCmd.j5 := TaskMain.OutCmd.GetJointsEnableStatusList.j5;
+  rOutCmd.j6 := TaskMain.OutCmd.GetJointsEnableStatusList.j6;
+  rOutCmd.j7 := TaskMain.OutCmd.GetJointsEnableStatusList.j7;
+END_IF
+
+IF ( GetJointsEnableStatusList < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := GetJointsEnableStatusList, 
+                      AddText       := 'GetJointsEnableStatusList',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetLeaderJointAngles" Id="{89cb1c23-8293-41a2-9586-424ef0fd292d}">
+      <Declaration><![CDATA[/// Get Leader Joint Angles
+METHOD GetLeaderJointAngles : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetLeaderJointAngles;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetLeaderJointAngles;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GetLeaderJointAngles := rParCmd;
+// Execute Command
+GetLeaderJointAngles := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_LEADER_JOINT_ANGLES);
+
+IF (GetLeaderJointAngles = OK)
+THEN
+  rOutCmd.Hz    := TaskMain.OutCmd.GetLeaderJointAngles.Hz;
+  rOutCmd.j1    := TaskMain.OutCmd.GetLeaderJointAngles.j1;
+  rOutCmd.j2    := TaskMain.OutCmd.GetLeaderJointAngles.j2;
+  rOutCmd.j3    := TaskMain.OutCmd.GetLeaderJointAngles.j3;
+  rOutCmd.j4    := TaskMain.OutCmd.GetLeaderJointAngles.j4;
+  rOutCmd.j5    := TaskMain.OutCmd.GetLeaderJointAngles.j5;
+  rOutCmd.j6    := TaskMain.OutCmd.GetLeaderJointAngles.j6;
+  rOutCmd.j7    := TaskMain.OutCmd.GetLeaderJointAngles.j7;
+  rOutCmd.MsgTs := TaskMain.OutCmd.GetLeaderJointAngles.MsgTs;
+END_IF
+
+IF ( GetLeaderJointAngles < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetLeaderJointAngles, 
+                      AddText       := 'GetLeaderJointAngles',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetMotorStates" Id="{b3226792-ce6e-46e2-8cdf-7dbae5c3e6de}">
+      <Declaration><![CDATA[/// Get Motor States
+METHOD GetMotorStates : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetMotorStates;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetMotorStates;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetMotorStates.JointIndex := rParCmd.JointIndex;
+// Execute Command
+GetMotorStates := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_MOTOR_STATES);
+
+IF ( GetMotorStates = OK )
+THEN
+ rOutCmd.Hz           := TaskMain.OutCmd.GetMotorStates.Hz;
+ rOutCmd.mot_current  := TaskMain.OutCmd.GetMotorStates.mot_current;
+ rOutCmd.mot_position := TaskMain.OutCmd.GetMotorStates.mot_position;
+ rOutCmd.mot_torque   := TaskMain.OutCmd.GetMotorStates.mot_torque;
+ rOutCmd.mot_velocity := TaskMain.OutCmd.GetMotorStates.mot_velocity;
+ rOutCmd.MsgTs        := TaskMain.OutCmd.GetMotorStates.MsgTs;
+END_IF
+
+IF ( GetMotorStates < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetMotorStates, 
+                      AddText       := 'GetMotorStates',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetTcp2FlangePose" Id="{c45f8249-7b0d-40c2-87de-3322753e9471}">
+      <Declaration><![CDATA[/// Get Tcp2Flange Pose
+METHOD GetTcp2FlangePose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetTcp2FlangePose;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetTcp2FlangePose;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GetTcp2FlangePose.X  := rParCmd.X ;
+TaskMain.ParCmd.GetTcp2FlangePose.Y  := rParCmd.Y ;
+TaskMain.ParCmd.GetTcp2FlangePose.Z  := rParCmd.Z ;
+TaskMain.ParCmd.GetTcp2FlangePose.Rx := rParCmd.Rx;
+TaskMain.ParCmd.GetTcp2FlangePose.Ry := rParCmd.Ry;
+TaskMain.ParCmd.GetTcp2FlangePose.Rz := rParCmd.Rz;
+// Execute Command
+GetTcp2FlangePose := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_TCP2FLANGE_POSE);
+
+IF (GetTcp2FlangePose = OK)
+THEN
+ rOutCmd.X  := TaskMain.OutCmd.GetTcp2FlangePose.X ;
+ rOutCmd.Y  := TaskMain.OutCmd.GetTcp2FlangePose.Y ;
+ rOutCmd.Z  := TaskMain.OutCmd.GetTcp2FlangePose.Z ;
+ rOutCmd.Rx := TaskMain.OutCmd.GetTcp2FlangePose.Rx;
+ rOutCmd.Ry := TaskMain.OutCmd.GetTcp2FlangePose.Ry;
+ rOutCmd.Rz := TaskMain.OutCmd.GetTcp2FlangePose.Rz;
+END_IF
+
+IF ( GetTcp2FlangePose < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetTcp2FlangePose, 
+                      AddText       := 'GetTcp2FlangePose',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetTcpPose" Id="{60de8076-439d-4fb6-bca8-473a1fb51fe8}">
+      <Declaration><![CDATA[/// Get Tcp Pose
+METHOD GetTcpPose : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetTcpPose;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetTcpPose;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GetTcpPose := rParCmd;
+// Execute command
+GetTcpPose := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_TCP_POSE);
+
+IF (GetTcpPose = OK)
+THEN
+  rOutCmd.Hz    := TaskMain.OutCmd.GetTcpPose.Hz;
+  rOutCmd.MsgTs := TaskMain.OutCmd.GetTcpPose.MsgTs;
+  rOutCmd.X     := TaskMain.OutCmd.GetTcpPose.X ;
+  rOutCmd.Y     := TaskMain.OutCmd.GetTcpPose.Y ;
+  rOutCmd.Z     := TaskMain.OutCmd.GetTcpPose.Z ;
+  rOutCmd.Rx    := TaskMain.OutCmd.GetTcpPose.Rx;
+  rOutCmd.Ry    := TaskMain.OutCmd.GetTcpPose.Ry;
+  rOutCmd.Rz    := TaskMain.OutCmd.GetTcpPose.Rz;
+END_IF
+
+IF ( GetTcpPose < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetTcpPose, 
+                      AddText       := 'GetTcpPose',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetVersion" Id="{1b2393d9-ee47-4010-b27d-f42fe6cb6877}">
+      <Declaration><![CDATA[/// Get Version
+METHOD GetVersion : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGetVersion;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGetVersion;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GetVersion := rParCmd;
+// Execute command
+GetVersion := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GET_VERSION);
+
+IF (GetVersion = OK)
+THEN
+  rOutCmd.ProtocolVersion := TaskMain.OutCmd.GetVersion.ProtocolVersion;
+  rOutCmd.ServerVersion   := TaskMain.OutCmd.GetVersion.ServerVersion;
+END_IF
+
+IF ( GetVersion < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GetVersion, 
+                      AddText       := 'GetVersion',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperCalibrate" Id="{58f4cd02-2785-480d-abf0-a40f9b030cb3}">
+      <Declaration><![CDATA[/// Gripper Calibrate
+METHOD GripperCalibrate : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperCalibrate;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperCalibrate;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// apply parameter
+//TaskMain.ParCmd.GripperCalibrate := rParCmd;
+// exectute command
+GripperCalibrate := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_CALIBRATE);
+
+IF (GripperCalibrate = OK)
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.GripperCalibrate.Applied;
+END_IF
+
+IF ( GripperCalibrate < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperCalibrate, 
+                      AddText       := 'GripperCalibrate',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperDisable" Id="{7df5323e-d735-4709-af69-0bb4e999daf3}">
+      <Declaration><![CDATA[/// Gripper Disable
+METHOD GripperDisable : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperDisable;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperDisable;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GripperDisable := rParCmd;
+// execute command
+GripperDisable := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_DISABLE);
+
+IF (GripperDisable = OK)
+THEN
+  rOutCmd.DisableOk := TaskMain.OutCmd.GripperDisable.DisableOk;
+END_IF
+
+IF ( GripperDisable < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperDisable, 
+                      AddText       := 'GripperDisable',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperGetCtrlStates" Id="{23fa11d5-e1ee-408d-8882-d6372b22e1fd}">
+      <Declaration><![CDATA[/// Gripper Get Ctrl States
+METHOD GripperGetCtrlStates : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperGetCtrlStates;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperGetCtrlStates;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GripperGetCtrlStates := rParCmd;
+// Execute command
+GripperGetCtrlStates := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_GET_CTRL_STATES);
+
+IF (GripperGetCtrlStates = OK)
+THEN
+  rOutCmd.gripper_ctrl_state := TaskMain.OutCmd.GripperGetCtrlStates.gripper_ctrl_state;
+  rOutCmd.gripper_disabled   := TaskMain.OutCmd.GripperGetCtrlStates.gripper_disabled;
+END_IF
+
+IF ( GripperGetCtrlStates < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperGetCtrlStates, 
+                      AddText       := 'GripperGetCtrlStates',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperGetStatus" Id="{e0d6f030-4b8a-4a12-b419-93813fb40657}">
+      <Declaration><![CDATA[/// Gripper Get Status
+METHOD GripperGetStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperGetStatus;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperGetStatus;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// apply parameter
+//TaskMain.ParCmd.GripperGetStatus := rParCmd;
+
+// Execute command
+GripperGetStatus := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_GET_STATUS);
+
+IF (GripperGetStatus = OK)
+THEN
+  rOutCmd.gripper_degree   := TaskMain.OutCmd.GripperGetStatus.gripper_degree;
+  rOutCmd.gripper_disabled := TaskMain.OutCmd.GripperGetStatus.gripper_disabled;
+  rOutCmd.gripper_status   := TaskMain.OutCmd.GripperGetStatus.gripper_status;
+END_IF
+
+IF ( GripperGetStatus < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperGetStatus, 
+                      AddText       := 'GripperGetStatus',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperGetTeachingParam" Id="{ca5c6604-81ec-4c5a-82d1-c3be1fdbd167}">
+      <Declaration><![CDATA[/// Gripper Get Teaching Param
+METHOD GripperGetTeachingParam : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperGetTeachingParam;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperGetTeachingParam;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.GripperGetTeachingParam := rParCmd;
+// Execute command
+GripperGetTeachingParam := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_GET_TEACHING_PARAM);
+
+IF (GripperGetTeachingParam = OK)
+THEN
+  rOutCmd.gripper_max_range_config := TaskMain.OutCmd.GripperGetTeachingParam.gripper_max_range_config;
+END_IF
+
+IF ( GripperGetTeachingParam < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperGetTeachingParam, 
+                      AddText       := 'GripperGetTeachingParam',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperMoveDeg" Id="{28641755-58ce-4b5a-8353-9a842e615530}">
+      <Declaration><![CDATA[/// Gripper Move Deg
+METHOD GripperMoveDeg : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperMoveDeg;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperMoveDeg;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GripperMoveDeg.Degree := rParCmd.Degree;
+// Execute Command
+GripperMoveDeg := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_MOVE_DEG);
+
+IF ( GripperMoveDeg = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.GripperMoveDeg.Applied;
+END_IF
+
+IF ( GripperMoveDeg < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperMoveDeg, 
+                      AddText       := 'GripperMoveDeg',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperMoveM" Id="{af6d8370-e7ac-4a50-bdd8-230b77292fad}">
+      <Declaration><![CDATA[/// Gripper Move M
+METHOD GripperMoveM : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperMoveM;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperMoveM;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GripperMoveM.DistanceM := rParCmd.DistanceM;
+// Execute Commend 
+GripperMoveM := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_MOVE_M);
+
+IF ( GripperMoveM = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.GripperMoveM.Applied;
+END_IF
+
+IF ( GripperMoveM < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperMoveM, 
+                      AddText       := 'GripperMoveM',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GripperSetTeachingParam" Id="{3149811f-78fd-4c54-9f5d-6813e363da5d}">
+      <Declaration><![CDATA[/// Gripper Set Teaching Param
+METHOD GripperSetTeachingParam : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdGripperSetTeachingParam;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdGripperSetTeachingParam;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.GripperSetTeachingParam.MaxRangeConfig := rParCmd.MaxRangeConfig;
+// Execute Command
+GripperSetTeachingParam := TaskMain.Execute(Cmd := IpAgilexNeroCmd.GRIPPER_SET_TEACHING_PARAM);
+
+IF ( GripperSetTeachingParam = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.GripperSetTeachingParam.Applied;
+END_IF
+
+IF ( GripperSetTeachingParam < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  GripperSetTeachingParam, 
+                      AddText       := 'GripperSetTeachingParam',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="InitCom" Id="{2557b3f5-b4a2-47d6-ba14-8da308727cdb}">
+      <Declaration><![CDATA[/// Init
+METHOD InitCom : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdInitCom;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdInitCom;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.InitCom.CanInterface   := rParCmd.CanInterface;
+TaskMain.ParCmd.InitCom.Channel        := rParCmd.Channel;
+TaskMain.ParCmd.InitCom.LoggingEnabled := rParCmd.LoggingEnabled;
+// Execute Command
+InitCom := TaskMain.Execute(Cmd := IpAgilexNeroCmd.INIT_COM);
+
+IF (InitCom = OK)
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.InitCom.Applied;
+END_IF
+
+IF ( InitCom < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  InitCom, 
+                      AddText       := 'InitCom',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="InitEffector" Id="{2ea294b7-cf3f-4964-8b54-788aca888716}">
+      <Declaration><![CDATA[/// Init Effector
+METHOD InitEffector : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdInitEffector;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdInitEffector;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.InitEffector.Effector := rParCmd.Effector;
+// Execute command
+InitEffector := TaskMain.Execute(Cmd := IpAgilexNeroCmd.INIT_EFFECTOR);
+
+IF (InitEffector = OK)
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.InitEffector.Applied;
+END_IF
+
+IF ( InitEffector < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  InitEffector, 
+                      AddText       := 'InitEffector',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsOk" Id="{72adb88c-3109-4239-bcbf-374b7b8d4c82}">
+      <Declaration><![CDATA[/// Is Ok
+METHOD IsOk : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdIsOk;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdIsOk;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.IsOk := rParCmd;
+// Execute command
+IsOk := TaskMain.Execute(Cmd := IpAgilexNeroCmd.IS_OK);
+
+IF ( IsOk = OK )
+THEN
+  rOutCmd.IsOk := TaskMain.OutCmd.IsOk.IsOk;
+END_IF
+
+IF ( IsOk < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  IsOk, 
+                      AddText       := 'IsOk',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveC" Id="{09921fb0-b09f-4c82-82c1-e78f49b83b40}">
+      <Declaration><![CDATA[/// Move C
+METHOD MoveC : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveC;
+  /// Command output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveC;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.MoveC.s1 := rParCmd.s1; 
+TaskMain.ParCmd.MoveC.s2 := rParCmd.s2;
+TaskMain.ParCmd.MoveC.s3 := rParCmd.s3;
+TaskMain.ParCmd.MoveC.s4 := rParCmd.s4;
+TaskMain.ParCmd.MoveC.s5 := rParCmd.s5;
+TaskMain.ParCmd.MoveC.s6 := rParCmd.s6;
+TaskMain.ParCmd.MoveC.m1 := rParCmd.m1;
+TaskMain.ParCmd.MoveC.m2 := rParCmd.m2;
+TaskMain.ParCmd.MoveC.m3 := rParCmd.m3;
+TaskMain.ParCmd.MoveC.m4 := rParCmd.m4;
+TaskMain.ParCmd.MoveC.m5 := rParCmd.m5;
+TaskMain.ParCmd.MoveC.m6 := rParCmd.m6;
+TaskMain.ParCmd.MoveC.e1 := rParCmd.e1;
+TaskMain.ParCmd.MoveC.e2 := rParCmd.e2;
+TaskMain.ParCmd.MoveC.e3 := rParCmd.e3;
+TaskMain.ParCmd.MoveC.e4 := rParCmd.e4;
+TaskMain.ParCmd.MoveC.e5 := rParCmd.e5;
+TaskMain.ParCmd.MoveC.e6 := rParCmd.e6;
+// Execute Command
+MoveC := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_C);
+
+IF ( MoveC = OK )
+THEN
+ rOutCmd.MotionID  := TaskMain.OutCmd.MoveC.MotionID;
+ rOutCmd.QueueSize := TaskMain.OutCmd.MoveC.QueueSize;
+END_IF
+
+IF ( MoveC < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveC, 
+                      AddText       := 'MoveC',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveCpvPos" Id="{0bb68007-aa3c-4919-bde0-ad3912295a8b}">
+      <Declaration><![CDATA[/// Move Cpv Pos
+METHOD MoveCpvPos : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveCpvPos;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveCpvPos;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.MoveCpvPos.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.MoveCpvPos.Pos        := rParCmd.Pos;
+// Execute Command
+MoveCpvPos := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_CPV_POS);
+
+IF ( MoveCpvPos = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.MoveCpvPos.Applied;
+END_IF
+
+IF ( MoveCpvPos < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveCpvPos, 
+                      AddText       := 'MoveCpvPos',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveCpvVel" Id="{0f58824d-a887-4f7f-bbeb-161bbf3639dd}">
+      <Declaration><![CDATA[/// Move Cpv Vel
+METHOD MoveCpvVel : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveCpvVel;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveCpvVel;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.MoveCpvVel.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.MoveCpvVel.Vel        := rParCmd.Vel;
+// Execute Command
+MoveCpvVel := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_CPV_VEL);
+
+IF (MoveCpvVel = OK)
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.MoveCpvVel.Applied;
+END_IF
+
+IF ( MoveCpvVel < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveCpvVel, 
+                      AddText       := 'MoveCpvVel',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveJ" Id="{4b20493f-a707-4158-b0cb-d317dc4c13a8}">
+      <Declaration><![CDATA[/// Move J
+METHOD MoveJ : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveJ;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveJ;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.MoveJ.j1 := rParCmd.j1;
+TaskMain.ParCmd.MoveJ.j2 := rParCmd.j2;
+TaskMain.ParCmd.MoveJ.j3 := rParCmd.j3;
+TaskMain.ParCmd.MoveJ.j4 := rParCmd.j4;
+TaskMain.ParCmd.MoveJ.j5 := rParCmd.j5;
+TaskMain.ParCmd.MoveJ.j6 := rParCmd.j6;
+TaskMain.ParCmd.MoveJ.j7 := rParCmd.j7;
+// Execute Command
+MoveJ := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_J);
+
+_lastMotionCmd := IpAgilexNeroCmd.MOVE_J;
+_lastTargetJoint := TaskMain.ParCmd.MoveJ;
+
+IF ( MoveJ = OK )
+THEN
+ rOutCmd.MotionID  := TaskMain.OutCmd.MoveJ.MotionID;
+ rOutCmd.QueueSize := TaskMain.OutCmd.MoveJ.QueueSize;
+END_IF
+
+IF ( MoveJ < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveJ, 
+                      AddText       := 'MoveJ',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveJs" Id="{63888a55-18fd-48c0-9c15-83cd4ddd9d2a}">
+      <Declaration><![CDATA[/// Move Js
+METHOD MoveJs : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveJs;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveJs;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parametger
+TaskMain.ParCmd.MoveJs.j1 := rParCmd.j1;
+TaskMain.ParCmd.MoveJs.j2 := rParCmd.j2;
+TaskMain.ParCmd.MoveJs.j3 := rParCmd.j3;
+TaskMain.ParCmd.MoveJs.j4 := rParCmd.j4;
+TaskMain.ParCmd.MoveJs.j5 := rParCmd.j5;
+TaskMain.ParCmd.MoveJs.j6 := rParCmd.j6;
+TaskMain.ParCmd.MoveJs.j7 := rParCmd.j7;
+
+// Execute Command
+MoveJs := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_JS);
+
+IF ( MoveJs = OK )
+THEN
+ rOutCmd.MotionID  := TaskMain.OutCmd.MoveJs.MotionID;
+ rOutCmd.QueueSize := TaskMain.OutCmd.MoveJs.QueueSize;
+END_IF
+
+IF ( MoveJs < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveJs, 
+                      AddText       := 'MoveJs',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveL" Id="{add7810d-c369-43de-afff-6a17f800639e}">
+      <Declaration><![CDATA[/// Move L
+METHOD MoveL : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveL;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveL;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.MoveL.X  := rParCmd.X ;
+TaskMain.ParCmd.MoveL.Y  := rParCmd.Y ;
+TaskMain.ParCmd.MoveL.Z  := rParCmd.Z ;
+TaskMain.ParCmd.MoveL.Rx := rParCmd.Rx;
+TaskMain.ParCmd.MoveL.Ry := rParCmd.Ry;
+TaskMain.ParCmd.MoveL.Rz := rParCmd.Rz;
+// Execute command
+MoveL := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_L);
+
+_lastMotionCmd    := IpAgilexNeroCmd.MOVE_L;
+_lastTargetPointL := TaskMain.ParCmd.MoveL;
+
+
+
+IF ( MoveL = OK )
+THEN
+ rOutCmd.MotionID  := TaskMain.OutCmd.MoveL.MotionID;
+ rOutCmd.QueueSize := TaskMain.OutCmd.MoveL.QueueSize;
+END_IF
+
+IF ( MoveL < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveL, 
+                      AddText       := 'MoveL',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveMit" Id="{87164ea3-ca54-4a8a-b746-f317a8df6508}">
+      <Declaration><![CDATA[/// Move Mit
+METHOD MoveMit : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveMit;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveMit;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.MoveMit.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.MoveMit.Kd         := rParCmd.Kd;
+TaskMain.ParCmd.MoveMit.Kp         := rParCmd.Kp;
+TaskMain.ParCmd.MoveMit.PDes       := rParCmd.PDes;
+TaskMain.ParCmd.MoveMit.TFf        := rParCmd.TFf;
+TaskMain.ParCmd.MoveMit.VDes       := rParCmd.VDes;
+// Execute command
+MoveMit := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_MIT);
+
+IF ( MoveMit = OK )
+THEN
+ rOutCmd.MotionID  := TaskMain.OutCmd.MoveMit.MotionID;
+ rOutCmd.QueueSize := TaskMain.OutCmd.MoveMit.QueueSize;
+END_IF
+
+IF ( MoveMit < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      :=  IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveMit, 
+                      AddText       := 'MoveMit',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="MoveP" Id="{f3ee66a5-287b-43bf-9c88-ac917e970e4b}">
+      <Declaration><![CDATA[/// Move P
+METHOD MoveP : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdMoveP;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdMoveP;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.MoveP.X  := rParCmd.X ;
+TaskMain.ParCmd.MoveP.Y  := rParCmd.Y ;
+TaskMain.ParCmd.MoveP.Z  := rParCmd.Z ;
+TaskMain.ParCmd.MoveP.Rx := rParCmd.Rx;
+TaskMain.ParCmd.MoveP.Ry := rParCmd.Ry;
+TaskMain.ParCmd.MoveP.Rz := rParCmd.Rz;
+
+// Execute Command
+MoveP := TaskMain.Execute(Cmd := IpAgilexNeroCmd.MOVE_P);
+
+_lastMotionCmd    := IpAgilexNeroCmd.MOVE_P;
+_lastTargetPointP := TaskMain.ParCmd.MoveP;
+
+
+IF ( MoveP = OK )
+THEN
+ rOutCmd.MotionID  := TaskMain.OutCmd.MoveP.MotionID;
+ rOutCmd.QueueSize := TaskMain.OutCmd.MoveP.QueueSize;
+END_IF
+
+IF ( MoveP < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  MoveP, 
+                      AddText       := 'MoveP',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Open" Id="{a9b7b9b3-ffe2-4005-b518-ce8c364348fc}">
+      <Declaration><![CDATA[METHOD Open : DINT
+VAR
+  /// Internal step counter name
+  _stepName : STRING;    
+  /// Internal return value
+  _retVal   : DINT;
+  /// Internal reference to method return value
+  _rMethod  : REFERENCE TO DINT;
+  /// Internal reference to step counter
+  _rStep    : REFERENCE TO DINT;
+END_VAR
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_rStep    REF= _stepOpentExt;
+_rMethod  REF= Open;
+_stepName := '_stepOpentExt = ';  
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+CASE _rStep OF
+ 
+  0:  // set timer
+      OpconSetTimeout(_cmdTimeout,_cmdTimer);
+      // inc step counter
+     _rStep := _rStep + 1;
+       
+  1: _retVal := SUPER^.Open();  
+  
+      IF ( _retVal = OK )
+      THEN
+        OpconSetTimeout(T#500MS,_cmdTimer);
+        // inc step counter
+       _rStep := _rStep + 1;
+      ELSE
+       // Timeout handling
+       IF(OpconCheckTimeout(_cmdTimer) = OK)
+       THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := IpPeripheralBaseConstants.OOID,  
+                                       Number        := IpPeripheralBaseEvents.ERR_SOCKET_OPEN_TIMEOUT, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );
+//                                     RETURN;
+       END_IF
+	    END_IF
+
+
+  2 : IF ( OpconCheckTimeout(_cmdTimer) = OK )    
+	    THEN
+        // set timeout
+        OpconSetTimeout(_cmdTimeout,_cmdTimer);
+        // inc step counter
+       _rStep := _rStep + 1;
+      END_IF
+
+
+  3: // Connect can adapter
+    _retVal := TaskMain.Execute( Cmd := IpAgilexNeroCmd.CONNECT_ARM);
+
+     IF ( _retVal = OK)
+     THEN
+       // Set flag for CAN adapter connected
+      _armConnected := TaskMain.OutCmd.ConnectArm.Connected;
+       // Finished OK
+      _rMethod := OK;
+       // Reset step counter   
+      _rStep   := 0;
+     ELSE
+       // Timeout handling
+       IF(OpconCheckTimeout(_cmdTimer) = OK)
+       THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := IpPeripheralBaseConstants.OOID,  
+                                       Number        := IpPeripheralBaseEvents.ERR_SOCKET_OPEN_TIMEOUT, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );
+//                                     RETURN;
+       END_IF
+     END_IF  
+
+ELSE
+   // invalid step
+  _rMethod := SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID,  
+                                  Number        := IpAgilexNeroEvents.ERR_PROGRAM_INVALID_STEP, 
+                                  AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                  NativeErrCode := 0,
+                                  EventStdFlags := 0 );      
+END_CASE
+
+
+IF (_rMethod < OK )
+THEN
+  // method must always return OK - if not, the unit can hang in OperationalEnter 
+ _rMethod := OK;
+  // Reset step counter   
+ _rStep   := 0;  
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="OutImm" Id="{fd11f7ff-7a1e-4634-b6de-f2b9665947dd}">
+      <Declaration><![CDATA[PROPERTY OutImm : AgilexNeroOutImm
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Get Name="Get" Id="{c8ff5785-3f1b-446b-862b-426c4bed83a5}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[OutImm.RobotState.MotionStatus    := TaskStatus.OutCmd.GetRobotState.MotionStatus;         
+OutImm.RobotState.ArmStatus       := TaskStatus.OutCmd.GetRobotState.ArmStatus;         
+OutImm.RobotState.ModeFeedback    := TaskStatus.OutCmd.GetRobotState.ModeFeedback;         
+OutImm.RobotState.TrajectoryNum   := TaskStatus.OutCmd.GetRobotState.TrajectoryNum;
+OutImm.RobotState.ErrCode         := TaskStatus.OutCmd.GetRobotState.ErrCode;        
+OutImm.RobotState.IsOk            := TaskStatus.OutCmd.GetRobotState.IsOk;     
+OutImm.RobotState.Enabled         := TaskStatus.OutCmd.GetRobotState.Enabled;  
+OutImm.RobotState.DrvVol          := TaskStatus.OutCmd.GetRobotState.DrvVol;
+OutImm.RobotState.DrvFocTemp      := TaskStatus.OutCmd.GetRobotState.DrvFocTemp;
+OutImm.RobotState.DrvMotTemp      := TaskStatus.OutCmd.GetRobotState.DrvMotTemp;  
+OutImm.RobotState.DrvBusCur       := TaskStatus.OutCmd.GetRobotState.DrvBusCur;  
+OutImm.RobotState.MotPos          := TaskStatus.OutCmd.GetRobotState.MotPos; 
+OutImm.RobotState.MotVel          := TaskStatus.OutCmd.GetRobotState.MotVel;
+OutImm.RobotState.MotCur          := TaskStatus.OutCmd.GetRobotState.MotCur;
+OutImm.RobotState.MotTorq         := TaskStatus.OutCmd.GetRobotState.MotTorq;
+
+OutImm.CartesianPos.X             := TaskGetPosCartesian.OutCmd.GetTcpPose.X;
+OutImm.CartesianPos.Y             := TaskGetPosCartesian.OutCmd.GetTcpPose.Y;
+OutImm.CartesianPos.Z             := TaskGetPosCartesian.OutCmd.GetTcpPose.Z;
+OutImm.CartesianPos.Rx            := TaskGetPosCartesian.OutCmd.GetTcpPose.Rx;
+OutImm.CartesianPos.Ry            := TaskGetPosCartesian.OutCmd.GetTcpPose.Ry;
+OutImm.CartesianPos.Rz            := TaskGetPosCartesian.OutCmd.GetTcpPose.Rz;
+                                                                    
+OutImm.JointPosition.J1           := TaskStatus.OutCmd.GetRobotState.MotPos[1];
+OutImm.JointPosition.J2           := TaskStatus.OutCmd.GetRobotState.MotPos[2];
+OutImm.JointPosition.J3           := TaskStatus.OutCmd.GetRobotState.MotPos[3];
+OutImm.JointPosition.J4           := TaskStatus.OutCmd.GetRobotState.MotPos[4];
+OutImm.JointPosition.J5           := TaskStatus.OutCmd.GetRobotState.MotPos[5];
+OutImm.JointPosition.J6           := TaskStatus.OutCmd.GetRobotState.MotPos[6];
+OutImm.JointPosition.J7           := TaskStatus.OutCmd.GetRobotState.MotPos[7];]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ParImm" Id="{2a166061-81ee-4e79-8de6-c0031c358e61}">
+      <Declaration><![CDATA[PROPERTY ParImm : AgilexNeroParImm
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Get Name="Get" Id="{65216441-7084-4b23-a46f-f5331e6ae6e3}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{a82b5501-c5df-47f7-b7b8-c0dc346b6d56}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="Reset" Id="{4406b8e2-fbe7-491e-8ee2-4c310c58aaa9}">
+      <Declaration><![CDATA[/// Reset
+METHOD Reset : DINT
+VAR_INPUT
+END_VAR
+VAR
+  /// return value
+ _retVal   : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[/// reset step counter of overwritten methods
+//_stepOpentExt := 0;
+//_stepCloseExt := 0;
+
+//TaskMain.Reset();
+TaskStatus.Reset();
+TaskGetPosCartesian.Reset();
+
+Reset := SUPER^.Reset();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ResetPeripheral" Id="{4c06867d-e6f8-4203-afa3-e62ec27cc56c}">
+      <Declaration><![CDATA[/// Resets all internal data
+METHOD ResetPeripheral : DINT
+VAR
+	/// internal return
+	_ret         : DINT;
+  /// internal last error
+	_intLastError: OpconDeviceError;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ResetPeripheral := OK;
+RETURN;
+
+
+
+ResetPeripheral := RUNNING;
+
+CASE _stepResetPeripheral OF
+  
+  0: // intern step for ExampleCmd 
+    _stepExampleCmd   := 0;
+    
+    IF (_socket.IsOpen)
+    THEN
+     _stepResetPeripheral := _stepResetPeripheral + 1;
+    ELSE
+      ResetPeripheral := OK;
+    END_IF
+
+  1: _ret := TaskStatus.Execute(IpAgilexNeroCmd.ERR_ACK);
+  
+     IF ( _ret = OK)
+     THEN
+       // reset step counter
+      _stepResetPeripheral := 0;
+       // finished OK
+       ResetPeripheral := OK;
+		 END_IF
+ 
+ELSE
+  ResetPeripheral := 0;
+END_CASE
+
+
+
+IF ( ResetPeripheral = OK )  
+THEN
+  // internal flag for common error
+ _commonErrorFlag := FALSE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ResetRobot" Id="{480a41d8-cead-4c76-b650-8a5eec836f77}">
+      <Declaration><![CDATA[/// Reset
+METHOD ResetRobot : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdResetRobot;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdResetRobot;
+END_VAR
+VAR
+  /// return value
+ _retVal   : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ResetRobot := TaskMain.Execute(Cmd := IpAgilexNeroCmd.RESET_ROBOT);
+
+IF (ResetRobot = OK)
+THEN
+  ;
+ELSE
+  IF ( _retVal < OK )
+  THEN
+    SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                        Number        := _retVal, 
+                        AddText       := 'ResetRobot',
+                        NativeErrCode := 0, 
+                        EventStdFlags := 0);
+    RETURN;
+  END_IF
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Revo2GetFingerCurrent" Id="{308d965f-66e5-4e61-8b4d-6fab2ee9574e}">
+      <Declaration><![CDATA[/// Revo2 Get Finger Current
+METHOD Revo2GetFingerCurrent : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetFingerCurrent;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetFingerCurrent;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.Revo2GetFingerCurrent := rParCmd;
+// Execute command
+Revo2GetFingerCurrent := TaskMain.Execute(Cmd := IpAgilexNeroCmd.REVO2_GET_FINGER_CURRENT);
+
+IF (Revo2GetFingerCurrent = OK)
+THEN
+  rOutCmd.revo2_index     := TaskMain.OutCmd.Revo2GetFingerCurrent.revo2_index;
+  rOutCmd.revo2_middle    := TaskMain.OutCmd.Revo2GetFingerCurrent.revo2_middle;
+  rOutCmd.revo2_pinky     := TaskMain.OutCmd.Revo2GetFingerCurrent.revo2_pinky;
+  rOutCmd.revo2_ring      := TaskMain.OutCmd.Revo2GetFingerCurrent.revo2_ring;
+  rOutCmd.revo2_thumb_tip := TaskMain.OutCmd.Revo2GetFingerCurrent.revo2_thumb_tip;
+END_IF
+
+IF ( Revo2GetFingerCurrent < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  Revo2GetFingerCurrent, 
+                      AddText       := 'Revo2GetFingerCurrent',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Revo2GetFingerPos" Id="{b705b8b5-9925-492c-be55-c267a46b9822}">
+      <Declaration><![CDATA[/// Revo2 Get Finger Pos
+METHOD Revo2GetFingerPos : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetFingerPos;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetFingerPos;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.Revo2GetFingerPos := rParCmd;
+// Execute command
+Revo2GetFingerPos := TaskMain.Execute(Cmd := IpAgilexNeroCmd.REVO2_GET_FINGER_POS);
+
+IF ( Revo2GetFingerPos = OK )
+THEN
+  rOutCmd.revo2_index     := TaskMain.OutCmd.Revo2GetFingerPos.revo2_index;
+  rOutCmd.revo2_middle    := TaskMain.OutCmd.Revo2GetFingerPos.revo2_middle;
+  rOutCmd.revo2_pinky     := TaskMain.OutCmd.Revo2GetFingerPos.revo2_pinky;
+  rOutCmd.revo2_ring      := TaskMain.OutCmd.Revo2GetFingerPos.revo2_ring;
+  rOutCmd.revo2_thumb_tip := TaskMain.OutCmd.Revo2GetFingerPos.revo2_thumb_tip;
+END_IF
+
+IF ( Revo2GetFingerPos < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := Revo2GetFingerPos, 
+                      AddText       := 'Revo2GetFingerPos',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Revo2GetFingerSpd" Id="{4356153c-fb2c-4f75-8755-99ee19480850}">
+      <Declaration><![CDATA[/// Revo2 Get Finger Spd
+METHOD Revo2GetFingerSpd : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetFingerSpd;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetFingerSpd;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.Revo2GetFingerSpd := rParCmd;
+
+// Execute command
+Revo2GetFingerSpd := TaskMain.Execute(Cmd := IpAgilexNeroCmd.REVO2_GET_FINGER_SPD);
+
+IF ( Revo2GetFingerSpd = OK )
+THEN
+  rOutCmd.revo2_index     := TaskMain.OutCmd.Revo2GetFingerSpd.revo2_index;
+  rOutCmd.revo2_middle    := TaskMain.OutCmd.Revo2GetFingerSpd.revo2_middle;
+  rOutCmd.revo2_pinky     := TaskMain.OutCmd.Revo2GetFingerSpd.revo2_pinky;
+  rOutCmd.revo2_ring      := TaskMain.OutCmd.Revo2GetFingerSpd.revo2_ring;
+  rOutCmd.revo2_thumb_tip := TaskMain.OutCmd.Revo2GetFingerSpd.revo2_thumb_tip;
+END_IF
+
+IF ( Revo2GetFingerSpd < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  Revo2GetFingerSpd, 
+                      AddText       := 'Revo2GetFingerSpd',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Revo2GetHandStatus" Id="{96311116-2aab-4df6-82a1-33692c84128f}">
+      <Declaration><![CDATA[/// Revo2 Get Hand Status
+METHOD Revo2GetHandStatus : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2GetHandStatus;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2GetHandStatus;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.Revo2GetHandStatus := rParCmd;
+// Execute command
+Revo2GetHandStatus := TaskMain.Execute(Cmd := IpAgilexNeroCmd.REVO2_GET_HAND_STATUS);
+
+IF ( Revo2GetHandStatus = OK )
+THEN
+  rOutCmd.revo2_mode   := TaskMain.OutCmd.Revo2GetHandStatus.revo2_mode;
+  rOutCmd.revo2_status := TaskMain.OutCmd.Revo2GetHandStatus.revo2_status;
+END_IF
+
+IF ( Revo2GetHandStatus < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  Revo2GetHandStatus, 
+                      AddText       := 'Revo2GetHandStatus',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Revo2PositionCtrl" Id="{3b1e56b5-0b52-412d-95cb-6d15af1a6aa6}">
+      <Declaration><![CDATA[/// Revo2 Position Ctrl
+METHOD Revo2PositionCtrl : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2PositionCtrl;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2PositionCtrl;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.Revo2PositionCtrl := rParCmd;
+// Execute command
+Revo2PositionCtrl := TaskMain.Execute(Cmd := IpAgilexNeroCmd.REVO2_POSITION_CTRL);
+
+IF ( Revo2PositionCtrl = OK )
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.Revo2PositionCtrl.Applied;
+END_IF
+
+IF ( Revo2PositionCtrl < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  Revo2PositionCtrl, 
+                      AddText       := 'Revo2PositionCtrl',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Revo2PositionTimeCtrl" Id="{e4bef236-88c9-4bb6-8ef0-22abb8226088}">
+      <Declaration><![CDATA[/// Revo2 Position Time Ctrl
+METHOD Revo2PositionTimeCtrl : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdRevo2PositionTimeCtrl;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdRevo2PositionTimeCtrl;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.Revo2PositionTimeCtrl.Mode     := rParCmd.Mode;
+TaskMain.ParCmd.Revo2PositionTimeCtrl.ThumbTip := rParCmd.ThumbTip;
+// Execute Command
+Revo2PositionTimeCtrl := TaskMain.Execute(Cmd := IpAgilexNeroCmd.REVO2_POSITION_TIME_CTRL);
+
+IF ( Revo2PositionTimeCtrl = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.Revo2PositionTimeCtrl.Applied;
+END_IF
+
+IF ( Revo2PositionTimeCtrl < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  Revo2PositionTimeCtrl, 
+                      AddText       := 'Revo2PositionTimeCtrl',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetAutoMotionMode" Id="{6bf35b70-cde6-4893-891d-d2a7730a94dc}">
+      <Declaration><![CDATA[/// Set Auto Motion Mode
+METHOD SetAutoMotionMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetAutoMotionMode;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetAutoMotionMode;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetAutoMotionMode.Enabled := rParCmd.Enabled;
+// Execute command
+SetAutoMotionMode := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_AUTO_MOTION_MODE);
+
+IF ( SetAutoMotionMode = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetAutoMotionMode.Applied;
+END_IF
+
+IF ( SetAutoMotionMode < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetAutoMotionMode, 
+                      AddText       := 'SetAutoMotionMode',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCpvAcc" Id="{d3cdef66-7cec-4fed-9c17-553e64f7583b}">
+      <Declaration><![CDATA[/// Set Cpv Acc
+METHOD SetCpvAcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvAcc;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvAcc;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply Parameter
+TaskMain.ParCmd.SetCpvAcc.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.SetCpvAcc.TimeoutSec := rParCmd.TimeoutSec;
+TaskMain.ParCmd.SetCpvAcc.Value      := rParCmd.Value;
+// Execute Command
+SetCpvAcc := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_CPV_ACC);
+
+IF ( SetCpvAcc = OK )
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.SetCpvAcc.Applied;
+END_IF
+
+IF ( SetCpvAcc < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := SetCpvAcc, 
+                      AddText       := 'SetCpvAcc',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+  RETURN;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCpvCv" Id="{ffaa7470-1e07-4a20-b259-3c6e442a6ceb}">
+      <Declaration><![CDATA[/// Set Cpv Cv
+METHOD SetCpvCv : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvCv;
+  /// Command output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvCv;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetCpvCv.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.SetCpvCv.TimeoutSec := rParCmd.TimeoutSec;
+TaskMain.ParCmd.SetCpvCv.Value      := rParCmd.Value;
+// Execute Command
+SetCpvCv := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_CPV_CV);
+
+IF ( SetCpvCv = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetCpvCv.Applied;
+END_IF
+
+IF ( SetCpvCv < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := SetCpvCv, 
+                      AddText       := 'SetCpvCv',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCpvDcc" Id="{fee914d0-4a28-4604-a6d9-0155182ae006}">
+      <Declaration><![CDATA[/// Set Cpv Dcc
+METHOD SetCpvDcc : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvDcc;
+  /// Command ouputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvDcc;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetCpvDcc.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.SetCpvDcc.TimeoutSec := rParCmd.TimeoutSec;
+TaskMain.ParCmd.SetCpvDcc.Value      := rParCmd.Value;
+// Execute Command
+SetCpvDcc := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_CPV_DCC);
+
+IF ( SetCpvDcc = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetCpvDcc.Applied;
+END_IF
+
+IF ( SetCpvDcc < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      :=  IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetCpvDcc, 
+                      AddText       := 'SetCpvDcc',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCpvKi" Id="{69e298ee-a909-4313-8852-d30bf70c238b}">
+      <Declaration><![CDATA[/// Set Cpv Ki
+METHOD SetCpvKi : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvKi;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvKi;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetCpvKi.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.SetCpvKi.TimeoutSec := rParCmd.TimeoutSec;
+TaskMain.ParCmd.SetCpvKi.Value      := rParCmd.Value;
+// Execute command
+SetCpvKi := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_CPV_KI);
+
+IF ( SetCpvKi = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetCpvKi.Applied;
+END_IF
+
+IF ( SetCpvKi < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetCpvKi, 
+                      AddText       := 'SetCpvKi',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCpvKp" Id="{bbeb83b0-ad1a-426f-a4b4-0dc3716e9d13}">
+      <Declaration><![CDATA[/// Set Cpv Kp
+METHOD SetCpvKp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvKp;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvKp;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetCpvKp.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.SetCpvKp.TimeoutSec := rParCmd.TimeoutSec;
+TaskMain.ParCmd.SetCpvKp.Value      := rParCmd.Value;
+// Execute command
+SetCpvKp := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_CPV_KP);
+
+IF ( SetCpvKp = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetCpvKp.Applied;
+END_IF
+
+IF ( SetCpvKp < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := SetCpvKp, 
+                      AddText       := 'SetCpvKp',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCpvPp" Id="{9a834bfb-4dcc-4499-b382-adeaf6987a77}">
+      <Declaration><![CDATA[/// Set Cpv Pp
+METHOD SetCpvPp : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCpvPp;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCpvPp;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetCpvPp.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.SetCpvPp.TimeoutSec := rParCmd.TimeoutSec;
+TaskMain.ParCmd.SetCpvPp.Value      := rParCmd.Value;
+// Execute Command
+SetCpvPp := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_CPV_PP);
+
+IF ( SetCpvPp = OK )
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.SetCpvPp.Applied;
+END_IF
+
+IF ( SetCpvPp < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetCpvPp, 
+                      AddText       := 'SetCpvPp',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCrashProtectionRating" Id="{22dda7db-8c5d-4b80-924e-6654a07eec69}">
+      <Declaration><![CDATA[/// Set Crash Protection Rating
+METHOD SetCrashProtectionRating : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetCrashProtectionRating;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetCrashProtectionRating;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetCrashProtectionRating.JointIndex := rParCmd.JointIndex;
+TaskMain.ParCmd.SetCrashProtectionRating.Rating     := rParCmd.Rating;
+TaskMain.ParCmd.SetCrashProtectionRating.TimeoutSec := rParCmd.TimeoutSec;
+// Execute Command
+SetCrashProtectionRating := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_CRASH_PROTECTION_RATING);
+
+IF ( SetCrashProtectionRating = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetCrashProtectionRating.Applied;
+END_IF
+
+IF ( SetCrashProtectionRating < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetCrashProtectionRating, 
+                      AddText       := 'SetCrashProtectionRating',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetDeviceErrorDint" Id="{51c1a4ea-85f9-40af-a96e-7645e7b02f8d}">
+      <Declaration><![CDATA[METHOD SetDeviceErrorDint : DINT
+VAR_INPUT
+   /// Object ID
+   ObjectID      : OOID_T;
+   /// Event Number
+   Number        : DINT;
+   /// Additional text
+   AddText       : EVENTADDLTEXT_T;
+   /// Native error code
+   NativeErrCode : LINT;
+   /// Event standard flags
+   EventStdFlags : DWORD;
+ END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_lastError.ObjectID      := ObjectID;
+_lastError.Number        := Number;
+_lastError.AddText       := AddText;
+_lastError.NativeErrCode := NativeErrCode;
+_lastError.EventStdFlags := EventStdFlags;
+
+
+SetDeviceErrorDint := _lastError.Number;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetFlangeVelAccLimits" Id="{abb66ca2-23c3-4922-afb7-b5d6c1e67f89}">
+      <Declaration><![CDATA[/// Set Flange Vel Acc Limits
+METHOD SetFlangeVelAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetFlangeVelAccLimits;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetFlangeVelAccLimits;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetFlangeVelAccLimits.MaxAngularAcc := rParCmd.MaxAngularAcc;
+TaskMain.ParCmd.SetFlangeVelAccLimits.MaxAngularVel := rParCmd.MaxAngularVel;
+TaskMain.ParCmd.SetFlangeVelAccLimits.MaxLinearAcc  := rParCmd.MaxLinearAcc;
+TaskMain.ParCmd.SetFlangeVelAccLimits.MaxLinearVel  := rParCmd.MaxLinearVel;
+TaskMain.ParCmd.SetFlangeVelAccLimits.TimeoutSec    := rParCmd.TimeoutSec;
+// Execute Command
+SetFlangeVelAccLimits := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_FLANGE_VEL_ACC_LIMITS);
+
+IF ( SetFlangeVelAccLimits = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetFlangeVelAccLimits.Applied;
+END_IF
+
+IF ( SetFlangeVelAccLimits < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetFlangeVelAccLimits, 
+                      AddText       := 'SetFlangeVelAccLimits',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetFollowerMode" Id="{7a5b1143-21d9-48ec-a7d5-c65611b84231}">
+      <Declaration><![CDATA[/// Set Follower Mode
+METHOD SetFollowerMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetFollowerMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetFollowerMode;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.SetFollowerMode := rParCmd;
+// Execue commend
+SetFollowerMode := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_FOLLOWER_MODE);
+
+IF (SetFollowerMode = OK)
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.SetFollowerMode.Applied;
+END_IF
+
+IF ( SetFollowerMode < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetFollowerMode, 
+                      AddText       := 'SetFollowerMode',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetJointAccLimits" Id="{571869b8-faf8-4629-894f-438bae145571}">
+      <Declaration><![CDATA[/// Set Joint Acc Limits
+METHOD SetJointAccLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetJointAccLimits;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetJointAccLimits;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply Parameter
+TaskMain.ParCmd.SetJointAccLimits.JointIndex  := rParCmd.JointIndex;
+TaskMain.ParCmd.SetJointAccLimits.MaxJointAcc := rParCmd.MaxJointAcc;
+TaskMain.ParCmd.SetJointAccLimits.TimeoutSec  := rParCmd.TimeoutSec;
+// Execute Commmand
+SetJointAccLimits := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_JOINT_ACC_LIMITS);
+
+IF ( SetJointAccLimits = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetJointAccLimits.Applied;
+END_IF
+
+IF ( SetJointAccLimits < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := SetJointAccLimits, 
+                      AddText       := 'SetJointAccLimits',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetJointAngleVelLimits" Id="{450b92b4-c330-45c9-b088-50a02b35d499}">
+      <Declaration><![CDATA[/// Set Joint Angle Vel Limits
+METHOD SetJointAngleVelLimits : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetJointAngleVelLimits;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetJointAngleVelLimits;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetJointAngleVelLimits.JointIndex    := rParCmd.JointIndex;
+TaskMain.ParCmd.SetJointAngleVelLimits.MaxAngleLimit := rParCmd.MaxAngleLimit;
+TaskMain.ParCmd.SetJointAngleVelLimits.MaxJointSpd   := rParCmd.MaxJointSpd;
+TaskMain.ParCmd.SetJointAngleVelLimits.MinAngleLimit := rParCmd.MinAngleLimit;
+TaskMain.ParCmd.SetJointAngleVelLimits.TimeoutSec    := rParCmd.TimeoutSec;
+// Execute Command
+SetJointAngleVelLimits := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_JOINT_ANGLE_VEL_LIMITS);
+
+IF ( SetJointAngleVelLimits = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetJointAngleVelLimits.Applied;
+END_IF
+
+IF ( SetJointAngleVelLimits < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetJointAngleVelLimits, 
+                      AddText       := 'SetJointAngleVelLimits',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetJointLimitsEnabled" Id="{2b704957-d601-4bc2-83d7-6bfba317cd69}">
+      <Declaration><![CDATA[/// Set Joint Limits Enabled
+METHOD SetJointLimitsEnabled : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetJointLimitsEnabled;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetJointLimitsEnabled;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetJointLimitsEnabled.Enabled := rParCmd.Enabled;
+// Execute Command
+SetJointLimitsEnabled := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_JOINT_LIMITS_ENABLED);
+
+IF (SetJointLimitsEnabled = OK)
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetJointLimitsEnabled.Applied;
+END_IF
+
+IF ( SetJointLimitsEnabled < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetJointLimitsEnabled, 
+                      AddText       := 'SetJointLimitsEnabled',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetLeaderMode" Id="{6a25af1d-4158-46ab-a856-8d872b2a6046}">
+      <Declaration><![CDATA[/// Set Leader Mode
+METHOD SetLeaderMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetLeaderMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetLeaderMode;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+//TaskMain.ParCmd.SetLeaderMode := rParCmd;
+// execute command
+SetLeaderMode := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_LEADER_MODE);
+
+IF (SetLeaderMode = OK)
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.SetLeaderMode.Applied;
+END_IF
+
+IF ( SetLeaderMode < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetLeaderMode, 
+                      AddText       := 'SetLeaderMode',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetMotionMode" Id="{1bc48bcf-f4be-4577-b506-37ff6ab79446}">
+      <Declaration><![CDATA[/// Set Motion Mode
+METHOD SetMotionMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetMotionMode;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetMotionMode;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetMotionMode.MotionMode := rParCmd.MotionMode;
+// Execute Command
+SetMotionMode := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_MOTION_MODE);
+
+IF ( SetMotionMode = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetMotionMode.Applied;
+END_IF
+
+IF ( SetMotionMode < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := SetMotionMode, 
+                      AddText       := 'SetMotionMode',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetNormalMode" Id="{a8db47e0-3305-4c06-90ff-31de7d529daf}">
+      <Declaration><![CDATA[/// Set Normal Mode
+METHOD SetNormalMode : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetNormalMode;
+  /// Command Output
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetNormalMode;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+// TaskMain.ParCmd.SetNormalMode := rParCmd;
+// Execute command
+SetNormalMode := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_NORMAL_MODE);
+
+IF (SetNormalMode = OK)
+THEN
+  rOutCmd.Applied := TaskMain.OutCmd.SetNormalMode.Applied;
+END_IF
+
+IF ( SetNormalMode < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetNormalMode, 
+                      AddText       := 'SetNormalMode',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetSpeedPercent" Id="{bf97979f-ab41-418d-adef-8a27c4b47fa6}">
+      <Declaration><![CDATA[/// Set Speed Percent
+METHOD SetSpeedPercent : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetSpeedPercent;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetSpeedPercent;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter
+TaskMain.ParCmd.SetSpeedPercent.Percent := rParCmd.Percent;
+// Execute Command
+SetSpeedPercent := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_SPEED_PERCENT);
+
+IF (SetSpeedPercent = OK)
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetSpeedPercent.Applied;
+END_IF
+
+IF ( SetSpeedPercent < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetSpeedPercent, 
+                      AddText       := 'SetSpeedPercent',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetTcpOffset" Id="{4efed0d8-ad5f-4040-96c9-0d0f64f0349b}">
+      <Declaration><![CDATA[/// Set Tcp Offset
+METHOD SetTcpOffset : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdSetTcpOffset;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdSetTcpOffset;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply parameter 
+TaskMain.ParCmd.SetTcpOffset.X  := rParCmd.X ;
+TaskMain.ParCmd.SetTcpOffset.Y  := rParCmd.Y ;
+TaskMain.ParCmd.SetTcpOffset.Z  := rParCmd.Z ;
+TaskMain.ParCmd.SetTcpOffset.Rx := rParCmd.Rx;
+TaskMain.ParCmd.SetTcpOffset.Ry := rParCmd.Ry;
+TaskMain.ParCmd.SetTcpOffset.Rz := rParCmd.Rz;
+
+// Execute Command
+SetTcpOffset := TaskMain.Execute(Cmd := IpAgilexNeroCmd.SET_TCP_OFFSET);
+
+IF ( SetTcpOffset = OK )
+THEN
+ rOutCmd.Applied := TaskMain.OutCmd.SetTcpOffset.Applied;
+END_IF
+
+IF ( SetTcpOffset < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        :=  SetTcpOffset, 
+                      AddText       := 'SetTcpOffset',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateInputs" Id="{08bc6f63-3fa5-438f-8f54-85ce617fc191}">
+      <Declaration><![CDATA[METHOD UpdateInputs
+VAR_INPUT
+  /// TRUE when peripherals are configured (only set for one cycle)
+  Configuration : BOOL;
+  /// TRUE in case of an online change (only set for one cycle) 
+  OnlineChange  : BOOL;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.UpdateInputs(Configuration,OnlineChange);// call base implementation
+
+IF (InitTask = FALSE)
+THEN
+  // add Task for execute commands 
+  AddTask(Task := TaskMain,             Mode := IpPeripheralBaseTaskMode.MANUAL,     Prio := IpPeripheralBaseTaskPrio.HIGH,    Interval := T#0S,    Cmd := IpAgilexNeroCmd.UNDEFINED);  
+  // add Task for read status
+  AddTask(Task := TaskStatus,           Mode := IpPeripheralBaseTaskMode.DISABALED,  Prio := IpPeripheralBaseTaskPrio.MEDIUM,  Interval := T#100MS, Cmd := IpAgilexNeroCmd.GET_ROBOT_STATE);
+  // add Task for get cartesian position
+  AddTask(Task := TaskGetPosCartesian,  Mode := IpPeripheralBaseTaskMode.DISABALED,  Prio := IpPeripheralBaseTaskPrio.MEDIUM,  Interval := T#100MS, Cmd := IpAgilexNeroCmd.GET_TCP_POSE);
+
+  // Init Task OK
+  InitTask := TRUE;
+END_IF
+
+// Check connection state and apply mode to free runnning tasks
+IF ( _socket.IsOpen AND _armConnected )
+THEN
+  TaskStatus         .Mode := IpPeripheralBaseTaskMode.AUTO;
+  TaskGetPosCartesian.Mode := IpPeripheralBaseTaskMode.AUTO;
+ELSE
+  TaskStatus         .Mode := IpPeripheralBaseTaskMode.DISABALED;
+  TaskGetPosCartesian.Mode := IpPeripheralBaseTaskMode.DISABALED;
+END_IF 
+
+// reset arm connected flag
+IF ( NOT _socket.IsOpen)
+THEN
+ _armConnected := FALSE;
+END_IF
+
+
+IF (( Configuration ) OR 
+    ( OnlineChange  ))
+THEN
+   // takeover configuration parameters
+  _parCfg := ParCfg;
+  
+   // takeover basic configuration parameters for socket
+   ParCfgBase := ParCfg;
+  _timeoutCmd := T#10S;
+   
+   // init buffer + buffer size 
+  _pSendData   := ADR   (_sendData);
+  _pRecvData   := ADR   (_recvData);
+  _recvDataLen := SIZEOF(_recvData);
+  _sendDataLen := SIZEOF(_sendData);
+  
+   // init timeout for commands
+  _timeoutCmd := T#5S;
+  
+   // set status intervall for cyclic tasks
+   TaskStatus.Interval := _parCfg.IntervalStatus;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WaitMotionDone" Id="{b2f39026-b6e4-4021-a643-0ea3f401c005}">
+      <Declaration><![CDATA[/// Wait Motion Done
+METHOD WaitMotionDone : DINT
+VAR_INPUT
+  /// Command parameters
+  rParCmd : REFERENCE TO AgilexNeroParCmdWaitMotionDone;
+  /// Command outputs
+  rOutCmd : REFERENCE TO AgilexNeroOutCmdWaitMotionDone;
+END_VAR
+
+VAR
+ _outImm : AgilexNeroOutImm;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply paramter
+TaskMain.ParCmd.WaitMotionDone.TimeoutSec := rParCmd.TimeoutSec;
+// Execute Command
+(*
+WaitMotionDone := TaskMain.Execute(Cmd := IpAgilexNeroCmd.WAIT_MOTION_DONE);
+
+IF ( WaitMotionDone = OK )
+THEN
+  rOutCmd.MotionDone := TaskMain.OutCmd.WaitMotionDone.MotionDone;
+END_IF
+
+IF ( WaitMotionDone < OK )
+THEN
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := WaitMotionDone, 
+                      AddText       := 'WaitMotionDone',
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_IF
+
+*)
+
+WaitMotionDone := RUNNING;
+
+_outImm := OutImm;
+
+CASE _lastMotionCmd 
+OF
+  IpAgilexNeroCmd.MOVE_P : 
+  
+    IF (( _outImm.CartesianPos.X  >= _lastTargetPointP.X  - 0.5 ) AND ( _outImm.CartesianPos.X  <= _lastTargetPointP.X  + 0.5 )) AND
+       (( _outImm.CartesianPos.Y  >= _lastTargetPointP.Y  - 0.5 ) AND ( _outImm.CartesianPos.Y  <= _lastTargetPointP.Y  + 0.5 )) AND
+       (( _outImm.CartesianPos.Z  >= _lastTargetPointP.Z  - 0.5 ) AND ( _outImm.CartesianPos.Z  <= _lastTargetPointP.Z  + 0.5 )) AND
+       (( _outImm.CartesianPos.Rx >= _lastTargetPointP.Rx - 0.5 ) AND ( _outImm.CartesianPos.Rx <= _lastTargetPointP.Rx + 0.5 )) AND
+       (( _outImm.CartesianPos.Ry >= _lastTargetPointP.Ry - 0.5 ) AND ( _outImm.CartesianPos.Ry <= _lastTargetPointP.Ry + 0.5 )) AND
+       (( _outImm.CartesianPos.Rz >= _lastTargetPointP.Rz - 0.5 ) AND ( _outImm.CartesianPos.Rz <= _lastTargetPointP.Rz + 0.5 ))
+    THEN
+      WaitMotionDone := OK;
+    END_IF
+
+  IpAgilexNeroCmd.MOVE_L : 
+  
+    IF (( _outImm.CartesianPos.X  >= _lastTargetPointL.X  - 0.5 ) AND ( _outImm.CartesianPos.X  <= _lastTargetPointL.X  + 0.5 )) AND
+       (( _outImm.CartesianPos.Y  >= _lastTargetPointL.Y  - 0.5 ) AND ( _outImm.CartesianPos.Y  <= _lastTargetPointL.Y  + 0.5 )) AND
+       (( _outImm.CartesianPos.Z  >= _lastTargetPointL.Z  - 0.5 ) AND ( _outImm.CartesianPos.Z  <= _lastTargetPointL.Z  + 0.5 )) //AND
+//       (( _outImm.CartesianPos.Rx >= _lastTargetPointL.Rx - 0.5 ) AND ( _outImm.CartesianPos.Rx <= _lastTargetPointL.Rx + 0.5 )) AND
+//       (( _outImm.CartesianPos.Ry >= _lastTargetPointL.Ry - 0.5 ) AND ( _outImm.CartesianPos.Ry <= _lastTargetPointL.Ry + 0.5 )) AND
+//       (( _outImm.CartesianPos.Rz >= _lastTargetPointL.Rz - 0.5 ) AND ( _outImm.CartesianPos.Rz <= _lastTargetPointL.Rz + 0.5 ))
+    THEN
+      WaitMotionDone := OK;
+    END_IF
+
+
+  IpAgilexNeroCmd.MOVE_J : 
+  
+    IF (( _outImm.JointPosition.J1 >= _lastTargetJoint.J1 - 0.5 ) AND ( _outImm.JointPosition.J1 <= _lastTargetJoint.J1 + 0.5 )) AND
+       (( _outImm.JointPosition.J2 >= _lastTargetJoint.J2 - 0.5 ) AND ( _outImm.JointPosition.J2 <= _lastTargetJoint.J2 + 0.5 )) AND
+       (( _outImm.JointPosition.J3 >= _lastTargetJoint.J3 - 0.5 ) AND ( _outImm.JointPosition.J3 <= _lastTargetJoint.J3 + 0.5 )) AND
+       (( _outImm.JointPosition.J4 >= _lastTargetJoint.J4 - 0.5 ) AND ( _outImm.JointPosition.J4 <= _lastTargetJoint.J4 + 0.5 )) AND
+       (( _outImm.JointPosition.J5 >= _lastTargetJoint.J5 - 0.5 ) AND ( _outImm.JointPosition.J5 <= _lastTargetJoint.J5 + 0.5 )) AND
+       (( _outImm.JointPosition.J6 >= _lastTargetJoint.J6 - 0.5 ) AND ( _outImm.JointPosition.J6 <= _lastTargetJoint.J6 + 0.5 )) AND
+       (( _outImm.JointPosition.J7 >= _lastTargetJoint.J7 - 0.5 ) AND ( _outImm.JointPosition.J7 <= _lastTargetJoint.J7 + 0.5 ))
+    THEN
+      WaitMotionDone := OK;
+    END_IF
+  
+  
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

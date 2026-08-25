@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="DataStreamUnit" Id="{a3f12107-7cd6-45b2-93be-f9ff34de72e9}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK DataStreamUnit EXTENDS AtmoDataStreamUnit
+////<OES_INFO Mode="Merge" Areas="1/1" />
+
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnExecCanel" Id="{3f08f8e1-3cf8-48bf-860a-6d4e9ff25c94}">
+      <Declaration><![CDATA[METHOD OnExecCanel : DINT
+VAR_INPUT
+  LastExecState : OpconExecState;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecCanel := OK;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

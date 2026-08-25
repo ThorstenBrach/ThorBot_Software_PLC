@@ -1,0 +1,4 @@
+﻿<%para 2898C12D-6042-4323-9007-70B702ABA573; PortNo %>
+    // <%=@this.Name%>
+    <%=@this.UnitInstance.FullName%>.Hostaddr := IPSTREAM_IPV4ADDR_ANY;
+    <%=@this.UnitInstance.FullName%>.PortNo   := <%=PortNo.ValueAsString%>;

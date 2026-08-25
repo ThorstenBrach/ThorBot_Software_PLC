@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="Fbp Ec Base (BTC)" refId="A467FFE8-013E-11E1-8619-000423132FC8" version="2.0.66.0" formatVersion="1" toolVersions="4.3" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodObjectSchema_V4_7.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation" />
+    <Type name="_Basic" />
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com" />
+    <Vendor name="Nexeed Automation Team" />
+    <Visibility value="Never" />
+    <Interface name="None" />
+    <Description textEn="Library for EtherCAT fieldbus peripherals (Beckhoff TwinCAT)" textDe="Bibliothek für EtherCAT Feldbus Peripherie (Beckhoff TwinCAT)" />
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes" />
+      <PlcType name="RIL" supported="No" />
+      <PlcType name="CXA" supported="No" />
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId refLink="A467FB8D-013E-11E1-8619-000423132FC8" version="2.0" name="NxFbpBase" />
+      <BaseRefId refLink="A467FBCF-013E-11E1-8619-000423132FC8" version="1.0" name="Tc2_EtherCAT" />
+      <BaseRefId refLink="A467FBD0-013E-11E1-8619-000423132FC8" version="1.0" name="Tc2_IoFunctions" />
+      <BaseRefId refLink="A467FBD4-013E-11E1-8619-000423132FC8" version="1.0" name="Tc2_System" />
+      <!-- <Dependency refLink="A467FB8E-013E-11E1-8619-000423132FC8" version="2.0.40" name="OpconFbpEcBase"/> -->
+      <!-- specific version needed due to split common/specific content -->
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code entities from the LIB (BTC)" link="Types\CodeEntities_BTC.osd" refId="FDA21015-5CC8-4DC0-B255-951DF364C093" />
+      <Structure name="The structs from the LIB (BTC)" link="Types\Structures_BTC.osd" refId="5CDC78F4-8353-4E54-8D98-3433BA6C2061" />
+    </Types>
+    <Events>
+      <EventText link="Events\EventTexts_BTC.osd" refId="26FF10C6-3C7E-4679-B7EF-6D8FC02F5B3B" />
+    </Events>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="98132A04-1B35-4D71-9396-79214EC7D824" />
+    </PlcContent>
+  </Content>
+</Object>

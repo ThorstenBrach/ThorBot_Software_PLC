@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">   
+	<TypesDef def="1.0">
+    <CodeEntity name="ProgrammableRobotWizardManagerTool" baseType="ProgrammableRobotWizardManagerTemplate">
+      <Item name="SelectedToolValues"                        structRef="ProgrammableRobotToolValues" />
+      <Item name="SelectedToolComment"                       varType="STRING" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardTool">
+	    <Item name="Tool"                                       structRef="ProgrammableRobotTool" />
+      <Item name="ToolName"                                   varType="STRING" />
+      <Item name="ToolCurrentName"                            varType="STRING" />
+      <Item name="ToolId"                                     varType="STRING" />
+      <Item name="ToolHardDiskPath"                           varType="STRING" />
+      <Item name="ToolValuesInController"                     structRef="ProgrammableRobotToolValues" />
+      <Item name="ToolCoordinatesInFileAndControllerEqual"    varType="BOOL" />
+      <Item name="ToolPayloadInFileAndControllerEqual"        varType="BOOL" />
+      <Item name="_stepCoordinatesEdit"                       structRef="ProgrammableRobotWizardStepToolCoordinatesEdit" />
+      <Item name="_stepPayloadEdit"                           structRef="ProgrammableRobotWizardStepToolPayloadEdit" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepToolCoordinatesEdit">
+      <Item name="TransferFileValuesIntoController"         varType="BOOL" />
+      <Item name="TransferControllerValuesIntoFile"         varType="BOOL" />
+	    <Item name="ValueConflict"         					          varType="BOOL" />
+      <Item name="ToolCoordinates"                          structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="ToolCoordinatesInController"              structRef="ProgrammableRobotCartesianCoordinates" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepToolPayloadEdit">
+      <Item name="TransferFileValuesIntoController"         varType="BOOL" />
+      <Item name="TransferControllerValuesIntoFile"         varType="BOOL" />
+      <Item name="ValueConflict"         					          varType="BOOL" />
+      <Item name="ToolPayload"                              structRef="ProgrammableRobotToolPayload" />
+      <Item name="ToolPayloadInController"                  structRef="ProgrammableRobotToolPayload" />
+    </CodeEntity>
+	</TypesDef>
+</OpconStdDefinition>

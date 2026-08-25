@@ -1,0 +1,1636 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="TxtFileHandlerAddon" Id="{3f5b2dc2-e19d-44d8-8446-856264ad6540}" SpecialFunc="None">
+    <Declaration><![CDATA[// Add-On with execution state handling
+FUNCTION_BLOCK TxtFileHandlerAddon EXTENDS OpconAddonExec
+
+VAR_INPUT
+  /// ParCfg – Configuration Parameters
+  ParCfg               : TxtFileHandlerAddonParCfg; 
+  /// ParCmd – PLC Command Parameters
+  ParCmd               : TxtFileHandlerAddonParCmd;
+  /// ParImm – Cyclic PLC Parameters
+  ParImm               : TxtFileHandlerAddonParImm;  
+END_VAR
+
+VAR_OUTPUT
+  /// OutCmd – PLC Result Values
+  OutCmd               : TxtFileHandlerAddonOutCmd;
+  /// OutImm – Cyclic PLC Status Values
+  OutImm               : TxtFileHandlerAddonOutImm;
+  /// Corresponding unit has a parent
+  HasParent            : BOOL; 
+  /// There is an uncleared event somewhere in the subtree
+  UnclearedEvent       : BOOL; 
+  /// Manual function execution state
+  ManState             : OpconManState;
+  /// Dummy command mode active
+  DcmActive            : BOOL;
+  /// Current unit state
+  AddonState           : OpconUnitState; 
+  /// Current unit state requested
+  AddonStateRequested  : OpconUnitStateReq; 
+  /// Manual function is currently active (running or waiting for exec reset)
+  ExecutionRunning     : BOOL; 
+  /// Remote caller heartbeat flag to assure connection to remote caller during function execution
+  Heartbeat            : BOOL;            
+END_VAR
+
+VAR
+  /// Local copy of parameter configuration
+ _parCfg               : TxtFileHandlerAddonParCfg;  
+  /// Local copy of parameter command
+ _parCmd               : TxtFileHandlerAddonParCmd;  	
+  /// Local copy of command
+ _command              : TxtFileHandlerAddonCmd;
+  /// Internal command work
+ _commandWork          : TxtFileHandlerAddonCmd;
+  /// Shows if an event message is already set
+ _errorSet             : BOOL;
+  /// set the calling method as the active caller
+ _activeCaller         : STRING;
+  /// Unit extension variables
+ _stdAddonExtData      : OpconUnitExtensionData; 
+  /// Compatibility solution for return value of the OnManFinish method
+ _onManFinish          : DINT := OK;
+  /// Event handle for init message
+ _eventHandleInit      : UDINT;
+
+  /// Last error
+ _lastError            : OpconDeviceError;
+ _emptyError           : OpconDeviceError;
+ 
+  /// Instance to handle file/folder management (Copy-File, Rename-File, List-Folder,....)
+ _fileSystemManager    : OpconFileSystem;   
+ _fileManager          : OpconFileStream;
+  /// Bytes written to log file
+ _bytesWritten         : SIZE_T;
+ _bytesRead            : SIZE_T;
+ 
+ _readTimeout          : BOOL;
+ 
+  // Step variables {{{
+  // --------------------------------------------------------------------------
+  /// Step for clear error  
+ _stepClearError       : DINT;
+  /// Step for reset
+ _sterReset            : DINT;
+  /// Step for create file
+ _stepCreateFile       : DINT;
+  /// Step for read file
+ _stepReadFile         : DINT;   
+  /// Step for write file
+ _stepWriteFile        : DINT;
+  /// Step for initialize
+ _stepInitialize       : DINT;  
+  /// step for manual functions
+ _stepManual           : DINT;
+  // }}}
+  
+  // Time(r) variables {{{
+  // --------------------------------------------------------------------------
+  /// Timer for clear error method
+ _resetTimer           : TON; 
+  /// Timeout for clear error method
+ _resetTimeout         : TIME := T#5S;
+  /// command timer
+ _cmdTimer             : TON;
+  /// command timeout
+ _cmdTimeout           : TIME := T#5S;
+  /// Timer for manual functions
+ _manStartTime         : TIME;
+  // }}}
+END_VAR
+
+/// manual function {{{
+VAR_INPUT
+  {attribute 'OPC.UA.DA' := '1'}
+  {attribute 'OPC.UA.DA.Access' := '1'}  
+  /// Execute manual function "Create file"
+  ExecCreateFile     : BOOL;
+  /// Execute manual function "Read file"
+  ExecReadFile       : BOOL;
+  /// Execute manual function "Write file"
+  ExecWriteFile      : BOOL;
+END_VAR
+
+VAR_OUTPUT
+  //  manual function CreateFile {{{
+  /// Release manual function "Create File"
+  ReleaseCreateFile  : BOOL;
+  /// Manual function "Create File" is currently running
+  RunningCreateFile  : BOOL;
+  /// Execution time of manual function "CreateFile"
+  ExecTimeCreateFile : TIME;
+  // }}}}
+
+  //  manual function ReadFile {{{
+  /// Release manual function "Read File"
+  ReleaseReadFile    : BOOL;
+  /// Manual function "Read File" is currently running
+  RunningReadFile    : BOOL;
+  /// Execution time of manual function "ReadFile"
+  ExecTimeReadFile   : TIME;
+  // }}}}
+
+  //  manual function WriteFile {{{
+  /// Release manual function "Write File"
+  ReleaseWriteFile    : BOOL;
+  /// Manual function "Write File" is currently running
+  RunningWriteFile    : BOOL;
+  /// Execution time of manual function "WriteFile"
+  ExecTimeWriteFile   : TIME;
+  // }}}}
+END_VAR  ]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Folder Name="Cmds" Id="{007c429d-2091-45eb-95b4-e14eea86bc5a}" />
+    <Folder Name="Event" Id="{2a788c6e-874a-4957-b62f-919db9cda638}" />
+    <Folder Name="Manual" Id="{6ead5bb1-188f-4692-81a4-fd6bfea752b1}" />
+    <Method Name="_checkRcHeartbeat" Id="{bf9a9e75-528e-4356-b372-8e243bf63582}">
+      <Declaration><![CDATA[/// Internal method to detemine communication loss to external caller
+METHOD PRIVATE _checkRcHeartbeat : BOOL;
+VAR_INPUT
+  rHeartbeat : REFERENCE TO BOOL;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+// Check heartbeat signal
+ IF( RootDataRcHeartbeatCheckEnabled)
+ THEN
+   IF(NOT(rHeartbeat))
+   THEN
+     // Set timeout depending if debug mode is active or not
+     IF(_stdAddOnBaseData.Control.rHandler.RcDebugMode)
+     THEN
+       OpconSetTimeout(OPCON_REMOTE_CALL_ALIVE_TIMEOUT_DEBUG_MODE,_stdAddonExtData.RemoteCallerAliveTimer);
+     ELSE
+       OpconSetTimeout(OPCON_REMOTE_CALL_ALIVE_TIMEOUT,_stdAddonExtData.RemoteCallerAliveTimer);
+		 END_IF
+     rHeartbeat := TRUE;
+    
+   // Check if timeout occurred
+   ELSIF(OpconCheckTimeout(_stdAddonExtData.RemoteCallerAliveTimer) = OK)
+   THEN
+     // External caller lost -> return true
+     _checkRcHeartbeat := TRUE;
+     RETURN;
+   END_IF
+ END_IF
+ 
+_checkRcHeartbeat := FALSE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ClearError" Id="{7ad1a404-a26a-47dd-a815-4fa433aff88f}">
+      <Declaration><![CDATA[/// Clears error
+METHOD ClearError : DINT
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_errorSet := FALSE;     
+
+ClearError := Reset();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ClearEventExt" Id="{2cf39cac-6cc4-449e-818a-94eabb7905a4}" FolderPath="Event\">
+      <Declaration><![CDATA[METHOD ClearEventExt
+VAR_INPUT
+  Class : OpconEventClass;
+  Index : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[THIS^.ClearEvent( Class := Class, Index := Index);]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Command" Id="{70ede15a-56d8-4ea0-84b9-4106badfa1ac}">
+      <Declaration><![CDATA[{attribute 'monitoring':='call'}
+/// The command to execute
+PROPERTY Command : TxtFileHandlerAddonCmd]]></Declaration>
+      <Get Name="Get" Id="{4295621b-832c-4740-8bea-c4161e73d8d6}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Command := _command;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{675124cc-7a98-4475-9313-5197aa1a312a}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IF(ExecState=OpconExecState.READY)
+THEN
+  _command := Command;
+END_IF
+]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="CreateFile" Id="{2e5a12e2-165c-4d7c-8201-534bb94ccdf3}" FolderPath="Cmds\">
+      <Declaration><![CDATA[/// This method creates a log file with header
+METHOD CreateFile : DINT
+VAR_INPUT
+  /// Command parameter
+  rParCmd : REFERENCE TO TxtFileHandlerAddonParCmdCreateFile;
+END_VAR
+VAR
+  /// Null Byte
+ _nullByte : BYTE := 0;
+END_VAR
+
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR  ]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepCreateFile = ';  
+_rStep    REF=  _stepCreateFile;
+_rMethod  REF=       CreateFile;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+CASE _rStep OF
+  
+  0:  // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+
+  1: // Create folder if neccessary
+    _retVal := _fileSystemManager.CreateDirectory(rDirectory := rParCmd.FilePath, ContainsFilename := TRUE);
+    
+    IF ( _retVal = OK )
+    THEN
+      // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_CREATE, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+  
+  2: // Try to create file
+    _retVal := _fileManager.Open(rFilename := rParCmd.FilePath, Access := OpconFileAccessMode.APPEND);
+
+    IF ( _retVal = OK )
+    THEN
+      // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_CREATE, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+
+  3: // Write null byte to file
+    _retVal := _fileManager.Write(pData := ADR(_nullByte),DataLen := SIZEOF(_nullByte), rBytesWritten := _bytesWritten);
+    
+    IF ( _retVal = OK )
+    THEN
+      // Set timeout  
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_CREATE, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+
+  4: // Close file
+    _retVal := _fileManager.Close();
+    
+    IF ( _retVal = OK )
+    THEN
+      // finished OK
+     _rMethod := OK;
+      // reset step counter   
+     _rStep := 0;    
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_CREATE, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+    
+    
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                 Number        := TxtFileHandlerAddonEvents.FLT_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="HasError" Id="{4c2fe500-e1dc-4cee-bd7f-313e4513c3da}">
+      <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{0590c0d3-503f-4934-a0b8-bd4e922b5e15}">
+        <Declaration><![CDATA[VAR
+  /// interanl index
+ _idx : UDINT;
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasError := _lastError.Number <> OK;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="LastError" Id="{c080868c-cf8f-4ff4-a0b2-d01406047106}">
+      <Declaration><![CDATA[PROPERTY LastError : OpconDeviceError]]></Declaration>
+      <Get Name="Get" Id="{b9748716-6b6f-4623-b76b-57f688c1742f}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[LastError := _lastError;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="ManCreateFile" Id="{a804e543-4a3f-44f7-8361-1d5aa51decd8}" FolderPath="Manual\">
+      <Declaration><![CDATA[/// Manual function ResetApplication sequence
+METHOD PROTECTED ManCreateFile : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManCreateFile := RUNNING;
+
+// Sequence for the manual function
+CASE _stepManual
+OF
+  0: IF ( THIS^.ExecState = OpconExecState.READY)
+     THEN
+       // Set command parameter
+       ParCmd.CreateFile := ParCmd.CreateFile;
+       // Set command
+       Command := TxtFileHandlerAddonCmd.CREATE_FILE;
+       // Set execute flag
+       Execute := TRUE;
+       // Start command
+      _manStartTime := TIME();
+       // inc step counter
+      _stepManual := _stepManual + 1;
+		END_IF
+    
+  1: // Wait until finished
+    ExecTimeCreateFile := TIME() - _manStartTime;
+    
+    IF  ( ExecState <> OpconExecState.RUNNING ) OR ( Cancel )
+    THEN
+      // reset execute flag
+      Execute := FALSE;
+      // reset step counter
+     _stepManual := 0;
+      // Finished
+      ManCreateFile := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManReadFile" Id="{272c5893-0510-4109-9cd2-0bc281ce7cdf}" FolderPath="Manual\">
+      <Declaration><![CDATA[/// Manual function ResetApplication sequence
+METHOD PROTECTED ManReadFile : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManReadFile := RUNNING;
+
+// Sequence for the manual function
+CASE _stepManual
+OF
+  0: IF ( THIS^.ExecState = OpconExecState.READY)
+     THEN
+       // Set command parameter
+       ParCmd.ReadFile := ParCmd.ReadFile;
+       // Set command
+       Command := TxtFileHandlerAddonCmd.READ_FILE;
+       // Set execute flag
+       Execute := TRUE;
+       // Start command
+      _manStartTime := TIME();
+       // inc step counter
+      _stepManual := _stepManual + 1;
+		END_IF
+    
+  1: // Wait until finished
+    ExecTimeReadFile := TIME() - _manStartTime;
+    
+    IF  ( ExecState <> OpconExecState.RUNNING ) OR ( Cancel )
+    THEN
+      // reset execute flag
+      Execute := FALSE;
+      // reset step counter
+     _stepManual := 0;
+      // Finished
+      ManReadFile := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManWriteFile" Id="{6de9cf41-876b-4732-a1d7-d257cc1a09b4}" FolderPath="Manual\">
+      <Declaration><![CDATA[/// Manual function ResetApplication sequence
+METHOD PROTECTED ManWriteFile : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManWriteFile := RUNNING;
+
+// Sequence for the manual function
+CASE _stepManual
+OF
+  0: IF ( THIS^.ExecState = OpconExecState.READY)
+     THEN
+       // Set command parameter
+       ParCmd.WriteFile := ParCmd.WriteFile;
+       // Set command
+       Command := TxtFileHandlerAddonCmd.WRITE_FILE;
+       // Set execute flag
+       Execute := TRUE;
+       // Start command
+      _manStartTime := TIME();
+       // inc step counter
+      _stepManual := _stepManual + 1;
+		END_IF
+    
+  1: // Wait until finished
+    ExecTimeWriteFile := TIME() - _manStartTime;
+    
+    IF  ( ExecState <> OpconExecState.RUNNING ) OR ( Cancel )
+    THEN
+      // reset execute flag
+      Execute := FALSE;
+      // reset step counter
+     _stepManual := 0;
+      // Finished
+      ManWriteFile := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAddonInitialize" Id="{316855f9-2b6f-4a9f-9ec3-9e3364ff79b2}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAddonInitialize
+VAR_INPUT
+  /// reason of this method's call
+  Reason : OpconUnitInitReason;
+END_VAR
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// This method will be called once at startup of system or at online change. 
+// No need to call base class method.
+CASE ( Reason) 
+OF
+  OpconUnitInitReason.STARTUP:  
+
+    //Set object ID
+   _stdObjectData.ObjectId := TxtFileHandlerAddonConstants.OOID;
+
+	  // Addon requires activation
+	 _stdAddOnExecData.ActivationRequired := FALSE;
+	
+	  // Addon requires initialization
+	 _stdAddOnExecData.InitRequired := TRUE;
+
+    // Assign _parCfg
+   _parCfg := ParCfg;
+    
+
+  OpconUnitInitReason.ONLINE_CHANGE :
+
+  OpconUnitInitReason.BEFORE_DISABLED_LEAVE :
+ 
+	  // Addon requires initialization
+	 _stdAddOnExecData.InitRequired := TRUE;
+   
+  
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{ef1872c0-70fd-4087-875d-62b37ccffda6}">
+      <Declaration><![CDATA[METHOD PROTECTED OnCall
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF ( NOT __ISVALIDREF(_stdAddOnBaseData.Control.rHandler))
+THEN
+  RETURN;
+ELSE
+  // Call manual function handler 
+  OnHandleManualFunctions();
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecCancel" Id="{08abb271-a954-4ea8-a82d-27f3197a421e}">
+      <Declaration><![CDATA[/// Cancel command execution
+METHOD PROTECTED OnExecCancel : DINT
+VAR_INPUT
+  LastExecState     : OpconExecState;
+END_VAR
+VAR 
+  /// Internal return value
+  _retVal   : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecCancel := RUNNING;
+
+// Reset internal data
+Reset();
+
+// Wait until command is done
+// Events are set directly in the submethod. No need to set the events here again
+IF( _retVal <> RUNNING )
+THEN 
+  OnExecCancel := OK;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecErrorClear" Id="{745fc101-83d8-46fb-b9df-a3acd7ab4b2a}">
+      <Declaration><![CDATA[/// Clear error - Only be called if HAS_ERROR is true
+METHOD PROTECTED OnExecErrorClear : DINT
+VAR_INPUT
+  LastExecState  : OpconExecState;
+  rForceNotReady : REFERENCE TO BOOL;
+END_VAR
+VAR
+  // Internal return value
+  _retVal : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecErrorClear := RUNNING;
+
+// Reset internal data
+_retVal := ClearError();
+
+// Wait until command is done
+// Events are set directly in the submethod. No need to set the events here again
+IF( _retVal <> RUNNING )
+THEN 
+  OnExecErrorClear := OK;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecInitialize" Id="{b5084bac-638a-4a43-9e66-e8d0d18521bd}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecInitialize : DINT
+VAR_INPUT
+  LastExecState : OpconExecState;
+END_VAR
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR  
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Internal reference to step counter
+_rMethod REF= OnExecInitialize;
+_rStep   REF=  _stepInitialize;
+_stepName  := '_initializeStep = ';
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+
+_rMethod := RUNNING;
+
+// Check if Addon has an error
+IF( HasError )
+THEN
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+// Execute command 
+CASE _rStep
+OF
+    
+  0: IF ( _stdAddOnExecData.InitRequired )
+     THEN
+      _eventHandleInit := SetEvent(OpconEventClass.INFO, TxtFileHandlerAddonEvents.INF_INITIALIZATION_IS_RUNNING, 'OnExecInitialize', TRUE);
+       // Set timeout
+       OpconSetTimeout( _rTimeout, _rTimer );
+       // Increase step counter
+      _rStep := _rStep + 1;
+     ELSE
+       // Reset step counter
+      _rStep := 0;
+       // Finished with base implementation
+      _rMethod := SUPER^.OnExecInitialize(LastExecState);
+	   END_IF
+
+  1:  // reset init required bit
+     _stdAddOnExecData.InitRequired := FALSE;
+      
+      // unlock and clear init event
+      UnlockEvent(OpconEventClass.INFO, _eventHandleInit);
+      ClearEvent (OpconEventClass.INFO, _eventHandleInit);
+     
+       // Finish with base implementation
+      _retVal := SUPER^.OnExecInitialize(LastExecState);
+
+       IF ( _retVal = OK )
+       THEN
+         // Reset step counter
+        _rStep := 0;
+         // Finished OK
+        _rMethod := OK;
+			 END_IF
+
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                 Number        := TxtFileHandlerAddonEvents.FLT_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecRun" Id="{3c99a7aa-f4d5-4934-8ac6-3fd8c6caf8d8}">
+      <Declaration><![CDATA[/// Command execution
+METHOD PROTECTED OnExecRun : DINT
+VAR_INPUT
+  LastExecState : OpconExecState;	
+END_VAR
+VAR
+  /// Internal return value
+ _retVal : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecRun := RUNNING;
+
+// Call selected command
+CASE _commandWork 
+OF
+  // Call Create File
+  TxtFileHandlerAddonCmd.CREATE_FILE:
+  
+    _retVal := CreateFile(rParCmd := _parCmd.CreateFile);
+
+  // Call Read file
+  TxtFileHandlerAddonCmd.READ_FILE:
+  
+    _retVal := ReadFile(rParCmd := _parCmd.ReadFile, rOutCmd := OutCmd.ReadFile);
+
+  // Call Write file
+  TxtFileHandlerAddonCmd.WRITE_FILE:
+  
+    _retVal := WriteFile(rParCmd := _parCmd.WriteFile);
+
+END_CASE
+
+// Wait until command is done
+// Events are set directly in the submethod. No need to set the events here again
+IF( _retVal <> RUNNING )
+THEN
+   OnExecRun := OK;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecStart" Id="{c51c8051-6f0d-43ea-b82d-65a2766b008e}">
+      <Declaration><![CDATA[/// Start command execution
+METHOD PROTECTED OnExecStart
+VAR_INPUT
+	rCriticalError    : REFERENCE TO BOOL;
+	rSkipRunningState : REFERENCE TO BOOL;
+	LastExecState     : OpconExecState;
+	pAtdUserData      : POINTER TO BYTE;
+	AtdUserDataLen    : SIZE_T;
+END_VAR
+
+VAR
+  /// Return value
+ _retVal : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Reset outputs
+OpconMemSet( ADR( OutCmd ), 0, SIZEOF( OutCmd ));
+
+CASE _command
+OF
+  
+	// Check Read Parameter
+  TxtFileHandlerAddonCmd.CREATE_FILE:
+ 
+    // Check ParCmd.CreateFile.FilePath 
+    IF ( ParCmd.CreateFile.FilePath = '')
+    THEN
+      // Invalid parameter
+     _retVal := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                    Number        := TxtFileHandlerAddonEvents.FLT_INVALID_PAR_CMD, 
+                                    AddText       := 'ParCmd.CreateFile.FilePath',
+                                    NativeErrCode := 0,
+                                    EventStdFlags := 0 );   
+      RETURN;
+    END_IF
+
+	// Check Write Parameter
+  TxtFileHandlerAddonCmd.READ_FILE: 
+    // Check ParCmd.ReadFile.FilePath 
+    IF ( ParCmd.ReadFile.FilePath = '' )
+    THEN
+      // Invalid parameter
+     _retVal := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                    Number        := TxtFileHandlerAddonEvents.FLT_INVALID_PAR_CMD, 
+                                    AddText       := 'ParCmd.ReadFile.FilePath',
+                                    NativeErrCode := 0,
+                                    EventStdFlags := 0 );   
+      RETURN;
+    END_IF
+
+	// Check Write Parameter
+  TxtFileHandlerAddonCmd.WRITE_FILE: 
+  
+    // Check ParCmd.WriteFile.FilePath
+    IF ( ParCmd.WriteFile.FilePath = '' )       
+    THEN
+      // Invalid parameter
+     _retVal := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                    Number        := TxtFileHandlerAddonEvents.FLT_INVALID_PAR_CMD, 
+                                    AddText       := 'ParCmd.WriteFile.FilePath',
+                                    NativeErrCode := 0,
+                                    EventStdFlags := 0 );   
+      RETURN;
+    END_IF
+
+    // Check ParCmd.WriteFile.FileAccessMode
+    IF (( ParCmd.WriteFile.FileAccessMode <> OpconFileAccessMode.WRITE  ) AND
+        ( ParCmd.WriteFile.FileAccessMode <> OpconFileAccessMode.APPEND ))
+    THEN
+      // Invalid parameter
+     _retVal := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                    Number        := TxtFileHandlerAddonEvents.FLT_INVALID_PAR_CMD, 
+                                    AddText       := 'ParCmd.WriteFile.FileAccessMode',
+                                    NativeErrCode := 0,
+                                    EventStdFlags := 0 );   
+      RETURN;
+    END_IF
+
+    // Check ParCmd.WriteFile.Text
+    IF ( ParCmd.WriteFile.Text = '' )
+    THEN
+      // Invalid parameter
+     _retVal := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                    Number        := TxtFileHandlerAddonEvents.FLT_INVALID_PAR_CMD, 
+                                    AddText       := 'ParCmd.WriteFile.Text',
+                                    NativeErrCode := 0,
+                                    EventStdFlags := 0 );   
+      RETURN;
+    END_IF
+
+        // Check ParCmd.WriteFile.TextLength
+    IF ( ParCmd.WriteFile.TextLength = 0 )
+    THEN
+      // Invalid parameter
+     _retVal := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                    Number        := TxtFileHandlerAddonEvents.FLT_INVALID_PAR_CMD, 
+                                    AddText       := 'ParCmd.WriteFile.TextLength',
+                                    NativeErrCode := 0,
+                                    EventStdFlags := 0 );   
+      RETURN;
+    END_IF
+
+ELSE
+  // Invalid parameter
+ _retVal := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                Number        := TxtFileHandlerAddonEvents.FLT_INVALID_CMD, 
+                                AddText       := CONCAT( 'Command =', INT_TO_STRING( _command )),
+                                NativeErrCode := 0,
+                                EventStdFlags := 0 );   
+  RETURN;
+END_CASE
+
+// Copy parameter and command to internal structs
+_parCmd       := ParCmd;
+_commandWork  := _command;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnHandleManualFunctions" Id="{02014598-caed-45c5-bc1d-a24fcbd6dc75}" FolderPath="Manual\">
+      <Declaration><![CDATA[METHOD OnHandleManualFunctions
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//Copy common manual release
+_stdAddonExtData.CommonManRelease := TRUE;
+
+// Detect edges
+_stdAddonExtData.EventClearR(CLK := EventClear);
+_stdAddonExtData.EventClearF(CLK := EventClear);
+
+// Update status information
+AddonStateRequested := _stdAddOnBaseData.Control.rHandler.UnitStateReq;
+AddonState          := _stdAddOnBaseData.Control.rHandler.UnitState;
+HasParent           := TRUE; // Addon always have a parent Handler
+InstanceId          := InstanceId;
+UnclearedEvent      := UnclearedEvent;
+DcmActive 				  := _stdAddOnBaseData.DcmFlag ;
+
+// Calculate release conditions
+OnManRelease();
+
+// Remote call alive handling
+// How Remote Alive Handling works:
+// - When Exec of a manual function is set, PLC sets heartbeat flag to TRUE
+// - Remote caller sets heartbeat flag to FALSE
+// - PLC waits until heartbeat flag is FALSE, and sets it to TRUE then
+// -> this is repeated as long as the manual function is running
+
+CASE _stdAddonExtData.ManStateStep OF
+  
+  0: // --- Wait for start of function ---
+  
+     // Check if a state keep delay is still running, otherwise update ManState
+     IF(_stdAddonExtData.ManStateDelayActive)
+     THEN
+       // Keep current state as long as a state delay is active
+       _stdAddonExtData.ManStateDelayActive := (OpconCheckTimeout(_stdAddonExtData.ManStateDelayTimer) = RUNNING);
+     ELSIF( ExecState = OpconExecState.ERROR)
+     THEN
+       ManState := OpconManState.ERROR;
+     ELSIF(ExecState = OpconExecState.READY)
+     THEN
+       ManState := OpconManState.READY;
+     ELSE
+       ManState := OpconManState.AWAIT_READY;
+     END_IF
+
+     IF(OnManStart() = OK)
+     THEN
+       // Set state variables
+       ExecutionRunning := TRUE;  
+       ManState         := OpconManState.RUNNING;
+       _stdAddonExtData.ManStateStep := _stdAddonExtData.ManStateStep + 1;
+     END_IF
+     
+  1: // --- Execute manual function ---
+     
+     // Check heartbeat signal
+     _stdAddonExtData.RemoteCallerLost := _checkRcHeartbeat(Heartbeat);
+
+     // Set ManState in case of error/cancel/remote caller lost
+     IF(ManState = OpconManState.RUNNING)
+     THEN
+       IF(Cancel)
+       THEN
+         ManState := OpconManState.CANCEL;
+       ELSIF(_stdAddonExtData.RemoteCallerLost)
+       THEN
+         ManState := OpconManState.REMOTE_CALLER_LOST; 
+       ELSIF(ExecState = OpconExecState.ERROR)
+       THEN
+         ManState := OpconManState.ERROR;
+       END_IF
+     END_IF
+
+     // Execute manual function
+     IF(OnManRun(Cancel) = OK)
+     THEN
+       ExecutionRunning := FALSE;
+       Heartbeat        := FALSE;
+       _stdAddonExtData.RemoteCallerLost := FALSE;
+       
+       // Set state delay
+       _stdAddonExtData.ManStateDelayActive := TRUE;
+       OpconSetTimeout(OPCON_EXTENSION_MANSTATE_TIMEOUT,_stdAddonExtData.ManStateDelayTimer);
+       
+       // Set DONE if no other state than RUNNING at end of method. Set ManState timeout
+       IF(ManState = OpconManState.RUNNING)
+       THEN
+         ManState := OpconManState.DONE;
+       END_IF
+       _stdAddonExtData.ManStateStep := _stdAddonExtData.ManStateStep + 1;
+     END_IF
+     
+  2: // --- Wait manual function finished ---
+     //code design with _onManFinish is due to compatibility reasons
+     
+     _stdAddonExtData.ManStateDelayActive := (OpconCheckTimeout(_stdAddonExtData.ManStateDelayTimer) = RUNNING);
+     OnManFinish();
+     IF(_onManFinish = OK)
+     THEN
+       IF(ManState = OpconManState.DONE)
+       THEN
+         _stdAddonExtData.ManStateDelayActive := FALSE;
+       END_IF
+       _stdAddonExtData.ManStateStep := 0;
+     END_IF
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManFinish" Id="{62b2024b-75b6-4cd1-b0c8-5e798f9c7d11}" FolderPath="Manual\">
+      <Declaration><![CDATA[/// Finish manual functions
+METHOD PROTECTED OnManFinish
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_onManFinish := OK;
+
+// Reset active flags
+RunningCreateFile := FALSE;
+RunningReadFile   := FALSE;
+RunningWriteFile  := FALSE;
+
+// Reset Exec if state delay elapsed
+IF( NOT _stdAddonExtData.ManStateDelayActive )
+THEN
+  ExecCreateFile := FALSE;
+  ExecReadFile   := FALSE;
+  ExecWriteFile  := FALSE;
+END_IF
+
+// Wait Exec of all functions is reset by external application
+IF (( ExecCreateFile ) OR 
+    ( ExecReadFile   ) OR
+    ( ExecWriteFile  ))  
+THEN
+  _onManFinish := RUNNING;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRelease" Id="{d9262800-b8ce-43be-8a0f-fd16404e3fc7}" FolderPath="Manual\">
+      <Declaration><![CDATA[/// Release conditions for manual functions of Station
+METHOD PROTECTED OnManRelease
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRun" Id="{37bf5ebe-2cc1-407a-a86a-4280b23231fe}" FolderPath="Manual\">
+      <Declaration><![CDATA[/// Run manual functions
+METHOD PROTECTED OnManRun : DINT
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Handle cancel or lost connection to external application
+IF ((  Cancel                           ) OR
+    ( _stdAddonExtData.RemoteCallerLost ))
+THEN
+  ExecCreateFile := FALSE;
+  ExecReadFile   := FALSE;
+  ExecWriteFile  := FALSE;
+END_IF
+
+// Call manual function "CreateFile"
+IF( RunningCreateFile )
+THEN
+ OnManRun := ManCreateFile(Cancel);
+END_IF
+
+// Call manual function "ReadFile"
+IF( RunningReadFile )
+THEN
+  OnManRun := ManReadFile(Cancel);
+END_IF
+
+// Call manual function "WriteFile"
+IF( RunningWriteFile )
+THEN
+  OnManRun := ManWriteFile(Cancel);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManStart" Id="{efde70d6-1442-4582-ac80-121339b05f42}" FolderPath="Manual\">
+      <Declaration><![CDATA[/// Start manual functions
+METHOD PROTECTED OnManStart : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnManStart := RUNNING;
+  
+// Start manual function "CreateFile"
+IF (( ExecCreateFile    ) AND
+    ( ReleaseCreateFile ))
+THEN
+  RunningCreateFile  := TRUE;
+  OnManStart := OK;
+END_IF
+
+// Start manual function "ReadFile"
+IF (( ExecReadFile    ) AND
+    ( ReleaseReadFile ))
+THEN
+  RunningReadFile := TRUE;
+  OnManStart := OK;
+END_IF
+  
+// Start manual function "WriteFile"
+IF (( ExecWriteFile    ) AND
+    ( ReleaseWriteFile ))
+THEN
+  RunningWriteFile := TRUE;
+  OnManStart := OK;
+END_IF ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnUnitOperational" Id="{9d4e7e03-38fc-4842-808d-57c82bf81432}">
+      <Declaration><![CDATA[METHOD OnUnitOperational
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="QueryEvent" Id="{7518f0b8-1ce7-4771-b307-7fa9beadb03e}" FolderPath="Event\">
+      <Declaration><![CDATA[METHOD QueryEvent : BOOL
+VAR_INPUT
+  /// Number 
+  Number     : DINT;
+  /// Event class
+  EventClass : OpconEventClass;
+END_VAR
+
+VAR
+  /// internal index
+ _idx : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE EventClass 
+OF
+  // ERROR
+  OpconEventClass.ERROR     :
+    
+    FOR _idx := 1 TO UDINT_TO_DINT(OPCON_UNIT_ERROR_STORAGE_ENTRIES)
+    DO
+      IF (_stdAddOnEvHdlData.ErrorStorage.Entry[_idx].Event.Number = Number)
+      THEN
+        QueryEvent := TRUE;
+			END_IF
+		END_FOR
+    
+  // INFO
+  OpconEventClass.INFO      :
+  
+    FOR _idx := 1 TO UDINT_TO_DINT(OPCON_UNIT_INFO_STORAGE_ENTRIES)
+    DO
+      IF (_stdAddOnEvHdlData.InfoStorage.Entry[_idx].Event.Number = Number)
+      THEN
+        QueryEvent := TRUE;
+			END_IF
+		END_FOR
+    
+  // SOFTERROR
+  OpconEventClass.SOFTERROR :
+  
+    FOR _idx := 1 TO UDINT_TO_DINT(OPCON_UNIT_ERROR_STORAGE_ENTRIES)
+    DO
+      IF (_stdAddOnEvHdlData.SoftErrorStorage.Entry[_idx].Event.Number = Number)
+      THEN
+        QueryEvent := TRUE;
+			END_IF
+		END_FOR
+    
+  // WARNING
+  OpconEventClass.WARNING   :
+  
+    FOR _idx := 1 TO UDINT_TO_DINT(OPCON_UNIT_WARNING_STORAGE_ENTRIES)
+    DO
+      IF (_stdAddOnEvHdlData.WarningStorage.Entry[_idx].Event.Number = Number)
+      THEN
+        QueryEvent := TRUE;
+			END_IF
+		END_FOR
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ReadFile" Id="{4d4d5286-7a15-488a-96be-a74f5f7d7e6a}" FolderPath="Cmds\">
+      <Declaration><![CDATA[/// Write message into file
+METHOD ReadFile : DINT
+VAR_INPUT
+  /// Command parameter
+  rParCmd : REFERENCE TO TxtFileHandlerAddonParCmdReadFile;
+  /// Command parameter
+  rOutCmd : REFERENCE TO TxtFileHandlerAddonOutCmdReadFile;
+END_VAR
+
+
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR  ]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepReadFile = ';  
+_rStep    REF=  _stepReadFile;
+_rMethod  REF=       ReadFile;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+CASE _rStep OF
+
+  0: // Set timeout
+     OpconSetTimeout( _rTimeout, _rTimer );
+     // Increase step counter
+    _rStep := _rStep + 1;
+
+
+  1: // Open file 
+    _retVal := _fileManager.Open(rParCmd.FilePath, OpconFileAccessMode.READ);
+
+    IF( _retVal = OK )
+    THEN
+      // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_READ, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+    
+
+  2: // Write text to file   
+    _retVal := _fileManager.Read(pData := ADR(rOutCmd.Text), DataLen := TxtFileHandlerParameters.TEXT_LENGTH, rBytesRead := _bytesRead, rReadTimeout := _readTimeout);
+
+    IF ( _retVal = OK ) OR ( _readTimeout )
+    THEN
+      // return lemgth
+      rOutCmd.TextLength := _bytesRead;
+      // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_READ, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+    
+    
+  3: // Close file
+    _retVal := _fileManager.Close();
+    
+    IF ( _retVal = OK )
+    THEN
+      // finished OK
+     _rMethod := OK;
+      // reset step counter   
+     _rStep := 0;    
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_READ, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+    
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                 Number        := TxtFileHandlerAddonEvents.FLT_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{1f6fefc5-41cb-4c55-8df3-9d564d9bddcd}">
+      <Declaration><![CDATA[/// Resets all internal data.
+METHOD Reset : DINT
+VAR
+  /// Internal refernece to method return value
+  _rMethod  : REFERENCE TO DINT;
+  /// Internal reference to step counter
+  _rStep    : REFERENCE TO DINT;  
+  /// Internal step counter name
+  _stepName : STRING := '_resetStep = ';  
+  /// Internal return value
+  _retVal   : DINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// set internal references
+_rStep   REF= _sterReset; 
+_rMethod REF=  Reset;
+
+_rMethod := RUNNING;
+
+CASE _rStep
+OF
+  0: _lastError := _emptyError;
+      // Reset step variables and communication parameter
+     _stepClearError := 0;
+     _stepCreateFile := 0;
+     _stepWriteFile  := 0;
+     _stepReadFile   := 0;  
+     _stepInitialize := 0;
+      // reset caller 
+     _activeCaller   := '';
+      // unlock event     
+      UnlockEvent(OpconEventClass.INFO, _eventHandleInit);
+      // Set timeout
+      OpconSetTimeout( _resetTimeout, _resetTimer );
+      // Finished OK
+     _rMethod := OK;
+
+  1:  // Finished OK
+     _rMethod := OK;
+     
+ELSE
+  // Invalid step
+  SetExtEvent( Class         := OpconEventClass.ERROR,
+	             Number        := TxtFileHandlerAddonEvents.FLT_INVALID_STEP,
+			         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+               ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+               Lock          := FALSE );
+  _retVal := HAS_ERROR;   
+END_CASE
+
+// Check if time is elapsed
+IF(  OpconCheckTimeout( _resetTimer ) = OK )
+THEN
+  SetExtEvent( Class         := OpconEventClass.ERROR,
+	             Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_RESET,
+			         AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+               ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+               Lock          := FALSE );  
+  _retVal := HAS_ERROR;      
+END_IF
+
+// Check return value ((  error handling is done in base class )
+IF (( _retVal  <  OK      ) OR 
+    ( _rMethod <> RUNNING ))
+THEN
+  // Reset step counter
+  _rStep   := 0;
+  // Return base class return value
+  _rMethod := _retVal;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetDeviceErrorDint" Id="{03b6289e-5f7f-4a2a-963c-78a8ed8e0379}">
+      <Declaration><![CDATA[METHOD SetDeviceErrorDint : DINT
+VAR_INPUT
+   /// Object ID
+   ObjectID      : OOID_T;
+   /// Event Number
+   Number        : DINT;
+   /// Additional text
+   AddText       : EVENTADDLTEXT_T;
+   /// Native error code
+   NativeErrCode : LINT;
+   /// Event standard flags
+   EventStdFlags : DWORD;
+ END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_lastError.ObjectID      := ObjectID;
+_lastError.Number        := Number;
+_lastError.AddText       := AddText;
+_lastError.NativeErrCode := NativeErrCode;
+_lastError.EventStdFlags := EventStdFlags;
+
+
+SetDeviceErrorDint := _lastError.Number;
+
+
+
+SetExtEvent( Class    :=  OpconEventClass.SOFTERROR,
+             Number   := _lastError.Number, 
+             AddText  := _lastError.AddText, 
+             ObjectId := _lastError.ObjectID,
+             Lock     :=  FALSE );
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetEventExt" Id="{c80ee3e9-b38e-4494-ba5b-28e4c46da7e1}" FolderPath="Event\">
+      <Declaration><![CDATA[METHOD SetEventExt : UDINT
+VAR_INPUT
+  /// Event class
+  Class   : OpconEventClass;
+  /// Event number
+  Number  : DINT;
+  /// Additional text
+  AddText : EVENTADDLTEXT_T;
+  /// Lock
+  Lock    : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SetEventExt := THIS^.SetExtEvent(Class := Class, Number := Number, AddText := AddText, ObjectId := TxtFileHandlerAddonConstants.OOID, Lock := Lock );
+
+//SetEventExt := THIS^.SetEvent(Class := Class, Number := Number, AddText := AddText, Lock := Lock );]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteFile" Id="{81ca5c3a-0259-41c4-b803-348f21deeaaa}" FolderPath="Cmds\">
+      <Declaration><![CDATA[/// Write message into file
+METHOD WriteFile : DINT
+VAR_INPUT
+  /// Command parameter
+  rParCmd : REFERENCE TO TxtFileHandlerAddonParCmdWriteFile;
+END_VAR
+
+
+VAR
+  /// return value
+ _retVal   : DINT;
+  /// Step name
+ _stepName : STRING;
+  /// Reference to step counter
+ _rStep    : REFERENCE TO DINT;
+  /// Reference to method
+ _rMethod  : REFERENCE TO DINT;
+  /// Reference to timer
+ _rTimer   : REFERENCE TO TON;
+  /// Reference to timeout
+ _rTimeout : REFERENCE TO TIME;
+END_VAR  ]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set internal references
+_stepName   := '_stepWriteFile = ';  
+_rStep    REF=  _stepWriteFile;
+_rMethod  REF=       WriteFile;
+_rTimer   REF=  _cmdTimer;
+_rTimeout REF=  _cmdTimeout;
+
+// Set status to running
+_rMethod := RUNNING;
+
+// Check if peripheral has an error
+IF ( HasError )
+THEN
+  // return error 
+ _rMethod  := OpconCommonConstants.HAS_ERROR;
+  RETURN;
+END_IF
+
+CASE _rStep OF
+ 
+  0:  // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+
+  1: // Open file 
+    _retVal := _fileManager.Open(rFilename := rParCmd.FilePath, Access := rParCmd.FileAccessMode);
+
+    IF ( _retVal = OK )
+    THEN
+      // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_WRITE, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+    
+
+  2: // Write text to file   
+    _retVal := _fileManager.Write(pData := ADR(rParCmd.Text), DataLen := rParCmd.TextLength, rBytesWritten := _bytesWritten);
+
+    IF( _retVal = OK )
+    THEN
+      // Set timeout
+      OpconSetTimeout( _rTimeout, _rTimer );
+      // Increase step counter
+     _rStep := _rStep + 1;
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_WRITE, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+    
+  3: // Close file
+    _retVal := _fileManager.Close();
+    
+    IF ( _retVal = OK )
+    THEN
+      // finished OK
+     _rMethod := OK;
+      // reset step counter   
+     _rStep := 0;    
+    ELSE
+      // Check for error
+      IF ( _retVal < OK )
+      THEN
+       _rMethod := _retVal;
+      END_IF  
+
+      // Check if time is elapsed
+      IF( OpconCheckTimeout( _rTimer ) = OK ) 
+      THEN
+       _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                       Number        := TxtFileHandlerAddonEvents.FLT_TIMEOUT_WRITE, 
+                                       AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                       NativeErrCode := 0,
+                                       EventStdFlags := 0 );    
+                                       RETURN;
+      END_IF     
+		END_IF
+    
+ELSE
+  // Invalid step
+ _rMethod := SetDeviceErrorDint( ObjectID      := TxtFileHandlerAddonConstants.OOID,  
+                                 Number        := TxtFileHandlerAddonEvents.FLT_INVALID_STEP, 
+                                 AddText       := CONCAT( _stepName, DINT_TO_STRING( _rStep )),
+                                 NativeErrCode := 0,
+                                 EventStdFlags := 0 );   
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

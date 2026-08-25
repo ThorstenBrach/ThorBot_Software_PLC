@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.4.0" date="2023-07-25">
+    <ChangeItem category="NewFeature" text="Support ctrlX" textDe="Unterstützung ctrlX"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.3.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.2.0" date="2019-04-16">
+    <ChangeItem category="Library" text="Tested in IndraWorks"/>
+    <ChangeItem category="" text="Resolve dependency to TwinCAT3"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2018-07-16">
+    <ChangeItem category="" text="Change in interface"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2018-04-17">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

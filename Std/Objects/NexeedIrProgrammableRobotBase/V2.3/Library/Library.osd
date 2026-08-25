@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition>
+  <PlcContentDef>
+    <Library version="2.3.0.0" file="NexeedProgrammableRobotBase.compiled-library" vendor="Bosch Group" />
+  </PlcContentDef>
+</OpconStdDefinition>

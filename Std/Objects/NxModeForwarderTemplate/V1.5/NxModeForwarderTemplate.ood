@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Mode Forwarder Template" refId="A467FB1E-013E-11E1-8619-000423132FC8" version="1.5.3.0" formatVersion="1" toolVersions="5.4" hierarchyNodeType="ModeForwarder" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\NexeedAutomationObjectSchema_V5_4.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Picture path="Common\Picture.png"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Always"/>
+    <Interface name="None"/>
+    <Description textEn="A ModeForwarder can change operation modes of all ModeHandlers below. It has no own sequences, it only forwards mode requests." textDe="Ein ModeForwarder kann Betriebsarten aller unterlagerten ModeHandler umschalten. Der ModeForwarder hat selbst keine Abläufe, er ist nur ein Verteiler."/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId refLink="A467FB08-013E-11E1-8619-000423132FC8" version="1.0" name="NxModeForwarder" />
+      <Dependency refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.72" name="NxBase"/>
+    </BaseRefIds>
+    <UseAs>
+      <Unit refLink="5CEF9F16-F05F-4F72-A087-EFE73614EF79"/>
+      <Extension refLink="9DD8EDA5-5B32-443C-9123-7B6847C12488"/>
+      <SequenceEnum refLink="EF06303C-8E7F-47DD-BBBD-522AF494AD7D"/>
+    </UseAs>
+    <Templates>
+      <Template name="ApplyParametersStartup" path="Export\StartupParams.otd"/>
+      <Template name="HmiConfig" path="Export\HmiConfig.otd"/>
+    </Templates>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="Unit" baseType="OpconModeForwarder" codeTemplate="Export\UnitFb.otd" refId="F91FB54B-B902-481F-8D75-1498A09FD5B5"/>
+      <CodeEntity name="Extension" baseType="OpconModeHandlerExtension" codeTemplate="Export\ExtensionFb.otd" refId="95CA1E8D-92EB-46EB-B852-E657F5F4E143"/>
+      <Enum name="Mode" varType="17" refId="EF06303C-8E7F-47DD-BBBD-522AF494AD7D">
+        <EnumItem name="UNDEFINED" index="0"/>
+      </Enum>
+    </Types>
+    <Variables>
+      <Variable name="Unit" refLink="F91FB54B-B902-481F-8D75-1498A09FD5B5" refId="5CEF9F16-F05F-4F72-A087-EFE73614EF79"/>
+      <Variable name="Extension" refLink="95CA1E8D-92EB-46EB-B852-E657F5F4E143" refId="9DD8EDA5-5B32-443C-9123-7B6847C12488"/>
+    </Variables>
+  </Content>
+  <Parameters>
+    <ParameterValue name="DisableBackboneEventClear" refId="A130359B-FA4D-46AD-BA89-2626030C0D83" varType="BOOL" textEn="Do not forward EventClear signal to underlying units" textDe="EventClear-Signal nicht an unterlagerte Units weiterleiten" />
+  </Parameters>
+</Object>

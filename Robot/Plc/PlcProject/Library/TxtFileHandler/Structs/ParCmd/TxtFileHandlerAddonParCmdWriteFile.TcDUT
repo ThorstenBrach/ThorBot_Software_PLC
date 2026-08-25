@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="TxtFileHandlerAddonParCmdWriteFile" Id="{401e1716-9b9e-4f8d-8907-f20ef97eaa35}">
+    <Declaration><![CDATA[TYPE TxtFileHandlerAddonParCmdWriteFile :
+STRUCT
+  /// File Path
+  FilePath       : OPCONFILENAME_T;
+  /// File Access Mode
+  FileAccessMode : OpconFileAccessMode;  
+  /// Pointer to data
+  //pData          : POINTER TO BYTE;
+  /// Length of the data
+  //DataLen        : UDINT;
+  
+  /// Text to add to the file
+  Text           : STRING(TxtFileHandlerParameters.TEXT_LENGTH);
+  /// Length of the text
+  TextLength     : UDINT;  
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdRevo2GetHandStatus" Id="{792c9314-eafa-40d1-a402-7d014a1d94dd}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdRevo2GetHandStatus :
+STRUCT
+  /// revo2 status
+  revo2_status : DINT;
+  /// revo2 mode
+  revo2_mode   : STRING(16);
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

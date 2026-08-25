@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<Structure name="OpconEcMasterOutImm">
+			<Item name="BusInfo" structRef="OpconEcBusInfo"/>
+		</Structure>
+		<Structure name="OpconEcBusInfo">
+			<Item name="BusOk" varType="11"/>
+			<Item name="CheckedBusOk" varType="11"/>
+			<Item name="MasterOk" varType="11"/>
+			<Item name="SlavesOk" varType="11"/>
+			<Item name="CheckedSlavesOk" varType="11"/>
+			</Structure>
+	</TypesDef>
+</OpconStdDefinition>

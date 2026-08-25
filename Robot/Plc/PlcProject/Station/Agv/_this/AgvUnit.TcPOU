@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="AgvUnit" Id="{2ef7c003-0283-4898-8f90-bfbdbb2d6307}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK AgvUnit EXTENDS OpconCmdHandler
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnApplyOutputs" Id="{1a049aa9-e9e8-4b11-886b-5d9a9e95287e}">
+      <Declaration><![CDATA[/// Set output values of this handler
+METHOD PROTECTED OnApplyOutputs
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyOutputsReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE Reason
+OF
+  OpconApplyOutputsReason.EXECUTION_DONE:
+    // executed when a command finished (e.g. for OutCmd)
+
+  OpconApplyOutputsReason.IMMEDIATELY:
+    // executed every PLC cycle (e.g. for immediate outputs)
+
+    // condition for "location is in home position" (parsed)
+    IsInHomePosition := FALSE;
+
+    // condition for "location is empty" (parsed)
+    IsEmpty := FALSE;
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnApplyParameters" Id="{8168b1d1-db42-49ab-9428-2a27c1a273d5}">
+      <Declaration><![CDATA[/// Set/copy parameters to internal symbols, children, chains and addons
+METHOD PROTECTED OnApplyParameters
+////<OES_INFO Mode="Merge" Areas="4/4" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnApplyParameters(Reason);
+
+CASE Reason
+OF
+  OpconApplyParReason.STARTUP:
+    // executed once in the first cycle after PLC start
+    ////<OES_CODE MergeId="Startup">{{{
+    Agv.SqC_DrivesOff.rUnit     REF= THIS^;
+    Agv.SqC_DrivesSpeedOn.rUnit REF= THIS^;
+
+    // Drive_L (Antrieb Links)
+    Drive_L.Unit.ParCfg.iDriveBase          := _Drive_L_Ch1;
+    Drive_L.Unit.ParCfg.ShowWarnings        := FALSE;
+    Drive_L.Unit.ParCfg.SaveMovementWindow  := 1;
+    Drive_L.Unit.ParCfg.DefaultSpeed        := 0;
+    Drive_L.Unit.ParCfg.DefaultDec          := 0;
+    Drive_L.Unit.ParCfg.DefaultAcc          := 0;
+    Drive_L.Extension.SCrlHostOverview      := '';
+    Drive_L.Extension.SCrlHostMoveView      := '';
+
+    // Drive_R (Antrieb Rechts)
+    Drive_R.Unit.ParCfg.iDriveBase          := _Drive_R_Ch1;
+    Drive_R.Unit.ParCfg.ShowWarnings        := FALSE;
+    Drive_R.Unit.ParCfg.SaveMovementWindow  := 1;
+    Drive_R.Unit.ParCfg.DefaultSpeed        := 0;
+    Drive_R.Unit.ParCfg.DefaultDec          := 0;
+    Drive_R.Unit.ParCfg.DefaultAcc          := 0;
+    Drive_R.Extension.SCrlHostOverview      := '';
+    Drive_R.Extension.SCrlHostMoveView      := '';
+
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time before the unit state changes from DISABLED to OPERATIONAL (e.g. for ParCfg)
+    ////<OES_CODE MergeId="Configuration">{{{
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.EXECUTION_STARTED:
+    // executed once every time execution of unit is started (e.g. for ParCmd)
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change, by default not in case of fast online change (e.g. for reinitialization of pointers and references)
+    ////<OES_CODE MergeId="OnlineChange">{{{
+    Agv.SqC_DrivesOff.rUnit     REF= THIS^;
+    Agv.SqC_DrivesSpeedOn.rUnit REF= THIS^;
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.IMMEDIATELY:
+    // executed every cycle (e.g. for ParImm). Occurs before OpconApplyParReason.STARTUP in the very first cycle.
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{72186ced-e7ad-40dc-b4e7-a62cf5765451}">
+      <Declaration><![CDATA[/// Cyclical actions beginning with first PLC cycle (i.e. data not yet loaded, parameters not yet applied)
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CyclicCall">{{{
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnInitHierarchy" Id="{84b0e693-77b6-4ae3-850b-03fbefd6144e}">
+      <Declaration><![CDATA[/// Initialize hierarchy (automatically generated)
+METHOD PUBLIC OnInitHierarchy
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnInitHierarchy();
+
+////<OES_CODE MergeId="InitHierarchy">{{{
+
+// Set own object ID
+_stdObjectData.ObjectId := OpconObjectIdFromString('15BE3FF2-5DF2-463D-91D1-3B251D195A82');
+
+// Add Drive_L
+Drive_L.Unit.InstanceID := 2;
+Drive_L.Unit.AddExtension(Drive_L.Extension);
+AddUnit(Drive_L.Unit);
+
+// Add Drive_R
+Drive_R.Unit.InstanceID := 8;
+Drive_R.Unit.AddExtension(Drive_R.Extension);
+AddUnit(Drive_R.Unit);
+
+// Add commands
+AddCommand(Agv.SqC_DrivesOff,     AgvCmd.DRIVES_OFF);
+AddCommand(Agv.SqC_DrivesSpeedOn, AgvCmd.DRIVES_SPEED_ON);
+
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

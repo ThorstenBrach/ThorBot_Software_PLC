@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdGetJointAngleVelLimits" Id="{8265f090-70a7-49b3-98e8-6fd20d06a79e}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGetJointAngleVelLimits :
+STRUCT
+  /// limits min angle limit
+  limits_min_angle_limit : LREAL;
+  /// limits max angle limit
+  limits_max_angle_limit : LREAL;
+  /// limits max joint spd
+  limits_max_joint_spd   : LREAL;
+  /// Feedback rate in hertz
+  Hz                     : LREAL;
+  /// Message timestamp
+  MsgTs                  : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

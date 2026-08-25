@@ -1,0 +1,300 @@
+<%using Bosch.OpCon.Engineering.Types %>
+<%using Bosch.OpCon.Engineering.Variables %>
+<%para EA9F4298-B9A7-4CB5-874E-44BBB84F8A6E; NestGripper1Enum %>
+<%para 19C8871D-66D3-44E6-8D9E-91D2049CFA4E; NestGripper2Enum %>
+<%para A5F33CE6-CFD6-4E82-A01F-172432A66E3C; NestGripper3Enum %>
+<%para BBE46259-91B1-495A-8CD2-89940EDB6565; HelpEnum %>
+<%
+  int maxNestGripper1EnumIndex = 0;
+  int maxNestGripper2EnumIndex = 0;
+  int maxNestGripper3EnumIndex = 0;
+  int maxHelpEnumIndex = 0;
+  
+  if(NestGripper1Enum != null)
+  {
+    foreach (VariableDrop element in NestGripper1Enum.EnumItems)
+    {
+      maxNestGripper1EnumIndex = Math.Max(maxNestGripper1EnumIndex,(int)element.Index);
+    }
+  }
+
+  if(NestGripper2Enum != null)
+  {
+    foreach (VariableDrop element in NestGripper2Enum.EnumItems)
+    {
+      maxNestGripper2EnumIndex = Math.Max(maxNestGripper2EnumIndex,(int)element.Index);
+    }
+  }
+
+  if(NestGripper3Enum != null)
+  {
+    foreach (VariableDrop element in NestGripper3Enum.EnumItems)
+    {
+      maxNestGripper3EnumIndex = Math.Max(maxNestGripper3EnumIndex,(int)element.Index);
+    }
+  }
+    
+  if(HelpEnum != null)
+  {
+    foreach (VariableDrop element in HelpEnum.EnumItems)
+    {
+      maxHelpEnumIndex = Math.Max(maxHelpEnumIndex,(int)element.Index);
+    }
+  }
+%>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="928,584" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label10" ForeColor="Red" Location="256, 412" Size="661, 66" TabIndex="55">
+        <property.LocalizedText TextPrefix="DescriptionRemainingPoints" TextGroup="ProgrammableRobot" Text="DescriptionRemainingPoints" TextOn="DescriptionRemainingPoints" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_RemainingPathVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button1" UseTokenHandling="True" SetMode="BitOn" Location="509, 486" Size="168, 56" TabIndex="54">
+        <property.VWItemVisible Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_RemainingPathVisible" />
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_DeleteRemainingPath" />
+        <property.LocalizedText TextPrefix="DiscardRemainingPoints" TextGroup="ProgrammableRobot" Text="DiscardRemainingPoints" TextOn="DiscardRemainingPoints" />
+      </Mod_Button>
+      <Mod_EnumDisplay wfml:ID="Mod_ComboBox10" ForeColor="Black" EnumName="Bosch.OpCon.Engineering.Types.EnumDrop" Font="Bosch Sans Bold, 12pt" Location="405, 100" Size="200, 32" TabIndex="0">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[1]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[1]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+      <Mod_EnumDisplay wfml:ID="Mod_ComboBox11" ForeColor="Black" EnumName="<%=NestGripper1Enum%>" Font="Bosch Sans Bold, 12pt" Location="405, 100" Size="200, 32" TabIndex="1">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[2]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[2]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+      <Mod_EnumDisplay wfml:ID="Mod_ComboBox12" ForeColor="Black" EnumName="<%=NestGripper2Enum%>" Font="Bosch Sans Bold, 12pt" Location="405, 100" Size="200, 32" TabIndex="2">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[3]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[3]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+      <Mod_EnumDisplay wfml:ID="Mod_ComboBox13" ForeColor="Black" EnumName="<%=NestGripper3Enum%>" Font="Bosch Sans Bold, 12pt" Location="405, 100" Size="200, 32" TabIndex="3">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[4]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[4]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+      <Mod_Label wfml:ID="Mod_Label9" Font="Bosch Sans Bold, 12pt" Location="255, 100" Size="142, 32" TabIndex="53">
+        <property.LocalizedText TextPrefix="PathToPosition" TextGroup="ProgrammableRobot" Text="PathToPosition" TextOn="PathToPosition" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Panel wfml:ID="Mod_Panel1" BackColor="239, 239, 240" Location="0, 0" Size="248, 600" TabIndex="52">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label4" TextAlign="TopLeft" Location="16, 66" Size="218, 96" TabIndex="52">
+            <property.LocalizedText TextPrefix="DescriptionApplicationTemplate" TextGroup="ProgrammableRobot" Text="DescriptionApplicationTemplate" TextOn="DescriptionApplicationTemplate" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Bold, 12pt" Location="16, 328" Size="200, 32" TabIndex="50">
+            <property.LocalizedText TextPrefix="Point" TextGroup="ProgrammableRobot" Text="Point" TextOn="Point" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Regular, 16pt" Location="16, 16" Size="228, 56" TabIndex="51">
+            <property.LocalizedText TextPrefix="ApplicationTemplate" TextGroup="ProgrammableRobot" Text="ApplicationTemplate" TextOn="ApplicationTemplate" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Bold, 12pt" Location="16, 200" Size="200, 32" TabIndex="49">
+            <property.LocalizedText TextPrefix="Pointlist" TextGroup="ProgrammableRobot" Text="Pointlist" TextOn="Pointlist" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ComboBox wfml:ID="Mod_ComboBox5" EnumMaxValue="10" Location="16, 240" Size="200, 56" TabIndex="48">
+            <property.VWItemComboItems Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumNames" />
+            <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_SelectedEnum" />
+          </Mod_ComboBox>
+					<% if(NestGripper3Enum != null) 
+					{%>
+          <Mod_ComboBox wfml:ID="Mod_ComboBox4" EnumName="<%=NestGripper3Enum.Name%>" EnumMaxValue="<%=maxNestGripper3EnumIndex%>" EnumMinValue="4001" Location="16, 368" Size="200, 56" TabIndex="32">
+            <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[4]" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[4]" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_ComboBox>
+          <%}%>
+					<% if(NestGripper2Enum != null) 
+					{%>
+					<Mod_ComboBox wfml:ID="Mod_ComboBox1" EnumName="<%=NestGripper2Enum.Name%>" EnumMaxValue="<%=maxNestGripper2EnumIndex%>" EnumMinValue="3001" Location="16, 368" Size="200, 56" TabIndex="27">
+            <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[3]" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[3]" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_ComboBox>
+          <%}%>
+					<% if(NestGripper1Enum != null) 
+					{%>
+          <Mod_ComboBox wfml:ID="Mod_ComboBox2" EnumName="<%=NestGripper1Enum.Name%>" EnumMaxValue="<%=maxNestGripper1EnumIndex%>" EnumMinValue="2001" Location="16, 368" Size="200, 56" TabIndex="25">
+            <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[2]" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[2]" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_ComboBox>
+					<%}%>
+					<% if(HelpEnum != null) 
+					{%>
+          <Mod_ComboBox wfml:ID="Mod_ComboBox3" EnumName="<%=HelpEnum.Name%>" EnumMaxValue="<%=maxHelpEnumIndex%>" EnumMinValue="1001" Location="16, 368" Size="200, 56" TabIndex="24">
+            <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_Target[1]" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_TargetVisibility[1]" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_ComboBox>
+					<%}%>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Label wfml:ID="Mod_Label8" ForeColor="0, 142, 207" Location="600, 40" Size="300, 32" TabIndex="47">
+        <property.LocalizedText TextPrefix="Undefined" TextGroup="ProgrammableRobot" Text="Undefined" TextOn="Undefined" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_CurrAreaUndefined" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label7" ForeColor="0, 142, 207" Location="255, 38" Size="300, 32" TabIndex="46">
+        <property.LocalizedText TextPrefix="Undefined" TextGroup="ProgrammableRobot" Text="Undefined" TextOn="Undefined" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_CurrPosUndefined" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Grid wfml:ID="Mod_Grid1" ScrollBars="Indicators" SelectionMode="NoSelection" Location="256, 140" Size="660, 265" TabIndex="45">
+        <property.Columns>
+          <GridColumnInfo Width="35" EnumMaxValue="0" EnumMinValue="0">
+            <property.LocalizedTitle Text="ID" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_List_ID" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="80" NumericFormat="{0:F2}" EnumMaxValue="0" EnumMinValue="0">
+            <property.LocalizedTitle Text="X" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_List_X" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="80" NumericFormat="{0:F2}" EnumMaxValue="0" EnumMinValue="0">
+            <property.LocalizedTitle Text="Y" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_List_Y" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="80" NumericFormat="{0:F2}" EnumMaxValue="0" EnumMinValue="0">
+            <property.LocalizedTitle Text="Z" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_List_Z" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="120" EnumName="ProgrammableRobotMoveModeShort" EnumMaxValue="6" EnumMinValue="0">
+            <property.LocalizedTitle Text="MoveMode" TextGroup="ProgrammableRobot" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_List_MM" />
+          </GridColumnInfo>
+          <GridColumnInfo Width="200" EnumMaxValue="0" EnumMinValue="0">
+            <property.LocalizedTitle Text="Comment" TextGroup="ProgrammableRobot" />
+            <property.VWItemColumnData Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_List_Comment" />
+          </GridColumnInfo>
+        </property.Columns>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_RobotPointListHasPoints" PropertyName="Visible" />
+          <ColorBinding PropertyName="GridColor">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_RemainingPathVisible" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="Red" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.VWItemVisibleRows Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_NumRobotPointsInList" />
+      </Mod_Grid>
+      <Mod_Label wfml:ID="Mod_Label6" Font="Bosch Sans Bold, 12pt" Location="600, 7" Size="250, 32" TabIndex="44">
+        <property.LocalizedText TextPrefix="CurrentArea" TextGroup="ProgrammableRobot" Text="CurrentArea" TextOn="CurrentArea" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Bold, 12pt" Location="255, 7" Size="250, 32" TabIndex="43">
+        <property.LocalizedText TextPrefix="CurrentPosition" TextGroup="ProgrammableRobot" Text="CurrentPosition" TextOn="CurrentPosition" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay7" Location="255, 38" Size="300, 32" TabIndex="42">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrPos[4]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_PosVisibility[4]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+			<% if(NestGripper3Enum != null) 
+			{%>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay8" EnumName="<%=NestGripper3Enum.Name%>" Location="600, 38" Size="300, 32" TabIndex="41">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrArea[4]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_AreaVisibility[4]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+			<%}%>
+			<% if(NestGripper2Enum != null) 
+			{%>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay5" EnumName="<%=NestGripper2Enum.Name%>" Location="255, 38" Size="300, 32" TabIndex="40">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrPos[2]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_PosVisibility[3]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay6" EnumName="<%=NestGripper2Enum.Name%>" Location="600, 38" Size="300, 32" TabIndex="39">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrArea[3]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_AreaVisibility[3]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+			<%}%>
+			<% if(NestGripper1Enum != null) 
+			{%>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay3" EnumName="<%=NestGripper1Enum.Name%>" Location="255, 38" Size="300, 32" TabIndex="38">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrPos[2]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_PosVisibility[2]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay4" EnumName="<%=NestGripper1Enum.Name%>" Location="600, 38" Size="300, 32" TabIndex="37">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrArea[2]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_AreaVisibility[2]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+			<%}%>
+			<% if(HelpEnum != null) 
+			{%>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay2" EnumName="<%=HelpEnum.Name%>" Location="600, 38" Size="300, 32" TabIndex="36">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrArea[1]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_AreaVisibility[1]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>		
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay1" EnumName="<%=HelpEnum.Name%>" Location="255, 38" Size="300, 32" TabIndex="35">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_CurrPos[1]" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_EnumValues_PosVisibility[1]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+			<%}%>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="ExecuteRobotPathByRobotPointList" TextMode="Custom" ImageBorderPadding="8" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_ManualFunctionKey1.Image" Location="695, 486" Size="220, 56" TabIndex="26">
+        <property.CustomText Text="ExecuteRobotPath" TextGroup="ProgrammableRobot" />
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.Template_ExecList" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+    </property.Controls>
+  </SmartControl>
+</wfml>

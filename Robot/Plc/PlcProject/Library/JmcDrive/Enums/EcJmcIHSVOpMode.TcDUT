@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcIHSVOpMode" Id="{05b7118d-f671-42f7-9a26-361448b4b856}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+TYPE EcJmcIHSVOpMode :
+(
+	UNKOWN                          := 0,
+  /// Contourpositionmode(PP)
+  CONTOUR_POSITION_MODE           := 1,
+  ///  Contourspeed(PV)
+  CONTOUR_SPEED                   := 3,
+  ///  Profiletorquemode(TQ)
+  PROFILE_TORQUE_MODE             := 4,
+  /// Returntozeromode(HM)
+  RETURN_TO_ZERO                  := 6,
+  /// CycleSynchronousPositionMode(CSP)
+  CYCLE_SYNCHRONOUS_POSITION_MODE := 8,
+  /// CycleSynchronousSpeedMode(CSV)
+  CYCLE_SYNCHRONOUS_SPEED_MODE    := 9,
+  /// CycleSynchronizedTorqueMode(CST)
+  CYCLE_SYNCHRONOUS_TORQUE_MODE   := 10
+)SINT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

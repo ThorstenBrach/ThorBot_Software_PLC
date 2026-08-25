@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdSetJointAngleVelLimits" Id="{027e3f19-9862-45fc-b7a8-7a23c41c83d5}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdSetJointAngleVelLimits :
+STRUCT
+  /// Joint index
+  JointIndex    : DINT;
+  /// Minimum angle limit
+  MinAngleLimit : LREAL;
+  /// Maximum angle limit
+  MaxAngleLimit : LREAL;
+  /// Maximum joint speed
+  MaxJointSpd   : LREAL;
+  /// Timeout in seconds
+  TimeoutSec    : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

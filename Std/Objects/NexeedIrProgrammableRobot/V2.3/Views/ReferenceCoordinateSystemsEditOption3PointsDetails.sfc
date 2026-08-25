@@ -1,0 +1,166 @@
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="168, 175, 181" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <GroupBox wfml:ID="GroupBox4" BackColor="White" Location="0, 16" Size="856, 504" TabIndex="2414">
+        <property.Border Style="GroupBox" />
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Regular, 16pt" BackColor="Transparent" Location="0, 0" Size="232, 48" TabIndex="2412">
+            <property.LocalizedText TextPrefix="PointDetails" TextGroup="ProgrammableRobot" Text="PointDetails" TextOn="PointDetails" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <GroupBox wfml:ID="GroupBox1" Location="16, 70" Size="200, 250" TabIndex="2409">
+            <property.Border Style="Single" />
+            <property.LocalizedText Text="ReferenceOriginPoint" TextGroup="ProgrammableRobot" />
+            <property.Controls>
+              <Mod_VarIn wfml:ID="Mod_VarIn9" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 48" Size="156, 56" TabIndex="2397">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[1].X" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="X" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn8" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 112" Size="156, 56" TabIndex="2398">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[1].Y" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Y" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn7" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 176" Size="156, 56" TabIndex="2399">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[1].Z" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Z" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+            </property.Controls>
+          </GroupBox>
+          <GroupBox wfml:ID="GroupBox2" Location="239, 70" Size="200, 250" TabIndex="2410">
+            <property.Border Style="Single" />
+            <property.LocalizedText Text="ReferenceXPoint" TextGroup="ProgrammableRobot" />
+            <property.Controls>
+              <Mod_VarIn wfml:ID="Mod_VarIn3" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 49" Size="156, 56" TabIndex="2401">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[2].X" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="X" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn2" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 113" Size="156, 56" TabIndex="2402">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[2].Y" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Y" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 177" Size="156, 56" TabIndex="2403">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[2].Z" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Z" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+            </property.Controls>
+          </GroupBox>
+          <GroupBox wfml:ID="GroupBox3" Location="468, 70" Size="200, 250" TabIndex="2411">
+            <property.Border Style="Single" />
+            <property.LocalizedText Text="ReferenceYPoint" TextGroup="ProgrammableRobot" />
+            <property.Controls>
+              <Mod_VarIn wfml:ID="Mod_VarIn6" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 48" Size="156, 56" TabIndex="2406">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[3].X" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="X" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn5" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 112" Size="156, 56" TabIndex="2407">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[3].Y" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Y" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+              <Mod_VarIn wfml:ID="Mod_VarIn4" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 176" Size="156, 56" TabIndex="2408">
+                <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.ReferenceCoordinateSystemCreationPoints.Points[3].Z" />
+                <property.Unit SizeRatio="0.3" ForeColor="ControlText" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label SizeRatio="0.25" ForeColor="ControlText" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+                  <property.Text Text="Z" />
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+                <property.PropertyBindings>
+                  <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+                </property.PropertyBindings>
+              </Mod_VarIn>
+            </property.Controls>
+          </GroupBox>
+          <Mod_Button wfml:ID="Mod_Button1" Location="414, 367" Size="254, 56" TabIndex="2413">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.CloseCurrentPointDetails" />
+            <property.LocalizedText TextPrefix="ApplyAndClose" TextGroup="ProgrammableRobot" Text="ApplyAndClose" TextOn="ApplyAndClose" />
+          </Mod_Button>
+        </property.Controls>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

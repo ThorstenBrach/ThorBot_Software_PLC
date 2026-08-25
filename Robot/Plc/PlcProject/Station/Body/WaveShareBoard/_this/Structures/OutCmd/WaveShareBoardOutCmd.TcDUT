@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="WaveShareBoardOutCmd" Id="{5d66116d-6b8f-4831-b244-e21f5a3d00ae}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE WaveShareBoardOutCmd :
+STRUCT
+  WriteTorqueEnable        : WaveShareBoardOutCmdWriteTorqueEnable;
+  WriteGoalSpeed           : WaveShareBoardOutCmdWriteGoalSpeed;
+  WriteGoalPosition        : WaveShareBoardOutCmdWriteGoalPosition;
+  ReadPresentPosition      : WaveShareBoardOutCmdReadPresentPosition;
+  SyncWriteRawGoalPosition : WaveShareBoardOutCmdSyncWriteRawGoalPosition;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

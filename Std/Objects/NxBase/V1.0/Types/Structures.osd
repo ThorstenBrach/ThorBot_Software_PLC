@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!-- profile definition OpconPublicEventList -->
+		<Structure name="OpconPublicEventList">
+			<Properties>
+				<Property name="ProfileVersion" value="1.1.0"/>
+			</Properties>
+			<Item name="Entry" structRef="OpconPublicEvent" minLim_Dim1="1" maxLim_Dim1="20"/>
+      <Item name="ProfileVersion" varType="8" length="15"/>
+		</Structure>
+		<Structure name="OpconPublicEvent">
+			<Item name="InstanceId" varType="23"/>
+			<Item name="ObjectId" varType="17" exportMembers="false" minLim_Dim1="1" maxLim_Dim1="16"/>
+			<Item name="Number" varType="22"/>
+			<Item name="Class" enumRef="OpconEventClass"/>
+			<Item name="AddText" varType="8" length="63"/>
+			<Item name="EntryOrder" varType="23"/>
+			<Item name="DtEntry" varType="7"/>
+			<Item name="DtClear" varType="7"/>
+      <Item name="Source" varType="8" length="31"/>
+		</Structure>
+		<Structure name="OpconEventHandling">
+			<Item name="State" enumRef="OpconEventHandlingState"/>
+			<Item name="HType" enumRef="OpconEventHandlingType">
+				<Properties>
+					<Property name="ExcludeFromHmi" value="True"/>
+          <Property name="UseInHmi" value="False"/>
+				</Properties>
+			</Item>
+			<Item name="Event" structRef="OpconEvent"/>
+		</Structure>
+		<!-- profile definition OpconOperationModeInfo -->
+		<Structure name="OpconOperationModeInfo">
+			<Properties>
+				<Property name="ProfileVersion" value="1.0.0"/>
+			</Properties>
+			<Item name="Mode" varType="17"/>
+			<Item name="State" enumRef="OpconExecState"/>
+			<Item name="StepActive" varType="11"/>
+      <Item name="ProfileVersion" varType="8" length="15"/>
+		</Structure>
+	</TypesDef>
+</OpconStdDefinition>

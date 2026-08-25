@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="UserGuidanceWizardAddOn" refId="0D8ECBD3-7047-474C-A799-64B6EF933457" version="1.1.7.0" formatVersion="1" toolVersions="4.6" hierarchyNodeType="AddOn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_10.xsd">
+	<Misc>
+    <Platform name="Nexeed Automation"/>
+		<Type name="Add-on"/>
+		<Picture path="Common\Picture.jpg"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+		<Visibility value="Always"/>
+		<Interface name="None"/>
+		<Description textEn="AddOn to create a user guidance" textDe="AddOn zum Erstellen von Benutzerführungen"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+      <PlcType name="RIL" supported="NotTested"/>
+    </SupportedPlcTypes>
+	</Misc>
+	<Common>
+		<BaseRefIds>
+		</BaseRefIds>
+		<UseAs>
+			<Unit refLink="A9E3986B-B039-4A61-B297-7056479BBFBF"/> 
+		</UseAs>
+	</Common>
+	<Content>
+		<Types>
+			<CodeEntity name="The code entities from the LIB" link="Types\CodeEntities.osd" refId="75E99844-FF8F-4409-B4FE-E3D3CE4F8F2A"/>
+      <CodeEntity name="AddOn" baseType="UserGuidanceWizardAddOn" codeTemplate="Export\UnitFb.otd" refId="5ABCC5CB-CD78-4196-A9AC-07BDAE7FE3AA"/>
+      <Structure name="The structures from the lib" link="Types\Structures.osd" refId="5F51E708-310E-467F-8FD4-D5BB7418F7F5"/>
+      <Enum name="The enums from the LIB" link="Types\Enumerations.osd" refId="AFE06117-51A0-4E9D-AC00-B8B4C016C0B8"/>
+		</Types>
+		<Variables>
+      <Variable name="1" refLink="5ABCC5CB-CD78-4196-A9AC-07BDAE7FE3AA" refId="A9E3986B-B039-4A61-B297-7056479BBFBF" />
+      <Variable name="Variables" link="Variables\Variables.osd" refId="2B543FFF-6C7F-42C1-BE01-BF2A5540E7A3"/>
+		</Variables>
+		<PlcContent>
+			<Library link="Library\Library.osd" name="Library" refId="A08EC068-E4AE-4AA7-B47E-503800215665"/>
+		</PlcContent>
+	</Content>
+	<Parameters>
+	</Parameters>
+</Object>
+

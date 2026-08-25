@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="Gripper_LOutImm" Id="{69041ca8-79ca-4900-812a-6f013f186337}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE Gripper_LOutImm :
+STRUCT
+  /// Leistung
+  Power    : BOOL;
+  /// Position
+  Position : INT;
+  /// Drehmoment
+  Torque   : REAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroMotionStatus" Id="{8337814f-4954-4abc-915a-b53b982fdcce}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroMotionStatus :
+(
+  REACH_TARGET_POS_SUCCESSFULLY := 0,
+  REACH_TARGET_POS_FAILED       := 1,
+  UNKNOWN                       := 255
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcIHSVStatusWord" Id="{30f01481-36e2-48e2-a761-afa3685a6b3b}">
+    <Declaration><![CDATA[TYPE EcJmcIHSVStatusWord :
+STRUCT
+  /// Bit 00 : 
+  ReadyToStart        : BOOL;
+  /// Bit 01 : 
+  CanStart            : BOOL;
+  /// Bit 02 : 
+  MoveEnabled         : BOOL;
+  /// Bit 03 : 
+  FaultState          : BOOL;
+  /// Bit 04 :
+  PowerOn             : BOOL;
+  /// Bit 05 : 
+  QuickStop           : BOOL;
+  /// Bit 06  :
+  Operational         : BOOL;
+  /// Bit 07 : 
+  Caveat              : BOOL;
+  /// Bit 08 : 
+  Bit08               : BOOL;
+  /// Bit 09 : 
+  RemoteControl       : BOOL;
+  /// Bit 10 : 
+  TargedReached       : BOOL;
+  /// Bit 11 : 
+  SoftwareLimit       : BOOL;
+  /// Bit 12 : CSP,CSV,PP,PV : Drive is executing a position command  
+  ExecutingPosCmd     : BOOL;
+  /// Bit 12 : HM : Homing is completed  
+  HomingCompleted     : BOOL;
+
+  /// Bit 13 :  CSP,CSV,PP,PV
+  FollowingError      : BOOL;
+  /// Bit 13 : HM
+  HomingError         : BOOL;
+
+  
+  /// Bit 14 : 
+  Bit14               : BOOL;
+  /// Bit 15 : 
+  Bit15               : BOOL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,241 @@
+<%para 4223A168-687B-4EC4-B9E5-4BEAE6D9B0D2; WizardManagerRobotPointList %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1152, 600" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+	  <GroupBox wfml:ID="GroupBox1" BackColor="WhiteSmoke" Location="177, 178" Size="434, 190" TabIndex="288">
+        <property.Border Style="GroupBox" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRobotPointList.HmiFullName%>.DeleteDialogOn" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button2" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button2.Image" ImageDown="@SFCRes:Mod_Button2.ImageDown" BackColor="White" Location="247, 113" Size="168, 56" TabIndex="278">
+            <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.DeleteCancel" />
+            <property.LocalizedText Text="Cancel" />
+          </Mod_Button>
+          <Mod_Label wfml:ID="Mod_Label2" TextAlign="BottomLeft" BackColor="WhiteSmoke" Location="64, 16" Size="300, 60" TabIndex="279">
+            <property.LocalizedText TextPrefix="DescriptionDeleteRobotPointList" TextGroup="ProgrammableRobot" Text="DescriptionDeleteRobotPointList" TextOn="DescriptionDeleteRobotPointList" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_Button wfml:ID="Mod_Button3" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button3.Image" Location="25, 113" Size="168, 56" TabIndex="277">
+            <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.DeleteAckn" />
+            <property.LocalizedText TextPrefix="DeleteSelectedRobotPointList" TextGroup="ProgrammableRobot" Text="DeleteSelectedRobotPointList" TextOn="DeleteSelectedRobotPointList" />
+          </Mod_Button>
+        </property.Controls>
+      </GroupBox>
+      <Mod_Button wfml:ID="Mod_Button7" SecondaryBtn="True" ImageAndTextAligned="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button7.Image" ImageDown="@SFCRes:Mod_Button7.ImageDown" TextAlign="MiddleLeft" Location="756, 448" Size="168, 56" TabIndex="2146">
+        <property.VWItemEnabled Name="<%=WizardManagerRobotPointList.HmiFullName%>.DirectEditButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.ExecEdit" />
+        <property.LocalizedText TextPrefix="EditRobotPointDirectly" TextGroup="ProgrammableRobot" Text="EditRobotPointDirectly" TextOn="EditRobotPointDirectly" />
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=WizardManagerRobotPointList.HmiFullName%>.StartStep" Value="3" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox3" ImageSizeMode="CenterImage" Location="408, 384" Size="56, 56" TabIndex="2144">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRobotPointList.HmiFullName%>.HintActive" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_Label wfml:ID="Mod_Label4" ForeColor="Red" BackColorOn="White" BackColor="White" Location="472, 384" Size="468, 56" TabIndex="0">
+        <property.LocalizedText TextPrefix="WizardStillActive" TextGroup="ProgrammableRobot" Text="WizardStillActive" TextOn="WizardStillActive" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRobotPointList.HmiFullName%>.AnyWizardIsRunning" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <GroupBox wfml:ID="GroupBox2" Location="408, 152" Size="528, 235" TabIndex="2145">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedElementDetailsVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <GroupBox wfml:ID="GroupBox3" Location="64, 204" Size="270, 32" TabIndex="13">
+            <property.Border Style="None" />
+            <property.Controls>
+              <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Bold, 12pt" Location="0, -4" Size="76, 32" TabIndex="9">
+                <property.LocalizedText TextPrefix="Contains" TextGroup="ProgrammableRobot" Text="Contains" TextOn="Contains" />
+                <property.Border Style="None" />
+              </Mod_Label>
+              <Mod_VarOut wfml:ID="Mod_VarOut5" Font="Bosch Sans Bold, 12pt" TextAlign="Left" RegionLayout="LabelLeft" Location="76, -4" Size="36, 32">
+                <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedRobotPointListNumberOfRobotPoints" />
+                <property.Unit SizeRatio="0.25" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Unit>
+                <property.Label ForeColor="Black" TextAlign="Left">
+                  <property.Border Style="None" />
+                </property.Label>
+                <property.Border Style="None" />
+              </Mod_VarOut>
+              <Mod_Label wfml:ID="Mod_Label6" Font="Bosch Sans Bold, 12pt" Location="108, -4" Size="108, 32" TabIndex="10">
+                <property.LocalizedText TextPrefix="Points" TextGroup="ProgrammableRobot" Text="Points" TextOn="Points" />
+                <property.Border Style="None" />
+              </Mod_Label>
+            </property.Controls>
+          </GroupBox>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox5" Location="64, 155" Size="35, 35" TabIndex="12">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox5.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox4" Location="64, 115" Size="35, 35" TabIndex="11">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox4.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+          <Mod_VarOut wfml:ID="Mod_VarOut4" Font="Bosch Sans Regular, 12pt" TextAlign="Left" Location="107, 158" Size="389, 32">
+            <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedRobotPointListToolName" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Tool" TextGroup="ProgrammableRobot" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut3" Font="Bosch Sans Regular, 12pt" TextAlign="Left" Location="107, 114" Size="350, 32">
+            <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedRobotPointListReferenceCoordinateSystemName" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="CurrentReferenceCoordinateSystem" TextGroup="ProgrammableRobot" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut2" TextAlign="Left" RegionLayout="LabelLeft" Location="64, 64" Size="433, 42">
+            <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedRobotPointListComment" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut1" Font="Bosch Sans Regular, 14pt" TextAlign="Left" Location="64, 0" Size="455, 56">
+            <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedElementName" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 14pt">
+              <property.Text Text="SelectedRobotPointList" TextGroup="ProgrammableRobot" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+          </Mod_VarOut>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox1" Location="0, 0" Size="56, 56" TabIndex="0">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+        </property.Controls>
+      </GroupBox>     
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="CenterImage" Location="16, 88" Size="56, 56" TabIndex="2143">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" TextAlign="Left" Location="74, 88" Size="224, 56" TabIndex="2142">
+        <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.SearchString" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Regular, 12pt" Location="16, 48" Size="992, 32" TabIndex="2141">
+        <property.LocalizedText TextPrefix="RobotPointListsDescription" TextGroup="ProgrammableRobot" Text="RobotPointListsDescription" TextOn="RobotPointListsDescription" />
+        <property.Border Style="None" />
+      </Mod_Label>
+        <Mod_Label wfml:ID="Mod_Label15" ForeColor="Red" BackColorOn="White" BackColor="White" Location="472, 384" Size="468, 56" TabIndex="0">
+        <property.LocalizedText TextPrefix="WizardIsLocked" TextGroup="ProgrammableRobot" Text="WizardIsLocked" TextOn="WizardIsLocked" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardManagerRobotPointList.HmiFullName%>.WizardIsLocked" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="ExecuteRobotPathByIdentifier" TextMode="Custom" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_ManualFunctionKey1.Image" Location="756, 520" Size="168, 56" TabIndex="290">
+        <property.CustomText Text="Test" TextGroup="ProgrammableRobot" />
+        <property.VWItemEnabled Name="<%=WizardManagerRobotPointList.HmiFullName%>.TestButtonEnabled" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.Simulation" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Events>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_Button wfml:ID="Mod_Button1" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" ImageDown="@SFCRes:Mod_Button1.ImageDown" Location="576, 520" Size="168, 56" TabIndex="287">
+        <property.VWItemEnabled Name="<%=WizardManagerRobotPointList.HmiFullName%>.DeleteButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.ExecDelete" />
+        <property.LocalizedText TextPrefix="DeleteSelectedRobotPointList" TextGroup="ProgrammableRobot" Text="DeleteSelectedRobotPointList" TextOn="DeleteSelectedRobotPointList" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button4" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button4.Image" Location="392, 448" Size="168, 56" TabIndex="284">
+        <property.VWItemEnabled Name="<%=WizardManagerRobotPointList.HmiFullName%>.CreateButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.ExecCreate" />
+        <property.LocalizedText TextPrefix="CreateRobotPointList" TextGroup="ProgrammableRobot" Text="CreateRobotPointList" TextOn="CreateRobotPointList" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button5" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button5.Image" ImageDown="@SFCRes:Mod_Button5.ImageDown" Location="392, 520" Size="168, 56" TabIndex="285">
+        <property.VWItemEnabled Name="<%=WizardManagerRobotPointList.HmiFullName%>.CopyButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.ExecCopy" />
+        <property.LocalizedText TextPrefix="DuplicateRobotPointList" TextGroup="ProgrammableRobot" Text="DuplicateRobotPointList" TextOn="DuplicateRobotPointList" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button6" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button6.Image" ImageDown="@SFCRes:Mod_Button6.ImageDown" Location="576, 448" Size="168, 56" TabIndex="286">
+        <property.VWItemEnabled Name="<%=WizardManagerRobotPointList.HmiFullName%>.EditButtonEnabled" />
+        <property.VWItem Name="<%=WizardManagerRobotPointList.HmiFullName%>.ExecEdit" />
+        <property.LocalizedText TextPrefix="EditRobotPointList" TextGroup="ProgrammableRobot" Text="EditRobotPointList" TextOn="EditRobotPointList" />
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=WizardManagerRobotPointList.HmiFullName%>.StartStep" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Grid wfml:ID="Mod_Grid1" HeaderVisible="False" RowHeight="56" BorderStyle="FixedSingle" Font="Bosch Sans Regular, 12pt" Location="16, 152" Size="360, 424" TabIndex="282">
+        <property.Columns>
+          <GridColumnInfo Resizeable="False" Width="56" ImageLayout="Normal" EnumMaxValue="1" EnumMinValue="0">
+            <property.Images>
+              <Bitmap wfml:resource="Image1" />
+              <Bitmap wfml:resource="Image2" />
+              <Bitmap wfml:resource="Image3" />
+			  <Bitmap wfml:resource="Image4" />
+			  <Bitmap wfml:resource="Image5" />
+            </property.Images>
+            <property.VWItemColumnData Name="<%=WizardManagerRobotPointList.HmiFullName%>.ElementStates" />
+          </GridColumnInfo>
+          <GridColumnInfo Alignment="MiddleLeft" Resizeable="False" Width="275" NumericFormat="{0:F0}" EnumMaxValue="0" EnumMinValue="0">
+            <property.VWItemColumnData Name="<%=WizardManagerRobotPointList.HmiFullName%>.ElementNames" />
+          </GridColumnInfo>
+        </property.Columns>
+        <property.VWItemSelectedRow Name="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedElement" />
+      </Mod_Grid>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" Location="16, 16" Size="872, 32" TabIndex="2140">
+        <property.LocalizedText TextPrefix="RobotPointLists" TextGroup="ProgrammableRobot" Text="RobotPointLists" TextOn="RobotPointLists" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label7" ForeColor="Red" BackColorOn="White" BackColor="White" Location="472, 384" Size="468, 56" TabIndex="2147">
+        <property.LocalizedText TextGroup="ProgrammableRobot" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardManagerRobotPointList.HmiFullName%>.SelectedElementInfo" PropertyName="LocalizedText.Text" />
+        </property.PropertyBindings>
+      </Mod_Label>
+    </property.Controls>
+  </SmartControl>
+</wfml>

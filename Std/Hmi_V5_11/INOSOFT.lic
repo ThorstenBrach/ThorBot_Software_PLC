@@ -1,0 +1,27 @@
+[Vendor]
+Name=INOSOFT GmbH
+Address1=Buender Str. 194
+Address2=32120 Hiddenhausen, Germany
+Phone=+49[0]5221-1666-02
+Fax=+49[0]5221-1666-50
+Mail=info@inosoft.com
+
+[Customer]
+Name1=Robert Bosch GmbH - ATMO
+Name2=PA-ATMO
+Address1=Wernerstraße 51
+Address2=D-70469 Stuttgart
+
+[License]
+Lic1=v. 04.05.15
+Lic2=Firmenlizenz / Site License
+
+[VisiWinNET]
+Embedded=1
+Powertags=500000
+CN=Robert Bosch GmbH - ATMO
+CC=23551544
+
+
+
+…ñç

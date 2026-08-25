@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--ProgrammableRobot-->
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="2.3.1.0" date="2025-12-10">   
+    <ChangeItem category="NewFeature"            text="Throw a warning on startup if the values of at least one tool are inconsistent." textDe="Werfe Warnung beim Hochfahren, wenn die Werte von mindestens einem Tool inkonsistent sind." />
+    <ChangeItem category="NewFeature"            text="New algorithm for creating a coordinate system. To create a 90° angle between the teach-in points, the Y point is shifted and no longer the origin. " textDe="Neuer Algorithmus zum Erstellen eines Koordinatensystems. Um einen 90° Winkel zwischen den Einlernpunkten zu erzeugen, wird der Y-Punkt verschoben und nicht mehr der Ursprung." />
+    <ChangeItem category="NewFeature"            text="If a path is aborted during movement, the remaining path is stored in the structure OutImm.LastRemainingExecutionQueue." textDe="Wird ein Pfad beim Verfahren abgebrochen, so kann der verbliebene Pfad in der Struktur OutImm.LastRemainingExecutionQueue abgegriffen werden." />
+    <ChangeItem category="NewFeature"            text="In the application template view, the remaining path can be traversed after a movement has been canceled." textDe="In der Ansicht der Applikationsvorlage kann nach Abbruch einer Bewegung der verbliebene Pfad abgefahren werden." />
+    <ChangeItem category="NewFeature"            text="Add option to ignore double sent points." textDe="Option zum Ignorieren doppelt gesendeter Punkte hinzufügen." />
+    <ChangeItem category="NewFeature"            text="The building of the path via the template methods can be outsourced to another task via a configuration parameter." textDe="Das Bauen des Pfades über die Template Methoden kann über einen Konfigurationsparameter auf eine andere Task ausgelagert werden." />
+    <ChangeItem category="NewFeature"            text="Logging can be outsourced to another task via a configuration parameter." textDe="Das Loggen kann über einen Konfigurationsparameter auf eine andere Task ausgelagert werden." />
+    <ChangeItem category="NewFeature"            text="Introduction of an application list which the user activates via a configuration parameter and can then visualize and run any point list structure in a view." textDe="Einführung einer Applikationsliste, welche der Nutzer über einen Konfigurationsparameter freischaltet und dann eine beliebige Punktelistenstruktur in einer View visualisieren und abfahren lassen kann." />
+    <ChangeItem category="NewFeature"            text="Option to prohibit joint movement to the joints zero position (exception: single point movements via HMI)" textDe="Option zum Verbieten die Achsfahrt zur Achsnullstellung (Ausnahme Punktfahrten über HMI)" />
+    <ChangeItem category="Bugfix"                text="Throw errors if the parameterized file path is too long." textDe="Werfe Fehler, wenn der parametrierte Dateipfad zu lange ist." />
+    <ChangeItem category="Maintenance"           text="Entkoppelung von Helferbausteinen zum Verhindern von Falschzugriffen beim Arbeiten mit mehreren Tasks." textDe="Decoupling of helper modules to prevent incorrect access when working with multiple tasks." />
+    <ChangeItem category="Maintenance"           text="Umstellung Helfermethoden in Export-Template auf interne Helfermethoden-Instanz." textDe="Conversion of helper methods in export template to internal helper method instance." />
+    <ChangeItem category="Maintenance"           text="OPC UA attribute corrected in export template." textDe="OPC UA Attribut in Export Template korrigiert." />
+  </ObjectVersion>
+  <ObjectVersion version="2.2.5.0" date="2024-09-26">
+    <ChangeItem category="Bugfix"               text="Error in template method UserNestToNest fixed. Path was not generated correctly when robot planned path in nest." textDe="Fehler in der Template-Methode UserNestToNest behoben. Pfad wurde nicht korrekt generiert, wenn Roboter den Pfad aus einem Nest geplant hat." />
+    <ChangeItem category="Bugfix"               text="Name for the path in all initial wizard steps corrected" textDe="Bezeichnung für den Pfad in allen initalen Wizardschritten korrigiert." />
+    <ChangeItem category="NewFeature"           text="Introduction of optional logging for the initialization phase." textDe="Einführen eines optionalen Loggings für die Initialisierungsphase." />
+  </ObjectVersion>
+  <ObjectVersion version="2.2.4.0" date="2024-09-02">
+    <ChangeItem category="Bugfix"               text="Fix problem with logging timestamp when multiple tasks are used in the project." textDe="Behebe Problem mit dem Logging-Zeitstempel, wenn mehrere Tasks im Projekt verwendet werden." />
+    <ChangeItem category="Maintenance"          text="Avoid cyclical logging of the stop command if it cannot be executed by the periphery." textDe="Vermeide zyklisches Logging des Stop-Befehls, wenn dieser nicht von der Peripherie ausgeführt werden kann." />
+  </ObjectVersion>
+  <ObjectVersion version="2.2.3.0" date="2024-09-02">
+    <ChangeItem category="Translation"          text="Updated documentation describing the use of outsourcing calculations to another task." textDe="Aktualisierte Doku mit der Beschreibung der Verwendung der Auslagerung von Rechenaufgaben auf eine andere Task." />
+  </ObjectVersion>
+  <ObjectVersion version="2.2.2.0" date="2024-08-02">
+    <ChangeItem category="Bugfix"               text="Fix various sporadically thrown helper error messages when using an external area check." textDe="Behebe verschiedene sporadisch geworfene Helferfehlermeldungen, wenn eine externe Raumprüfung verwendet wird." />
+  </ObjectVersion>
+  <ObjectVersion version="2.2.1.0" date="2024-06-28">
+    <ChangeItem category="Bugfix"               text="Fix display error in the robot point list wizard when using external area check." textDe="Behebe Anzeigefehler im Roboterpunktelistenwizard bei der Verwendung von externer Raumprüfung." />
+    <ChangeItem category="Maintenance"          text="Extend logging in forward and inverse kinematics." textDe="Erweitere Logging in Vorwärts- und Inversenkinematikberechnung."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.2.1.0" date="2024-06-28">
+    <ChangeItem category="Bugfix"               text="Fix display error in the robot point list wizard when using external area check." textDe="Behebe Anzeigefehler im Roboterpunktelistenwizard bei der Verwendung von externer Raumprüfung." />
+    <ChangeItem category="Maintenance"          text="Extend logging in forward and inverse kinematics." textDe="Erweitere Logging in Vorwärts- und Inversenkinematikberechnung."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.2.0.0" date="2024-06-28">
+    <ChangeItem category="NewFeature" text="Extending the helper method FB's for use from other tasks." textDe="Erweitern der Helfermethoden FB's für die Verwendung aus anderem Task." />
+  </ObjectVersion>
+  <ObjectVersion version="2.1.1.0" date="2024-06-07">
+    <ChangeItem category="Translation"          text="Added hungarian translation" textDe="Ungarische Übersetzung hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.0.0" date="2024-05-17">
+    <ChangeItem category="NewFeature"           text="Teach-in area checks can be outsourced to other CPU tasks." textDe="Auslagern eingelernter Raumprüfungen auf andere CPU Tasks möglich."/>
+    <ChangeItem category="NewFeature"           text="New option to create a pallet with inverted rows for the main directions." textDe="Neue Möglichkeit zum Erstellen einer Palette mit invertierten Reihen für die Hauptrichtungen."/>
+    <ChangeItem category="NewFeature"           text="ProgrammableRobotRobotPointCalculationFB.GetCurrentPosPoint() to calculate current TCP position relative to a specific tool and reference coordinate system." textDe="ProgrammableRobotRobotPointCalculationFB.GetCurrentPosPoint() zur Berechnung der aktuellen TCP-Position relativ zu einem bestimmten Tool und Referenzkoordinatensystem."/>
+    <ChangeItem category="NewFeature"           text="Application Template method UserManipulateGeneratedList() has target enums as additional input parameters" textDe="Die Methode UserManipulateGeneratedList() der Applikationsvorlage besitzt die Zielenumerationen als zusätzliche Übergabeparameter"/>
+    <ChangeItem category="NewFeature"           text="Point list in application template view is only updated, when manual mode is active." textDe="Punkteliste in der Ansicht der Applikationsvorlage wird nur im Handbetrieb aktualisiert."/>
+    <ChangeItem category="NewFeature"           text="ProgrammableRobotItemInformation.GetRobotPoint() also accepts template enumerations." textDe="ProgrammableRobotItemInformation.GetRobotPoint() aktzeptiert auch Template-Enumerationen."/>
+    <ChangeItem category="NewFeature"           text="Introduction of the helper method ProgrammableRobotItemInformation.GetOffsetRobotPointList(), which combines the methods ProgrammableRobotItemInformation.GetRobotPointList() and ProgrammableRobotRobotPointListManipulation.AddOffsetRobotPointToList()." textDe="Einführung der Helfermethode ProgrammableRobotItemInformation.GetOffsetRobotPointList(), welche die Methoden ProgrammableRobotItemInformation.GetRobotPointList() und ProgrammableRobotRobotPointListManipulation.AddOffsetRobotPointToList() kombiniert."/>
+    <ChangeItem category="Visualization"        text="Enlargement of the fields in the application template for the current position and the current area." textDe="Vergrößerung der Felder in der Applikationsvorlage für die aktuelle Position und den aktuellen Raum."/>
+    <ChangeItem category="Maintenance"          text="Optimize exported OnCallEnter() method to avoid cyclic assignment of the object ID." textDe="Optimiere exportierte OnCallEnter()-Methode um eine zyklische Zuweisung der Objekt-Id zu vermeiden."/>
+    <ChangeItem category="Maintenance"          text="Information texts on the warning symbols in the wizard managers." textDe="Informationstexte zu den Warnsymbolen in den Wizardmanagern."/>
+    <ChangeItem category="Maintenance"          text="Method ProgrammableRobotItemInformation.GetRobotPointByComment() displays invalid point comment in the error text." textDe="ProgrammableRobotItemInformation.GetRobotPointByComment() zeigt ungültigen Punktkommentar im Fehlertext an."/>
+    <ChangeItem category="Maintenance"          text="With template method UserNestToNest(), the return point list is first zeroed to avoid possible application errors (overflow of the list by simply appending points)." textDe="Bei Template-Methode UserNestToNest() wird die Rückgabepunkteliste zunächst genullt, um mögliche Applikationsfehler (Überlauf der Liste durch reines anhängen von Punkten) zu vermeiden. "/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.8.0" date="2024-04-11">
+    <ChangeItem category="Bugfix"               text="Fix warning in library" textDe="Behebe Warnung aus Bibliothek"/>
+    <ChangeItem category="Maintenance"          text="Optimize logging for send points" textDe="Optimiere Logging für gesendete Punkte"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.7.0" date="2024-02-21">
+    <ChangeItem category="Visualization"        text="Adjust position of apply button in wizards." textDe="Anpassen der Position des Übernehmen-Buttons in den Wizards."/>
+    <ChangeItem category="Visualization"        text="Labeling and visibility of the functions in the test view of the palettes adjusted." textDe="Beschriftung und Sichtbarkeit der Funktionen in der Testansicht der Paletten angepasst."/>
+    <ChangeItem category="NewFeature"           text="Introduction of offset function for teaching the pallets." textDe="Einführung Offset Funktion für das Einlernen der Paletten."/>
+    <ChangeItem category="NewFeature"           text="Introduction Button for replacing a pallet position with the current position." textDe="Einführung Button zum Ersetzen einer Palettenposition durch die aktuelle Position."/>
+    <ChangeItem category="Maintenance"          text="Extended logging for continuous movements." textDe="Erweitertes Logging für kontinuierliche Bewegungen."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.6.0" date="2024-01-18">
+    <ChangeItem category="NewFeature"           text="The coordinate system wizard directly displays whether the taught-in system is valid and values are adopted." textDe="Im Koordinatensystemwizard wird direkt angezeigt, ob das eingelernte System gültig ist und Werte werden übernommen."/>
+    <ChangeItem category="Maintenance"          text="Extended logging for wizard navigation." textDe="Erweitertes Logging bei der Wizardnavigation."/>
+    <ChangeItem category="Translations"         text="Portuguese translations added" textDe="Portugiesische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.5.0" date="2023-11-21">
+    <ChangeItem category="NewFeature"           text="Introduction of object licensing" textDe="Einführung der Objektlizensierung"/>
+    <ChangeItem category="NewFeature"           text="Supported circular motion" textDe="Unterstütze Kreisbewegung"/>
+    <ChangeItem category="Maintenance"          text="Optimized export for application template" textDe="Export für Applikationstemplate optimiert"/>
+    <ChangeItem category="Maintenance"          text="Optimized export for extension"            textDe="Export für Extention optimiert"/>
+    <ChangeItem category="Translation"          text="Added czech translation" textDe="Tschechische Übersetzung hinzugefügt"/>
+    <ChangeItem category="Bugfix"               text="Fix long loading time in Application Template view" textDe="Behebe lange Wartezeit in der Ansicht der Applikationsvorlage"/>
+    <ChangeItem category="Bugfix"               text="Fix wrong OOID in events" textDe="Behebe falsche OOID in Events"/>
+    <ChangeItem category="Bugfix"               text="Handle undefined point move mode in ProgrammableRobotRobotPointListManipulationFB.AddRobotPointToList()" textDe="Verhindere undefinierten Punkt-Bewegungsmodi in ProgrammableRobotRobotPointListManipulationFB.AddRobotPointToList()"/>
+    <ChangeItem category="Bugfix"               text="Remove incorrectly used subtreeInstanceSpecific attribute in object parameters." textDe="Entferne fälschlich genutztes Attribut subtreeInstanceSpecific in Objektparametern."/>
+    <ChangeItem category="Bugfix"               text="Intercept invalid start position at command EXECUTE_TEMPLATE_POS_TO_POS." textDe="Fange ungültige Startposition beim Kommando EXECUTE_TEMPLATE_POS_TO_POS ab."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.0.0" date="2023-05-30">
+    <ChangeItem category="NewFeature"           text="Introduction of object licensing" textDe="Einführung der Objektlizensierung"/>
+    <ChangeItem category="NewFeature"           text="Supported circular motion" textDe="Unterstütze Kreisbewegung"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.32.0" date="2023-03-09">
+    <ChangeItem category="Bugfix"               text="Installation of a safety mechanism that the path is definitely deleted when moveing via the view of the application template in order to exclude possible wrong movements." textDe="Einbau eines Sicherheitsmechanismus, dass der Pfad beim Abfahren über die Ansicht der Applikationsvorlage definitiv gelöscht wird, um mögliche falsche Fahrten auszuschließen."/>
+    <ChangeItem category="Bugfix"               text="Fixed an issue, that using the manualfunction ExecuteRobotPathByRobotPointList with hardware keys led to a compiler error in the generated code" textDe="Behebt ein Probleme, bei dem die Verwendung der Hand-Funktion ExecuteRobotPathByRobotPointList mit Hardware-Tasten zu einem Compiler-Fehler im generierten Code führte"/>
+    <ChangeItem category="Bugfix"               text="Fix hardware key problem with RX+ when moveing in TCP mode " textDe="Löse Problem mit Hardware-Tasten, wenn im TCP-Modus RX+ verwendet wird."/>
+    <ChangeItem category="Bugfix"               text="Solves possible problems with TCP movements when using different tools" textDe="Löse mögliche Probleme bei der TCP-Fahrt, wenn verschiedene Tools verwendet werden."/>
+    <ChangeItem category="Visualization"        text="Number of points in robot point lists are displayed not correctly, when having three digits" textDe="Anzahl der Punkte in Roboterpunktelisten werden bei der Stellen nicht korrekt angezeigt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.30.0" date="2023-02-24">
+    <ChangeItem category="Bugfix"               text="Fix problems when changing point details with the ctrlX" textDe="Korrigiere Probleme bei Änderungen der Punktdetails mit der ctrlX"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.29.0" date="2022-10-14">
+    <ChangeItem category="Bugfix"               text="Fixed some smaller inconsistencies in the template code of the UserPosition2 and UserPosition3 methods" textDe="Behebe kleinere Inkonsistenzen im Template-Code der UserPosition2 und UserPosition3 Methoden"/>
+    <ChangeItem category="Bugfix"               text="Adjust OPC UA attributes in Export for ctrlX." textDe="Passe OPC UA Attribute in Export für ctrlX an."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.28.0" date="2022-04-12">
+    <ChangeItem category="Bugfix"               text="Fix possible inconsistency in the display of the current coordinate system and the associated values." textDe="Behebe mögliche Inkonsistenz bei der Anzeige des aktuellen Koordinatensystems und der zugehörigen Werte."/>
+  </ObjectVersion> 
+  <ObjectVersion version="1.5.27.0" date="2022-04-11">
+    <ChangeItem category="Bugfix"               text="Optimized text and label field for robot configuration check in EditAreas dialog" textDe="Text und Label Feld für Prüfung der Roboterkonfiguration im EditAreas Dialog optimiert"/>
+    <ChangeItem category="Bugfix"               text="Fix dependency problem NxTxtLoggerAddon for ctrlX." textDe="Löse Abhängigkeitsproblem zum NxTxtLoggerAddon bei der ctrlX."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.26.0" date="2022-02-17">
+    <ChangeItem category="Visualization"        text="Adjust HMI for Control plus HMI V5.3 or higher." textDe="Anpassung der HMI für Control plus HMI 5.3 oder höher."/>
+    <ChangeItem category="Visualization"        text="Change color of overview state block." textDe="Ändere Farbe des Übersichtsstatusblocks."/>
+    <ChangeItem category="Bugfix"               text="Fix error in NestToNest()-Method. User defined code was not considered in some cases." textDe="Behebe Fehler in NestToNest()-Methode. Nutzer code wurde unter bestimmten Bedingungen nicht ausgeführt."/>
+    <ChangeItem category="Bugfix"               text="Fix possible stop problem, when error in helper method is thrown." textDe="Behebe mögliches Stopproblem, wenn eine Helfermethode einen Fehler wirft."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.25.0" date="2022-01-20">
+    <ChangeItem category="Library"              text="Adjustment for ctrlX."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.24.0" date="2021-11-16">
+    <ChangeItem category="Library"              text="Fix bug station path check."/>
+    <ChangeItem category="OSD"                  text="Make Extension.ParCmd visible for OPC UA."/>
+    <ChangeItem category="Library"              text="Move variable to deactivate internal logic from variable list to Extension."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.23.0" date="2021-11-12">
+    <ChangeItem category="Library"              text="Fix error for peripheral logging."/>
+    <ChangeItem category="Library"              text="Add additional abort mechanism in manual functions."/>
+    <ChangeItem category="OSD"                  text="Implement SafetyDiagnosis structure."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.22.0" date="2021-10-25">
+    <ChangeItem category="Export"              text="Optimize the export so that no unnecessary export of the extension is executed."/>
+    <ChangeItem category="Export"              text="Optimize layout of StartupParams."/>
+    <ChangeItem category="EventTexts"          text="Optimize event text, when command EXECUTE_TEMPLATE_AREA_TO_POS failed."/>
+    <ChangeItem category="Library"             text="Adjust Application Template, so that NestToNest() method evaluates input parameters and not global parameters."/>
+    <ChangeItem category="Visualization"       text="Change the order of the views so that the Application Template is in second place."/>
+    <ChangeItem category="OOD"                 text="Shortness command texts."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.21.0" date="2021-10-11">
+    <ChangeItem category="Library"              text="Handle possible event number 0 in OnUnitOperationalEnter()."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.20.0" date="2021-10-08">
+    <ChangeItem category="Export"               text="Change template undefined area condition. It is now checked against the enum entry UNDEFINED and not against the value 0."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.18.0" date="2021-08-30">
+    <ChangeItem category="Export"               text="Allowing PosToPos-Template execution while robot is not in area"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.17.0" date="2021-07-16">
+    <ChangeItem category="Library"              text="Adjust Views for V2 with resolution 1366x768."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.16.0" date="2021-07-02">
+    <ChangeItem category="Library"              text="Lock wizards for RobotVision."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.15.0" date="2021-06-17">
+    <ChangeItem category="Library"              text="Fix InputNumber of FastIO method."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.14.0" date="2021-06-16">
+    <ChangeItem category="Library"              text="Fix calculation error in CalcRefSysShiftedRobotPoint() and AddRefSysShiftedRobotPointToList()."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.13.0" date="2021-06-10">
+    <ChangeItem category="Library"              text="Support PointId in several helper methods."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.12.0" date="2021-06-09">
+    <ChangeItem category="Library"              text="Support control manual functions via hardware keys. Added property HardwareKeyId to views."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.11.0" date="2021-05-20">
+    <ChangeItem category="Library"              text="Fix robot stop in template methods."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.10.0" date="2021-05-17">
+    <ChangeItem category="Library"              text="Fix problem with empty robot point lists in helper methods."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.9.0" date="2021-05-12">
+    <ChangeItem category="Library"              text="Fix special case in AddRobotPointsToList()."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.8.0" date="2021-05-11">
+    <ChangeItem category="Library"              text="Support application template enums in several helper methods."/>
+    <ChangeItem category="Library"              text="Fix automatic deactivation of area checks."/>
+    <ChangeItem category="Library"              text="Fix display errors of the comments in a monitored list."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.7.0" date="2021-04-29">
+    <ChangeItem category="Export"               text="Fix OutImmSpecial was exported as VAR_INPUT variable."/>
+    <ChangeItem category="Translations"         text="Add english documents."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.6.0" date="2021-03-31">
+    <ChangeItem category="Visualization"        text="Remove views from function view"/>
+    <ChangeItem category="Library"              text="Change mechanism in check robot point list"/>
+    <ChangeItem category="OOD"                  text="Dependency to NxBase V1.0.48"/>
+    <ChangeItem category="OOD"                  text="Dependency to NexeedProgrammableRobotBase V1.5.5"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.5.0" date="2021-03-30">
+    <ChangeItem category="Export"               text="Generic parameter applyment for ParImmSpecial and OutImmSpecial"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.4.0" date="2021-03-26">
+    <ChangeItem category="Export"               text="Update library"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.3.0" date="2021-03-24">
+    <ChangeItem category="Export"               text="Generic export for ParImmSpecial and OutImmSpecial"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.2.0" date="2021-03-23">
+    <ChangeItem category="OOD"                  text="Adjustment to ProgrammableRobotBase"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.0.0" date="2020-08-07">
+    <ChangeItem category="OOD"                  text="First version for Integrated Robotics Bundle 1.5."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.9.0" date="2020-01-08">
+    <ChangeItem category="OOD"                  text="Fix export in subtrees."/>
+    <ChangeItem category="Visualization"        text="Fix variable connection, when using object in subtree."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.8.0" date="2019-12-16">
+    <ChangeItem category="Documentation"        text="Add temporary ew version of german documentation."/>
+    <ChangeItem category="Export"               text="Change Prioritization of nest and help areas in Template ."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.7.0" date="2019-12-12">
+    <ChangeItem category="Export"               text="Change Prioritization of nest and help areas in Template."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.6.0" date="2019-12-11">
+    <ChangeItem category="Export"               text="Fix in InPos of Export template."/>
+    <ChangeItem category="Export"               text="Change Template behaviour when execute nest to itself."/>
+    <ChangeItem category="Library"              text="Fix method AddRobotPointToList()."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.5.0" date="2019-12-10">
+    <ChangeItem category="Visualization"        text="Warning Overview variable not found."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.4.0" date="2019-12-09">
+    <ChangeItem category="Library"              text="Change visibility of helper methods."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.2.0" date="2019-12-06">
+    <ChangeItem category="Visualization"        text="Add icons to logger an align robot."/>
+    <ChangeItem category="Library"              text="Fix error event in robot point list editor, when deleting points."/>
+    <ChangeItem category="Library"              text="Implement logger"/>
+    <ChangeItem category="Visualization"        text="Implement alignment to X,Y level"/>
+    <ChangeItem category="Visualization"        text="Implement recognition of current position in robot point list."/>
+    <ChangeItem category="Visualization"        text="Implement logger settings in overview."/>
+    <ChangeItem category="Visualization"        text="Smaller changes in view."/>
+  </ObjectVersion>    
+  <ObjectVersion version="1.4.1.0" date="2019-11-13">
+    <ChangeItem category="OOD"                  text="Change name to NEXEED"/>
+    <ChangeItem category="OOD"                  text="Dependency to AtmoProgrammableRobotBase V1.4."/>
+    <ChangeItem category="Library"              text="Resolve dependency to AtmoIdManagerBase V1.3."/>
+    <ChangeItem category="Library"              text="Add method to parse Stäubli Dtx files."/>
+    <ChangeItem category="Library"              text="Throw error, when folder path is not valid."/>
+    <ChangeItem category="Visualization"        text="Stäubli: no flickering in area manager, when arm power is off."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.4.0" date="2019-08-08">
+    <ChangeItem category="Library"              text="Change in UnitBusy behaviour."/>
+    <ChangeItem category="Translations"         text="Add Hungarian texts."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.3.0" date="2019-07-31">
+    <ChangeItem category="Library"              text="Possible OpconExecState.ERROR not in current cycle when error occured."/>
+    <ChangeItem category="Library"              text="Fix ParImm.AbortMovement behaviour."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.2.0" date="2019-07-23">
+    <ChangeItem category="Library"              text="Tool is still selectable in point lists, if there is a conflict in tool payload."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.1.0" date="2019-07-10">
+    <ChangeItem category="OOD"                  text="First official 1.3 version."/>
+    <ChangeItem category="EventTexts"           text="Event text in GetRobotPointListByComment."/>
+    <ChangeItem category="Library"              text="Comment in DeleteRobotPointInList() changed."/>
+    <ChangeItem category="Library"              text="Kuka can stuck during initialize."/>
+    <ChangeItem category="Library"              text="Fix saving point list."/>
+    <ChangeItem category="Library"              text="Optimize code and parse robot point list."/>
+    <ChangeItem category="Visualization"       text="Wrong text in edit tool payload."/>
+    <ChangeItem category="Library"             text="BugFix: Warnings were thrown as infos."/>
+    <ChangeItem category="Library"             text="SetToolPayload does not set flange with option USED_TOOLS."/>
+    <ChangeItem category="Library"             text="Handle robot errors during save robot point list and save tool."/>
+    <ChangeItem category="Library"             text="Add helper method GetRobotPointByComment()."/>
+    <ChangeItem category="Library"             text="Add helper method ProgrammableRobotItemInformation.GetToolByNumberInController()."/>
+    <ChangeItem category="Library"             text="Add command to set tool payload."/>
+    <ChangeItem category="Visualization"       text="Add step in Tool-Wizard to edit payload."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.11.0" date="2018-03-19">
+    <ChangeItem category="Library"       text="BugFix: Helpert method invert robot point list does not deliver correct result."/>
+    <ChangeItem category="Documentation" text="Add newest version german."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.10.0" date="2018-03-18">
+    <ChangeItem category="Library"       text="BugFix: Safe height button in pallet test window takes wrong offset."/>
+    <ChangeItem category="Visualization" text="Change icon of arm power."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.9.0" date="2018-03-15">
+    <ChangeItem category="Library" text="BugFix: Offset in pallet test step has wrong offset sign."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.8.0" date="2018-03-11">
+    <ChangeItem category="Library" text="BugFix: Generate pallet with tool failed in some situations."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.7.0" date="2018-03-01">
+    <ChangeItem category="Library" text="Implement application template."/>
+    <ChangeItem category="Visualization" text="Refactoring area checks."/>
+    <ChangeItem category="Visualization" text="BugFix: First generation of a pallet shows error."/>
+    <ChangeItem category="Visualization" text="BugFix: Create coordinate system with 3 points: Robot does not abort movement."/>
+    <ChangeItem category="Visualization" text="BugFix: Can not select points in editor."/>
+    <ChangeItem category="Library"       text="Add maximum override value."/>
+    <ChangeItem category="Library"       text="BugFix: Deceleration was not set in pallet wizard."/>
+    <ChangeItem category="Library"       text="BugFix: Pause robot does not work correctly."/>
+    <ChangeItem category="Library"       text="Add file format version to elements."/>
+    <ChangeItem category="Visualization" text="BugFix: Use of wrong stepping movement parameters."/>
+    <ChangeItem category="Visualization" text="ParImm-Structure of unit is available in visualization."/>
+    <ChangeItem category="Visualization" text="BugFix: Robot point list editor does not show faulty points."/>
+    <ChangeItem category="Visualization" text="BugFix: Apply point in HMI does not overwrite configuration."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.6.0" date="2017-11-30">
+    <ChangeItem category="Library"       text="BugFix: Parse pattern might cause errors with last value in file."/>
+    <ChangeItem category="Export"        text="Adjustment of example user position code."/>
+    <ChangeItem category="Library"       text="BugFix: ExecuteTcp with different tools."/>
+    <ChangeItem category="Library"       text="BugFix: Replace robot points in HMI invalidates robot point list."/>
+    <ChangeItem category="Library"       text="BugFix: Validation of robot points during pallet generation failed."/>
+    <ChangeItem category="Library"       text="When overwriting a robot point in HMI, the move parameters and comment remain."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.3.0" date="2017-11-28">
+    <ChangeItem category="Library"       text="BugFix: Not possible to execute TCP movements via HMI."/>
+    <ChangeItem category="Visualization" text="Initializing of kinematic is displayed in overview."/>
+    <ChangeItem category="Library"       text="BugFix: Not possible to execute continuous movements via HMI."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.1.0" date="2017-11-27">
+    <ChangeItem category="Library"       text="Change parameters of safety interface methods and commands."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.0.0" date="2017-11-26">
+    <ChangeItem category="Library"       text="Every robot point in a robot point list can be assigned to a specific tool and reference coordinate system."/>
+    <ChangeItem category="Visualization" text="Add offset function in robot point list editor."/>
+    <ChangeItem category="Visualization" text="Add common safe height button in pallet test view."/>
+    <ChangeItem category="Visualization" text="Direct jump to robot point list editor from robot point list manager."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.2.0" date="2017-11-23">
+    <ChangeItem category="Library"       text="BugFix: Text of self defined events not available."/>
+    <ChangeItem category="Library"       text="BugFix: Continuous cartesian movement executed with wrong tool."/>
+    <ChangeItem category="Library"       text="BugFix: Change of tool and reference coordinate system caused timing problem."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.1.0" date="2017-11-13">
+    <ChangeItem category="Library"        text="Released Version for Integrated Robotics V1.1 bundle."/>
+    <ChangeItem category="Visualization" text="Display correct area in wizard." />
+    <ChangeItem category="Library"       text="Helper FB AreaCheck: Set internally used methods to invisible."/>
+    <ChangeItem category="Library"       text="Add return error to InitialToolCheck()."/>
+    <ChangeItem category="Library"       text="Bug fix: Reference coordinate system with spaces in identifier can not be handled. "/>
+    <ChangeItem category="Library"       text="Add helper methods to change acceleration and deceleration. "/>
+    <ChangeItem category="Library"       text="Add robot IO's."/>
+    <ChangeItem category="Visualization" text="Add robot controller operation mode in view"/>
+    <ChangeItem category="Library"       text="Bug: Forgot to delete Test Flag in CopyBase()."/>
+    <ChangeItem category="Library"       text="Seperate step for set override in ExecuteRobotPoint() and ExecuteRobotPath()."/>
+    <ChangeItem category="Visualization" text="Changes in visualization consider to UX."/>
+    <ChangeItem category="Visualization" text="Add user positions in HMI."/>
+    <ChangeItem category="Library"       text="PalletWizard: Bug: no correct recalculating of joints after tool change."/>
+    <ChangeItem category="Library"       text="Helper method to replace robot point in list, does not set valid flag."/>
+    <ChangeItem category="Library"       text="Helper method to replace robot point in list has no parameter for reference coordinate system of robot point."/>
+    <ChangeItem category="Library"       text="Nest additional error text in all unit methods."/>
+    <ChangeItem category="Library"       text="Bug: If execution of robot path is aborted, then number of current robot point jumped to last."/>
+    <ChangeItem category="Visualization" text="Bug: Flange and reference coordinate system drop down controls were switched in robot control tab."/>
+    <ChangeItem category="Visualization" text="Not valid robot points are shown in Base_RobotPointListEditor and Base_RobotPointListEditorSimple."/>
+    <ChangeItem category="Visualization" text="PalletWizard: Display not valid nest in test view."/>
+    <ChangeItem category="Visualization" text="RobotPointListWizard: Execution of path in editor view, start not from 1st. It starts from selected robot point."/>
+    <ChangeItem category="Visualization" text="Lock tool and reference coordinate system change during wizard configuration."/>
+    <ChangeItem category="Library"       text="Delete all not relevant cmd's."/>
+    <ChangeItem category="Visualization" text="Refactoring of all views according to UX-process."/>
+    <ChangeItem category="Documentation" text="Adding documentation link in OES."/>
+    <ChangeItem category="OSD"           text="Correct Cmd enumeration."/>
+    <ChangeItem category="OOD"           text="Correct commands."/>
+    <ChangeItem category="OSD"           text="ProgrammableRobotMoveMode defined in base."/>
+    <ChangeItem category="Visualization" text="Disable J4,J5 and RX,RY in robot control, when SCARA robot is connected."/>
+    <ChangeItem category="Visualization" text="Complete change of visualizations."/>
+    <ChangeItem category="Visualization" text="Adding new pallet views for generating and testing."/>
+    <ChangeItem category="Library"       text="Fix bug: Tool is not changing in reference coordinate system wizard"/>
+    <ChangeItem category="Library"       text="Fix bug: Async execution not possible in command EXECUTE_ROBOT_PATH_BY_ROBOT_POINT_LIST"/>
+    <ChangeItem category="Library"       text="Ensure that correct system and tool is always set (when wizard active or not)."/>
+    <ChangeItem category="Library"       text="Add helper method ProgrammableRobotStructureAssignment.AssignProgrammableRobotCartesianCoordinatesDeviation()."/>
+    <ChangeItem category="EventTexts"    text="Adding event texts for helper methods."/>
+    <ChangeItem category="OSD"           text="Add structure ProgrammableRobotCartesianCoordinatesDeviation."/>
+    <ChangeItem category="Export"        text="Change parameter in example homing chain."/>
+    <ChangeItem category="Library"       text="Fix bug: Duplicating robot point lists, reference coordinate systems, pallets."/>
+    <ChangeItem category="Library"       text="Fix bug: Create pallet."/>
+    <ChangeItem category="Visualization" text="Fix bug: Manager buttons are completely locked if manual functions are not active."/>
+    <ChangeItem category="Visualization" text="Fix bug: Display error in robot point list details."/>
+    <ChangeItem category="Visualization" text="Fix bug: Test button in robot point list manager does not work correct."/>
+    <ChangeItem category="Library"       text="ModeHandler information ManualFunctionsActive are available in Extension."/>
+    <ChangeItem category="Library"       text="All moves in views are executed with reduced speed and velocity."/>
+    <ChangeItem category="Library"       text="Helper methods RobotPointListManipulation can handle 0 values for BaseIndex and MergeIndex"/>
+    <ChangeItem category="Library"       text="Additional input check for helper method AddOffsetRobotPointToList to prevent user exceed robot point list array."/>
+    <ChangeItem category="Library"       text="Fix bug: In robot point list editor base view element to assign correct number of available robot points to structure."/>
+    <ChangeItem category="Library"       text="Fix bug: Tool name and values in robot control tab are not equal to real tool values after executing a manual function."/>
+    <ChangeItem category="Library"       text="Fix bug: Helper method GetRobotPointList returned wrong valid array."/>
+    <ChangeItem category="OSD"           text="Outsource structures and basic variables to base object."/>
+    <ChangeItem category="Visualization" text="Bug: If list in robot point list editor is empty, first point can be added invalid."/>
+    <ChangeItem category="Visualization" text="Add picture to edit tool wizard step."/>
+    <ChangeItem category="Visualization" text="German text choose tool step changed."/>
+    <ChangeItem category="Visualization" text="Add flange in robot control tool choice."/>
+    <ChangeItem category="Visualization" text="Bug: Switch robot control does not work inside a wizard."/>
+    <ChangeItem category="EventTexts"    text="Adding event text of unit errors."/>   
+    <ChangeItem category="Library"       text="Creating of OutImm.WizardControlled to signalize if wizard is running."/>
+    <ChangeItem category="Library"       text="Bug: If conflict in tool edit view is reolved, window don't pop up again when changing steps."/>
+    <ChangeItem category="Library"       text="Add area check method for axis configuration."/>
+    <ChangeItem category="Library"       text="Distribute information about selected robot point list to ViewRobotPointListManager."/>
+    <ChangeItem category="Library"       text="Change input parameters of area check methods."/>
+    <ChangeItem category="Library"       text="Add item information method to check if robot point list identifer is valid."/>
+    <ChangeItem category="Library"       text="Bugs: Several bugs fixed during pallet generation."/>
+    <ChangeItem category="Visualization" text="Add tool views"/>
+    <ChangeItem category="Visualization" text="Add wait dialog"/>
+    <ChangeItem category="Visualization" text="Add change in robot control"/>
+    <ChangeItem category="Visualization" text="Add choose tool views in robot point list and pallet wizard"/>
+    <ChangeItem category="Visualization" text="Add icon for faulty robot point list in manager"/>    
+    <ChangeItem category="Library"       text="Delete command EXECUTE_ROBOT_PATH_WITH_CARTESIAN_OFFSET" />
+    <ChangeItem category="Library"       text="Firing events if robot point list manipulation methods failed" />
+    <ChangeItem category="Library"       text="Firing events if item information methods failed"/>
+    <ChangeItem category="Library"       text="Bug: Renaming tool fixed"/>
+    <ChangeItem category="Library"       text="Adding is in pos and is in cuboid helper"/>
+    <ChangeItem category="EventTexts"    text="Adding texts for errors in robot point list manipulation methods" />       
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2016-10-06">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

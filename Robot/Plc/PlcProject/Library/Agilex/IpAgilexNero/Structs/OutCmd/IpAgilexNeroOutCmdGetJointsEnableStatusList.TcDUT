@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetJointsEnableStatusList" Id="{8cc6d5b8-cc1e-4a1a-a326-ee2e35870af6}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetJointsEnableStatusList :
+STRUCT
+  /// J component 1
+  j1 : BOOL;
+  /// J component 2
+  j2 : BOOL;
+  /// J component 3
+  j3 : BOOL;
+  /// J component 4
+  j4 : BOOL;
+  /// J component 5
+  j5 : BOOL;
+  /// J component 6
+  j6 : BOOL;
+  /// J component 7
+  j7 : BOOL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

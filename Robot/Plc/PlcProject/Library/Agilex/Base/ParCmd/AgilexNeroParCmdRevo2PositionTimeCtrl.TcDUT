@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroParCmdRevo2PositionTimeCtrl" Id="{f7087999-5fb3-483c-a1d8-6db1cd2b977c}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmdRevo2PositionTimeCtrl :
+STRUCT
+  /// Mode
+  Mode     : STRING(16);
+  /// Thumb tip target
+  ThumbTip : DINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

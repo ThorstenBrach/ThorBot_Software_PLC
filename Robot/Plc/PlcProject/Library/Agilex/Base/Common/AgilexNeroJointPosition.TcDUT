@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroJointPosition" Id="{ed91a61b-f9fe-4fc6-9362-df89cbedeae5}">
+    <Declaration><![CDATA[TYPE AgilexNeroJointPosition :
+STRUCT
+  /// J1-Angle 
+  J1 : LREAL;
+  /// J2-Angle 
+  J2 : LREAL;
+  /// J3-Angle 
+  J3 : LREAL;
+  /// J4-Angle 
+  J4 : LREAL;
+  /// J5-Angle 
+  J5 : LREAL;
+  /// J6-Angle 
+  J6 : LREAL;
+  /// J7-Angle 
+  J7 : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,11 @@
+<HmiUsers>
+  <User name="@NoUser">
+    <Views>
+      <View name="EcMasterAddonDevice1_View" plcId="L1" instanceId="1" count="1" />
+      <View name="EcMasterAddonDevice2_View" plcId="L1" instanceId="1" count="1" />
+    </Views>
+    <Apps>
+      <App name="EventRecorder" count="10" />
+    </Apps>
+  </User>
+</HmiUsers>

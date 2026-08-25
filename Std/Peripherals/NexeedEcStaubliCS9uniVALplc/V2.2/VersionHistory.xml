@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="2.2.3.0" date="2025-01-24">
+    <ChangeItem category="Maintenance" text="Support new version of ProgrammableRobotBase." textDe="Unterstütze neue Version vom ProgrammableRobotBase."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.2.2.0" date="2024-12-10">
+    <ChangeItem category="Bugfix" text="Remove strict point check, which leads to an error when sending a point multiple times." textDe="Entferne strenge Punktprüfung, welches zu einem Fehler beim Mehrfachsenden eines Punktes führt." />
+  </ObjectVersion>
+  <ObjectVersion version="2.2.1.0" date="2024-12-06">
+    <ChangeItem category="Maintenance" text="UniVAL plc V4.5 is not supported anymore." textDe="UniVAL plc V4.5 wird nicht mehr unterstützt." />
+    <ChangeItem category="Maintenance" text="Output values corrected during brake test." textDe="Ausgabewerte beim Bremsentest korrigiert." />
+    <ChangeItem category="Maintenance" text="Implement intensive Stäubli logging." textDe="Implement intensives Stäubli Logging." />
+    <ChangeItem category="Maintenance" text="Implement error case with inconsistent MovementId on Stäubli controller side." textDe="Implementiere Fehlerfall bei inkonsistenter MovementId auf Stäubli-Seite." />
+  </ObjectVersion>
+  <ObjectVersion version="2.1.5.0" date="2024-08-07">
+    <ChangeItem category="Maintenance" text="Support uniVAL plc V4.7." textDe="Unterstützung uniVAL plc 4.7." />
+  </ObjectVersion>
+  <ObjectVersion version="2.1.4.0" date="2024-07-31">
+    <ChangeItem category="Bugfix" text="Fix incorrectly displayed unit at absolute velocity" textDe="Behebe falsch angezeigte Einheit bei absoluter Geschwindigkeit"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.3.0" date="2024-07-18">
+    <ChangeItem category="Bugfix" text="Fixed a spelling mistage in the events.osd" textDe="Einen Schreibfehler in der Events.osd behoben"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.2.0" date="2024-06-28">
+    <ChangeItem category="Bugfix"     text="Fixed an issue, that the RequestBrakeTest variable was only set if the CS9Safety.BrakeTestWarning bit was set - but if the warning periode is over, then the CS9Safety.BrakeTestTimeout bit is set and the CS9Safety.BrakeTestWarning bit is reseted" textDe="Behebt ein Problem, dass die Variable RequestBrakeTest nur gesetzt wurde, wenn das CS9Safety.BrakeTestWarning-Bit gesetzt wurde - aber wenn die Warnperiode vorbei ist, dann wird das CS9Safety.BrakeTestTimeout-Bit gesetzt und das CS9Safety.BrakeTestWarning-Bit wird zurückgesetzt"/>
+    <ChangeItem category="NewFeature" text="Added the BrakeTestTimeout variable to OutImmSpecial structure" textDe="BrakeTestTimeout Variable zur OutImmSpecial Struktur hinzugefügt"/>
+    <ChangeItem category="Maintenance" text="Compability to ProgrammableRobotBase V2.2." textDe="Kompatibilität zum ProgrammableRobotBase V2.2." />
+    <ChangeItem category="NewFeature" text="New configuration parameter to set the timeout for the command ExecuteSafeRef" textDe="Neuer Konfigurationsparameter um den Timeout für das Kommando ExecuteSafeRef setzen zu können"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.1.0" date="2024-05-22">
+    <ChangeItem category="NewFeature" text="New option to set the SafeRefSensor signal via ParImmSpecial" textDe="Neue Option um das SafeRefSensor Signals über ParImmSpecial zu setzen"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.0.0" date="2024-05-17">
+    <ChangeItem category="Maintenance" text="Support new version ProgrammableRobotBase" textDe="Unterstützen neuer ProgrammableRobotBase-Version."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.6.0" date="2024-02-22">
+    <ChangeItem category="NewFeature"    text="Introduction Parameters for setting an absolute velocity." textDe="Einführung Parameter für das Setzen einer absoluten Geschwindigkeit."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.5.0" date="2024-02-14">
+    <ChangeItem category="Documentation"    text="Revision of english documentation" textDe="Revision der englischen Dokumentation"/>
+    <ChangeItem category="Documentation"    text="Revision of german documentation"  textDe="Revision der deutschen Dokumentation"/>
+    <ChangeItem category="Bugfix"           text="Corrected some validation errors in module OODs" textDe="Einige Validierungsfehler in den Module OODs korrigiert"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.4.0" date="2024-01-25">
+    <ChangeItem category="Bugfix"    text="Adaptation of error monitoring for ExecuteBrakeTest and ExecuteSafeRef" textDe="Anpassung Fehlerüberwachung bei ExecuteBrakeTest und ExecuteSafeRef"/>
+    <ChangeItem category="Bugfix"    text="Fix linking problem with ctrlX IO's" textDe="Behebe Linking-Fehler mit den ctrlX IO's"/>
+    <ChangeItem category="Bugfix"    text="Wrong OOID in Events" textDe="Falsche OOID in Events"/>
+    <ChangeItem category="Bugfix"    text="Adjustment of the DoneMotionId evaluation due to sporadic stops" textDe="Anpassung der DoneMotionId-Auswertung aufgrund von sporadischen Stops"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.2.0" date="2023-10-05">
+    <ChangeItem category="Translation"          text="Added czech translation" textDe="Tschechische Übersetzung hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.0.0" date="2023-08-11">
+    <ChangeItem category="NewFeature" text="Circle movement support" textDe="Unterstützung von Kreisbewegung"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.13.0"    date="2023-04-20">
+    <ChangeItem category="NewFeature" text="Accelerate the transfer of points" textDe="Beschleunige den Transfer von Punkten"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.12.0" date="2022-12-21">
+    <ChangeItem category="Bugfix"     text="Fixed an issue where the continuous jogging did not work correctly" textDe="Behebt ein Problem, bei dem das kontinuierliche Joggen nicht korrekt funktioniert hat"/>
+    <ChangeItem category="Bugfix"     text="Fixed an issue where a timeout error of the McGroupStop function block could not be acknowledged" textDe="Behebt ein Problem, bei dem ein Timeout-Fehler des Funktionsblocks McGroupStop nicht quittiert werden konnte"/>
+    <ChangeItem category="NewFeature" text="Implemented RunRobotProgram function" textDe="RunRobotProgram Funktion implementiert"/>
+    <ChangeItem category="NewFeature" text="Add support for UniValPLC V4.6" textDe="Unterstützung für UniValPLC V4.6 hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.11.0" date="2022-10-05">
+    <ChangeItem category="Bugfix"  text="Fixed an issue, that the robot was not initialized after a reboot of the robot controler" textDe="Behebt ein Problem, dass der Roboter nach einem Neustart der Robotersteuerung nicht initialisiert wurde"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.10.0" date="2022-05-03">
+    <ChangeItem category="Bugfix"  text="Added a missing event text for stäubli system fault No. 398" textDe="Fehlender Event Text für Stäubli Systemfehler 398 hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.9.0" date="2022-04-04">
+    <ChangeItem category="OOD"     text="Fixed linking bug" textDe="Linking bug gefixed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.7.0" date="2022-03-11">
+    <ChangeItem category="Library" text="Moved uniVALplc_client_s4.5.99.compiled-library to NexeedStaubliUniValPlc base object" textDe="uniVALplc_client_s4.5.99.compiled-library in das NexeedStaubliUniValPlc Basis Objekt verschoben"/>
+    <ChangeItem category="OOD"     text="Added BaseRef for NexeedStaubliUnivalPlc base object" textDe="BaseRef für NexeedStaubliUnivalPlc Basis Objekt hinzugefügt"/>
+    <ChangeItem category="OOD"     text="Added Include for NxTxtLogger addon" textDe="Include für NxTxtLogger Addon hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.6.0" date="2022-01-07">
+    <ChangeItem category="Library" text="New plc library version uniVALplc_client_s4.5.99 for ctrlX"/>
+	<ChangeItem category="OOD"     text="Mapping for ctrlX added"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.5.0" date="2021-08-30">
+    <ChangeItem category="Library" text="GetFastIO: Not checking for Active flag."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.4.0" date="2021-05-27">
+    <ChangeItem category="Library" text="Fix linking IOs without FSOE. Linking of JointForce variables."/>
+    <ChangeItem category="OOD" text="Fix linking IOs without FSOE. Linking of JointForce variables."/>
+    <ChangeItem category="Library" text="Added SafeReference status 6 - Safe referencing not required."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.2.0" date="2021-04-09">
+    <ChangeItem category="OSD"     text="Fix missing exported ParImmSpecial."/>
+    <ChangeItem category="Library" text="Updated position calculation method"/>
+    <ChangeItem category="Library" text="Logging for methods StopRobot and Initialize"/>
+    <ChangeItem category="Documentation" text="Updated documentation for V1.5"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.1.0" date="2021-03-25">
+    <ChangeItem category="Library" text="Release V1.5"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.0.0" date="2021-02-26">
+    <ChangeItem category="Library" text="Adapted to new bundle functionalities V1.5"/>
+    <ChangeItem category="Library" text="Added ignore configuration functionality"/>
+    <ChangeItem category="Library" text="Added set and get fast input infos interface"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.0.0" date="2021-02-24">
+    <ChangeItem category="Library" text="Change unival plc version to V4.5"/>
+    <ChangeItem category="OSD" text="Change unival plc version to V4.5"/>
+    <ChangeItem category="Library" text="Adapted module handling to TC compiler 4024"/>
+    <ChangeItem category="Export" text="Adapted module handling to TC compiler 4024"/>
+    <ChangeItem category="Library" text="Added motor temperature diagnosis"/>
+    <ChangeItem category="Library" text="Added joint force information"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.19.0" date="2020-10-28">
+    <ChangeItem category="Library" text="Removal of userdefined tool in peripheral"/>
+    <ChangeItem category="Library" text="Bugfix: Rounding error user defined tools using continuous jog movements."/>
+    <ChangeItem category="Library" text="Bugfix: Send- and DoneMotionID, overflow and behaviour with blended movements"/>
+    <ChangeItem category="Library" text="Change in error mangement - multiple errors possible"/>
+    <ChangeItem category="OSD" text="Updated event texts"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.16.0" date="2020-10-15">
+    <ChangeItem category="Library" text="Bugfix: Rounding error user defined tools."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.15.0" date="2020-10-08">
+    <ChangeItem category="Library" text="Bugfix: Overflow of Send- and DoneID"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.14.0" date="2020-10-02">
+    <ChangeItem category="Library" text="Improved jog behaviour"/>
+    <ChangeItem category="Library" text="Bugfix: Overflow of Send- and DoneID"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.13.0" date="2020-09-25">
+    <ChangeItem category="Library" text="Changed verbose bit to inital value of FALSE"/>
+    <ChangeItem category="Library" text="StopRobot called each time reset is called"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.12.0" date="2020-09-09">
+    <ChangeItem category="Library" text="Fix positive to negative error values in checkError"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.11.0" date="2020-08-28">
+    <ChangeItem category="OOD" text="Added error message for timeout for executeContinuousJoints"/>
+    <ChangeItem category="Library" text="Improved jogging functionality - less errors, checking right coordinate systems when moving continuously, preventing staubli connection moves"/>
+    <ChangeItem category="Library" text="StopRobot only called when robot is moving"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.10.0" date="2020-06-10">
+    <ChangeItem category="OOD" text="Added parameter to deactivate automatic setting last point of list to non-blended"/>
+    <ChangeItem category="Library" text="Added parameter to ParCfg"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.9.0" date="2020-05-13">
+    <ChangeItem category="Library" text="Initialize only starts when initialize status is false"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.8.0" date="2020-03-19">
+    <ChangeItem category="Library" text="Changed title, namespace and placeholder of lib to name of compiled-library file"/>
+    <ChangeItem category="Library" text="Check status of arm power when switching arm power on/off"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.7.0" date="2020-03-09">
+    <ChangeItem category="Library" text="Force robot to stop in timeout case of StopRobot"/>
+    <ChangeItem category="Library" text="Showing error while reading safeRef in intialization of peripheral"/>
+    <ChangeItem category="OSD" text="Updated czech translations"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.6.0" date="2020-02-17">
+    <ChangeItem category="Library" text="Set last position sent to robot as absolute not as blended - equal to implementation of CS8C peripheral"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.5.0" date="2020-02-06">
+    <ChangeItem category="Library" text="Handling of overflow of movementId and internal plc point buffer"/>
+    <ChangeItem category="OSD" text="Added missing error text for Timeout stop robot"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.4.0" date="2020-01-08">
+    <ChangeItem category="OSD" text="Fix wrong library name."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.3.0" date="2019-12-13">
+    <ChangeItem category="OSD" text="Change unival plc version to V4.4.1"/>
+    <ChangeItem category="Library" text="Change unival plc version to V4.4.1"/>
+    <ChangeItem category="OOD" text="English documentation"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.2.0" date="2019-12-03">
+    <ChangeItem category="OSD" text="Updated event texts"/>
+  </ObjectVersion>
+	<ObjectVersion version="1.2.1.0" date="2019-09-06">
+		<ChangeItem category="Library" text="Moved IOs to module"/>
+		<ChangeItem category="Library" text="Check for versions on controller and PLC"/>
+		<ChangeItem category="OOD" text="Added linking for FSOE"/>
+		<ChangeItem category="OOD" text="Updated diagnosis view"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.2.0.0" date="2019-08-14">
+		<ChangeItem category="OOD" text="Change name to NEXEED"/>
+    <ChangeItem category="Library" text="Changed RemoteMCP flag for Diagnosis to RemoteMCP instead of RemoteMCP_WMS"/>
+    <ChangeItem category="OOD" text="Updated diagnosis view"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.1.5.0" date="2019-08-08">
+		<ChangeItem category="Translations"         text="Add Hungarian texts."/>
+	</ObjectVersion>
+	<ObjectVersion version="1.1.4.0" date="2019-07-31">
+		<ChangeItem category="Library" text="Execution step is reset in StopRobot()"/>
+    <ChangeItem category="Library" text="Added Reset of _stepGetTouchProbe"/>
+    <ChangeItem category="OSD" text="Added new Staubli uniVAL plc lib V4_4"/>
+    <ChangeItem category="Library" text="Added Valve1Enabled/Valve2Enabled-Signals to RobotOutputs"/>
+    <ChangeItem category="OSD" text="Added events messages from new Staubli uniVAL plc lib"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.1.1.0" date="2019-05-02">
+		<ChangeItem category="OOD" text="Added new documentation, Adjusted service view"/>
+    <ChangeItem category="Library" text="Adapted version for ProgrammableRobot V1.3"/>
+    <ChangeItem category="Library" text="Resolve dependency to AtmoIdManagerBase"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.4.0" date="2019-04-30">
+		<ChangeItem category="OSD" text="Change library vendor"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.2.0" date="2019-04-17">
+		<ChangeItem category="OOD" text="Added service HMI view"/>
+		<ChangeItem category="OOD" text="Added documentation"/>
+		<ChangeItem category="Library" text="Added safety commands"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.0.0" date="2019-03-15">
+		<ChangeItem category="Library" text="Official release version V1.0"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

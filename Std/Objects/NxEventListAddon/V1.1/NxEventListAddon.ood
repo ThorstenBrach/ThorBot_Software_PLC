@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Event List" refId="A467FB10-013E-11E1-8619-000423132FC8" version="1.1.2.0" formatVersion="1" toolVersions="4.9" hierarchyNodeType="AddOn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_9.xsd">
+	<Misc>
+		<Platform name="Nexeed Automation"/>
+		<Type name="Add-on"/>
+		<Picture path="Common\Picture.jpg"/>
+		<Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+		<Vendor name="Nexeed Automation Team"/>
+		<Visibility value="Always"/>
+		<Interface name="None"/>
+		<Description textEn="Add-on that provides a list of all currently active events. The event list is displayed in the HMI." textDe="Add-on mit einer Liste aller momentan anstehenden Events. Diese wird in der Fehlerzeile der HMI angezeigt."/>
+		<SupportedPlcTypes>
+			<PlcType name="BTC" supported="Yes"/>
+			<PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+		</SupportedPlcTypes>
+	</Misc>
+	<Common>
+		<BaseRefIds>
+			<BaseRefId  name="NxAddOnExec" refLink="A467FB0B-013E-11E1-8619-000423132FC8" version="1.0"/>
+			<Dependency name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.40"/>
+		</BaseRefIds>
+		<UseAs>
+			<Unit refLink="C92FF412-0EE3-4492-B888-B859508ACC27"/>
+		</UseAs>
+		<Templates>
+			<HmiConfig name="Export\HmiConfig.otd"/>
+		</Templates>
+	</Common>
+	<Content>
+		<Types>
+			<CodeEntity name="Addon" refId="E38CC34C-6F6D-4961-8CE0-D08E2277ECC5" baseType="OpconEventList" codeTemplate="Export\AddonFb.otd"/>
+		</Types>
+		<Variables>
+			<Variable name="" refLink="E38CC34C-6F6D-4961-8CE0-D08E2277ECC5" refId="C92FF412-0EE3-4492-B888-B859508ACC27"/>
+		</Variables>
+	</Content>
+</Object>

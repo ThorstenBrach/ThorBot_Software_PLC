@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="Mode Handler Template" refId="A467FB1D-013E-11E1-8619-000423132FC8" version="1.5.5.0" formatVersion="1" toolVersions="4.7" hierarchyNodeType="ModeHandler" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_7.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Picture path="Common\Picture.png"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Always"/>
+    <Interface name="None"/>
+    <Description textEn="A ModeHandler manages operation modes and respective sequence chains." textDe="Ein ModeHandler verwaltet Betriebsarten und ihre zugeordneten Schrittketten."/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId refLink="A467FB07-013E-11E1-8619-000423132FC8" version="1.0" name="NxModeHandler"/>
+      <Dependency refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.65" name="NxBase"/>
+    </BaseRefIds>
+    <UseAs>
+      <Unit refLink="08CE072E-5B62-479A-B140-2713F2DD1569"/>
+      <Extension refLink="804B3AE5-77DF-4227-9006-FAB7D6F87251"/>
+      <SequenceEnum refLink="C74E9ACE-4443-4E0A-8111-63A66648A405"/>
+    </UseAs>
+    <Templates>
+      <ApplyParametersStartup name="Export\StartupParams.otd"/>
+    </Templates>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="Unit" baseType="OpconModeHandler" codeTemplate="Export\UnitFb.otd" refId="729902F7-88A7-4BC8-A85A-253DA066A2CC"/>
+      <CodeEntity name="Extension" baseType="OpconModeHandlerExtension" codeTemplate="Export\ExtensionFb.otd" refId="CAC8A0D7-1BBE-4FD3-86C7-6C6159B3F3E8"/>
+      <Enum name="Mode" varType="17" refId="C74E9ACE-4443-4E0A-8111-63A66648A405">
+        <EnumItem name="UNDEFINED" index="0"/>
+      </Enum>
+    </Types>
+    <Variables>
+      <Variable name="Unit" refLink="729902F7-88A7-4BC8-A85A-253DA066A2CC" refId="08CE072E-5B62-479A-B140-2713F2DD1569"/>
+      <Variable name="Extension" refLink="CAC8A0D7-1BBE-4FD3-86C7-6C6159B3F3E8" refId="804B3AE5-77DF-4227-9006-FAB7D6F87251"/>
+    </Variables>
+    <Sequences>
+    </Sequences>
+    <ManualFunctions allowRemoteAccess="true"/>
+  </Content>
+  <Parameters>
+    <ParameterValue name="StartupPanelToken" refId="94BDD183-B604-46A1-9F1F-99240D45C50F" varType="BYTE" initialValue="1" variable="true" textDe="Token-Nummer für aktiviertes (HMI) Panel beim Systemstart. Nur relevant in Projekten mit mehreren Panels (Dokumentation: Mehrere Bedienstellen). Das Panel-Token kann unter Zielsysteme für jede HMI definiert werden." textEn="Token for active (HMI) panel at system startup. Only relevant for projects with multiple panels (documentation: Multiple Control Positions). The panel token number can be defined in Target Systems for every HMI."/>
+    <ParameterValue name="PanelTokenChangeDuration" refId="C9FFF579-1FE8-4C3A-957C-4C791B4816F9" varType="UDINT" initialValue="15" textDe="Wartezeit in Sekunden beim Anfordern des Bedienrechts auf einem Panel. Nur relevant bei Mehrfach-HMI-Projekten. Im SPS-Export wird die Variable Extension.TokenChangeSetCountdown entsprechend gesetzt falls ungleich Standardwert. Die Zeit sollte nur nach Risikobeurteilung (gegenseitige Einsehbarkeit der Bedienstellen beachten) reduziert werden. (Standardwert: 15s)" textEn="Waiting time in seconds when requesting operating rights on a panel. Only relevant for multi HMI projects. In the PLC export, the variable Extension.TokenChangeSetCountdown is set accordingly if unequal default value. Time should only be reduced after risk assessment  (observe mutual visibility of the operating positions). (default value: 15s)"/>
+    <ParameterValue name="OnUnitOperationalEnter" hierarchy="Generated code" refId="D4D097AE-4669-4C3B-8509-0D3E4E05724F" varType="11" textDe="Methode OnUnitOperationalEnter anlegen?" textEn="Create method OnUnitOperationalEnter?"/>
+    <ParameterValue name="OnUnitOperationalLeave" hierarchy="Generated code" refId="6BAC754D-FE53-47C2-BA3F-8471B7F285A7" varType="11" textDe="Methode OnUnitOperationalLeave anlegen?" textEn="Create method OnUnitOperationalLeave?"/>
+    <ParameterValue name="OnCheckDataConsistency" hierarchy="Generated code" refId="7BE2C396-1328-4A5C-921B-78602DCE1B8D" varType="11" textDe="Methode OnCheckDataConsistency anlegen?" textEn="Create method OnCheckDataConsistency?"/>
+  </Parameters>
+</Object>

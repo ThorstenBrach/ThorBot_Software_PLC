@@ -1,0 +1,714 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+    <!-- Unit -->
+    <CodeEntity name="ProgrammableRobotUnit" baseType="OpconExecUnit">
+      <Item name="ParImm" structRef="ProgrammableRobotParImm">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+        </Properties>
+      </Item>
+      <Item name="OutImm" structRef="ProgrammableRobotOutImm">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+        </Properties>
+      </Item>
+      <Item name="Diagnosis" structRef="ProgrammableRobotDiagnosis">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+        </Properties>
+      </Item>
+    </CodeEntity>
+      
+    <!-- Extension -->
+    <CodeEntity name="ProgrammableRobotExtension" baseType="OpconExecUnitExtension">     
+      <Item name="ViewGlobal" structRef="ProgrammableRobotViewGlobal">
+        <Properties>
+          <Property name="ParameterDirection" value="3"/>
+        </Properties>
+      </Item>
+      <Item name="ViewRobotControlManager" structRef="ProgrammableRobotViewRobotControlManager">
+        <Properties>
+          <Property name="ParameterDirection" value="3"/>
+        </Properties>
+      </Item>
+      <Item name="ViewOverview" structRef="ProgrammableRobotViewOverview">
+        <Properties>
+          <Property name="ParameterDirection" value="3"/>
+        </Properties>
+      </Item>
+
+      <Item name="LabelUserPosition1Button" varType="STRING">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+        </Properties>
+      </Item>
+      <Item name="LabelUserPosition2Button" varType="STRING">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+        </Properties>
+      </Item>
+      <Item name="LabelUserPosition3Button" varType="STRING">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+        </Properties>
+      </Item>
+
+      <Item name="DeactivateInternalLogicManFunctions" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+        </Properties>
+      </Item>
+      
+      <!-- Parameters of FB-->
+      <Item name="AbortMovement" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+        </Properties>
+      </Item>
+      <Item name="ParCmd" structRef="ProgrammableRobotParCmd">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+        </Properties>
+      </Item>
+      <Item name="SpecificRobotInformations" structRef="ProgrammableRobotSpecificInformations">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+        </Properties>
+      </Item>
+      <Item name="OutImm" structRef="ProgrammableRobotOutImm">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="OperatingState" varType="DINT">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="OperatingStateTextString" varType="STRING">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ToolManagerVisible" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="TemplateViewVisible" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <!-- Manual functions --> 
+      <!-- Variables for IProgrammableRobotBase-->
+      <Item name="ExecGetPosition" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseGetPosition" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningGetPosition" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeGetPosition" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecGetJointAngles" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseGetJointAngles" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningGetJointAngles" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeGetJointAngles" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecInitialize" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseInitialize" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningInitialize" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeInitialize" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      
+      <Item name="ExecGetForwardKinematics" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>      
+          <Property name="OpcUaAccess" value="ReadWrite"/>	
+        </Properties>
+      </Item>
+      <Item name="ReleaseGetForwardKinematics" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>     
+          <Property name="OpcUaAccess" value="Read"/>	
+        </Properties>
+      </Item>
+      <Item name="RunningGetForwardKinematics" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>    
+          <Property name="OpcUaAccess" value="Read"/>	
+        </Properties>
+      </Item>
+      <Item name="ExecTimeGetForwardKinematics" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>       
+          <Property name="OpcUaAccess" value="Read"/>	
+        </Properties>
+      </Item>
+
+      <Item name="ExecGetInverseKinematics" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>      
+          <Property name="OpcUaAccess" value="ReadWrite"/>	
+        </Properties>
+      </Item>
+      <Item name="ReleaseGetInverseKinematics" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>     
+          <Property name="OpcUaAccess" value="Read"/>	
+        </Properties>
+      </Item>
+      <Item name="RunningGetInverseKinematics" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>     
+          <Property name="OpcUaAccess" value="Read"/>	
+        </Properties>
+      </Item>
+      <Item name="ExecTimeGetInverseKinematics" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>      
+          <Property name="OpcUaAccess" value="Read"/>	
+        </Properties>
+      </Item>
+
+      <Item name="ExecLoadReferenceCoordinateSystem" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseLoadReferenceCoordinateSystem" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningLoadReferenceCoordinateSystem" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeLoadReferenceCoordinateSystem" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecSaveReferenceCoordinateSystem" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseSaveReferenceCoordinateSystem" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningSaveReferenceCoordinateSystem" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeSaveReferenceCoordinateSystem" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecShutdown" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseShutdown" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningShutdown" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeShutdown" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+  
+      <Item name="ExecExecuteRobotPath" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteRobotPath" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteRobotPath" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteRobotPath" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteRobotPoint" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteRobotPoint" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteRobotPoint" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteRobotPoint" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteContinuousCartesian" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteContinuousCartesian" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteContinuousCartesian" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteContinuousCartesian" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteContinuousJoints" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteContinuousJoints" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteContinuousJoints" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteContinuousJoints" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteContinuousAdditionalAxes" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteContinuousAdditionalAxes" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteContinuousAdditionalAxes" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteContinuousAdditionalAxes" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteTcp" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteTcp" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteTcp" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteTcp" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteRobotPathByIdentifier" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteRobotPathByIdentifier" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteRobotPathByIdentifier" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteRobotPathByIdentifier" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteRobotPathByRobotPointList" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteRobotPathByRobotPointList" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteRobotPathByRobotPointList" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteRobotPathByRobotPointList" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecUserPosition1" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseUserPosition1" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningUserPosition1" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeUserPosition1" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecUserPosition2" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseUserPosition2" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningUserPosition2" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeUserPosition2" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecUserPosition3" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseUserPosition3" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningUserPosition3" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeUserPosition3" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecSetArmPower" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseSetArmPower" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningSetArmPower" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeSetArmPower" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+
+      <Item name="ExecExecuteApplicationList" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="ReadWrite"/>
+        </Properties>
+      </Item>
+      <Item name="ReleaseExecuteApplicationList" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="RunningExecuteApplicationList" varType="BOOL">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      <Item name="ExecTimeExecuteApplicationList" varType="TIME">
+        <Properties>
+          <Property name="ParameterDirection" value="2"/>
+          <Property name="OpcUaAccess" value="Read"/>
+        </Properties>
+      </Item>
+      
+      <!-- Template variables-->
+      <Item name="Template_RobotPointListHasPoints"       varType="BOOL" />
+      <Item name="Template_NumRobotPointsInList"          varType="UDINT" />
+      <Item name="Template_ExecBuildList"                 varType="BOOL" />
+      <Item name="Template_ExecList"                      varType="BOOL" />
+      <Item name="Template_DeleteRemainingPath"           varType="BOOL" />
+      <Item name="Template_CurrPosUndefined"              varType="BOOL" />
+      <Item name="Template_CurrAreaUndefined"             varType="BOOL" />
+      <Item name="Template_SelectedEnum"                  varType="INT" />
+      <Item name="Template_NumAvailableNestEnums"         varType="UDINT" />
+      <Item name="Template_EnumNames"                     varType="STRING"                    limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" exportMembers="False"/>
+      <Item name="Template_EnumValues_Target"             varType="UDINT"                     limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" exportMembers="False"/>
+      <Item name="Template_EnumValues_CurrArea"           varType="UDINT"                     limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" exportMembers="False"/>
+      <Item name="Template_EnumValues_CurrPos"            varType="UDINT"                     limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" exportMembers="False"/>
+      <Item name="Template_EnumValues_AreaVisibility"     varType="11"                        limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" exportMembers="False"/>
+      <Item name="Template_EnumValues_PosVisibility"      varType="11"                        limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" exportMembers="False"/>
+      <Item name="Template_EnumValues_TargetVisibility"   varType="11"                        limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" exportMembers="False"/>
+      <Item name="Template_List_ID"                       varType="8"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="Template_List_X"                        varType="5"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="Template_List_Y"                        varType="5"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="Template_List_Z"                        varType="5"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="Template_List_MM"                       enumRef="ProgrammableRobotMoveMode" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="Template_List_Comment"                  varType="8"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="Template_RemainingPathVisible"          varType="BOOL" />
+      <Item name="ApplicationList_List_ID"                varType="8"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="ApplicationList_List_X"                 varType="5"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="ApplicationList_List_Y"                 varType="5"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="ApplicationList_List_Z"                 varType="5"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="ApplicationList_List_MM"                enumRef="ProgrammableRobotMoveMode" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="ApplicationList_List_Comment"           varType="8"                         limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" exportMembers="False"/>
+      <Item name="ApplicationList_NumRobotPointsInList"   varType="UDINT" />
+    </CodeEntity>
+
+    <!-- Wizard manager template -->
+    <CodeEntity name="ProgrammableRobotWizardManagerTemplate" baseType="ProgrammableRobotWizardManagerBaseTemplate">
+      <Item name="AnyWizardIsRunning"            varType="BOOL" />
+      <Item name="WizardIsLocked"                varType="BOOL" />
+      <Item name="HintActive"                    varType="BOOL" />
+      <Item name="SelectedElementInfo"           varType="STRING" />
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotWizardManagerBaseTemplate" >
+      <Item name="ExecCreate"                    varType="BOOL" />
+      <Item name="ExecEdit"                      varType="BOOL" />
+      <Item name="ExecUpdateElements"            varType="BOOL" />
+      <Item name="ExecCopy"                      varType="BOOL" />
+      <Item name="ExecDelete"                    varType="BOOL" />
+      <Item name="ExecSpecial"                   varType="BOOL" />
+      <Item name="DeleteAckn"                    varType="BOOL" />
+      <Item name="DeleteCancel"                  varType="BOOL" />
+      <Item name="SelectedWizard"                varType="UDINT" />
+      
+      <Item name="ElementNames"    varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_WIZARD_MANAGER_LIST_ELEMENTS" 	exportMembers="False"	/>
+      <Item name="ElementStates"   varType="INT"    limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_WIZARD_MANAGER_LIST_ELEMENTS" 	exportMembers="False"	/>
+      <Item name="NumAvailableElements" varType="UDINT" />
+
+      <Item name="SelectedElement"               varType="INT" />
+      <Item name="SelectedElementName"           varType="STRING" />
+      <Item name="SelectedElementId"             varType="STRING" />
+      <Item name="SelectedElementPath"           varType="STRING" />
+      <Item name="SelectedElementDetailsVisible" varType="BOOL" />
+
+      <Item name="EditButtonEnabled"             varType="BOOL" />
+      <Item name="CreateButtonEnabled"           varType="BOOL" />
+      <Item name="CopyButtonEnabled"             varType="BOOL" />
+      <Item name="DeleteButtonEnabled"           varType="BOOL" />
+
+
+      <Item name="ViewName"                      varType="STRING" />
+      <Item name="SearchString"                  varType="STRING" />
+      <Item name="DeleteDialogOn"                varType="BOOL" />
+    </CodeEntity>
+    
+	</TypesDef>
+</OpconStdDefinition>

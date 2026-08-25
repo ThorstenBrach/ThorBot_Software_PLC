@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB08-013E-11E1-8619-000423132FC8">
+      <EventText id="500">
+        <Text lcid="1031" value="Die hinzugefügte Unit ist nicht betriebsartenbasiert. An einen ModeForwarder können nur betriebsartenbasierte Units angehängt werden." />
+        <Text lcid="1033" value="The added unit is not a mode based unit. Only mode based units can be added to a ModeForwarder." />
+        <Text lcid="3082" value="La unidad añadida no está basada en la unidad modo. Solo unidades basadas en el modo puede ser añadidas a un ModeFowarder." />
+        <Text lcid="1036" value="L'unité ajoutée n'est pas basée sur des modes de fonctionnement. Seule une unité basée sur des modes de fonctionnement peut être ajoutée à un ModeForwarder." />
+        <Text lcid="1038" value="A hozzáadott unit nem működési mód alapú unit. A ModeForwarder - hez csak működési mód alapú unit adható." />
+        <Text lcid="2052" value="添加的单位不是基于模式的单位。 只能将基于模式的单位添加到 ModeForwarder。" />
+        <Text lcid="2070" value="A Unit adicionada não se baseia no modo de operação. A um ModeForwarder podem ser anexadas apenas Units baseadas no modo de operação." />
+      </EventText>
+      <EventText id="501">
+        <Text lcid="1031" value="Es ist nicht möglich, einem ModeForwarder Ablaufketten, Cancel, Init oder Subketten hinzuzufügen." />
+        <Text lcid="1033" value="It is not possible to add sequence chains, cancel, init or subchains to a ModeForwarder." />
+        <Text lcid="3082" value="No es posible añadir secuencias de cadenas, cancelar, iniciar o subcadenas a un ModeForwarder." />
+        <Text lcid="1036" value="Impossible d'ajouter des chaînes de déroulement, Cancel (Annuler), Init (Initialiser) ou des sous-chaînes à un ModeForwarder." />
+        <Text lcid="1038" value="A ModeForwarder - hez nem lehetséges folyamat, cancel, init, subchain hozzáadása" />
+        <Text lcid="2070" value="Não é possível adicionar cadeias de sequências, Cancel, Init ou subcadeias a um ModeForwarder." />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

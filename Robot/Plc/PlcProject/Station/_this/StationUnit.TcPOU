@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StationUnit" Id="{89d048bc-8259-44fb-bc9c-674c157c528a}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StationUnit EXTENDS OpconModeHandler
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="DdlErrorVars">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnApplyOutputs" Id="{66203776-e3e1-4702-b812-0c3329b7bb3c}">
+      <Declaration><![CDATA[/// Set output values of this handler
+METHOD PROTECTED OnApplyOutputs
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyOutputsReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE Reason
+OF
+  OpconApplyOutputsReason.EXECUTION_DONE:
+    // executed when a command finished (e.g. for OutCmd)
+
+  OpconApplyOutputsReason.IMMEDIATELY:
+    // executed every cycle (e.g. for immediate outputs)
+
+
+    // condition for "location is empty" (parsed)
+    IsEmpty := FALSE;
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnApplyParameters" Id="{fa0ec330-1c21-419e-81ce-b98b14b05fb1}">
+      <Declaration><![CDATA[/// Set/copy parameters to internal symbols, children, chains and addons
+METHOD PROTECTED OnApplyParameters
+////<OES_INFO Mode="Merge" Areas="4/4" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnApplyParameters(Reason);
+
+CASE Reason
+OF
+  OpconApplyParReason.STARTUP:
+    // executed once in the first cycle after PLC start
+    ////<OES_CODE MergeId="Startup">{{{
+    Station.SqM_Manual.rUnit REF= THIS^;
+    Station.SqM_Auto.rUnit   REF= THIS^;
+    Station.SqM_Home.rUnit   REF= THIS^;
+
+
+    // EcMasterAddonDevice1 ()
+    Station.EcMasterAddonDevice1.ParCfg.iOpconEcMaster := _Device1;
+    Station.EcMasterAddonDevice1.ParCfg.IssueErrorAsSoftError := FALSE;
+
+
+    // EcMasterAddonDevice2 ()
+    Station.EcMasterAddonDevice2.ParCfg.iOpconEcMaster := _Device2;
+    Station.EcMasterAddonDevice2.ParCfg.IssueErrorAsSoftError := FALSE;
+
+
+
+    ////<END_OES_CODE>}}}
+    
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time before the unit state changes from DISABLED to OPERATIONAL (e.g. for ParCfg)
+    ////<OES_CODE MergeId="Configuration">{{{
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.EXECUTION_STARTED:
+    // executed once every time execution of unit is started (e.g. for ParCmd)
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change; by default not in case of fast online change (e.g. for reinitialization of pointers and references)
+    ////<OES_CODE MergeId="OnlineChange">{{{
+    Station.SqM_Manual.rUnit REF= THIS^;
+    Station.SqM_Auto.rUnit   REF= THIS^;
+    Station.SqM_Home.rUnit   REF= THIS^;
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.IMMEDIATELY:
+    // executed every cycle (e.g. for ParImm). Occurs before OpconApplyParReason.STARTUP in the very first cycle.
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{b46e023a-76c1-4783-8195-982cf6613522}">
+      <Declaration><![CDATA[/// Cyclical actions beginning with first PLC cycle (i.e. data not yet loaded, parameters not yet applied)
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CyclicCall">{{{
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnInitHierarchy" Id="{3c1e7449-41b4-420a-845f-9766c415147a}">
+      <Declaration><![CDATA[/// Initialize hierarchy (automatically generated)
+METHOD PUBLIC OnInitHierarchy
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnInitHierarchy();
+
+////<OES_CODE MergeId="InitHierarchy">{{{
+
+// Set own object ID
+_stdObjectData.ObjectId := OpconObjectIdFromString('9AB92CC7-A2B8-4AB5-A6C1-955273A01A77');
+
+// Add Agv
+Agv.Unit.InstanceID := 5;
+Agv.Unit.AddExtension(Agv.Extension);
+AddUnit(Agv.Unit);
+
+// Add Body
+Body.Unit.InstanceID := 7;
+Body.Unit.AddExtension(Body.Extension);
+AddUnit(Body.Unit);
+
+// Add Safety
+Safety.Unit.InstanceID := 17;
+Safety.Unit.AddExtension(Safety.Extension);
+AddUnit(Safety.Unit);
+
+// Add modes
+AddMode(Station.SqM_Manual, StationMode.MANUAL);
+AddMode(Station.SqM_Auto,   StationMode.AUTO);
+AddMode(Station.SqM_Home,   StationMode.HOME);
+
+// Add add-ons
+Station.EventList.InstanceId := 3;
+AddAddOn(Station.EventList);
+
+Station.EcMasterAddonDevice1.InstanceId := 4;
+AddAddOn(Station.EcMasterAddonDevice1);
+
+Station.EcMasterAddonDevice2.InstanceId := 9;
+AddAddOn(Station.EcMasterAddonDevice2);
+
+Station.GameController.InstanceId := 10;
+AddAddOn(Station.GameController);
+
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnUnitOperational" Id="{03f05f9e-c6c8-48d0-b284-6a414eebd223}">
+      <Declaration><![CDATA[/// Called while in unit state OPERATIONAL (data have already been loaded)
+METHOD PROTECTED OnUnitOperational : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Call base method (do not change the return value of OnUnitOperational)
+OnUnitOperational := SUPER^.OnUnitOperational();
+
+////<OES_CODE MergeId="DdlConnections">{{{
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

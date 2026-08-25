@@ -1,0 +1,32 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost2" SmartControlName="Base_PalletLevelPicture" Location="537, 152" Size="260, 280" TabIndex="2472">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepGenerate.RobotPointListNotAvailable" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="0, 55" Size="500, 48" TabIndex="2446">
+        <property.LocalizedText TextPrefix="DescriptionGeneratePallet" TextGroup="ProgrammableRobot" Text="DescriptionGeneratePallet" TextOn="DescriptionGeneratePallet" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" BackColor="Transparent" Location="0, 16" Size="232, 32" TabIndex="2445">
+        <property.LocalizedText TextPrefix="Generate" TextGroup="ProgrammableRobot" Text="Generate" TextOn="Generate" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_RobotPointListEditorSimple" Location="0, 185" Size="500, 325" TabIndex="2430">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepGenerate.RobotPointListNotAvailable" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Button wfml:ID="Mod_Button1" BoschStyleBackColorOn="LightBlue" SetMode="BitOn" Location="0, 111" Size="184, 56" TabIndex="2429">
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepGenerate.GenerateRobotPointList" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepGenerate.GenerateRobotPointList" />
+        <property.LocalizedText TextPrefix="GeneratePallet" TextGroup="ProgrammableRobot" Text="GeneratePallet" TextOn="GeneratePallet" />
+      </Mod_Button>
+    </property.Controls>
+  </SmartControl>
+</wfml>

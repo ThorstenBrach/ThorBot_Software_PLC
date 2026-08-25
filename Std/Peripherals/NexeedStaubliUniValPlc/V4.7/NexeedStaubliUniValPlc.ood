@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Peripheral objectName="UniValPLC" refId="A46801FA-013E-11E1-8619-000423132FC8" version="4.7.0.0" formatVersion="1" toolVersions="4.2" type="NonBus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodPeripheralSchema_V4_2.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Picture path="Common\Picture.jpg"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Staeubli"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Base object for Stäubli UniValPLC" textDe="Basisobjekt für Stäubli UniValPLC"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="NotTested"/>
+      <PlcType name="CXA" supported="NotTested"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Content>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="27CFFC57-C785-4B44-8D72-18113F52E7AF"/>
+    </PlcContent>
+  </Content>
+</Peripheral>

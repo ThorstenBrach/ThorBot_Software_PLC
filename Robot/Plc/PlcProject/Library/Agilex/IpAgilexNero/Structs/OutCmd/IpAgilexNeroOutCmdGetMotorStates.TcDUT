@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetMotorStates" Id="{1512cb87-e017-44be-b67c-1bd369f14c2d}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetMotorStates :
+STRUCT
+  /// Motor position
+  mot_position : LREAL;
+  /// Motor velocity
+  mot_velocity : LREAL;
+  /// Motor current
+  mot_current  : LREAL;
+  /// Motor torque
+  mot_torque   : LREAL;
+  /// Feedback rate in hertz
+  Hz           : LREAL;
+  /// Message timestamp
+  MsgTs        : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

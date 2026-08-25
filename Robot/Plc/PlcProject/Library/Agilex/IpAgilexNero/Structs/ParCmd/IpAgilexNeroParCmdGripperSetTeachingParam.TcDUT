@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdGripperSetTeachingParam" Id="{81dcb4e5-7882-4473-bf92-b2d00660f50b}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdGripperSetTeachingParam :
+STRUCT
+  /// Maximum range configuration
+  MaxRangeConfig : DINT;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

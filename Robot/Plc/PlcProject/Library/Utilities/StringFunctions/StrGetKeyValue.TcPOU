@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="StrGetKeyValue" Id="{332b81ca-9a5c-48ca-a3eb-c7971425d5db}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION StrGetKeyValue
+VAR_INPUT
+  /// content string
+  Str   : STRING(255);
+END_VAR
+
+VAR_OUTPUT
+  /// Key Name
+  Key   : STRING(255);
+  /// Value of the key
+  Value : STRING(255);
+END_VAR
+
+VAR_STAT
+  /// internal split array
+ _splitArray : ARRAY[1..255] OF STRING(255);  
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrSplit( Str, '=', _splitArray);
+
+Key   := _splitArray[1];
+Value := _splitArray[2];
+ ]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

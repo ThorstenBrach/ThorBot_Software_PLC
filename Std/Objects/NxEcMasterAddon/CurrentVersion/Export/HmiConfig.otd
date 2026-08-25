@@ -1,0 +1,113 @@
+﻿<%using System.Xml.Linq from System.Xml.Linq %>
+<%using System.Xml from System.Xml %>
+<%using Bosch.OpCon.Engineering.ControlSystems %>
+<%using Bosch.OpCon.Engineering.ControlSystems.Interfaces %>
+<%using System.Collections.Generic %>
+<%using Bosch.OpCon.Engineering.Types %>
+<%para 4CDFB787-393B-4CFE-A5B8-2870A006E816; BusMaster %>
+    <%=BuildBusDiagNode(BusMaster, @configurationRoot) %><%CodeMemberStart
+
+private List<PeripheralUnitDrop> _enabledPhysicalSlaveList;
+private List<PeripheralUnitDrop> _physicalSlaveList;
+
+string BuildBusDiagNode(ChannelDrop ChannelNode, ConfigurationSettingsDrop root)
+{
+  if(ChannelNode.Parent.Disabled)
+    return string.Empty;
+
+   XElement busDiag = new XElement("BusDiag");
+   busDiag.Add(new XAttribute("plcType", root.PlcType.ToString()));
+   busDiag.SetAttributeValue("name", ChannelNode.Parent.Name);
+   _physicalSlaveList =  ChannelNode.Parent.PhysicalSlaveList;   
+   _enabledPhysicalSlaveList =  new List<PeripheralUnitDrop>();   
+   GetAllPhysicalSlaves(_physicalSlaveList, _enabledPhysicalSlaveList);
+   busDiag.SetAttributeValue("nbrPeripherals", (_enabledPhysicalSlaveList.Count).ToString());//Anzahl Diagnosefähiger Teilnehmer
+   if(ChannelNode.Parent.PeripheralInstance != null)
+     busDiag.SetAttributeValue("variable", ChannelNode.Parent.PeripheralInstance.HmiFullName);
+   else
+     busDiag.SetAttributeValue("variable", "");
+   busDiag.Add(BuildBusConfig(ChannelNode.Parent, true));
+   
+  return busDiag.ToString(SaveOptions.DisableFormatting);
+}
+
+void GetAllPhysicalSlaves(List<PeripheralUnitDrop> physicalSlaves, List<PeripheralUnitDrop> allPhysicalSlaves)
+{
+  // --- loop all childs of the current parent
+  foreach (PeripheralUnitDrop slave in physicalSlaves)
+    if(!slave.Disabled)
+      allPhysicalSlaves.Add(slave);  
+}
+
+XElement BuildBusConfig(PeripheralUnitDrop PeripheralNode, bool masterNode)
+{
+  XElement peripheralNode = new XElement("Peripheral");
+  peripheralNode.SetAttributeValue("name", PeripheralNode.Name);
+  peripheralNode.SetAttributeValue("deviceTypeName", PeripheralNode.DeviceTypeName);
+  peripheralNode.SetAttributeValue("type", PeripheralNode.Type);
+  if(!PeripheralNode.Disabled)
+  {
+    if(!masterNode)
+    {
+      int index = _enabledPhysicalSlaveList.IndexOf(PeripheralNode);
+        index = (index != -1) ? (index + 1) : index;
+    
+      peripheralNode.SetAttributeValue("index", GetDiagnoseIndex(PeripheralNode));
+    }
+    if(PeripheralNode.DigitalIos.Count > 0)
+    {
+      XElement digitalIosNode = new XElement("DigitalIos"); 
+      foreach(DigitalIoDrop digitalIo in PeripheralNode.DigitalIos)
+      {
+        XElement digitalIoNode = new XElement("DigitalIo");
+        digitalIoNode.SetAttributeValue("type", digitalIo.DigitalIoType);
+        
+        if(digitalIo.Variable != null)
+        {
+          digitalIoNode.SetAttributeValue("variable",digitalIo.Variable.HmiFullName);
+      	digitalIoNode.SetAttributeValue("name",digitalIo.Name);
+        }
+        digitalIosNode.Add(digitalIoNode);
+      }
+      peripheralNode.Add (digitalIosNode);
+    }
+    
+    if(PeripheralNode.Items.Count > 0)
+    {  
+      XElement peripheralsNode = new XElement("Peripherals"); 
+      foreach(PeripheralUnitDrop peripheralUnit in PeripheralNode.Items)
+      {
+        if(!peripheralUnit.Disabled)
+        {
+          XElement childUnit = BuildBusConfig(peripheralUnit, false);
+          peripheralsNode.Add(childUnit);
+        }
+      }
+      peripheralNode.Add (peripheralsNode);
+    }
+  }
+  return peripheralNode;
+}
+
+int GetDiagnoseIndex(PeripheralUnitDrop Peripheral)
+{
+  bool diagnoseable =  false;
+  int index = _enabledPhysicalSlaveList.IndexOf(Peripheral);
+  
+  if(index == -1)
+    return -2; //peripherals like endterminals or powersupply 
+
+  index++;
+
+  if(Peripheral.PeripheralInstance == null)
+   return -1;
+
+  CodeEntityDrop entityDrop = Peripheral.PeripheralInstance.DefinitionType as CodeEntityDrop;
+  
+  if(entityDrop != null)
+    if(!entityDrop.DerivesFrom("OpconEcSlave"))
+      index = -1;
+
+  return index;
+}
+CodeMemberEnd%>

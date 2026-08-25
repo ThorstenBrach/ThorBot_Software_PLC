@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="Deg2Rad" Id="{e0eba7d2-823b-41a8-a785-a2b92c527128}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION Deg2Rad : LREAL
+VAR_INPUT
+  Degree : LREAL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[Deg2Rad := Degree * ( PI / 180);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

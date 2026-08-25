@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrInsert" Id="{2a5efe6f-c25d-4403-85a8-e3edade01a0d}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns a string where the given sub string is included at the given position
+FUNCTION StrInsert : STRING(255)
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// position where to insert the sub string
+  Pos      : INT;
+  /// sub string with the new character(s)
+  SubStr   : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrInsert := LEFT(Str, Pos);
+StrInsert := CONCAT(StrInsert,SubStr);
+StrInsert := CONCAT(StrInsert,RIGHT(Str,LEN(Str)- Pos));]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.20.0" date="2024-03-25">
+    <ChangeItem category="Maintenance" text="Updated PLC support type" textDe="PLC Supporttyp überarbeitet"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.19.0" date="2024-03-04">
+    <ChangeItem category="Translation" text="Czech translations added" textDe="Tschechische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.18.0" date="2022-12-06">
+    <ChangeItem category="Translation" text="Aktualisierung der ADS Fehlertexte" textDe="Update ADS error texts"/>
+    <ChangeItem category="Translation" text="Add Portuguese translation" textDe="Füge portugisische Übersetzung hinzu"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.16.0" date="2021-11-23">
+    <ChangeItem category="Translation" text="Added Chinese translations" textDe="Chinesische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.15.0" date="2010-01-02">
+    <ChangeItem category="EventTexts" text="Bugfix event text"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.14.0" date="2019-11-07">
+    <ChangeItem category="Library" text="OpconMapSystemError_BTC() returns native error code in additional text on unknown ads errors"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.13.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.12.0" date="2019-04-23">
+    <ChangeItem category="EventTexts" text="added/corrected/updated TwinCAT3 errors according to Beckhoff homepage April, 23 2019"/>
+    <ChangeItem category="Library"    text="added/corrected/updated mapping of TwinCAT3 errors according to Beckhoff homepage April, 23 2019"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.11.0" date="2019-03-15">
+    <ChangeItem category="Translation" text="added French"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.10.0" date="2018-11-16">
+    <ChangeItem category="Library" text="Add Random function"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.9.0" date="2018-08-31">
+    <ChangeItem category="Library" text="OpconMapSystemError_BTC() returns native error code on unknown ads errors"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.8.0" date="2018-02-26">
+    <ChangeItem category="Library" text="add structure OpconEvent and enum OpconEventClass moved from OpconBase"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.7.0" date="2017-10-27">
+    <ChangeItem category="Library" text="SysTimeRtc.SetTime() did work only once"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.6.0" date="2017-04-24">
+    <ChangeItem category="Library" text="removed global version info"/>
+    <ChangeItem category="Library" text="corrected comments"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.5.0" date="2017-04-24">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.4.0" date="2017-03-06">
+    <ChangeItem category="Translation" text="added French"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.3.0" date="2016-11-17">
+    <ChangeItem category="Library" text="internal optimizations for TwinCAT 3.1.4020"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.2.0" date="2015-02-17">
+    <ChangeItem category="EventTexts" text="Added missing English texts"/>
+    <ChangeItem category="EventTexts" text="Translated some texts into German"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2014-07-17">
+    <ChangeItem category="Library" text="Bugfix: In unkown timezones the timeshift was calculated in a wrong way"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2014-03-28">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

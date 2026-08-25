@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="IpAgilexNeroConstants" Id="{d01577f5-9042-4f1a-8524-e9581e8b1d08}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+  /// OpCon Object ID
+  OOID : OOID_T           := opconObjectIdFromString('ADD_NEW_GUIDE_HERE');  
+  /// Maximal receive data length
+  MAX_RECV_DATA_LENGTH    : UDINT := 2048;
+  /// Maximal send data length  
+  MAX_SEND_DATA_LENGTH    : UDINT := 1024;
+  /// Line feed
+  CRLF                    : STRING := '$R$N';
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DeployConfig>
+  <DeployOptions>
+    <DeployOption envVar="%HmiVersion%">V5_11</DeployOption>
+    <DeployOption envVar="%IsPlc%">True</DeployOption>
+    <DeployOption envVar="%PlcType%">BTC</DeployOption>
+    <DeployOption envVar="%HmiIfRequired%">True</DeployOption>
+    <DeployOption envVar="%HmiForceUpdate%">False</DeployOption>
+    <DeployOption envVar="%OpconAppFiles%">True</DeployOption>
+    <DeployOption envVar="%PublicConfig%">True</DeployOption>
+  </DeployOptions>
+</DeployConfig>

@@ -1,0 +1,395 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="White" Size="856, 504" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label4" ForeColor="82, 95, 107" Font="Bosch Sans Bold, 12pt" BackColor="Transparent" Location="597, 123" Size="100, 56" TabIndex="2318">
+        <property.LocalizedText TextPrefix="Helppoint" TextGroup="ProgrammableRobot" Text="Helppoint" TextOn="Helppoint" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.PointCircleVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_ComboBox wfml:ID="Mod_ComboBox2" EnumMaxValue="0" Font="Microsoft Sans Serif, 12pt" Location="695, 120" Size="122, 56" TabIndex="2317">
+        <property.VWItemComboItems Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.PointCommentsCircle" />
+        <property.VWItemSelectedIndex Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.PointCircleIndex" RecipeMember="True" />
+        <property.ContentCollection>
+          <ComboBoxItem Value="0" Text="UNDEFINED">
+            <property.LocalizedText Text="L1_ProgrammableRobotMoveModeShort0" TextGroup="_System.Generated.Enums" />
+          </ComboBoxItem>
+        </property.ContentCollection>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.PointCircleVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_ComboBox>
+      <Mod_Label wfml:ID="Mod_Label3" ForeColor="82, 95, 107" Font="Bosch Sans Bold, 12pt" BackColor="Transparent" Location="477, 301" Size="188, 56" TabIndex="2313">
+        <property.LocalizedText TextPrefix="IgnoreConfiguration" TextGroup="ProgrammableRobot" Text="IgnoreConfiguration" TextOn="IgnoreConfiguration" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" ForeColor="Black" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="740, 4" Size="112, 32">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.PointId" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="ID" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_Switch wfml:ID="Mod_Switch1" Font="Bosch Sans Bold, 12pt" TextAlign="MiddleLeft" ForeColor="82, 95, 107" Location="403, 301" Size="66, 56" TabIndex="2312">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.IgnoreConfiguration" />
+      </Mod_Switch>
+      <Mod_VarIn wfml:ID="Mod_VarIn22" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="667, 435" Size="150, 56" TabIndex="2311">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetAdditionalAxes.A3" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="A3" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AdditionalAxesUnits[3]" PropertyName="Unit.Text.Text" />
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.AdditionalAxesAvailable[3]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn21" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="500, 435" Size="150, 56" TabIndex="2310">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetAdditionalAxes.A2" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="A2" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AdditionalAxesUnits[2]" PropertyName="Unit.Text.Text" />
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.AdditionalAxesAvailable[2]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn20" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="332, 435" Size="150, 56" TabIndex="2309">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetAdditionalAxes.A1" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="A1" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AdditionalAxesUnits[1]" PropertyName="Unit.Text.Text" />
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.AdditionalAxesAvailable[1]" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn19" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="597, 239" Size="260, 56" TabIndex="2308">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.MovePar.PostBlending" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.15" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="PostBlending" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.BlendingUnit" PropertyName="Unit.Text.Text" />
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PostBlendingAvailable" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn18" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="597, 179" Size="260, 56" TabIndex="2307">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.MovePar.Deceleration" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.15" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Deceleration" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AccelerationUnit" PropertyName="Unit.Text.Text" />
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.DecelerationAvailable" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_Button wfml:ID="Mod_Button2" Location="16, 435" Size="256, 56" TabIndex="2306">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.CloseCurrentPointDetails" />
+        <property.LocalizedText TextPrefix="ApplyAndClose" TextGroup="ProgrammableRobot" Text="ApplyAndClose" TextOn="ApplyAndClose" />
+      </Mod_Button>
+      <Mod_VarIn wfml:ID="Mod_VarIn17" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="332, 363" Size="485, 56" TabIndex="2305">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.Comment" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Comment" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+		<property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.DisableEditPointComment" Invert="True" PropertyName="Enabled" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn11" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="174, 363" Size="150, 56" TabIndex="2302">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetJoints.J6" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="J6" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn12" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="174, 301" Size="150, 56" TabIndex="2301">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetJoints.J5" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="J5" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn13" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="174, 239" Size="150, 56" TabIndex="2300">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetJoints.J4" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="J4" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn14" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="174, 178" Size="150, 56" TabIndex="2299">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetJoints.J3" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="J3" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn15" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="174, 118" Size="150, 56" TabIndex="2298">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetJoints.J2" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="J2" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn16" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="174, 59" Size="150, 56" TabIndex="2297">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetJoints.J1" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="J1" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn10" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="673, 301" Size="144, 56" TabIndex="2294">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.Configuration" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.IgnoreConfiguration" Invert="True" PropertyName="Enabled" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label1" ForeColor="82, 95, 107" Font="Bosch Sans Bold, 12pt" BackColor="Transparent" Location="332, 59" Size="114, 56" TabIndex="2303">
+        <property.LocalizedText TextPrefix="MoveMode" TextGroup="ProgrammableRobot" Text="MoveMode" TextOn="MoveMode" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_ComboBox wfml:ID="Mod_ComboBox1" EnumName="ProgrammableRobotMoveMode" EnumMaxValue="8" EnumMinValue="1" Font="Microsoft Sans Serif, 12pt" Location="477, 59" Size="340, 56" TabIndex="2281">
+        <property.VWItemSelectedIndex Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.MoveMode" RecipeMember="True" />
+      </Mod_ComboBox>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="332, 239" Size="260, 56" TabIndex="2290">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.MovePar.Blending" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.15" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.55" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Blend" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.BlendingUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="332, 179" Size="260, 56" TabIndex="2289">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.MovePar.Acceleration" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.15" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.55" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Acceleration" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AccelerationUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn3" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="332, 120" Size="260, 56" TabIndex="2288">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.MovePar.Velocity" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.15" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.55" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Velocity" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.VelocityUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn4" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 363" Size="150, 56" TabIndex="2287">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetPos.RZ" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RZ" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn5" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 301" Size="150, 56" TabIndex="2286">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetPos.RY" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RY" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn6" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 239" Size="150, 56" TabIndex="2285">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetPos.RX" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RX" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn7" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 178" Size="150, 56" TabIndex="2284">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetPos.Z" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Z" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn8" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 118" Size="150, 56" TabIndex="2283">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetPos.Y" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Y" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 16pt" BackColor="Transparent" Location="16, 3" Size="232, 48" TabIndex="2304">
+        <property.LocalizedText TextPrefix="PointDetails" TextGroup="ProgrammableRobot" Text="PointDetails" TextOn="PointDetails" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarIn wfml:ID="Mod_VarIn9" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="16, 59" Size="150, 56" TabIndex="2282">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.SelectedRobotPointValues.TargetPos.X" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" ForeColor="82, 95, 107" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="82, 95, 107" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="X" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+    </property.Controls>
+  </SmartControl>
+</wfml>

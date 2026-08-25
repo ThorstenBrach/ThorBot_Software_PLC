@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Root" refId="A467FB02-013E-11E1-8619-000423132FC8" version="1.7.1.0" formatVersion="1" toolVersions="5.11" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_7.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Root object" textDe="Rootobjekt"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.15"/>
+      <SysDepBaseRefId name="Tc3_Module" refLink="A467FBD8-013E-11E1-8619-000423132FC8" version="1.0" plcType="BTC"/>
+      <SysDepBaseRefId name="Tc3_Interfaces" refLink="A467FBD7-013E-11E1-8619-000423132FC8" version="1.0" plcType="BTC"/>
+      <Include name="NxBaseUtilities" refLink="A4680366-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+    <UseAs>
+      <Root refLink="4857B237-680D-49D4-8F55-901429FE7A63"/>
+    </UseAs>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="MAIN" codeTemplate="Export\Main.otd" refId="C810155E-BEB0-41FA-8A0B-A67229D0FC1F"/>
+      <CodeEntity name="StateOverview" codeTemplate="Export\StateOverview.otd" refId="9CFB9DDB-699D-4435-886A-0D7192C7BD5E"/>
+	  <CodeEntity name="CheckLibParams" codeTemplate="Export\CheckLibParams.otd" refId="5C5242BD-24C3-40C2-8749-0DCB85AC53DD"/>
+    </Types>
+    <Variables>
+      <Variable name="RootNode" structRef="OpconRootNode" refId="4857B237-680D-49D4-8F55-901429FE7A63"/>
+      <Variable name="SysTimeRtc" structRef="OpconSystemTimeRtc" refId="7AB63CF4-04A5-49B0-AB67-F32DBD19787D"/>
+      <Variable name="ProjectVersion" varType="STRING" refId="1E414AD8-A9EF-49B1-BCDF-FEAE635D0215" initialValue="%ProjectVersion%">
+        <Properties>
+          <Property name="UseInHmi" value="True"/>
+        </Properties>
+      </Variable>
+    </Variables>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="FBCFB64D-D410-43C9-AEDF-382DA2C61A30">
+        <Condition refLink="4C6C7E5F-3CA8-43C5-8D43-6FACEA3D1D97" comparator="EqualTo" value="1"/>
+      </Library>
+    </PlcContent>
+  </Content>
+  <Parameters>
+    <ParameterValue name="PlcTargetType" refId="4C6C7E5F-3CA8-43C5-8D43-6FACEA3D1D97" textDe="SPS-Zielsystemtyp" textEn="PLC target system type" varType="INT">
+      <Values>
+        <Value textDe="Sonstige" textEn="Other" value="0"/>
+        <Value textDe="Beckhoff C6017" textEn="Beckhoff C6017" value="1"/>
+      </Values>
+    </ParameterValue>
+  </Parameters>
+</Object>

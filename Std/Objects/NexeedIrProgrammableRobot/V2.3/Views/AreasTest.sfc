@@ -1,0 +1,52 @@
+<%para 916BBDC8-A1AA-417F-B544-14D81C93F60C; WizardArea %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompact" Location="300, 0" Size="880, 528" TabIndex="2326">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepTest.PropertyLeftValueOfHostedRobotControlWindow" PropertyName="Left" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="StretchImage" Location="8, 176" Size="64, 64" TabIndex="2333">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepTest.InArea" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="8, 176" Size="64, 64" TabIndex="2332">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepTest.InArea" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Bold, 12pt" Location="80, 176" Size="211, 64" TabIndex="2331">
+        <property.LocalizedText TextPrefix="TcpNotInArea" TextGroup="ProgrammableRobot" Text="TcpNotInArea" TextOn="TcpNotInArea" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepTest.InArea" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Bold, 12pt" Location="80, 176" Size="119, 64" TabIndex="2330">
+        <property.LocalizedText TextPrefix="TcpInArea" TextGroup="ProgrammableRobot" Text="TcpInArea" TextOn="TcpInArea" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepTest.InArea" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" TextAlign="TopLeft" Location="3, 62" Size="290, 121" TabIndex="2329">
+        <property.LocalizedText TextPrefix="DescriptionTestArea" TextGroup="ProgrammableRobot" Text="DescriptionTestArea" TextOn="DescriptionTestArea" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="268, 32" TabIndex="2328">
+        <property.LocalizedText TextPrefix="Test" TextGroup="ProgrammableRobot" Text="Test" TextOn="Test" />
+        <property.Border Style="None" />
+      </Mod_Label>
+    </property.Controls>
+  </SmartControl>
+</wfml>

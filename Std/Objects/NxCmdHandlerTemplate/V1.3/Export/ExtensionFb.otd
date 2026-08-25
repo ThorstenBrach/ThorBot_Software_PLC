@@ -1,0 +1,153 @@
+﻿<* FunctionBlock name="<%=@this.Name%>" extends="<%=@this.BaseType%>" comment="<%= string.IsNullOrEmpty(@this.Comment) ? "Extension for " + @ownerObject.UnitCodeEntity.Name : @this.Comment %>" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+<% bool btc = @configurationRoot.PlcType == Bosch.OpCon.Engineering.ControlSystems.Interfaces.PlcType.BTC; %>
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// Rising edge of any manual function of this unit
+<% if (btc) { %>
+  {attribute 'OPC.UA.DA' := '0'}
+<% } %>
+  _manStartR : R_TRIG;
+  /// Reference to unit of this extension
+<% if (btc) { %>
+  {attribute 'OPC.UA.DA' := '0'}
+<% } %>
+  _rUnit     : REFERENCE TO <%=@ownerObject.UnitCodeEntity.Name%>;
+  /// Stepping variable for case chain of manual functions
+<% if (btc) { %>
+  {attribute 'OPC.UA.DA' := '0'}
+<% } %>
+  _step      : DWORD;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions) { %>
+<%=manualFunction.ExecutionCode%>
+<%}%>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnCall" type="VOID" accessSpecifier="PROTECTED" comment="Cyclic actions" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO <%=@ownerObject.UnitCodeEntity.Name%>;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit, CommonManRelease, ActiveToken, OnlineChange);
+////<END_OES_CODE>}}}
+
+// Place any application code here that shall be executed with every cycle of this extension
+// (note: the extension might not be called every PLC cycle!)
+;
+<% if (@ownerObject.ProjectManualFunctions.Count > 0) { %>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnManRelease" type="VOID" accessSpecifier="PROTECTED" comment="Release conditions for manual functions of <%=@hostingObject.Name %>" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+<% foreach (var manualFunction in @ownerObject.ManualFunctions) { %>
+// Release condition for manual function "<%=manualFunction.Name %>"
+<%=manualFunction.ReleaseOutput.Name %> := <% *luOnManRelease* %>CommonManRelease AND <% *luOnManReleaseComment* %>// manual functions generally allowed
+<% *luOnManRelease* %>FALSE; <% *luOnManReleaseComment* %>// add your conditions here
+
+<%}%>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnManFinish" type="VOID" accessSpecifier="PROTECTED" comment="Finish manual functions" *>
+<* DeclarationEnd *>
+////<OES_CODE MergeId="ResetFlags">{{{
+_onManFinish := OK;
+
+// Call base
+SUPER^.OnManFinish();
+
+// Reset active flags
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions){%>
+<%=manualFunction.RunningOutput.Name%> <% *luOnManReset* %>:= FALSE;
+<% }%>
+
+// Reset Exec if state delay elapsed
+IF( NOT _stdUnitExtData.ManStateDelayActive )
+THEN
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions){%>
+  <%=manualFunction.ExecInput.Name%><% *luRunResetCancel* %> := FALSE;
+<% }%>
+END_IF
+
+// Wait Exec of all functions is reset by external application
+IF<% int functionCount = @ownerObject.ProjectManualFunctions.Count; %>
+<% for(int i = 0; i < functionCount; i++){%>
+( <%=@ownerObject.ProjectManualFunctions[i].ExecInput.Name%><%if((i+1)<functionCount){%> <% *luOnManFinish* %>) OR
+  <% }}%> <% *luOnManFinish* %>)
+THEN
+  _onManFinish := RUNNING;
+END_IF
+////<END_OES_CODE>}}}
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnManRun" type="DINT" accessSpecifier="PROTECTED" comment="Run manual functions" Overwrite="true" *>
+VAR_INPUT
+  /// Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+<* DeclarationEnd *>
+OnManRun := SUPER^.OnManRun(Cancel);
+
+// Handle cancel or lost connection to external application
+IF( Cancel                           ) OR
+  ( _stdUnitExtData.RemoteCallerLost )
+THEN
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions){%>
+  <%=manualFunction.ExecInput.Name%><% *luRunResetCancel* %> := FALSE;
+<% }%>
+END_IF
+
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions){%>
+// Call manual function "<%=manualFunction.Name%>"
+IF( <%=manualFunction.RunningOutput.Name%> )
+THEN
+  OnManRun := Man<%=manualFunction.Name%>(Cancel);
+END_IF
+
+<% }%>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnManStart" type="DINT" accessSpecifier="PROTECTED" comment="Start manual functions" Overwrite="false" *>
+<* DeclarationEnd *>
+////<OES_CODE MergeId="Start manual functions">{{{
+OnManStart := RUNNING;
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions){%>
+
+// Start manual function "<%=manualFunction.Name%>"
+IF( <%=manualFunction.ExecInput.Name%> <% *luOnManStart* %>) AND
+  ( <%=manualFunction.ReleaseOutput.Name%> <% *luOnManStart* %>)
+THEN
+  <%=manualFunction.RunningOutput.Name%> <% *luOnManStartSet* %>:= TRUE;
+  OnManStart <% *luOnManStartSet* %>:= OK;
+END_IF
+<% }%>
+////<END_OES_CODE>}}}
+<% }%>

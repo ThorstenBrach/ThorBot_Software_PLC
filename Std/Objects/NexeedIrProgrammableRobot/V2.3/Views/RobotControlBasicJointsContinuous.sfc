@@ -1,0 +1,327 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="223, 223, 224" Size="290, 450" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Panel wfml:ID="Mod_Panel1" Location="0, 360" Size="290, 56" TabIndex="2238">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label10" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="J6" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_VarOut wfml:ID="Mod_VarOut1" DataBackColor="223, 223, 224" NumericFormat="{0:F2}" Location="95, 0" Size="130, 56">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.RobotParameter.CurrentJointAngles.J6" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.JointAngleUnits[6]" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ6Minus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="12" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ6Plus.Image" Location="32, 0" Size="56, 56" TabIndex="2217">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JPlusButtonsEnabled[6]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="12" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ6Plus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="11" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ6Minus.Image" Location="230, 0" Size="56, 56" TabIndex="2220">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JMinusButtonsEnabled[6]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="11" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel2" Location="0, 288" Size="290, 56" TabIndex="2239">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label9" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="J5" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_VarOut wfml:ID="Mod_VarOut2" DataBackColor="223, 223, 224" NumericFormat="{0:F2}" Location="95, 0" Size="130, 56">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.RobotParameter.CurrentJointAngles.J5" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.JointAngleUnits[5]" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ5Minus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="10" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ5Plus.Image" Location="32, 0" Size="56, 56" TabIndex="2216">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JMinusButtonsEnabled[5]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="10" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ5Plus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="9" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ5Minus.Image" Location="230, 0" Size="56, 56" TabIndex="2219">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JPlusButtonsEnabled[5]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="9" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel3" Location="0, 218" Size="290, 56" TabIndex="2241">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label8" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="J4" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_VarOut wfml:ID="Mod_VarOut3" DataBackColor="223, 223, 224" NumericFormat="{0:F2}" Location="95, 0" Size="130, 56">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.RobotParameter.CurrentJointAngles.J4" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.JointAngleUnits[4]" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ4Minus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="8" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ4Plus.Image" Location="32, 0" Size="56, 56" TabIndex="2215">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JMinusButtonsEnabled[4]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="8" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ4Plus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="7" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ4Minus.Image" Location="230, 0" Size="56, 56" TabIndex="2218">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JPlusButtonsEnabled[4]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="7" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel4" Location="0, 144" Size="290, 56" TabIndex="2240">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label7" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="J3" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_VarOut wfml:ID="Mod_VarOut4" DataBackColor="223, 223, 224" NumericFormat="{0:F2}" Location="95, 0" Size="130, 56">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.RobotParameter.CurrentJointAngles.J3" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.JointAngleUnits[3]" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ3Minus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="6" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ3Plus.Image" Location="32, 0" Size="56, 56" TabIndex="2211">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JMinusButtonsEnabled[3]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="6" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ3Plus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="5" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ3Minus.Image" Location="230, 0" Size="56, 56" TabIndex="2214">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JPlusButtonsEnabled[3]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="5" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel5" Location="0, 72" Size="290, 56" TabIndex="2237">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label11" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="J2" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_VarOut wfml:ID="Mod_VarOut5" DataBackColor="223, 223, 224" NumericFormat="{0:F2}" Location="95, 0" Size="130, 56">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.RobotParameter.CurrentJointAngles.J2" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.JointAngleUnits[2]" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ2Minus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="4" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ2Plus.Image" Location="32, 0" Size="56, 56" TabIndex="2210">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JMinusButtonsEnabled[2]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="4" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ2Plus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="3" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ2Minus.Image" Location="230, 0" Size="56, 56" TabIndex="2213">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JPlusButtonsEnabled[2]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="3" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel6" Location="0, 0" Size="290, 56" TabIndex="2236">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label12" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="J1" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_VarOut wfml:ID="Mod_VarOut6" DataBackColor="223, 223, 224" NumericFormat="{0:F2}" Location="95, 0" Size="130, 56">
+            <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.RobotParameter.CurrentJointAngles.J1" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label ForeColor="Black" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.JointAngleUnits[1]" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ1Minus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="2" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ1Plus.Image" Location="32, 0" Size="56, 56" TabIndex="2209">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JMinusButtonsEnabled[1]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="2" Depth="0" />
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKeyJ1Plus" ManualFunctionName="ExecuteContinuousJoints" HardwareKeyId="1" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Image="@SFCRes:Mod_ManualFunctionKeyJ1Minus.Image" Location="230, 0" Size="56, 56" TabIndex="2212">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.JPlusButtonsEnabled[1]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Depth="0" />
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+    </property.Controls>
+  </SmartControl>
+</wfml>

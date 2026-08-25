@@ -1,0 +1,2427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="IpAgilexNeroTask" Id="{ea578c9e-fdfa-4a98-82b0-8ef0f2bd04a9}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK IpAgilexNeroTask EXTENDS TcpPeripheralBaseTaskSendRecv 
+VAR_INPUT
+  /// Command  parameter
+  ParCmd : IpAgilexNeroParCmd;
+  /// Configuration parameter
+  ParCfg : IpAgilexNeroParCfg;
+END_VAR
+
+VAR_OUTPUT
+  ///  outputs
+  OutCmd  : IpAgilexNeroOutCmd;
+END_VAR
+
+VAR
+  /// Internal index
+ _idx        : DINT;
+  /// Internal subindex
+ _subIdx     : DINT;
+  /// Send Data
+ _sendData   : IpAgilexNeroSend;
+  /// Recv Data
+ _recvData   : IpAgilexNeroRecv;
+  /// Telegram ID
+ _telegramID : DINT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="CheckAllDataReceived" Id="{8a6777a2-d17e-48ee-aaf3-be28623a076c}">
+      <Declaration><![CDATA[METHOD CheckAllDataReceived : BOOL
+VAR_INPUT
+  /// command request
+  Cmd : DINT;
+END_VAR
+VAR
+  /// byte array  
+ _byteArray   : ARRAY [0..IpAgilexNeroConstants.MAX_RECV_DATA_LENGTH -1] OF BYTE;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// copy socket recv buffer to local recv data
+OpconMemCpy(ADR(_recvData), _pRecvData, _recvDataLen);
+OpconMemCpy(ADR(_byteArray),_pRecvData, _recvDataLen);
+
+
+
+
+IF ( _bytesRead >= 2)
+THEN
+  CheckAllDataReceived := (( _byteArray[_bytesRead - 2 ] = 16#0D ) AND // 0x0D = CR
+                           ( _byteArray[_bytesRead - 1 ] = 16#0A ));   // 0x0A = LF
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CreateSendData" Id="{73313012-0b34-4ba3-8214-e132d0e8a199}">
+      <Declaration><![CDATA[/// Returns send data len
+METHOD CreateSendData : UDINT
+VAR_INPUT
+  /// command request
+  Cmd : DINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//OpconMemSet(ADR(OutCmd),0,SIZEOF(OutCmd));
+
+_sendData.Request := '';
+
+CASE Cmd OF
+  
+  IpAgilexNeroCmd.GET_VERSION :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.INIT_COM :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Interface'     , ParCmd.InitCom.CanInterface);
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Channel'       , ParCmd.InitCom.Channel);
+    _sendData.Request := StrAppendKv(_sendData.Request, 'LoggingEnabled', DINT_TO_STRING(BOOL_TO_DINT(ParCmd.InitCom.LoggingEnabled)));
+
+  IpAgilexNeroCmd.GET_CONFIG :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.CONNECT_ARM :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.DISCONNECT_ARM :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.ENABLE :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.Enable.JointIndex));
+
+  IpAgilexNeroCmd.DISABLE :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.Disable.JointIndex));
+
+  IpAgilexNeroCmd.E_STOP :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.RESET_ROBOT :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.SET_SPEED_PERCENT :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'  , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'  , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Percent', DINT_TO_STRING(ParCmd.SetSpeedPercent.Percent));
+
+  IpAgilexNeroCmd.SET_MOTION_MODE :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MotionMode', ParCmd.SetMotionMode.MotionMode);
+
+    
+    
+    
+  IpAgilexNeroCmd.MOVE_J :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j1'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJ.j1),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j2'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJ.j2),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j3'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJ.j3),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJ.j4),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJ.j5),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJ.j6),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j7'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJ.j7),3,TRUE));
+
+  IpAgilexNeroCmd.MOVE_JS :
+
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j1'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJs.j1),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j2'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJs.j2),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j3'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJs.j3),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJs.j4),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJs.j5),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJs.j6),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j7'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveJs.j7),3,TRUE));
+
+  IpAgilexNeroCmd.MOVE_P :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p1'   , LREAL_TO_FMTSTR(0.001 * ParCmd.MoveP.X  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p2'   , LREAL_TO_FMTSTR(0.001 * ParCmd.MoveP.Y  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p3'   , LREAL_TO_FMTSTR(0.001 * ParCmd.MoveP.Z  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveP.Rx),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveP.Ry),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveP.Rz),3,TRUE));
+
+  IpAgilexNeroCmd.MOVE_L :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p1'   , LREAL_TO_FMTSTR(0.001 * ParCmd.MoveL.X , 3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p2'   , LREAL_TO_FMTSTR(0.001 * ParCmd.MoveL.Y  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p3'   , LREAL_TO_FMTSTR(0.001 * ParCmd.MoveL.Z  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveL.Rx),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveL.Ry),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveL.Rz),3,TRUE));
+
+  IpAgilexNeroCmd.MOVE_C :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 's1'   , LREAL_TO_STRING(ParCmd.MoveC.s1));
+    _sendData.Request := StrAppendKv(_sendData.Request, 's2'   , LREAL_TO_STRING(ParCmd.MoveC.s2));
+    _sendData.Request := StrAppendKv(_sendData.Request, 's3'   , LREAL_TO_STRING(ParCmd.MoveC.s3));
+    _sendData.Request := StrAppendKv(_sendData.Request, 's4'   , LREAL_TO_STRING(ParCmd.MoveC.s4));
+    _sendData.Request := StrAppendKv(_sendData.Request, 's5'   , LREAL_TO_STRING(ParCmd.MoveC.s5));
+    _sendData.Request := StrAppendKv(_sendData.Request, 's6'   , LREAL_TO_STRING(ParCmd.MoveC.s6));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'm1'   , LREAL_TO_STRING(ParCmd.MoveC.m1));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'm2'   , LREAL_TO_STRING(ParCmd.MoveC.m2));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'm3'   , LREAL_TO_STRING(ParCmd.MoveC.m3));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'm4'   , LREAL_TO_STRING(ParCmd.MoveC.m4));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'm5'   , LREAL_TO_STRING(ParCmd.MoveC.m5));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'm6'   , LREAL_TO_STRING(ParCmd.MoveC.m6));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'e1'   , LREAL_TO_STRING(ParCmd.MoveC.e1));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'e2'   , LREAL_TO_STRING(ParCmd.MoveC.e2));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'e3'   , LREAL_TO_STRING(ParCmd.MoveC.e3));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'e4'   , LREAL_TO_STRING(ParCmd.MoveC.e4));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'e5'   , LREAL_TO_STRING(ParCmd.MoveC.e5));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'e6'   , LREAL_TO_STRING(ParCmd.MoveC.e6));
+
+  IpAgilexNeroCmd.WAIT_MOTION_DONE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_STRING(ParCmd.WaitMotionDone.TimeoutSec));
+
+  IpAgilexNeroCmd.GET_COMMAND_STATE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'   , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'   , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MotionID', DINT_TO_STRING(ParCmd.GetCommandState.MotionID));
+
+  IpAgilexNeroCmd.GET_ARM_STATUS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GET_JOINT_ANGLES :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GET_FLANGE_POSE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.SET_TCP_OFFSET :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p1'   , LREAL_TO_FMTSTR(0.001 * ParCmd.SetTcpOffset.X  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p2'   , LREAL_TO_FMTSTR(0.001 * ParCmd.SetTcpOffset.Y  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p3'   , LREAL_TO_FMTSTR(0.001 * ParCmd.SetTcpOffset.Z  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetTcpOffset.Rx),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetTcpOffset.Ry),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetTcpOffset.Rz),3,TRUE));
+
+  IpAgilexNeroCmd.GET_TCP_POSE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GET_FIRMWARE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GET_JOINT_ENABLE_STATUS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.GetJointEnableStatus.JointIndex));
+
+  IpAgilexNeroCmd.GET_JOINTS_ENABLE_STATUS_LIST :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID' , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID' , DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GET_FPS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.IS_OK :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GET_DRIVER_STATES :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.GetDriverStates.JointIndex));
+
+  IpAgilexNeroCmd.GET_MOTOR_STATES :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.GetMotorStates.JointIndex));
+
+  IpAgilexNeroCmd.GET_LEADER_JOINT_ANGLES :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GET_FLANGE2TCP_POSE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p1'   , LREAL_TO_FMTSTR(0.001 * ParCmd.GetFlange2TcpPose.X  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p2'   , LREAL_TO_FMTSTR(0.001 * ParCmd.GetFlange2TcpPose.Y  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p3'   , LREAL_TO_FMTSTR(0.001 * ParCmd.GetFlange2TcpPose.Z  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.GetFlange2TcpPose.Rx),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.GetFlange2TcpPose.Ry),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.GetFlange2TcpPose.Rz),3,TRUE));
+
+  IpAgilexNeroCmd.GET_TCP2FLANGE_POSE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p1'   , LREAL_TO_FMTSTR(0.001 * ParCmd.GetTcp2FlangePose.X  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p2'   , LREAL_TO_FMTSTR(0.001 * ParCmd.GetTcp2FlangePose.Y  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p3'   , LREAL_TO_FMTSTR(0.001 * ParCmd.GetTcp2FlangePose.Z  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.GetTcp2FlangePose.Rx),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.GetTcp2FlangePose.Ry),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'p6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.GetTcp2FlangePose.Rz),3,TRUE));
+
+  IpAgilexNeroCmd.FK :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j1'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.Fk.j1),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j2'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.Fk.j2),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j3'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.Fk.j3),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j4'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.Fk.j4),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j5'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.Fk.j5),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j6'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.Fk.j6),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'j7'   , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.Fk.j7),3,TRUE));
+
+  IpAgilexNeroCmd.MOVE_MIT :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.MoveMit.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'PDes'      , LREAL_TO_FMTSTR(ParCmd.MoveMit.PDes ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'VDes'      , LREAL_TO_FMTSTR(ParCmd.MoveMit.VDes ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Kp'        , LREAL_TO_FMTSTR(ParCmd.MoveMit.Kp   ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Kd'        , LREAL_TO_FMTSTR(ParCmd.MoveMit.Kd   ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TFf'       , LREAL_TO_FMTSTR(ParCmd.MoveMit.TFf  ,3,TRUE));
+
+  IpAgilexNeroCmd.SET_AUTO_MOTION_MODE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'  , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'  , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Enabled', DINT_TO_STRING(BOOL_TO_DINT(ParCmd.SetAutoMotionMode.Enabled)));
+
+  IpAgilexNeroCmd.SET_JOINT_LIMITS_ENABLED :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'  , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'  , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Enabled', DINT_TO_STRING(BOOL_TO_DINT(ParCmd.SetJointLimitsEnabled.Enabled)));
+
+  IpAgilexNeroCmd.SET_NORMAL_MODE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.SET_LEADER_MODE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.SET_FOLLOWER_MODE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.INIT_EFFECTOR :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'   , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'   , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Effector', ParCmd.InitEffector.Effector);
+
+  IpAgilexNeroCmd.GRIPPER_DISABLE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GRIPPER_CALIBRATE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GRIPPER_MOVE_M :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'    , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'    , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'DistanceM', LREAL_TO_FMTSTR(ParCmd.GripperMoveM.DistanceM ,3,TRUE));
+
+  IpAgilexNeroCmd.GRIPPER_MOVE_DEG :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID' , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID' , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Degree', DINT_TO_STRING(ParCmd.GripperMoveDeg.Degree));
+
+  IpAgilexNeroCmd.GRIPPER_GET_STATUS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GRIPPER_GET_CTRL_STATES :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.GRIPPER_SET_TEACHING_PARAM :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxRangeConfig', DINT_TO_STRING(ParCmd.GripperSetTeachingParam.MaxRangeConfig));
+
+  IpAgilexNeroCmd.GRIPPER_GET_TEACHING_PARAM :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.REVO2_POSITION_CTRL :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.REVO2_POSITION_TIME_CTRL :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'   , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'   , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Mode'    , ParCmd.Revo2PositionTimeCtrl.Mode);
+    _sendData.Request := StrAppendKv(_sendData.Request, 'ThumbTip', DINT_TO_STRING(ParCmd.Revo2PositionTimeCtrl.ThumbTip));
+
+  IpAgilexNeroCmd.REVO2_GET_HAND_STATUS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.REVO2_GET_FINGER_POS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.REVO2_GET_FINGER_CURRENT :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.REVO2_GET_FINGER_SPD :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID', DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID', DINT_TO_STRING(cmd));
+
+  IpAgilexNeroCmd.MOVE_CPV_POS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.MoveCpvPos.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Pos'       , LREAL_TO_FMTSTR(Deg2Rad(ParCmd.MoveCpvPos.Pos),3,TRUE));
+
+  IpAgilexNeroCmd.MOVE_CPV_VEL :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.MoveCpvVel.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Vel'       , LREAL_TO_FMTSTR(ParCmd.MoveCpvVel.Vel,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_POS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvPos.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvPos.TimeoutSec     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvPos.MinIntervalSec ,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_VEL :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvVel.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvVel.TimeoutSec     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvVel.MinIntervalSec ,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_ACC :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvAcc.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvAcc.TimeoutSec     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvAcc.MinIntervalSec ,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_DCC :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvDcc.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvDcc.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvDcc.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_CV :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvCv.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvCv.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvCv.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_PP :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvPp.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvPp.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvPp.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_KP :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvKp.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvKp.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvKp.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CPV_KI :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetCpvKi.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCpvKi.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCpvKi.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.SET_CPV_ACC :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.SetCpvAcc.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Value'     , LREAL_TO_FMTSTR(ParCmd.SetCpvAcc.Value     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_FMTSTR(ParCmd.SetCpvAcc.TimeoutSec,3,TRUE));
+
+  IpAgilexNeroCmd.SET_CPV_DCC :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.SetCpvDcc.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Value'     , LREAL_TO_FMTSTR(ParCmd.SetCpvDcc.Value     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_FMTSTR(ParCmd.SetCpvDcc.TimeoutSec,3,TRUE));
+
+  IpAgilexNeroCmd.SET_CPV_CV :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.SetCpvCv.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Value'     , LREAL_TO_FMTSTR(ParCmd.SetCpvCv.Value     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_FMTSTR(ParCmd.SetCpvCv.TimeoutSec,3,TRUE));
+
+  IpAgilexNeroCmd.SET_CPV_PP :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.SetCpvPp.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Value'     , LREAL_TO_FMTSTR(ParCmd.SetCpvPp.Value     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_FMTSTR(ParCmd.SetCpvPp.TimeoutSec,3,TRUE));
+
+  IpAgilexNeroCmd.SET_CPV_KP :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.SetCpvKp.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Value'     , LREAL_TO_FMTSTR(ParCmd.SetCpvKp.Value     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_FMTSTR(ParCmd.SetCpvKp.TimeoutSec,3,TRUE));
+
+  IpAgilexNeroCmd.SET_CPV_KI :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.SetCpvKi.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Value'     , LREAL_TO_FMTSTR(ParCmd.SetCpvKi.Value     ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_FMTSTR(ParCmd.SetCpvKi.TimeoutSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_JOINT_ANGLE_VEL_LIMITS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetJointAngleVelLimits.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetJointAngleVelLimits.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetJointAngleVelLimits.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_JOINT_ACC_LIMITS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'    ,  DINT_TO_STRING(ParCmd.GetJointAccLimits.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetJointAccLimits.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetJointAccLimits.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_FLANGE_VEL_ACC_LIMITS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetFlangeVelAccLimits.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetFlangeVelAccLimits.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.GET_CRASH_PROTECTION_RATING :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'         ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'         ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'    , LREAL_TO_FMTSTR(ParCmd.GetCrashProtectionRating.TimeoutSec    ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinIntervalSec', LREAL_TO_FMTSTR(ParCmd.GetCrashProtectionRating.MinIntervalSec,3,TRUE));
+
+  IpAgilexNeroCmd.CALIBRATE_JOINT :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.CalibrateJoint.JointIndex));
+
+  IpAgilexNeroCmd.CLEAR_JOINT_ERROR :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     , DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     , DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex', DINT_TO_STRING(ParCmd.ClearJointError.JointIndex));
+
+  IpAgilexNeroCmd.SET_JOINT_ANGLE_VEL_LIMITS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'        ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'        ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex'   ,  DINT_TO_STRING(        ParCmd.SetJointAngleVelLimits.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MinAngleLimit', LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetJointAngleVelLimits.MinAngleLimit),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxAngleLimit', LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetJointAngleVelLimits.MaxAngleLimit),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxJointSpd'  , LREAL_TO_FMTSTR(        ParCmd.SetJointAngleVelLimits.MaxJointSpd   ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'   , LREAL_TO_FMTSTR(        ParCmd.SetJointAngleVelLimits.TimeoutSec    ,3,TRUE));
+
+  IpAgilexNeroCmd.SET_JOINT_ACC_LIMITS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'      ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'      ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex' ,  DINT_TO_STRING(        ParCmd.SetJointAccLimits.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxJointAcc', LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetJointAccLimits.MaxJointAcc),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec' , LREAL_TO_FMTSTR(        ParCmd.SetJointAccLimits.TimeoutSec  ,3,TRUE));
+
+  IpAgilexNeroCmd.SET_FLANGE_VEL_ACC_LIMITS :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'        ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'        ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxLinearVel' , LREAL_TO_FMTSTR(0.001 * ParCmd.SetFlangeVelAccLimits.MaxLinearVel  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxAngularVel', LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetFlangeVelAccLimits.MaxAngularVel),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxLinearAcc' , LREAL_TO_FMTSTR(0.001 * ParCmd.SetFlangeVelAccLimits.MaxLinearAcc  ,3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'MaxAngularAcc', LREAL_TO_FMTSTR(Deg2Rad(ParCmd.SetFlangeVelAccLimits.MaxAngularAcc),3,TRUE));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec'   , LREAL_TO_FMTSTR(        ParCmd.SetFlangeVelAccLimits.TimeoutSec    ,3,TRUE));
+
+  IpAgilexNeroCmd.SET_CRASH_PROTECTION_RATING :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'JointIndex',  DINT_TO_STRING(ParCmd.SetCrashProtectionRating.JointIndex));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'Rating'    ,  DINT_TO_STRING(ParCmd.SetCrashProtectionRating.Rating));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TimeoutSec', LREAL_TO_FMTSTR(ParCmd.SetCrashProtectionRating.TimeoutSec ,3,TRUE));
+
+   IpAgilexNeroCmd.GET_ROBOT_STATE :
+  
+    _sendData.Request := StrAppendKv(_sendData.Request, 'TlgID'     ,  DINT_TO_STRING(_telegramID));
+    _sendData.Request := StrAppendKv(_sendData.Request, 'CmdID'     ,  DINT_TO_STRING(cmd));
+
+ELSE
+  // invalid Command
+  SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                      Number        := IpAgilexNeroEvents.ERR_PROGRAM_INVALID_DEVICE_CMD, 
+                      AddText       := CONCAT('Cmd = ',DINT_TO_STRING(cmd)),
+                      NativeErrCode := 0, 
+                      EventStdFlags := 0);
+END_CASE
+
+// Add End termination
+_sendData.Request := CONCAT(_sendData.Request, IpAgilexNeroConstants.CRLF);
+
+// inc telegram counter
+_telegramID := _telegramID + 1 ;
+
+
+// copy local send data to socket send buffer
+OpconMemCpy(_pSendData,ADR(_sendData),_sendDataLen);
+ 
+CreateSendData := INT_TO_UINT(LEN(_sendData.Request));]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetKeyValueArray" Id="{27404b3c-fe11-434e-b02c-097b6846499b}">
+      <Declaration><![CDATA[METHOD GetKeyValueArray
+VAR_INPUT
+  /// String with the response
+  Response    : STRING(IpAgilexNeroConstants.MAX_RECV_DATA_LENGTH);
+  /// Reference to the Key Value array
+  rKeyValues  : REFERENCE TO ARRAY[1..255] OF STRING(255);
+END_VAR
+
+VAR_OUTPUT
+  /// Amount of key values
+  KeyValueCnt : DINT;
+END_VAR
+
+VAR
+  /// byte array  
+ _byteArray   : ARRAY [0..IpAgilexNeroConstants.MAX_RECV_DATA_LENGTH -1] OF BYTE;
+  /// index for loops
+ _idx         : DINT;
+  /// index for start 
+ _idxStart    : DINT;
+  /// index for end
+ _idxEnd      : DINT;
+END_VAR
+
+
+VAR CONSTANT
+  /// ASCII Value for Semicolon ';'
+  SEMICOLON : BYTE := 59; // 59 = ;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF ( __ISVALIDREF(rKeyValues)) AND (Response <> '' )
+THEN
+  // Reset key value array
+  OpconMemSet(ADR(rKeyValues), 0, SIZEOF(rKeyValues));
+  
+  // Copy string to byte array
+  OpconMemCpy(ADR(_byteArray), ADR(Response), _bytesRead);
+
+  FOR _idx := 0 TO _bytesRead -1
+  DO
+    IF ( _byteArray[_idx] = SEMICOLON ) 
+    THEN
+      // inc index for key values
+      KeyValueCnt := KeyValueCnt + 1;
+      // apply index for end
+     _idxEnd := _idx;
+      // copy sub string to split array
+      OpconMemCpy( pDst    := ADR (rKeyValues[KeyValueCnt]),
+                   pSrc    := ADR (_byteArray[_idxStart]), 
+                   DataLen := _idxEnd - _idxStart);
+      // set new start index
+     _idxStart := _idx +1;
+    END_IF
+  END_FOR
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ParseRecvData" Id="{72b661a7-ecdc-4486-b053-0a06cacae4ba}">
+      <Declaration><![CDATA[METHOD ParseRecvData : DINT
+VAR_INPUT
+  /// command request
+  Cmd           : DINT;
+END_VAR
+
+VAR
+  /// internal index for loops
+ _idx           : DINT;
+ _idx2          : DINT;
+  /// temporary key name
+ _tmpKey        : STRING(255);
+  /// Telegram ID
+ _telegramID    : DINT;
+  /// request telegram ID
+ _reqTelegramID : DINT;
+  /// command
+ _cmd           : INT;
+  /// status
+ _status        : STRING(32);
+  /// error code
+ _errCode       : DINT;
+  /// error class
+ _errClass      : STRING(64);
+  /// error message
+ _errMsg        : STRING(255);
+  /// Amount of key value pairs
+ _keyValueCnt   : DINT;
+END_VAR
+
+VAR_INST
+  /// string split array
+ _keyValues    : ARRAY[1..255] OF STRING(255);
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// init result for parse receive data
+ParseRecvData := -1;
+
+// copy socket recv buffer to local recv data
+OpconMemCpy(ADR(_recvData ),_pRecvData,_recvDataLen);
+
+// reset command outputs
+OpconMemSet( pDst := ADR(OutCmd), Val := 0, DataLen := SIZEOF(OutCmd));
+
+// Get the Key/Value pairs from the response string          
+GetKeyValueArray( Response := _recvData.Respone, rKeyValues := _keyValues, KeyValueCnt => _keyValueCnt);
+
+_idx := 1;
+// get the value of the 1st Key/Value pair (TlgID=x)
+StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => _telegramID);
+
+_idx := _idx + 1;
+// get the value of the 2nd Key/Value pair (CmdID=x)
+StrGetKeyValueInt(_keyValues[_idx], Key => _tmpKey, Value => _cmd);
+
+_idx := _idx + 1;
+// get the value of the 3rd Key/Value pair (ReqTlgID=x)
+StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => _reqTelegramID);
+
+_idx := _idx + 1;
+// get the value of the 4th Key/Value pair (Status=x)
+StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => _status);
+
+IF ( _cmd <> Cmd ) 
+THEN
+  ParseRecvData := SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                                       Number        := IpAgilexNeroEvents.ERR_PROGRAM_INVALID_PROTOCOL, 
+                                       AddText       := 'Command mismatch', 
+                                       NativeErrCode := 0, 
+                                       EventStdFlags := 0);
+  RETURN;
+END_IF
+
+
+IF ( _status <> 'OK') 
+THEN
+  // Check amount of Key/Value pairs
+  IF (( _keyValueCnt < 5 ) OR
+      ( _keyValueCnt > 7 )) 
+  THEN
+   _errCode := IpAgilexNeroEvents.ERR_PROGRAM_INVALID_PROTOCOL;
+    RETURN;
+  END_IF
+  
+  // get key value for Error Code
+  StrGetKeyValueDint(_keyValues[5], Key => _tmpKey, Value => _errCode );
+  // get key value for Error Class
+  StrGetKeyValue    (_keyValues[6], Key => _tmpKey, Value => _errClass);
+  // get key value for Error Message
+  StrGetKeyValue    (_keyValues[7], Key => _tmpKey, Value => _errMsg  );
+  
+  // set device error
+  ParseRecvData := SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                                       Number        := -1 * _errCode, 
+                                       AddText       := CONCAT(_errClass, CONCAT(': ', _errMsg)), 
+                                       NativeErrCode := 0, 
+                                       EventStdFlags := 0);
+  RETURN;
+END_IF
+
+
+CASE _cmd OF
+  
+  IpAgilexNeroCmd.GET_VERSION :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetVersion.ProtocolVersion
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetVersion.ProtocolVersion);
+    
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetVersion.ServerVersion
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetVersion.ServerVersion);
+    
+    // Parsing successfully
+    ParseRecvData := OK;
+
+  IpAgilexNeroCmd.INIT_COM :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.InitCom.Applie  
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.InitCom.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+    
+
+  IpAgilexNeroCmd.GET_CONFIG :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.CanInterface
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.CanInterface);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Channel
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Channel);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Firmware
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Firmware);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Connected
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Connected);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Simulation
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Simulation);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Effector
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Effector);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Writable_Interface
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Writable_Interface);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Writable_Channel
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Writable_Channel);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Writable_ServerPort
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Writable_ServerPort);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetConfig.Writable_Simulation
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetConfig.Writable_Simulation);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.CONNECT_ARM :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Connect.Connected
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.ConnectArm.Connected );
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+  IpAgilexNeroCmd.DISCONNECT_ARM :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Disconnect.Connected
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.DisconnectArm.Connected);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.ENABLE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Enable.EnableOk
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Enable.EnableOk);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.DISABLE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Disable.DisableOk
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Disable.DisableOk);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.E_STOP :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.EStop.EStopSent   
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.EStop.EStopSent);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.RESET_ROBOT :
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Reset.ResetSent  
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.ResetRobot.ResetSent);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_SPEED_PERCENT :
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetSpeedPercent.Applied   
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetSpeedPercent.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_MOTION_MODE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetMotionMode.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetMotionMode.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_J :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveJ.MotionID
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveJ.MotionID);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.MoveJ.QueueSize
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveJ.QueueSize);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_JS :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveJs.MotionID
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveJs.MotionID);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.MoveJs.QueueSize
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveJs.QueueSize);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_P :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveP.MotionID
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveP.MotionID);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.MoveP.QueueSize
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveP.QueueSize);
+  
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_L :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveL.MotionID   
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveL.MotionID);
+    
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.MoveL.QueueSize   
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveL.QueueSize);
+    
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_C :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveC.MotionID  
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveC.MotionID);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveC.QueueSize  
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveC.QueueSize);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.WAIT_MOTION_DONE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.WaitMotionDone.MotionDone
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.WaitMotionDone.MotionDone );
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_COMMAND_STATE :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCommandState.MotionID 
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCommandState.MotionID);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCommandState.State
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCommandState.State);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCommandState.AcceptedAt
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCommandState.AcceptedAt);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCommandState.CompletedAt
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCommandState.CompletedAt);
+    
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_ARM_STATUS :
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetArmStatus.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetArmStatus.Hz);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetArmStatus.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetArmStatus.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetArmStatus.MotionStatus
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetArmStatus.MotionStatus);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetArmStatus.ArmStatus
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetArmStatus.ArmStatus);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetArmStatus.ModeFeedback
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetArmStatus.ModeFeedback);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetArmStatus.TrajectoryNum
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetArmStatus.TrajectoryNum);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetArmStatus.ErrCode
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetArmStatus.ErrCode);
+
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_JOINT_ANGLES :
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.Hz);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.j1
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.j1);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.j2
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.j2);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.j3
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.j3);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.j4
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.j4);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.j5
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.j5);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.j6
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.j6);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngles.j7
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngles.j7);
+
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_FLANGE_POSE :
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.Hz);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.X
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.X);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.Y
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.Y);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.Z
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.Z);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.Rx
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.Rx);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.Ry
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.Ry);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangePose.Rz
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangePose.Rz);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_TCP_OFFSET :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetTcpOffset.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetTcpOffset.Applied);
+  
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_TCP_POSE :
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.Hz);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.X
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.X);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.Y
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.Y);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.Z
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.Z);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.Rx
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.Rx);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.Ry
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.Ry);    
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetTcpPose.Rz
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcpPose.Rz);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_FIRMWARE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetFirmware.SoftwareVersion
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFirmware.SoftwareVersion);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_JOINT_ENABLE_STATUS :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetJointEnableStatus.EnableStatus
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointEnableStatus.EnableStatus);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_JOINTS_ENABLE_STATUS_LIST :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetJointsEnableStatusList.j1
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointsEnableStatusList.j1);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointsEnableStatusList.j2
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointsEnableStatusList.j2);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointsEnableStatusList.j3
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointsEnableStatusList.j3);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointsEnableStatusList.j4
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointsEnableStatusList.j4);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointsEnableStatusList.j5
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointsEnableStatusList.j5 );
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointsEnableStatusList.j6
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointsEnableStatusList.j6);
+
+    // inc index for Key/Value Pair
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointsEnableStatusList.j7
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointsEnableStatusList.j7);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_FPS :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetFps.Fps
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFps.Fps);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.IS_OK :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.IsOk.IsOk
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.IsOk.IsOk);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_DRIVER_STATES :
+  
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetDriverStates.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetDriverStates.Hz);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetDriverStates.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetDriverStates.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetDriverStates.drv_vol
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetDriverStates.drv_vol);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetDriverStates.drv_foc_temp
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetDriverStates.drv_foc_temp);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetDriverStates.drv_motor_temp
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetDriverStates.drv_motor_temp);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetDriverStates.drv_bus_current
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetDriverStates.drv_bus_current);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_MOTOR_STATES :
+  
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetMotorStates.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetMotorStates.Hz);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetMotorStates.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetMotorStates.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetMotorStates.mot_position
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetMotorStates.mot_position);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetMotorStates.mot_velocity
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetMotorStates.mot_velocity);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetMotorStates.mot_current
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetMotorStates.mot_current);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetMotorStates.mot_torque
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetMotorStates.mot_torque);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_LEADER_JOINT_ANGLES :
+  
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.Hz);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.j1
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.j1);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.j2
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.j2);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.j3
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.j3);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.j4
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.j4);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.j5
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.j5);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.j6
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.j6);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetLeaderJointAngles.j7
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetLeaderJointAngles.j7);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_FLANGE2TCP_POSE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetFlange2TcpPose.X
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlange2TcpPose.X);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlange2TcpPose.Y
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlange2TcpPose.Y);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlange2TcpPose.Z
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlange2TcpPose.Z);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlange2TcpPose.Rx
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlange2TcpPose.Rx);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlange2TcpPose.Ry
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlange2TcpPose.Ry); 
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlange2TcpPose.Rz
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlange2TcpPose.Rz
+); 
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_TCP2FLANGE_POSE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for X
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcp2FlangePose.X);
+
+    _idx := _idx + 1;
+    // get key value for Y
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcp2FlangePose.Y);
+
+    _idx := _idx + 1;
+    // get key value for Z
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcp2FlangePose.Z);
+
+    _idx := _idx + 1;
+    // get key value for Rx
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcp2FlangePose.Rx);
+
+    _idx := _idx + 1;
+    // get key value for Rz
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcp2FlangePose.Rz);  // !!! RZ before RY
+
+    _idx := _idx + 1;
+    // get key value for  Ry
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetTcp2FlangePose.Ry);  // !!! RZ before RY
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.FK :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Fk.X
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Fk.X);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Fk.Y
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Fk.Y);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Fk.Z
+    StrGetKeyValueLRealPosition(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Fk.Z);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Fk.Rx
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Fk.Rx );
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Fk.Rz
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Fk.Rz );  // !!! RZ before RY
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Fk.Ry
+    StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Fk.Ry);  // !!! RZ before RY
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_MIT :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveMit.MotionID
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveMit.MotionID);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.MoveMit.QueueSize
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveMit.QueueSize);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_AUTO_MOTION_MODE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetAutoMotionMode.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetAutoMotionMode.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_JOINT_LIMITS_ENABLED :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetJointLimitsEnabled.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetJointLimitsEnabled.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_NORMAL_MODE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetNormalMode.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetNormalMode.Applied );
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_LEADER_MODE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetLeaderMode.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetLeaderMode.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_FOLLOWER_MODE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetFollowerMode.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetFollowerMode.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.INIT_EFFECTOR :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.InitEffector.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.InitEffector.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_DISABLE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperDisable.DisableOk
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperDisable.DisableOk);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_CALIBRATE :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperCalibrate.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperCalibrate.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_MOVE_M :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperMoveM.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperMoveM.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_MOVE_DEG :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperMoveDeg.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperMoveDeg.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_GET_STATUS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperGetStatus.gripper_status
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperGetStatus.gripper_status);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GripperGetStatus.gripper_disabled
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperGetStatus.gripper_disabled);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GripperGetStatus.gripper_degree
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperGetStatus.gripper_degree);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_GET_CTRL_STATES :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperGetCtrlStates.gripper_ctrl_state
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperGetCtrlStates.gripper_ctrl_state);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GripperGetCtrlStates.gripper_disabled
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperGetCtrlStates.gripper_disabled);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_SET_TEACHING_PARAM :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperSetTeachingParam.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperSetTeachingParam.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GRIPPER_GET_TEACHING_PARAM :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GripperGetTeachingParam.gripper_max_range_config
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GripperGetTeachingParam.gripper_max_range_config);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.REVO2_POSITION_CTRL :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Revo2PositionCtrl.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2PositionCtrl.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.REVO2_POSITION_TIME_CTRL :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Revo2PositionTimeCtrl.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2PositionTimeCtrl.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.REVO2_GET_HAND_STATUS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetHandStatus.revo2_status
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetHandStatus.revo2_status);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetHandStatus.revo2_mode
+    StrGetKeyValue(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetHandStatus.revo2_mode);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.REVO2_GET_FINGER_POS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerPos.revo2_thumb_tip
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerPos.revo2_thumb_tip);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerPos.revo2_index
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerPos.revo2_index);
+
+    _idx := _idx + 1;
+    // get key value for 
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerPos.revo2_middle);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerPos.revo2_ring
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerPos.revo2_ring);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerPos.revo2_pinky
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerPos.revo2_pinky);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.REVO2_GET_FINGER_CURRENT :
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerCurrent.revo2_thumb_tip
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerCurrent.revo2_thumb_tip);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerCurrent.revo2_index
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerCurrent.revo2_index);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerCurrent.revo2_middle
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerCurrent.revo2_middle);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerCurrent.revo2_ring
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerCurrent.revo2_ring);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerCurrent.revo2_pinky
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerCurrent.revo2_pinky);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.REVO2_GET_FINGER_SPD :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerSpd.revo2_thumb_tip
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerSpd.revo2_thumb_tip);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerSpd.revo2_index
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerSpd.revo2_index);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerSpd.revo2_middle
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerSpd.revo2_middle);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerSpd.revo2_ring
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerSpd.revo2_ring);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.Revo2GetFingerSpd.revo2_pinky
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.Revo2GetFingerSpd.revo2_pinky);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_CPV_POS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveCpvPos.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveCpvPos.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.MOVE_CPV_VEL :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.MoveCpvVel.Applied 
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.MoveCpvVel.Applied );
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_POS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvPos.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvPos.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_VEL :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvVel.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvVel.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_ACC :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvAcc.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvAcc.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_DCC :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvDcc.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvDcc.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_CV :
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvCv.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvCv.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_PP :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvPp.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvPp.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_KP :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvKp.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvKp.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CPV_KI :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCpvKi.Value
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCpvKi.Value);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_CPV_ACC :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetCpvAcc.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetCpvAcc.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_CPV_DCC :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetCpvDcc.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetCpvDcc.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_CPV_CV :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetCpvCv.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetCpvCv.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_CPV_PP :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetCpvPp.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetCpvPp.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_CPV_KP :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetCpvKp.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetCpvKp.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_CPV_KI :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetCpvKi.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetCpvKi.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_JOINT_ANGLE_VEL_LIMITS :
+  
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngleVelLimits.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngleVelLimits.Hz);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngleVelLimits.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngleVelLimits.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngleVelLimits.limits_min_angle_limit
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngleVelLimits.limits_min_angle_limit);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngleVelLimits.limits_max_angle_limit
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngleVelLimits.limits_max_angle_limit);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAngleVelLimits.limits_max_joint_spd
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAngleVelLimits.limits_max_joint_spd);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_JOINT_ACC_LIMITS :
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAccLimits.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAccLimits.Hz);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAccLimits.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAccLimits.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetJointAccLimits.limits_max_joint_acc
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetJointAccLimits.limits_max_joint_acc);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_FLANGE_VEL_ACC_LIMITS :
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangeVelAccLimits.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangeVelAccLimits.Hz);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangeVelAccLimits.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangeVelAccLimits.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangeVelAccLimits.limits_end_max_linear_vel
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangeVelAccLimits.limits_end_max_linear_vel);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangeVelAccLimits.limits_end_max_angular_vel
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangeVelAccLimits.limits_end_max_angular_vel);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangeVelAccLimits.limits_end_max_linear_acc
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangeVelAccLimits.limits_end_max_linear_acc);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetFlangeVelAccLimits.limits_end_max_angular_acc
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetFlangeVelAccLimits.limits_end_max_angular_acc);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_CRASH_PROTECTION_RATING :
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.Hz
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.Hz);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.MsgTs
+    StrGetKeyValueLReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.MsgTs);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.crash1
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.crash1);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.crash2
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.crash2);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.crash3
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.crash3);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.crash4
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.crash4);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.crash5
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.crash5);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.crash6
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.crash6);
+
+    _idx := _idx + 1;
+    // get key value for OutCmd.GetCrashProtectionRating.crash7
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetCrashProtectionRating.crash7);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.CALIBRATE_JOINT :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.CalibrateJoint.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.CalibrateJoint.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.CLEAR_JOINT_ERROR :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.ClearJointError.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.ClearJointError.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_JOINT_ANGLE_VEL_LIMITS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetJointAngleVelLimits.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetJointAngleVelLimits.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_JOINT_ACC_LIMITS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetJointAccLimits.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetJointAccLimits.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_FLANGE_VEL_ACC_LIMITS :
+  
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetFlangeVelAccLimits.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetFlangeVelAccLimits.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.SET_CRASH_PROTECTION_RATING :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.SetCrashProtectionRating.Applied
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.SetCrashProtectionRating.Applied);
+
+    // Parsing successfully
+    ParseRecvData := OK;
+
+    
+  IpAgilexNeroCmd.GET_ROBOT_STATE :
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.MotionStatus
+    StrGetKeyValueInt(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.MotionStatus);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.ArmStatus
+    StrGetKeyValueInt(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.ArmStatus);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.ModeFeedback
+    StrGetKeyValueInt(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.ModeFeedback);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.TrajectoryNum
+    StrGetKeyValueUdint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.TrajectoryNum);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.ErrCode
+    StrGetKeyValueDint(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.ErrCode);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.IsOk
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.IsOk);
+
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.Enabled[1]
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.Enabled[1]);
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.Enabled[2]
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.Enabled[2]);
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.Enabled[3]
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.Enabled[3]);
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.Enabled[4]
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.Enabled[4]);
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.Enabled[5]
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.Enabled[5]);
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.Enabled[6]
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.Enabled[6]);
+    // inc index for Key/Value Pair
+   _idx := _idx + 1;
+    // get key value for OutCmd.GetRobotState.Enabled[7]
+    StrGetKeyValueBool(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.Enabled[7]);
+
+    FOR _idx2 := 1 TO 7
+    DO
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.DrvVol[1]
+      StrGetKeyValueReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.DrvVol[_idx2]);
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.DrvFocTemp[1]
+      StrGetKeyValueReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.DrvFocTemp[_idx2]);
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.DrvMotTemp[1]
+      StrGetKeyValueReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.DrvMotTemp[_idx2]);
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.DrvBusCur[1]
+      StrGetKeyValueReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.DrvBusCur[_idx2]);
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.MotPos[1]
+      StrGetKeyValueLRealAngle(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.MotPos[_idx2]);
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.MotVel[1]
+      StrGetKeyValueReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.MotVel[_idx2]);
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.MotVel[1]
+      StrGetKeyValueReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.MotCur[_idx2]);
+      // inc index for Key/Value Pair
+     _idx := _idx + 1;
+      // get key value for OutCmd.GetRobotState.MotTorq[1]
+      StrGetKeyValueReal(_keyValues[_idx], Key => _tmpKey, Value => OutCmd.GetRobotState.MotTorq[_idx2]);      
+    END_FOR
+
+    // Parsing successfully
+    ParseRecvData := OK;
+    
+    
+    
+ELSE
+   // invalid Command
+  _lastError.Number   := IpAgilexNeroEvents.ERR_PROGRAM_INVALID_DEVICE_CMD;
+  _lastError.ObjectID := IpAgilexNeroConstants.OOID;
+  _lastError.AddText  := CONCAT('Cmd = ',DINT_TO_STRING(cmd));
+END_CASE
+
+IF (ParseRecvData < OK)
+THEN  
+  // invalid Protocol
+  ParseRecvData := SetDeviceErrorDint( ObjectID      := IpAgilexNeroConstants.OOID, 
+                                       Number        := IpAgilexNeroEvents.ERR_PROGRAM_INVALID_PROTOCOL, 
+                                       AddText       := '',
+                                       NativeErrCode := 0, 
+                                       EventStdFlags := 0);                      
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetDeviceErrorDint" Id="{3f96dc7e-7e01-49e8-b63c-15aedcba85f9}">
+      <Declaration><![CDATA[METHOD SetDeviceErrorDint : DINT
+VAR_INPUT
+   /// Object ID
+   ObjectID      : OOID_T;
+   /// Event Number
+   Number        : DINT;
+   /// Additional text
+   AddText       : EVENTADDLTEXT_T;
+   /// Native error code
+   NativeErrCode : LINT;
+   /// Event standard flags
+   EventStdFlags : DWORD;
+ END_VAR
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_lastError.ObjectID      := ObjectID;
+_lastError.Number        := Number;
+_lastError.AddText       := AddText;
+_lastError.NativeErrCode := NativeErrCode;
+_lastError.EventStdFlags := EventStdFlags;
+
+SetDeviceErrorDint := _lastError.Number;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="StrAppendKv" Id="{284e2e06-9532-4afc-a421-8d80590abae3}">
+      <Declaration><![CDATA[METHOD StrAppendKv : STRING(IpAgilexNeroConstants.MAX_SEND_DATA_LENGTH)
+VAR_INPUT
+  /// base string
+  Str   : STRING(IpAgilexNeroConstants.MAX_SEND_DATA_LENGTH);
+  /// field name
+  Key   : STRING(255);
+  /// field value
+  Value : STRING(IpAgilexNeroConstants.MAX_SEND_DATA_LENGTH);
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[StrAppendKv := Str;
+StrAppendKv := CONCAT(StrAppendKv, Key);
+StrAppendKv := CONCAT(StrAppendKv, '=');
+StrAppendKv := CONCAT(StrAppendKv, Value);
+StrAppendKv := CONCAT(StrAppendKv, ';');
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

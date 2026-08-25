@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Standard (BTC)" refId="A467FFE0-013E-11E1-8619-000423132FC8" version="1.0.6.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation" />
+    <Type name="_Basic" />
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com" />
+    <Vendor name="Beckhoff" />
+    <Visibility value="Never" />
+    <Interface name="None" />
+    <Description textEn="Standard system library (Beckhoff TwinCAT)" textDe="Standard Systembibliothek  (Beckhoff TwinCAT)" />
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes" />
+      <PlcType name="RIL" supported="No" />
+      <PlcType name="CXA" supported="No" />
+    </SupportedPlcTypes>
+  </Misc>
+  <Content>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="6192FF68-73F5-494F-8298-806A061FA14F" />
+    </PlcContent>
+  </Content>
+</Object>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">   
+	<TypesDef def="1.0">
+    <CodeEntity name="ProgrammableRobotWizardManagerArea" baseType="ProgrammableRobotWizardManagerTemplate">
+      <Item name="SelectedAreaComment"              varType="STRING"/>
+      <Item name="SelectedAreaCheckType"            enumRef="ProgrammableRobotAreaCheckType"/>
+      <Item name="SelectedAreaPriority"             enumRef="ProgrammableRobotAreaCheckPriority"/>
+      <Item name="SelectedAreaValid"                varType="BOOL"/>
+      <Item name="SelectedAreaActiveButtonVisible"  varType="BOOL"/>
+      <Item name="SelectedAreaActive"               varType="BOOL"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardArea">
+      <Item name="AreaName"              varType="STRING"/>
+      <Item name="AreaCurrentName"       varType="STRING"/>
+      <Item name="_stepTool"                                            structRef="ProgrammableRobotWizardStepAreaTool" />
+      <Item name="_stepChooseRobotPoint"                                structRef="ProgrammableRobotWizardStepChooseRobotPoint" />
+      <Item name="_stepEditCommon"                                      structRef="ProgrammableRobotWizardStepEditCommon" />
+      <Item name="_stepEditAreaTcp"                                     structRef="ProgrammableRobotWizardStepAreaEditAreaTcp" />
+      <Item name="_stepRefSystem"                                       structRef="ProgrammableRobotWizardStepAreaRefCoordSystem" />
+      <Item name="_stepEditAreaRefSystem"                               structRef="ProgrammableRobotWizardStepAreaEditAreaRefSystem" />
+      <Item name="_stepTest"                                            structRef="ProgrammableRobotWizardStepAreaTest" />    
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepAreaTool">
+      <Item name="UseToolFlange"                                        varType="BOOL" />
+      <Item name="UseNotToolFlange"                                     varType="BOOL" />
+      <Item name="EnableReuseToolButton"                                varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepChooseRobotPoint">
+      <Item name="RobotPointListNames"                                  varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_ROBOT_POINT_LISTS"   exportMembers="False"	/>
+      <Item name="ListIndices"                                          varType="INT"    limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_ROBOT_POINT_LISTS"   exportMembers="False"	/>
+      <Item name="SelectedRobotPointListName"                           varType="STRING" />
+      <Item name="SelectedRobotPointIndex"                              varType="INT" />
+      <Item name="SelectedRobotPointIndexDisplay"                       varType="INT" />
+      <Item name="SelectedTableIndex"                                   varType="INT" />
+      <Item name="SelectedRobotPointValues"                             structRef="ProgrammableRobotRobotPoint" />
+      <Item name="NumberRobotPointLists"                                varType="UDINT" />
+      <Item name="SelectedRobotPointId"                                 varType="UDINT" />
+      <Item name="NumberRobotPointsInSelectedList"                      varType="UDINT" />
+      <Item name="VariantPointRelation"                                 enumRef="ProgrammableRobotAreaVariantPointRelation" />
+      <Item name="VariantPointRelationPointId"                          varType="BOOL" />
+      <Item name="VariantPointRelationListIndex"                        varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepEditCommon">
+      <Item name="Active"                                               varType="BOOL" />
+      <Item name="PriorityCyclic"                                       varType="BOOL" />
+      <Item name="PrioritySequential"                                   varType="BOOL" />
+      <Item name="CheckTypeTcp"                                         varType="BOOL" />
+      <Item name="CheckTypeRefSystem"                                   varType="BOOL" />
+      <Item name="CheckTypeInPos"                                       varType="BOOL" />
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotWizardStepAreaEditAreaTcp">
+      <Item name="CuboidDimensions"                                     structRef="ProgrammableRobotPointDeviation" />
+      <Item name="OrientationDeviation"                                 structRef="ProgrammableRobotOrientationDeviation" />
+      <Item name="CheckNotTransOnly"                                    varType="BOOL" />
+      <Item name="CheckNotWholeConfig"                                  varType="BOOL" />
+      <Item name="ConfigurationCheckArray"                              varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_ROBOT_CONFIGURATION_PARAMETERS" exportMembers="False" />
+	    <Item name="ConfigurationAvailableArray"                          varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_ROBOT_CONFIGURATION_PARAMETERS" exportMembers="False" />
+      <Item name="SelectedCheckArrayElement"                            varType="INT" />
+      <Item name="SelectedAvailableArrayElement"                        varType="INT" />
+      <Item name="ToCheckArrayTrigger"                                  varType="BOOL" />
+      <Item name="ToAvailableArrayTrigger"                              varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepAreaRefCoordSystem">
+      <Item name="UseRcs"                                               varType="BOOL" />
+      <Item name="UseNotRcs"                                            varType="BOOL" />
+      <Item name="EnableReuseRefSystemButton"                           varType="BOOL" />
+      <Item name="NameRobotReferenceCoordinateSystem"                   varType="STRING" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepAreaEditAreaRefSystem">
+      <Item name="CuboidDimensions"                                     structRef="ProgrammableRobotPointDeviation" />
+      <Item name="OrientationDeviation"                                 structRef="ProgrammableRobotOrientationDeviation" />
+      <Item name="CheckNotTransOnly"                                    varType="BOOL" />
+      <Item name="CheckNotWholeConfig"                                  varType="BOOL" />
+      <Item name="ConfigurationCheckArray"                              varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_ROBOT_CONFIGURATION_PARAMETERS" exportMembers="False" />
+      <Item name="ConfigurationAvailableArray"                          varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_ROBOT_CONFIGURATION_PARAMETERS" exportMembers="False" />
+      <Item name="SelectedCheckArrayElement"                            varType="INT" />
+      <Item name="SelectedAvailableArrayElement"                        varType="INT" />
+      <Item name="ToCheckArrayTrigger"                                  varType="BOOL" />
+      <Item name="ToAvailableArrayTrigger"                              varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepAreaTest">
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"          varType="DINT" />
+      <Item name="InArea"                                               varType="BOOL" />
+    </CodeEntity>
+  </TypesDef>
+</OpconStdDefinition>

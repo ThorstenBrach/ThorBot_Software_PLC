@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroCtrlMode" Id="{ddb3fd7f-7b1e-440f-9cbc-4e4bec9877a7}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroCtrlMode :
+(
+  STANDBY                     := 0,
+  CAN_CTRL                    := 1,
+  TEACHING_MODE               := 2,
+  ETHERNET_CONTROL_MODE       := 3,
+  WIFI_CONTROL_MODE           := 4,
+  REMOTE_CONTROL_MODE         := 5,
+  LINKAGE_TEACHING_INPUT_MODE := 6,
+  OFFLINE_TRAJECTORY_MODE     := 7,
+  TCP_CTRL                    := 8,
+  UNKNOWN                     := 255
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

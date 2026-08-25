@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+  <GVL Name="Root" Id="{20cdf1d8-65b0-4ab0-9347-613bef02a526}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  RootNode       : OpconRootNode;
+  SysTimeRtc     : OpconSystemTimeRtc;
+  ProjectVersion : STRING := '';
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

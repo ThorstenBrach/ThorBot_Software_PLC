@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">
+    <!--POU's-->
+    <CodeEntity name="OpconEcMasterBase">
+      <Item varType="BOOL" name="ResetBus" >
+        <Properties>
+          <Property name="ParameterDirection" value="Input" />
+        </Properties>
+      </Item>
+      <Item varType="BOOL" name="CrcCheckIsConfigured" >
+        <Properties>
+          <Property name="ParameterDirection" value="Input" />
+        </Properties>
+      </Item>
+      <Item  name="MasterInfo" structRef="OpconEcMasterInfo_BTC">
+        <Properties>
+          <Property name="ParameterDirection" value="Output"/>
+        </Properties>
+      </Item>
+      <Item  name="FrameStatistics" structRef="OpconEcMasterFrameStatistics_BTC">
+        <Properties>
+          <Property name="ParameterDirection" value="Output"/>
+        </Properties>
+      </Item>
+      <Item  name="BusInfo" structRef="OpconEcBusInfo">
+        <Properties>
+          <Property name="ParameterDirection" value="Output"/>
+          <Property name="UseInHmi" value="True"/>
+        </Properties>
+      </Item>
+    </CodeEntity>
+
+    <CodeEntity name="OpconEcSlave">
+    </CodeEntity>
+
+    </TypesDef>
+</OpconStdDefinition>

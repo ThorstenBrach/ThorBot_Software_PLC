@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="DataStream" Id="{b836c067-eb31-4c01-a47c-4ab2f9e3a206}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  Unit      : DataStreamUnit;
+  Extension : DataStreamExtension;
+END_VAR
+////<END_OES_CODE>}}}
+
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

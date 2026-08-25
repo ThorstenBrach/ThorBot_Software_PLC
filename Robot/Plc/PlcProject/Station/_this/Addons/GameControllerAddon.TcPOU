@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="GameControllerAddon" Id="{0e59c6d4-573c-4403-b301-73c166b44068}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK GameControllerAddon EXTENDS OpconAddonEvHdl
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Status
+  {attribute 'OPC.UA.DA' := '1'}
+  {attribute 'OPC.UA.DA.Access' := '0'}
+  State : GameControllerState;
+END_VAR
+////<END_OES_CODE>}}}
+VAR  
+  /// Rising  edge for movement in direction X+ 
+  X_PlusR   : R_TRIG;
+  /// Falling edge for movement in direction X+ 
+  X_PlusF   : F_TRIG;
+  /// Rising  edge for movement in direction X- 
+  X_MinusR  : R_TRIG;
+  /// Falling edge for movement in direction X- 
+  X_MinusF  : F_TRIG;
+  /// Rising  edge for movement in direction Y+ 
+  Y_PlusR   : R_TRIG;
+  /// Falling edge for movement in direction Y+ 
+  Y_PlusF   : F_TRIG;
+  /// Rising  edge for movement in direction Y- 
+  Y_MinusR  : R_TRIG;
+  /// Falling edge for movement in direction Y- 
+  Y_MinusF  : F_TRIG;
+  /// Rising  edge for movement in direction Z+ 
+  Z_PlusR   : R_TRIG;
+  /// Falling edge for movement in direction Z+ 
+  Z_PlusF   : F_TRIG;
+  /// Rising  edge for movement in direction Z- 
+  Z_MinusR  : R_TRIG;
+  /// Falling edge for movement in direction Z- 
+  Z_MinusF  : F_TRIG;
+  /// Rising  edge for movement in direction Rx+ 
+  Rx_PlusR  : R_TRIG;
+  /// Falling edge for movement in direction Rx+
+  Rx_PlusF  : F_TRIG;
+  /// Rising  edge for movement in direction Rx- 
+  Rx_MinusR : R_TRIG;
+  /// Falling edge for movement in direction Rx- 
+  Rx_MinusF : F_TRIG;
+  /// Rising  edge for movement in direction Ry+ 
+  Ry_PlusR  : R_TRIG;
+  /// Falling edge for movement in direction Ry+ 
+  Ry_PlusF  : F_TRIG;
+  /// Rising  edge for movement in direction Ry- 
+  Ry_MinusR : R_TRIG;
+  /// Falling edge for movement in direction Ry- 
+  Ry_MinusF : F_TRIG;
+  /// Rising  edge for movement in direction Rz+ 
+  Rz_PlusR  : R_TRIG;
+  /// Falling edge for movement in direction Rz+
+  Rz_PlusF  : F_TRIG;
+  /// Rising  edge for movement in direction Rz- 
+  Rz_MinusR : R_TRIG;
+  /// Falling edge for movement in direction Rz-
+  Rz_MinusF : F_TRIG;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnCall" Id="{62e3a9f5-b9b0-4a86-afd2-9f74f173169f}">
+      <Declaration><![CDATA[/// Cyclic operation
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set threshod for direction detection
+State.Threshold := 20;
+// Handle X Axis
+OnHandleAxisX();
+// Handle Y Axis
+OnHandleAxisY();
+// Handle Z Axis
+OnHandleAxisZ();
+// Handle Rx Axis
+OnHandleAxisRx();
+// Handle Ry Axis
+OnHandleAxisRy();
+// Handle Rz Axis
+OnHandleAxisRz();
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnHandleAxisRx" Id="{549b6ce3-38bd-444c-b7e5-734aaca7a9ef}">
+      <Declaration><![CDATA[/// Handle Rx Axis
+METHOD PROTECTED OnHandleAxisRx
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Create rising edge for movent in direction Rx+
+Rx_PlusR  (CLK := State.Rx_Plus,  Q => State.Rx_PlusR  ); 
+// Create falling edge for movent in direction Rx+
+Rx_PlusF  (CLK := State.Rx_Plus,  Q => State.Rx_PlusF  );
+// Create rising edge for movent in direction Rx-
+Rx_MinusR (CLK := State.Rx_Minus, Q => State.Rx_MinusR ); 
+// Create falling edge for movent in direction Rx-
+Rx_MinusF (CLK := State.Rx_Minus, Q => State.Rx_MinusF );
+
+// Check no other movement in progress
+IF ((( NOT State.X_Plus  ) AND ( NOT State.X_Minus  )) AND 
+    (( NOT State.Y_Plus  ) AND ( NOT State.Y_Minus  )) AND 
+    (( NOT State.Z_Plus  ) AND ( NOT State.Z_Minus  )) AND 
+    (( NOT State.Ry_Plus ) AND ( NOT State.Ry_Minus )) AND 
+    (( NOT State.Rz_Plus ) AND ( NOT State.Rz_Minus ))) 
+THEN
+  // Check axis direction is inverted ?
+  IF ( State.Rx_Inverted )
+  THEN
+    // Move direction Rx+
+    State.Rx_Plus   := (State.Rx  > ( +1 * State.Threshold ));
+    // Move direction Rx-
+    State.Rx_Minus  := (State.Rx  < ( -1 * State.Threshold ));
+  ELSE
+    // Move direction Rx-
+    State.Rx_Minus  := (State.Rx  > ( +1 * State.Threshold ));
+    // Move direction Rx+
+    State.Rx_Plus   := (State.Rx  < ( -1 * State.Threshold ));
+	END_IF
+
+ELSE
+  // reset move direction Rx+
+  State.Rx_Plus  := FALSE;
+  // reset move direction Rx-
+  State.Rx_Minus := FALSE;
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnHandleAxisRy" Id="{0e78fef5-318c-4c05-84c9-ebd38421f096}">
+      <Declaration><![CDATA[/// Handle Ry Axis
+METHOD PROTECTED OnHandleAxisRy
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Create rising edge for movent in direction Ry+
+Ry_PlusR  (CLK := State.Ry_Plus,  Q => State.Ry_PlusR  ); 
+// Create falling edge for movent in direction Ry+
+Ry_PlusF  (CLK := State.Ry_Plus,  Q => State.Ry_PlusF  );
+// Create rising edge for movent in direction Ry-
+Ry_MinusR (CLK := State.Ry_Minus, Q => State.Ry_MinusR ); 
+// Create falling edge for movent in direction Ry-
+Ry_MinusF (CLK := State.Ry_Minus, Q => State.Ry_MinusF );
+
+// Check no other movement in progress
+IF ((( NOT State.X_Plus  ) AND ( NOT State.X_Minus  )) AND 
+    (( NOT State.Y_Plus  ) AND ( NOT State.Y_Minus  )) AND 
+    (( NOT State.Z_Plus  ) AND ( NOT State.Z_Minus  )) AND 
+    (( NOT State.Rx_Plus ) AND ( NOT State.Rx_Minus )) AND 
+    (( NOT State.Rz_Plus ) AND ( NOT State.Rz_Minus ))) 
+THEN
+  // Check axis direction is inverted ?
+  IF ( State.Ry_Inverted )
+  THEN
+    // Move direction Ry+
+    State.Ry_Plus   := (State.Ry  > ( +1 * State.Threshold ));
+    // Move direction Ry-
+    State.Ry_Minus  := (State.Ry  < ( -1 * State.Threshold ));
+  ELSE
+    // Move direction Ry-
+    State.Ry_Minus  := (State.Ry  > ( +1 * State.Threshold ));
+    // Move direction Ry+
+    State.Ry_Plus   := (State.Ry  < ( -1 * State.Threshold ));
+	END_IF
+
+ELSE
+  // reset move direction Ry+
+  State.Ry_Plus  := FALSE;
+  // reset move direction Ry-
+  State.Ry_Minus := FALSE;
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnHandleAxisRz" Id="{e2b6b5dc-08f2-4495-91e1-e18c9b1a9374}">
+      <Declaration><![CDATA[/// Handle Rz Axis
+METHOD PROTECTED OnHandleAxisRz
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Create rising edge for movent in direction Rz+
+Rz_PlusR  (CLK := State.Rz_Plus,  Q => State.Rz_PlusR  ); 
+// Create falling edge for movent in direction Rz+
+Rz_PlusF  (CLK := State.Rz_Plus,  Q => State.Rz_PlusF  );
+// Create rising edge for movent in direction Rz-
+Rz_MinusR (CLK := State.Rz_Minus, Q => State.Rz_MinusR ); 
+// Create falling edge for movent in direction Rz-
+Rz_MinusF (CLK := State.Rz_Minus, Q => State.Rz_MinusF );
+
+// Check no other movement in progress
+IF ((( NOT State.X_Plus  ) AND ( NOT State.X_Minus  )) AND 
+    (( NOT State.Y_Plus  ) AND ( NOT State.Y_Minus  )) AND 
+    (( NOT State.Z_Plus  ) AND ( NOT State.Z_Minus  )) AND 
+    (( NOT State.Rx_Plus ) AND ( NOT State.Rx_Minus )) AND 
+    (( NOT State.Ry_Plus ) AND ( NOT State.Ry_Minus ))) 
+THEN
+  // Check axis direction is inverted ?
+  IF ( State.Rz_Inverted )
+  THEN
+    // Move direction Rz+
+    State.Rz_Plus   := (State.Rz  > ( +1 * State.Threshold ));
+    // Move direction Rz-
+    State.Rz_Minus  := (State.Rz  < ( -1 * State.Threshold ));
+  ELSE
+    // Move direction Rz-
+    State.Rz_Minus  := (State.Rz  > ( +1 * State.Threshold ));
+    // Move direction Rz+
+    State.Rz_Plus   := (State.Rz  < ( -1 * State.Threshold ));
+	END_IF
+
+ELSE
+  // reset move direction Rz+
+  State.Rz_Plus  := FALSE;
+  // reset move direction Rz-
+  State.Rz_Minus := FALSE;
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnHandleAxisX" Id="{e7da2950-0d65-4495-b195-42d20a7b0633}">
+      <Declaration><![CDATA[/// Handle X Axis
+METHOD PROTECTED OnHandleAxisX
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set threshod for direction detection
+// Create rising edge for movent in direction X+
+X_PlusR  (CLK := State.X_Plus,  Q => State.X_PlusR  ); 
+// Create falling edge for movent in direction X+
+X_PlusF  (CLK := State.X_Plus,  Q => State.X_PlusF  );
+// Create rising edge for movent in direction X-
+X_MinusR (CLK := State.X_Minus, Q => State.X_MinusR ); 
+// Create falling edge for movent in direction X-
+X_MinusF (CLK := State.X_Minus, Q => State.X_MinusF );
+
+
+// Check no other movement in progress
+IF ((( NOT State.Y_Plus  ) AND ( NOT State.Y_Minus  )) AND 
+    (( NOT State.Z_Plus  ) AND ( NOT State.Z_Minus  )) AND 
+    (( NOT State.Rx_Plus ) AND ( NOT State.Rx_Minus )) AND 
+    (( NOT State.Ry_Plus ) AND ( NOT State.Ry_Minus )) AND 
+    (( NOT State.Rz_Plus ) AND ( NOT State.Rz_Minus ))) 
+THEN
+  // Check axis direction is inverted ?
+  IF ( State.X_Inverted )
+  THEN
+    // Move direction X+
+    State.X_Plus   := (State.X  > ( +1 * State.Threshold ));
+    // Move direction X-
+    State.X_Minus  := (State.X  < ( -1 * State.Threshold ));
+  ELSE
+    // Move direction X-
+    State.X_Minus   := (State.X  > ( +1 * State.Threshold ));
+    // Move direction X+
+    State.X_Plus    := (State.X  < ( -1 * State.Threshold ));
+	END_IF
+
+ELSE
+  // reset move direction X+
+  State.X_Plus  := FALSE;
+  // reset move direction X-
+  State.X_Minus := FALSE;
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnHandleAxisY" Id="{5c2ed5f8-a9c0-412e-9162-65000bb1ee72}">
+      <Declaration><![CDATA[/// Handle Y Axis
+METHOD PROTECTED OnHandleAxisY
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Create rising edge for movent in direction Y+
+Y_PlusR  (CLK := State.Y_Plus,  Q => State.Y_PlusR  ); 
+// Create falling edge for movent in direction Y+
+Y_PlusF  (CLK := State.Y_Plus,  Q => State.Y_PlusF  );
+// Create rising edge for movent in direction Y-
+Y_MinusR (CLK := State.Y_Minus, Q => State.Y_MinusR ); 
+// Create falling edge for movent in direction Y-
+Y_MinusF (CLK := State.Y_Minus, Q => State.Y_MinusF );
+
+
+// Check no other movement in progress
+IF ((( NOT State.X_Plus  ) AND ( NOT State.X_Minus  )) AND 
+    (( NOT State.Z_Plus  ) AND ( NOT State.Z_Minus  )) AND 
+    (( NOT State.Rx_Plus ) AND ( NOT State.Rx_Minus )) AND 
+    (( NOT State.Ry_Plus ) AND ( NOT State.Ry_Minus )) AND 
+    (( NOT State.Rz_Plus ) AND ( NOT State.Rz_Minus ))) 
+THEN
+  // Check axis direction is inverted ?
+  IF ( State.Y_Inverted )
+  THEN
+    // Move direction Y+
+    State.Y_Plus   := (State.Y  > ( +1 * State.Threshold ));
+    // Move direction Y-
+    State.Y_Minus  := (State.Y  < ( -1 * State.Threshold ));
+  ELSE
+    // Move direction Y-
+    State.Y_Minus   := (State.Y  > ( +1 * State.Threshold ));
+    // Move direction Y+
+    State.Y_Plus    := (State.Y  < ( -1 * State.Threshold ));
+	END_IF
+
+ELSE
+  // reset move direction Y+
+  State.Y_Plus  := FALSE;
+  // reset move direction Y-
+  State.Y_Minus := FALSE;
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnHandleAxisZ" Id="{07a35978-2340-40f0-b90a-5aee0dc7fd68}">
+      <Declaration><![CDATA[/// Handle z Axis
+METHOD PROTECTED OnHandleAxisZ
+////<OES_INFO Mode="Template" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Create rising edge for movent in direction Z+
+Z_PlusR  (CLK := State.Z_Plus,  Q => State.Z_PlusR  ); 
+// Create falling edge for movent in direction Z+
+Z_PlusF  (CLK := State.Z_Plus,  Q => State.Z_PlusF  );
+// Create rising edge for movent in direction Z-
+Z_MinusR (CLK := State.Z_Minus, Q => State.Z_MinusR ); 
+// Create falling edge for movent in direction Z-
+Z_MinusF (CLK := State.Z_Minus, Q => State.Z_MinusF );
+
+
+// Check no other movement in progress
+IF ((( NOT State.X_Plus  ) AND ( NOT State.X_Minus  )) AND 
+    (( NOT State.Y_Plus  ) AND ( NOT State.Y_Minus  )) AND 
+    (( NOT State.Rx_Plus ) AND ( NOT State.Rx_Minus )) AND 
+    (( NOT State.Ry_Plus ) AND ( NOT State.Ry_Minus )) AND 
+    (( NOT State.Rz_Plus ) AND ( NOT State.Rz_Minus ))) 
+THEN
+  // Check axis direction is inverted ?
+  IF ( State.Z_Inverted )
+  THEN
+    // Move direction Z+
+    State.Z_Plus   := (State.Z  > ( +1 * State.Threshold ));
+    // Move direction Z-
+    State.Z_Minus  := (State.Z  < ( -1 * State.Threshold ));
+  ELSE
+    // Move direction Z-
+    State.Z_Minus  := (State.Z  > ( +1 * State.Threshold ));
+    // Move direction Y+
+    State.Z_Plus   := (State.Z  < ( -1 * State.Threshold ));
+	END_IF
+
+ELSE
+  // reset move direction Z+
+  State.Z_Plus  := FALSE;
+  // reset move direction Z-
+  State.Z_Minus := FALSE;
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

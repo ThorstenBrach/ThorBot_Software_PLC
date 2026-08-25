@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StateOverview" Id="{e44a6cb3-95e9-4f11-8f3d-ea93242991ba}" SpecialFunc="None">
+    <Declaration><![CDATA[/// State overview for whole hierarchy (as alternative to HMI step analysis view). All current states will be visible while logged in on target system.
+PROGRAM StateOverview
+////<OES_INFO Mode="Merge" Areas="3/3" />]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// This code will not be called but the online state is visible when logged in to target system.
+
+////<OES_CODE MergeId="UnitState overview">{{{
+RETURN;
+// Disable the compiler warning 'this code has no effect'
+{warning disable C0139}
+
+// Hint: if the topmost element has UnitState OPERATIONAL all children are also OPERATIONAL (if children are backbone controlled).
+
+                               Station.Unit.UnitState;
+                                   Agv.Unit.UnitState;
+                               Drive_L.Unit.UnitState;
+                               Drive_R.Unit.UnitState;
+                                  Body.Unit.UnitState;
+                               Drive_Z.Unit.UnitState;
+                             Gripper_R.Unit.UnitState;
+                             Gripper_L.Unit.UnitState;
+                        WaveShareBoard.Unit.UnitState;
+                            DataStream.Unit.UnitState;
+                                 Arm_L.Unit.UnitState;
+                                 Arm_R.Unit.UnitState;
+                                Safety.Unit.UnitState;
+////<END_OES_CODE>}}}
+
+
+////<OES_CODE MergeId="ExecState overview">{{{
+// Hint: if the topmost element has ExecState READY no child has ExecState ERROR, but could be in NOT_READY or CANCEL.
+
+                               Station.Unit.ExecState;
+                         Station.SqM_Manual.ExecState;
+                           Station.SqM_Auto.ExecState;
+                           Station.SqM_Home.ExecState;
+//{{{region "Station children"}
+//{{{region "Agv"}
+                                   Agv.Unit.ExecState;
+                          Agv.SqC_DrivesOff.ExecState;
+                      Agv.SqC_DrivesSpeedOn.ExecState;
+//{{{region "Agv children"}
+                               Drive_L.Unit.ExecState;
+                               Drive_R.Unit.ExecState;
+//{endregion}}}
+//{endregion}}}
+//{{{region "Body"}
+                                  Body.Unit.ExecState;
+                              Body.SqC_Test.ExecState;
+                              Body.SqC_Home.ExecState;
+                              Body.SqC_Pick.ExecState;
+                         Body.SqC_PickAfter.ExecState;
+                             Body.SqC_Place.ExecState;
+                        Body.SqC_PlaceAfter.ExecState;
+                          Body.FileHandlerL.ExecState;
+                          Body.FileHandlerR.ExecState;
+//{{{region "Body children"}
+                               Drive_Z.Unit.ExecState;
+//{{{region "Gripper_R"}
+                             Gripper_R.Unit.ExecState;
+                      Gripper_R.SqC_PowerOn.ExecState;
+                     Gripper_R.SqC_PowerOff.ExecState;
+                         Gripper_R.SqC_Open.ExecState;
+                        Gripper_R.SqC_Close.ExecState;
+                    Gripper_R.SqC_MoveToPos.ExecState;
+//{endregion}}}
+//{{{region "Gripper_L"}
+                             Gripper_L.Unit.ExecState;
+                      Gripper_L.SqC_PowerOn.ExecState;
+                     Gripper_L.SqC_PowerOff.ExecState;
+                         Gripper_L.SqC_Open.ExecState;
+                        Gripper_L.SqC_Close.ExecState;
+                    Gripper_L.SqC_MoveToPos.ExecState;
+//{endregion}}}
+//{{{region "WaveShareBoard"}
+                        WaveShareBoard.Unit.ExecState;
+       WaveShareBoard.SqC_WriteTorqueEnable.ExecState;
+          WaveShareBoard.SqC_WriteGoalSpeed.ExecState;
+       WaveShareBoard.SqC_WriteGoalPosition.ExecState;
+     WaveShareBoard.SqC_ReadPresentPosition.ExecState;
+WaveShareBoard.SqC_SyncWriteRawGoalPosition.ExecState;
+//{{{region "WaveShareBoard children"}
+                            DataStream.Unit.ExecState;
+//{endregion}}}
+//{endregion}}}
+                                 Arm_L.Unit.ExecState;
+                                 Arm_R.Unit.ExecState;
+//{endregion}}}
+//{endregion}}}
+//{{{region "Safety"}
+                                Safety.Unit.ExecState;
+//{endregion}}}
+//{endregion}}}
+////<END_OES_CODE>}}}
+
+
+////<OES_CODE MergeId="DDL events">{{{
+
+{warning restore C0139}
+////<END_OES_CODE>}}}
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

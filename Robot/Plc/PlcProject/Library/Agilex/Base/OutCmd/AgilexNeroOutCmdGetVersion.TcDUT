@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdGetVersion" Id="{3f46444e-aaa3-404e-a378-5495bc4841dd}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGetVersion :
+STRUCT
+  /// Protocol version
+  ProtocolVersion : STRING(32);
+  /// Server version
+  ServerVersion   : STRING(32);
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

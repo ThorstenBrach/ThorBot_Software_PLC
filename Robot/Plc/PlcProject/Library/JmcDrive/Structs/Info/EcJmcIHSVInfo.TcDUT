@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcIHSVInfo" Id="{bc292368-6d83-4b85-9ca1-269db9ae923e}">
+    <Declaration><![CDATA[TYPE EcJmcIHSVInfo :
+STRUCT
+  /// Actual diag number
+  {attribute 'displaymode':='hex'}
+  DiagNo        : DWORD;
+  /// Actual drive parameter
+  Parameter     : EcJmcIHSVParameter;
+  /// Peripheral BMK
+  PeripheralBMK : STRING(80);
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

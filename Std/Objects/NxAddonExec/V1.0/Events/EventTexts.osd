@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB0B-013E-11E1-8619-000423132FC8">
+      <EventText id="600">
+        <Text lcid="1031" value="Es wurde ein Kommando gestartet während das AddOn nicht READY war." />
+        <Text lcid="1033" value="A command was started while the AddOn was not READY." />
+        <Text lcid="3082" value="Un comando comenzó mientras el AddOn no estaba preparado" />
+        <Text lcid="1029" value="Povel byl odstartován během nepřipravenosti doplňku AddOn." />
+        <Text lcid="1038" value="Egy parancs lett indítva mialatt az AddOn nem volt READY állapotban." />
+        <Text lcid="1036" value="Une commande a été démarrée pendant que l’AddOn n’était pas READY (PRÊT)." />
+        <Text lcid="2052" value="当插件未就绪时启动了一个命令。 " />
+        <Text lcid="2070" value="Foi iniciado um comando enquanto AddOn não estava READY." />
+      </EventText>
+      <EventText id="601">
+        <Text lcid="1031" value="Interner Fehler der ExecUnit-FSM des AddOn." />
+        <Text lcid="1033" value="Internal error of the ExecUnit-FSM of the AddOn." />
+        <Text lcid="2052" value="AddOn 的 ExecUnit-FSM 的内部错误。 " />
+        <Text lcid="1029" value="Interní chyba ExecUnit-FSM pro AddOn" />
+        <Text lcid="2070" value="Erro interno do ExecUnit-FSM do AddOn." />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

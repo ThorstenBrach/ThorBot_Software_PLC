@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="_Device2EcMaster" Id="{3d8a87f0-164f-4e0d-b3e3-7b86bcbbbe9b}" SpecialFunc="None">
+    <Declaration><![CDATA[{attribute 'call_after_init'}
+FUNCTION_BLOCK _Device2EcMaster EXTENDS OpconEcMasterBase
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_OUTPUT
+  SlaveAddress         : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF WORD;
+  SlaveItemDesignator  : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF STRING(31);
+  SlaveLinkState       : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BYTE;
+  SlaveDeviceState     : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BYTE;
+  SlaveStateCheck      : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BYTE;
+  SlaveWcState         : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BOOL;
+  SlaveWcStateErrorCnt : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF DWORD;
+  SlaveLinkLostCnt     : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF OpconEcSlavePortCounter;
+  SlaveCrcCnt          : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF OpconEcSlavePortCounter;
+END_VAR
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="Declaration1">{{{
+VAR_INPUT
+  /// State check flag each slave
+  StateCheck               : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BOOL := [Peripherals._Device2SLAVE_COUNT(TRUE)];
+  /// State check flag link lost each slave
+  StateCheckLinkLost       : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BOOL := [Peripherals._Device2SLAVE_COUNT(TRUE)];
+  /// Issue WcState events
+  SlaveIssueWcStateEvents  : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BOOL := [Peripherals._Device2SLAVE_COUNT(TRUE)];
+  /// Issue CRC state events
+  SlaveIssueCrcStateEvents : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF BOOL := [Peripherals._Device2SLAVE_COUNT(TRUE)];
+END_VAR
+VAR_OUTPUT CONSTANT
+  // Index for each slave (e.g. for enabling/disabling state check)
+  /// Term 1 (EL2008)
+  IDX_Term1 : UINT := 1;
+  /// Term 2 (EL6910)
+  IDX_Term2 : UINT := 2;
+  /// Term 3 (EL1904)
+  IDX_Term3 : UINT := 3;
+  /// Term 4 (EL1904)
+  IDX_Term4 : UINT := 4;
+  /// Term 5 (EL1904)
+  IDX_Term5 : UINT := 5;
+  /// Term 6 (EL2912)
+  IDX_Term6 : UINT := 6;
+END_VAR
+VAR
+  /// Peripheral interface each slave for master -> slave communication
+  {attribute 'hide'}
+  _slavePeripheral : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF IOpconEcSlave;
+  /// Standard parameters each slave (updated once at startup)
+  {attribute 'hide'}
+  _slaveStdPar     : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF OpconEcSlaveStdPar;
+  /// Handling data each slave  
+  {attribute 'hide'}
+  _slaveHandling   : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF OpconEcSlaveHandling;
+  /// Count of CRC errors each slave for comparison
+  {attribute 'hide'}
+  _slaveCrcOld     : ARRAY [1..Peripherals._Device2SLAVE_COUNT] OF OpconEcSlavePortCounter;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnInitHierarchy" Id="{132929d2-8192-4f29-bbee-d6e7b3508746}">
+      <Declaration><![CDATA[/// Called when the peripherals are added. Internal usage, do NOT call from outside!
+METHOD PUBLIC OnInitHierarchy
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="AddPeripheral">{{{
+
+//Assign CRC check flag on master
+Peripherals._Device2.CrcCheckIsConfigured := TRUE;
+
+Peripherals._Term1.EcStdPar.FinalState := OCEC_DEVICE_STATE_OP;
+Peripherals._Term1.EcStdPar.Timeout    := DWORD_TO_TIME(3000 + 10000);
+AddPeripheral(Peripherals._Term1, IDX_Term1);
+
+Peripherals._Term2.EcStdPar.FinalState := OCEC_DEVICE_STATE_OP;
+Peripherals._Term2.EcStdPar.Timeout    := DWORD_TO_TIME(5000 + 10000);
+AddPeripheral(Peripherals._Term2, IDX_Term2);
+
+Peripherals._Term3.EcStdPar.FinalState := OCEC_DEVICE_STATE_OP;
+Peripherals._Term3.EcStdPar.Timeout    := DWORD_TO_TIME(3000 + 10000);
+AddPeripheral(Peripherals._Term3, IDX_Term3);
+
+Peripherals._Term4.EcStdPar.FinalState := OCEC_DEVICE_STATE_OP;
+Peripherals._Term4.EcStdPar.Timeout    := DWORD_TO_TIME(3000 + 10000);
+AddPeripheral(Peripherals._Term4, IDX_Term4);
+
+Peripherals._Term5.EcStdPar.FinalState := OCEC_DEVICE_STATE_OP;
+Peripherals._Term5.EcStdPar.Timeout    := DWORD_TO_TIME(3000 + 10000);
+AddPeripheral(Peripherals._Term5, IDX_Term5);
+
+Peripherals._Term6.EcStdPar.FinalState := OCEC_DEVICE_STATE_OP;
+Peripherals._Term6.EcStdPar.Timeout    := DWORD_TO_TIME(5000 + 10000);
+AddPeripheral(Peripherals._Term6, IDX_Term6);
+
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetInstanceBufferData" Id="{71fe2138-fb4d-43b5-9cf9-f3704167af06}">
+      <Declaration><![CDATA[/// Set instance buffer data. No need to call base class.
+{attribute 'call_after_init'}
+METHOD PROTECTED SetInstanceBufferData
+////<OES_INFO Mode="OverwriteAll" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_instBufferData.SlaveCount                := Peripherals._Device2SLAVE_COUNT;
+_instBufferData.pStateCheck               := ADR(StateCheck); 
+_instBufferData.pStateCheckLinkLost       := ADR(StateCheckLinkLost); 
+_instBufferData.pSlaveIssueWcStateEvents  := ADR(SlaveIssueWcStateEvents); 
+_instBufferData.pSlaveIssueCrcStateEvents := ADR(SlaveIssueCrcStateEvents);
+_instBufferData.pSlaveAddress             := ADR(SlaveAddress); 
+_instBufferData.pSlaveItemDesignator      := ADR(SlaveItemDesignator); 
+_instBufferData.pSlaveLinkState           := ADR(SlaveLinkState); 
+_instBufferData.pSlaveDeviceState         := ADR(SlaveDeviceState); 
+_instBufferData.pSlaveStateCheck          := ADR(SlaveStateCheck);
+_instBufferData.pSlaveWcState             := ADR(SlaveWcState);
+_instBufferData.pSlaveWcStateErrorCnt     := ADR(SlaveWcStateErrorCnt);
+_instBufferData.pSlaveLinkLostCnt         := ADR(SlaveLinkLostCnt);
+_instBufferData.pSlaveCrcCnt              := ADR(SlaveCrcCnt);
+
+_instBufferData.piSlavePeripheral         := ADR(_slavePeripheral);
+_instBufferData.pSlavePar                 := ADR(_slaveStdPar);
+_instBufferData.pSlaveHandling            := ADR(_slaveHandling);
+_instBufferData.pSlaveCrcOld              := ADR(_slaveCrcOld);
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

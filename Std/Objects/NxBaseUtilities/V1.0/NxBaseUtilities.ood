@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Nx Base Utilities" refId="A4680366-013E-11E1-8619-000423132FC8" version="1.0.1.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Utilities for Nexeed Framework and general PLC functionalities" textDe="Utilities für Nexeed Framework und allgemeine PLC-Funktionalitäten"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0" name="NxBase"/>
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Events>
+      <EventText name="Texts for event messages" link="Events\EventTexts.osd" refId="DDADB6B7-77E4-4658-A4D3-4DA0B46B20DB"/>
+    </Events>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="3DA31FAD-3E8D-4F1F-BDAD-09B8CA1A7473"/>
+    </PlcContent>
+  </Content>
+</Object>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Event Recorder" refId="A467FB51-013E-11E1-8619-000423132FC8" version="1.1.8.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="AddOn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="Add-on"/>
+    <Picture path="Common\Picture.jpg"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Always"/>
+    <Interface name="None"/>
+    <Description textEn="Add-on that provides historical event recording of all active event. This recording can be displayed as a view in the HMI." textDe="Add-on, das eine historische Aufzeichnung aller anstehenden Events bereitstellt. Diese Aufzeichnung kann als Fenster in der HMI dargestellt werden."/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="NotTested"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId  name="NxAddonExec" refLink="A467FB0B-013E-11E1-8619-000423132FC8" version="1.0"/>
+      <BaseRefId  name="NxSocketSysDep" refLink="A467FB15-013E-11E1-8619-000423132FC8" version="1.0"/>
+      <Dependency name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.27"/>
+    </BaseRefIds>
+    <UseAs>
+      <Unit refLink="047306D6-FD26-4D65-A13E-D82A6FC9874F"/>
+    </UseAs>
+    <Documentation link="Documentation\NxEventRecorder_TechnicalManual_EN.chm" linkDe="Documentation\NxEventRecorder_TechnicalManual_DE.chm"/>
+    <Templates>
+      <ApplyParametersStartup name="Export\StartupParams.otd"/>
+      <EventRecorderConfig name="Export\EventRecorderConfig.otd"/>
+    </Templates>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code enities from the LIB" link="Types\CodeEntities.osd" refId="A8514C7B-772E-4D33-976D-12173850EB33"/>
+    </Types>
+    <Variables>
+      <Variable name="" structRef="OpconEventRecorder" refId="047306D6-FD26-4D65-A13E-D82A6FC9874F"/>
+    </Variables>
+    <Events>
+      <EventText name="Standard events" link="Events\EventTexts.osd" refId="A64F3EA0-EF82-4810-8704-747544FF5826"/>
+    </Events>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="FED87066-D1CE-47B2-8EBD-1FC3C28F7DA2"/>
+    </PlcContent>
+  </Content>
+  <Parameters>
+    <ParameterValue name="PortNumber" refId="2898C12D-6042-4323-9007-70B702ABA573" varType="18" textDe="Portnummer. Bei mehreren EventRecorder Addons müssen unterschiedliche Portnummern vergeben werden. Folgende Portnummern sind hierfür reserviert: 56084, 56085, 56086 und 56087" textEn="Port number. When more than one EventRecorder Add-on is used in a project, they need different port numbers. Herefore port numbers 56084, 56085, 56086 and 56087 are reserved." initialValue="56084" subtreeInstanceSpecific="True"/>
+    <ParameterValue name="MaxDatabaseEntries" refId="7C1727CF-A714-4E69-B193-0251722E1F3B" varType="18" textDe="Maximale Anzahl Meldungseinträge in der EventRecorder-Datenbank. Bei Überschreiten werden alte Einträge gelöscht. Höhere Werte führen zu höherer CPU-Last des Service." textEn="Maximum number of entries in the EventRecorder database. When exceeded, old entries are deleted. Higher values cause higher CPU load of the service." initialValue="1800"/>
+  </Parameters>
+</Object>

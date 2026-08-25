@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.102.0" date="2025-05-12">
+    <ChangeItem category="Bugfix" text="OpconWaitIo FB and OpconWaitBool FB always returned RUNNING since V1.0.100.0 (only FB, not the method in chain was affected)" textDe="OpconWaitIo FB und OpconWaitBool FB gaben immer RUNNING zurück seit V1.0.100.0 (nur der FB, nicht die Methode in Schrittketten war betroffen)"/>
+    <ChangeItem category="Maintenance" text="The content of parameter list OpconBaseConfig is now available in the Variables.osd file." textDe="Der Inhalt der Parameterliste OpconBaseConfig ist jetzt in der Datei Variables.osd verfügbar."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.100.0" date="2025-02-14">
+    <ChangeItem category="UpdateInfo"    text="This is a compatible update. The behaviour of WaitIo/WaitBool, OpconTon and init/cancel chain (SqX) has been improved what could cause unexpected effects if not used as intended." textDe="Dies ist ein kompatibles Update. Das Verhalten von WaitIo/WaitBool, OpconTon und Init-/Cancel-Kette (SqX) wurde verbessert, was zu unerwarteten Effekten führen könnte, wenn es nicht wie vorgesehen verwendet wird."/>
+    <ChangeItem category="UpdateInfo"    text="There is a new base library NxBaseUtilities which includes WaitUnitDone etc. as successor for CheckUnitDone. As of now CheckUnitDone is still supported without limitation, but recommendation is to use WaitUnitDone now. See also hints in documentation and Application Guidelines." textDe="Es gibt eine neue Basisbibliothek NxBaseUtilities, welche WaitUnitDone usw. als Nachfolger von CheckUnitDone enthält. Bisher wird CheckUnitDone ohne Einschränkung noch unterstützt, aber Empfehlung ist nun WaitUnitDone zu verwenden. Siehe auch Dokumentation und Applikationsleitfaden."/>
+    <ChangeItem category="Bugfix"        text="[For application] Chain.WaitIo/WaitBool: Chain.WaitIo/WaitBool: Application of the methods made safer by using OpconTon (i.e. timers restart if method has not been called for one cycle) and timer reset if SFCCurrentStep changes." textDe="[Für Applikation] Chain.WaitIo/WaitBool: Anwendung der Methoden sicherer gemacht durch Verwendung von OpconTon (d.h. Timer starten neu, wenn Methode einen Zyklus lang nicht aufgerufen wurde) und Timer-Reset, wenn sich SFCCurrentStep ändert."/>
+    <ChangeItem category="Bugfix"        text="[For application] FB OpconWaitIo/OpconWaitBool: Application of the function blocks made safer by using OpconTon (i.e. timers restart if FB has not been called for one cycle) and timer reset if input parameters change." textDe="[Für Applikation] FB OpconWaitIo/OpconWaitBool: Anwendung der Funktionsbausteine sicherer gemacht durch Verwendung von OpconTon (d.h. Timer starten neu, wenn FB einen Zyklus lang nicht aufgerufen wurde) und Timer-Reset, wenn sich Input-Parameter ändern."/>
+    <ChangeItem category="NewFeature"    text="[For application] Chain.WaitBool and FB OpconWaitBool: EventNo=0 and EventClass=EMPTY are now supported and return HAS_ERROR after the timeout has expired. Acknowledging events on the HMI does not reset the timer in this case, however, as no event has been set." textDe="[Für Applikation] Chain.WaitBool and FB OpconWaitBool: EventNo=0 und EventClass=EMPTY werden nun unterstützt und liefern nach Ablauf des Timeouts HAS_ERROR zurück. Das Quittieren von Events auf der HMI setzt den Timer in diesem Fall jedoch nicht zurück, da kein Event gesetzt wurde."/>
+    <ChangeItem category="NewFeature"    text="[For application] [For application] Chain.WaitIo/WaitBool: OK is returned until the timers are reset. This enables the following code within a step: _tmpRetVal1:=WaitIo(CallIdx:=1,...); _tmpRetVal2:=WaitIo(CallIdx:=2,...); _retVal:=_tmpRetVal1 AND _tmpRetVal2;" textDe="[Für Applikation] Chain.WaitIo/WaitBool: Es wird solange OK zurückgegeben, bis die Timer zurückgesetzt werden. Dies ermöglicht folgenden Code innerhalb eines Schrittes: _tmpRetVal1:=WaitIo(CallIdx:=1,...); _tmpRetVal2:=WaitIo(CallIdx:=2,...); _retVal:=_tmpRetVal1 AND _tmpRetVal2;"/>
+    <ChangeItem category="NewFeature"    text="[Basic behaviour] FB OpconTon: FB OpconTon: The time (ET) is now reset automatically if the OpconTon FB was not called in the last PLC cycle. Before this reset was done only in the OpconSetCheckTimeout function. Now this reset is also done without the OpconSetCheckTimeout function." textDe="[Basisverhalten] Die Zeit (ET) wird nun automatisch zurückgesetzt, wenn der OpconTon-FB im letzten SPS-Zyklus nicht aufgerufen wurde. Bisher erfolgte dieser Reset nur in der OpconSetCheckTimeout-Funktion. Jetzt erfolgt der Reset auch ohne Verwendung dieser Funktion."/>
+    <ChangeItem category="Bugfix"        text="[For application] Cancel/Init chain (SqX): These chains are now also called in case of cancel while handler is in ExecState ERROR. Before during ExecState ERROR the cancel/init chain where not called. This feature solves some application specific misbehaviour in case of mode change etc. during error state." textDe="[Für Applikation] Cancel/Init Schrittkette (SqX): Diese Schrittketten werden nun auch aufgerufen im Fall eines Cancels während der Handler im ExecState ERROR ist. Dieses Feature korrigiert applikationsspezifisches Fehlverhalten bei einem Betriebsartenwechsel usw. im Fehlerzustand."/>
+    <ChangeItem category="NewFeature"    text="[For application] Chains: New method OnChainFinish which can be used as central method instead of OnChainError, OnChainCancel, OnChainDone and _reset." textDe="[Für Applikation] Chains: Neue Methode OnChainFinish, die anstatt OnChainError, OnChainCancel, OnChainDone und _reset als zentrale Methode verwendet werden kann."/>
+    <ChangeItem category="NewFeature"    text="[For application] Add-ons: New input Disable and output IsDisabled. The input will have only effect if it is supported by the add-on, otherwise it will set an error event." textDe="[Für Applikation] Add-ons: Neuer Eingang Disable und Ausgang IsDisabled. Der Eingang hat nur Wirkung, wenn er vom Add-on unterstützt wird, ansonsten wird ein Fehlerevent geworfen."/>
+    <ChangeItem category="NewFeature"    text="[For developers] Add-ons: New properties Disable/IsDisabled which will cause the call of methods OnAddonDisable/OnAddonEnable. The functionality to disable/enable an add-on must be implemented individually in each add-on. By default add-ons do not support this feature." textDe="[Für Entwickler] Add-ons: Neue Eigenschaften Disable/IsDisabled, welche zum Aufruf der Methoden OnAddonDisable/OnAddonEnable führen. Die Enable-/Disable-Funktionalität muss in jedem Add-on individuell implementiert werden. Standardmäßig unterstützen Add-ons diese Funktionalität nicht."/>
+    <ChangeItem category="NewFeature"    text="[For developers] Add-ons: New method OnCallEnter which is called before backbone of the corresponding handler whereas OnCall is still called after the whole backbone." textDe="[Für Entwickler] Add-ons: Neue Methode OnCallEnter, die vor dem Backbone des zugehörigen Handlers aufgerufen wird, während OnCall immernoch nach dem ganzen Backbone aufgerufen wird."/>
+    <ChangeItem category="NewFeature"    text="[For developers] Add-ons: New method OnHandlerCancel which is called in case of a cancel from the backbone." textDe="[Für Entwickler] Add-ons: Neue Methode OnHandlerCancel, die im Fall eines Cancels vom Backbone aufgerufen wird."/>
+    <ChangeItem category="NewFeature"    text="[For developers] Add-ons: New method OnHandlerOperational which is called as long as the corresponding handler is in UnitState OPERATIONAL" textDe="[Für Entwickler] Add-ons: Neue Methode OnHandlerOperational, die solange aufgerufen wird wie der zugehörige Handler im UnitState OPERATIONAL ist."/>
+    <ChangeItem category="NewFeature"    text="[For developers / basic behaviour] Units/add-ons: New method OnExecErrorCancel which is called in case of cancel while active ERROR event, because OnExecCancel is not called with active ERROR event, only with active SOFTERROR. This method was introduced to call cancel/init chain during error state. Due to compatibility reasons OnExecCancel is still not called during error state." textDe="[For developers / basic behaviour] Units/Add-ons: Neue Methode OnExecErrorCancel, die im Fall eines Cancel während ExecState ERROR aufgerufen wird, weil OnExecCancel im Fehlerzustand nicht aufgerufen wird. Diese Methode wurde eingeführt, um die Cancel-/Init-Kette im Fehlerzustand aufzurufen. Aus Kompatibilitätsgründen wird OnExecCancel im Fehlerzustand weiterhin nicht aufgerufen."/>
+    <ChangeItem category="NewFeature"    text="[Internal] Changed access specifier of RetryCtr and SetExtEvent from INTERNAL to PUBLIC" textDe="[Intern] Zugriffsspezifizierer von RetryCtr und SetExtEvent geändert von INTERNAL auf PUBLIC"/>
+    <ChangeItem category="Documentation" text="Documentation updated regarding changes of this version" textDe="Dokumentation aktualisiert bezüglich Änderungen dieser Version"/>
+    <ChangeItem category="Documentation" text="Added hint that OpconStr functions must not be used with SIZEOF(StringVar), but with OpconStrLen() or some also with SIZEOF(StringVar)-1" textDe="Hinweis hinzugefügt, dass die OpconStr Funktionen nicht mit SIZEOF(StringVar) verwendet werden dürfen, aber mit OpconStrLen() und manche auch mit SIZEOF(StringVar)-1"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.86.0" date="2024-10-10">
+    <ChangeItem category="Bugfix" text="RunEmptyRequest of ModeForwarder is forwarded to ModeHandler again like before V1.0.22.0" textDe="RunEmptyRequest des ModeForwarder wird wieder weitergeleitet zum ModeHandler wie vor V1.0.22.0"/>
+    <ChangeItem category="Bugfix" text="ModeHandler.Unit.Execute:=TRUE works now also if it is executed in ModeHandlerUnit.OnXxx()" textDe="ModeHandler.Unit.Execute:=TRUE funktioniert nun auch, wenn es in ModeHandlerUnit.OnXxx() ausgeführt wird."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.85.0" date="2024-04-11">
+    <ChangeItem category="Bugfix" text="IsModeRunning property of the ModeForwarder is evaluated incorrectly if children do not have the UnitStateReq = OpconUnitStateReq.BACKBONE_CONTROLLED" textDe="IsModeRunning-Property des ModeForwarders wird falsch ausgewertet, wenn Kinder nicht den UnitStateReq = OpconUnitStateReq.BACKBONE_CONTROLLED haben"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.84.0" date="2024-03-15">
+    <ChangeItem category="Bugfix" text="Chain.Execute:=TRUE now immediately sets ExecState=RUNNING (same behaviour like for units since V1.0.40.0 and for add-ons since V1.0.82.0)" textDe="Chain.Execute:=TRUE setzt nun sofort ExecState=RUNNING (gleiches Verhalten wie für Units seit V1.0.40.0 und für Add-ons seit V1.0.82.0)"/>
+    <ChangeItem category="Bugfix" text="Changed call sequence: OnApplyParameters(STARTUP) and OnApplyParameters(ONLINE_CHANGE) is now called before OnApplyParameters(IMMEDIATELY) and before OnCall instead of afterwards" textDe="Geänderte Aufrufreihenfolge: OnApplyParameters(STARTUP) und OnApplyParameters(ONLINE_CHANGE) wird nun vor OnApplyParameters(IMMEDIATELY) und vor OnCall aufgerufen anstatt danach"/>
+    <ChangeItem category="Bugfix" text="Removed TMC file that has accidentally been added in library V1.0.82.0" textDe="TMC-Datei entfernt, die versehentlich in Bibliothek V1.0.82.0 hinzugefügt wurde"/>
+    <ChangeItem category="NewFeature" text="Addon.HasError/HasWarning/HasInfo is now visible in IntelliSense (it was already available, but not visible)" textDe="Addon.HasError/HasWarning/HasInfo ist nun sichtbar im IntelliSense (es war bereits verfügbar, aber nicht sichtbar)"/>
+    <ChangeItem category="NewFeature" text="ExecAddon supports now RetryCtr like ExecUnit" textDe="ExecAddon unterstützt nun RetryCtr wie die ExecUnit"/>
+    <ChangeItem category="Documentation" text="Updated changed call sequence in documentation" textDe="Geänderte Aufrufreihenfolge in Dokumentation aktualisiert"/>
+    <ChangeItem category="Translation" text="Czech translations added" textDe="Tschechische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.82.0" date="2023-09-21">
+    <ChangeItem category="Bugfix" text="Addons change directly to OpconExecState.RUNNING when the command is started (Execute := TRUE) (analogous to the units)" textDe="Addons wechseln beim Start eines Kommandos (Execute := TRUE) direkt in den OpconExecState.RUNNING (analog zu den Units)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.81.0" date="2023-06-27">
+    <ChangeItem category="Bugfix" text="Fixed missing methods for Dcm in Addons" textDe="Fehlende Methoden für Dcm in Addons behoben"/>
+    <ChangeItem category="NewFeature" text="Support for PLC licensing function added" textDe="Unterstützung für PLC-Lizenzierungsfunktion hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.80.0" date="2023-01-27">
+    <ChangeItem category="Bugfix" text="Fix exception when RootDataDtLocal is called in step chains." textDe="Behebe Exception, wenn RootDataDtLocal in Schrittketten abgefragt wird."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.79.0" date="2022-12-08">
+    <ChangeItem category="Translation" text="Portuguese translations added" textDe="Portugisische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.78.0" date="2022-11-28">
+    <ChangeItem category="NewFeature" text="Added Dcm for Addons" textDe="Dcm für Addons hinzugefügt"/>
+    <ChangeItem category="NewFeature" text="Plc type ctrlX set to supported" textDe="Plc-Typ ctrlX auf unterstützt gesetzt"/>
+    <ChangeItem category="Documentation" text="Added framework documentation" textDe="Framework-Dokumentation hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.76.0" date="2022-07-29">
+    <ChangeItem category="Bugfix"     text="Fix possible exception in function OpconStrDelete()." textDe="Behebe mögliche Exception bei der Funktion OpconStrDelete()."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.75.0" date="2022-06-03">
+    <ChangeItem category="Bugfix"     text="Mode chains of Command Handler are cancelled one cycle later than sub chains. Now they are cancelled in same cycle." textDe="Betriebsartenketten der Command Handler werden einen Zyklus später abgebrochen als Subketten. Nun werden beide im gleichen Zyklus abgebrochen."/>
+    <ChangeItem category="NewFeature" text="Renamed all internal variables named 'Class' that do not affect interfaces (new IEC keywords compiler info)" textDe="Alle internen Variablen mit dem Name 'Class' umbenannt (Compiler Info neue IEC Schlüsselworte)"/>
+    <ChangeItem category="NewFeature" text="Resolved compiler warnings in interfaces due to newest TC version 3.1.4024.29" textDe="Compiler Warnungen in Schnittstellen durch neueste TC Version 3.1.4024.29 beseitigt"/>
+    <ChangeItem category="NewFeature" text="Corrected structure alignment/size OpconPublicEvent, OpconPublicEventList, OpconOperationModeInfo." textDe="Korrigiertes Struktur-Alignment/Grösse OpconPublicEvent, OpconPublicEventList, OpconOperationModeInfo."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.73.0" date="2022-03-01">
+    <ChangeItem category="NewFeature" text="Added function blocks OpconWaitIo and OpconWaitBool (use case: waiting for setpoint state and automatically set timeout event)" textDe="Funktionsblöcke OpconWaitIo und OpconWaitBool hinzugefügt (Anwendungsfall: Warten auf Sollzustand und automatisches Timeout Event setzen)"/>
+    <ChangeItem category="NewFeature" text="Added methods WaitIo and WaitBool to all sequence chains" textDe="Methoden WaitIo und WaitBool in allen Schrittketten hinzugefügt"/>
+    <ChangeItem category="NewFeature" text="Flag added to ExecUnit to prevent passing an EventClear signal" textDe="Flag in ExecUnit hinzugefügt um das Durchreichen eines EventClear-Signals zu verhindern"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.71.0" date="2021-11-23">
+    <ChangeItem category="Translation" text="Chinese translations added" textDe="Chinesische Übersetzungen hinzugefügt"/>
+    <ChangeItem category="Library" text="ModeRunning flag in Extension of ModeForwarder is true, when at least one child has a running mode." textDe="ModeRunning-Flag in der Extension des ModeForwarders ist true, wenn bei mindestens einem Kindelement eine Betriebsart läuft."/>
+    <ChangeItem category="OSD"     text="Bugfix: OpconStrToUpper() and OpconStrToLower() can handle empty strings." textDe="Fehlerbehebung: OpconStrToUpper() und OpconStrToLower() können mit Leerstrings umgehen."/>
+    <ChangeItem category="Library" text="Changed order of elements in OpconPublicEvent structure: Put &quot;Source&quot; at the end" textDe="Reihenfolge der Strukturelemente von OpconPublicEvent geändert: &quot;Source&quot; ans Ende verschoben"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.68.0" date="2021-08-23">
+    <ChangeItem category="OSD" text="Bugfix: Corrected varType of ModeRunning (was BYTE instead of BOOL in OSD file)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.67.0" date="2021-07-15">
+    <ChangeItem category="OSD"     text="Add ModeRunning to ModeHandler"/>
+    <ChangeItem category="Library" text="Backbone status ModeRunning is available in ModeForwarder"/>
+    <ChangeItem category="OSD"     text="Removed elements from IOpconUnit definition as they are properties in the PLC"/>
+    <ChangeItem category="Library" text="Add enumeration OpconBasicColor which includes basic colors"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.66.0" date="2021-04-23">
+    <ChangeItem category="OSD"     text="Removed elements from IOpconUnit definition as they are properties in the PLC"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.65.0" date="2021-04-22">
+    <ChangeItem category="OSD"     text="Corrected Label property of OpconUnitExtension.DcmActive in CodeEntities.osd"/>
+    <ChangeItem category="Library" text="Add IsEmpty output to OpconExecHandler"/>
+    <ChangeItem category="Library" text="Improve comments in chain methods"/>
+    <ChangeItem category="Library" text="Add comments to various properties of OpconExecHandler"/>
+    <ChangeItem category="Library" text="Add time constants to OpconCommonConstants list"/>
+    <ChangeItem category="Library" text="Add monitoring attribute for property Stepping and IsModeRunning of OpconExecHandler"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.64.0" date="2020-10-29">
+    <ChangeItem category="Library" text="Dummy command mode info available for HMI."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.63.0" date="2020-10-29">
+    <ChangeItem category="Library" text="ExecState of chains is visible in online mode."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.62.0" date="2020-10-13">
+    <ChangeItem category="Library" text="Handle _panelSwitch exception."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.61.0" date="2020-10-07">
+    <ChangeItem category="Library" text="Optimize start of mode chains in Cmd-Handler (starts now one cycle after mode chain of Mode-Handler)."/>
+    <ChangeItem category="Library" text="Adjust comments in library."/>
+    <ChangeItem category="OSD"     text="ModeRunning of extension is used in HMI."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.60.0" date="2020-07-09">
+    <ChangeItem category="Library" text="Add mode chains for Cmd-Handler."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.53.0" date="2020-06-25">
+    <ChangeItem category="Library" text="BugFix: OpconSetCheckTimeout() works when timer is resetted manually cycle before."/>
+    <ChangeItem category="Library" text="BugFix: Chains run despite operating mode change, when cancel chain is used."/>
+    <ChangeItem category="Library" text="Allow OpconSetCheckTimeout() to be restarted in next cycle, if Q was set."/>
+    <ChangeItem category="Library" text="BugFix: SubChains run despite operating mode change."/>
+    <ChangeItem category="Library" text="BugFix: Cmd chain runs despite error in method call OnExecStart()."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.48.0" date="2019-11-13">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.47.0" date="2019-11-13">
+    <ChangeItem category="Library" text="Add new function OpconSetCheckTimeout() to replace OpconSetAndCheckTimeout()"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.46.0" date="2019-09-09">
+    <ChangeItem category="Library" text="Added OpconEventStdFlags.PLCERROR_PASSED"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.45.0" date="2019-08-16">
+    <ChangeItem category="Library" text="Change comment in OnUnitOperational() of ModeHandler."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.44.0" date="2019-05-10">
+    <ChangeItem category="Library" text="Add monitoring pragma for RunningEmpty and Stopping."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.43.0" date="2019-04-15">
+    <ChangeItem category="Library" text="Add monitoring pragma for RunEmptyRequest."/>
+    <ChangeItem category="Library" text="EventClear signal is available in ModeForwarder."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.41.0" date="2019-02-20">
+    <ChangeItem category="Translation" text="Serbian translations added"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40.0" date="2018-11-16">
+    <ChangeItem category="OOD" text="Set Rexroth IndraLogic from NotTested to Supported"/>
+    <ChangeItem category="Library" text="Add EventClearR to _env structure"/>
+    <ChangeItem category="Library" text="StopRequest/RunningEmptyRequest reach chain in 1 cycle"/>
+    <ChangeItem category="Library" text="Change ExecState directly when setting Execute flag"/>
+    <ChangeItem category="Library" text="Extended structure for PublicEventList with new value Source (new profile version 1.1.0)"/>
+    <ChangeItem category="Library" text="Added OnGetDesignator method to OpconEventList"/>
+    <ChangeItem category="Library" text="Bugfix: Cancelling run empty did not always work correctly"/>
+    <ChangeItem category="Library" text="Bugfix: SetEvent/ClearEventByIndex did not work correctly when called in same cycle"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.35.0" date="2018-11-14">
+    <ChangeItem category="Library" text="Bugfix: SetEvent/ClearEventByIndex did not work correctly when called in same cycle"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.33.0" date="2018-08-01">
+    <ChangeItem category="Library" text="Overflow handling for OpconEventStorageExternal, OpconEventStorageBase in mode EVENT_LIST_BUFFER"/>
+    <ChangeItem category="Library" text="Marked TC2_System library as optional for use in Indralogic"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.32.0" date="2018-07-10">
+    <ChangeItem category="Library" text="The _env structure is also available in units"/>
+    <ChangeItem category="Library" text="Added function OpconSetAndCheckTimeout to realize set and wait timeout in one step"/>
+    <ChangeItem category="Library" text="Bugfix: Set- and ClearEvent may be called in one cycle"/>
+    <ChangeItem category="Library" text="Adjusted behaviour run empty button in HMI. Click on button starts mode with set run empty flag."/>
+    <ChangeItem category="Library" text="Added DelayConfiguration Property in OpconExecHandler"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.31.0" date="2018-05-25">
+    <ChangeItem category="Translation" text="Hungarian translations updated"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.30.0" date="2018-02-26">
+    <ChangeItem category="OSD" text="move structure OpconEvent and enum OpconEventClass to OpconBaseSysDep_BTC/OpconBaseSysDep_RIL"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.29.0" date="2017-12-04">
+    <ChangeItem category="OSD" text="Configured variables for HMI usage (necessary for OES 4.7 or later)"/>
+    <ChangeItem category="OSD" text="Corrected ExcludeFromHmi configuration (relevant for OES 4.6 and older)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.28.0" date="2017-11-03">
+    <ChangeItem category="OSD" text="Bugfix: ModeHandlerExtension.TokenChangeCountdown had wrong type which caused warnings in HMI when using a IndraWorks PLC"/>
+    <ChangeItem category="Library" text="Added method ExecuteSubchain in all chains"/>
+    <ChangeItem category="Library" text="Added library V1.0.21"/>
+    <ChangeItem category="Translation" text="Hungarian translations added"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.27.0" date="2017-09-18">
+    <ChangeItem category="Library" text="Bugfix: Adjusted event list behaviour: Events which already passed an event list are not inserted in other event lists anymore. HMI now shows no duplicated events anymore."/>
+    <ChangeItem category="Library" text="Adjusted IOpconEventConsumer interface due to event list changes above"/>
+    <ChangeItem category="Library" text="Please also update the OpconEventRecorder Addon when applying this bugfix version"/>
+    <ChangeItem category="Library" text="Bugfix: Adjusted CheckUnitDone, CheckAddonDone, CheckSubchainDone methods to not break the sequence chain in ExecStates NOT_READY, INIT, DEACTIVATED, CANCEL or UNKNOWN"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.26.0" date="2017-09-05">
+    <ChangeItem category="OSD" text="Bugfix: Added library V1.0.19. The library was missing before. This led to the error that the variable ManualFunctionRunning was not present when starting the HMI"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.25.0" date="2017-09-01">
+    <ChangeItem category="Library" text="Added ManualFunctionRunning in ModeHandlerExtension to access it in the HMI (support stepping in manual mode)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.24.0" date="2017-07-20">
+    <ChangeItem category="OSD" text="Added library V1.0.18"/>
+    <ChangeItem category="Library" text="Bugfix: CheckAddonDone set chain to error when an addon has ExecState RUNNING"/>
+    <ChangeItem category="Library" text="Inceased library parameter for max. number if commands per command handler from 20 to 25"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.23.0" date="2017-06-09">
+    <ChangeItem category="OSD" text="Added library V1.0.17"/>
+    <ChangeItem category="Library" text="Added CheckAddonDone and ExecuteAddon methods in chains"/>
+    <ChangeItem category="Library" text="Bugfix: ProfileVersion in OpconOperationModeInfo and OpconPublicEventList added (was not included before)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.22.0" date="2017-05-10">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.21.0" date="2017-05-07">
+    <ChangeItem category="Library" text="Added CommandId to CmdHandlerExtension"/>
+    <ChangeItem category="OSD" text="Added necessary variablen for sequence chain analysis (SFCCurrentStep, CommandId, ChainExecState)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.20.0" date="2017-04-20">
+    <ChangeItem category="Library" text="Adding ProfileVersion for PublicInterface in Struct for OpconOperationModeInfo and OpconPublicEventList"/>
+    <ChangeItem category="Library" text="Made properties in chains and addons visible in monitoring mode (no code changes)"/>
+    <ChangeItem category="Library" text="Made internal variables of OpconEventList invisible for OPC UA"/>
+    <ChangeItem category="Translation" text="Hungarian translations added"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.19.0" date="2017-03-07">
+    <ChangeItem category="Translation" text="French translations added"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.18.0" date="2017-01-10">
+    <ChangeItem category="Library" text="Bugfix: StepSensitive parameter of ExecuteUnit method did not work as intended (negated behaviour)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.17.0" date="2016-11-14">
+    <ChangeItem category="Library" text="Added panel interlock handling to ModeHandlerExtension"/>
+    <ChangeItem category="Library" text="Deleted unneccesary parameter TokenLock from all instances"/>
+    <ChangeItem category="Library" text="Added Token to backbone control and status structure. Active panel can now be accessed from each unit."/>
+    <ChangeItem category="Library" text="Added Token to _env structure in chains. Active panel can now be accessed in all chains."/>
+    <ChangeItem category="Library" text="Added debug mode setting for remote access. This increases all heartbeat checking timeouts and e.g. allows using breakpoints in external applications accessing the PLC"/>
+    <ChangeItem category="Library" text="Introduced new interface IOpconModeForwarder which derives from IOpconModeHandler"/>
+    <ChangeItem category="Library" text="Added ManualFunctionRunning to IOpconModeHandler interface. It is used to automatically deny panel switching when a manual function is running."/>
+    <ChangeItem category="Library" text="Added PublicEntry in OpconEventList for public interface access. Deleted FlatEntry variable."/>
+    <ChangeItem category="Library" text="Bugfix: Setting StartupMode on ModeHandler does not cause a cancel at system startup anymore"/>
+    <ChangeItem category="Library" text="Marked StartupMode as obsolete. StartupMode is still working but applications should use ModeRequest instead. ModeRequest also works on ModeForwarders"/>
+    <ChangeItem category="Library" text="Bugfix: Execute property on ModeHandlers was reset after starting an operation mode. Now Execute stays TRUE until the end of the operation mode"/>
+    <ChangeItem category="Library" text="Improved various comments in properties and methods"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.16.0" date="2016-10-27">
+    <ChangeItem category="Library" text="Bugfix: Added parameter StepSensitive to ExecuteUnit method in chains. Starting a unit requires a StepPulse when this parameter is set."/>
+    <ChangeItem category="Library" text="Bugfix: StartupMode of ModeHandler was not set correctly after PLC start"/>
+    <ChangeItem category="Library" text="Added OperationModeInfo profile to OpconModeHandlerExtension for public interface access"/>
+    <ChangeItem category="OSD" text="Added OperationModeInfo profile as Structure and added in OpconModeHandlerExtension definition"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.15.0" date="2016-06-06">
+    <ChangeItem category="Library" text="Changed ModeForwarder/ModeHandler internal interaction."/>
+    <ChangeItem category="Library" text="OpconRootNode now sets unit state OPERATIONAL of uppermost handler via backbone"/>
+    <ChangeItem category="Library" text="Bugfix: Units which are explicity set to a specific unit state (not backbone controlled) do not follow the parent unit anymore"/>
+    <ChangeItem category="Library" text="Bugfix: Units which are explicity set to a specific unit state (not backbone controlled) are ignored by parent unit"/>
+    <ChangeItem category="Library" text="Bugfix: ModeHandlers which are set to a specific unit state (not backbone controlled) do not follow the mode forwarders mode requests anymore"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.14.0" date="2016-05-04">
+    <ChangeItem category="Library" text="Fixed compile error with TwinCAT 3.1.4020.0"/>
+    <ChangeItem category="Library" text="Updated comments in structures to see the comments with TwinCAT 3.1.4016.12"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.13.0" date="2016-02-25">
+    <ChangeItem category="Library" text="Bugfix: OpconStrFind function (return value was incorrect if StringLen was less than SubStringLen)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.12.0" date="2016-01-26">
+    <ChangeItem category="OSD" text="Bugfix: Added missing element Heartbeat to OpconUnitExtension definition"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.11.0" date="2015-11-25">
+    <ChangeItem category="Library" text="Adjusted manual movements functionaltity for remote access"/>
+    <ChangeItem category="Library" text="Added flag to Root unit to enable heartbeat detection of external programs"/>
+    <ChangeItem category="Library" text="Manual functions are now able to be canceled in case of a communication loss with external programs (e.g. HMI)"/>
+    <ChangeItem category="Library" text="Made several variables visible (e.g. InstanceId and ObjectId)"/>
+    <ChangeItem category="Library" text="Added ExecuteUnit method in chains. This allows to start and wait for a unit in a single chain step"/>
+    <ChangeItem category="Library" text="Added ATD marker functionality"/>
+    <ChangeItem category="Library" text="Added OpconStrDelete function"/>
+    <ChangeItem category="Library" text="Library updated to V1.0.8.0"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.10.0" date="2015-09-08">
+    <ChangeItem category="Translation" text="Spanish translations added"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.9.0" date="2015-05-13">
+    <ChangeItem category="OSD" text="Corrected type definitions of enumerations OpconEventClass and OpconEventHandlingType"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.8.0" date="2015-04-21">
+    <ChangeItem category="Library" text="Bugfix: Softerrors can now be cleared in Add-ons"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.7.0" date="2014-11-26">
+    <ChangeItem category="OOD" text="Added dependency to OpconBaseCommonDef V1.0.1"/>
+    <ChangeItem category="Library" text="Library version 1.0.6.0 created"/>
+    <ChangeItem category="Library" text="Added ATD support for Addons"/>
+    <ChangeItem category="Library" text="Added OnlineChange support for Addons"/>
+    <ChangeItem category="Library" text="Added local event clear support for Addons"/>
+    <ChangeItem category="Library" text="Added support for FOLLOW_UP,FIELDBUS bits"/>
+    <ChangeItem category="Library" text="Harmonized information in RootNode and RootData"/>
+    <ChangeItem category="Library" text="Moved constants to parameter list"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.6.0" date="2014-08-29">
+    <ChangeItem category="Library" text="Library version 1.0.5.0 created"/>
+    <ChangeItem category="Library" text="Removed FINAL attribute from AddUnit and AddAddon"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.5.0" date="2014-08-29">
+    <ChangeItem category="Library" text="Library version 1.0.4.0 created"/>
+    <ChangeItem category="Library" text="Bugfix: Peripherals were not configured when there was no DatAccess in the project"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.4.0" date="2014-07-28">
+    <ChangeItem category="Library" text="Library version 1.0.3.0 created"/>
+    <ChangeItem category="Library" text="Mode handler and command handler now create ATD records with their running command/mode. Library version 1.0.3.0"/>
+    <ChangeItem category="Library" text="Removed unnecessary symbol information from all extensions in the library"/>
+    <ChangeItem category="Library" text="ATD records in topmost handler were not deleted and caused a record overflow. This is fixed now."/>
+    <ChangeItem category="Library" text="Backbone cancel is now merged with local cancel input before every call of a unit"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.3.0" date="2014-06-03">
+    <ChangeItem category="Library" text="Added ATD consumer functionality. Library version 1.0.2.0"/>
+    <ChangeItem category="Library" text="Added UtcHighRes time update."/>
+    <ChangeItem category="Library" text="Own addons are now also aborted on EventClear of a handler"/>
+    <ChangeItem category="Library" text="When operation mode is changing, mode handler can not get stuck in CANCEL state anymore"/>
+    <ChangeItem category="Library" text="Remove hide attribute of some important root properties e.g. Flash bits, timestamp etc."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.2.0" date="2014-05-22">
+    <ChangeItem category="Library" text="New library version 1.0.1.0 created. Number of extension adapters per extension increased to 2"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2014-04-14">
+    <ChangeItem category="OOD" text="Removed reference to EventTexts.osd"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2014-03-28">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

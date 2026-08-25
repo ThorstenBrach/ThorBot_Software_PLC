@@ -1,0 +1,119 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1016, 56" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label1" Location="0, 0" Size="96, 56" TabIndex="2051">
+        <property.LocalizedText TextPrefix="Override" TextGroup="ProgrammableRobot" Text="Override" TextOn="Override" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_ExtendedSlider wfml:ID="Mod_ExtendedSlider1" SliderSize="36" Image="@SFCRes:Mod_ExtendedSlider1.Image" SliderStyle="Arrow" Direction="Horizontal" Location="104, 0" Size="184, 56" TabIndex="2050">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.NewOverrideValue" />
+        <property.Border Style="None" />
+        <property.Label SizeRatio="0.2">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Scale>
+          <property.Unit SizeRatio="0.2">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.AutoAlignment Enabled="True" />
+        </property.Scale>
+        <property.MinValue Value="1" />
+        <property.MaxValue Value="100" VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MaxOverrideValue" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.SetOverrideByVisulization" PropertyName="Enabled" />
+        </property.PropertyBindings>
+      </Mod_ExtendedSlider>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" NumericFormat="{0:F2}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="716, 26" Size="142, 25">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.CurrentRcsCoordinates.RZ" />
+        <property.Unit SizeRatio="0.25" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="°" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="RZ" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" NumericFormat="{0:F2}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="568, 26" Size="142, 25">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.CurrentRcsCoordinates.RY" />
+        <property.Unit SizeRatio="0.25" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="°" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="RY" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" NumericFormat="{0:F2}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="420, 26" Size="142, 25">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.CurrentRcsCoordinates.RX" />
+        <property.Unit SizeRatio="0.25" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="°" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="RX" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut4" NumericFormat="{0:F2}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="716, 1" Size="142, 25">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.CurrentRcsCoordinates.Z" />
+        <property.Unit SizeRatio="0.25" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="mm" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="Z" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut5" NumericFormat="{0:F2}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="568, 1" Size="142, 25">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.CurrentRcsCoordinates.Y" />
+        <property.Unit SizeRatio="0.25" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="mm" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="Y" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut6" NumericFormat="{0:F2}" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="420, 1" Size="142, 25">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.OutImm.CurrentRcsCoordinates.X" />
+        <property.Unit SizeRatio="0.25" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="mm" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="X" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" Font="Bosch Sans Regular, 12pt" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="296, 0" Size="96, 56" TabIndex="2049">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.NewOverrideValue" />
+        <property.LimitMin Value="1" />
+        <property.LimitMax Value="100" VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MaxOverrideValue" />
+        <property.Unit SizeRatio="0.25" ForeColor="Black" TextAlign="Left">
+          <property.Text Text="%" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.SetOverrideByVisulization" PropertyName="Enabled" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+    </property.Controls>
+  </SmartControl>
+</wfml>

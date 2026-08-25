@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdGetCrashProtectionRating" Id="{a177bb2b-0767-4f7f-ac88-0d5b1759d87e}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGetCrashProtectionRating :
+STRUCT
+  /// CRASH component 1
+  crash1 : DINT;
+  /// CRASH component 2
+  crash2 : DINT;
+  /// CRASH component 3
+  crash3 : DINT;
+  /// CRASH component 4
+  crash4 : DINT;
+  /// CRASH component 5
+  crash5 : DINT;
+  /// CRASH component 6
+  crash6 : DINT;
+  /// CRASH component 7
+  crash7 : DINT;
+  /// Feedback rate in hertz
+  Hz     : LREAL;
+  /// Message timestamp
+  MsgTs  : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

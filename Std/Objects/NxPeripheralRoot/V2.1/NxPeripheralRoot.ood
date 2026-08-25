@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Peripheral Root" refId="A467FB1F-013E-11E1-8619-000423132FC8" version="2.1.0.0" formatVersion="1" toolVersions="5.11" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\NexeedAutomationObjectSchema_V5_11.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Peripherals root object" textDe="Rootobjekt im Peripheriebaum"/>
+    <SupportedPlcTypes>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+    <UseAs>
+      <Peripheral refLink="8BA8A794-B19E-4D82-B636-A9A42A34D43B"/>
+    </UseAs>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="PeripheralRoot" codeTemplate="Export\PeripheralRoot.otd" refId="B88C4B84-7440-401E-89BD-149AE02134B3"/>
+    </Types>
+    <Variables>
+      <Variable name="PeripheralRoot" refLink="B88C4B84-7440-401E-89BD-149AE02134B3" refId="8BA8A794-B19E-4D82-B636-A9A42A34D43B"/>
+    </Variables>
+  </Content>
+</Object>

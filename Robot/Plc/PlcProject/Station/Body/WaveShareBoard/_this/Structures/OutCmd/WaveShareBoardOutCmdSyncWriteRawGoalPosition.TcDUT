@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="WaveShareBoardOutCmdSyncWriteRawGoalPosition" Id="{9c11d40f-6ed0-4ec3-bf13-38e6a777f3aa}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE WaveShareBoardOutCmdSyncWriteRawGoalPosition :
+STRUCT
+  /// ServoIDs
+  ServoIDs : ARRAY [1..WaveShareBoard.MAX_SERVOS] OF INT;
+  /// Result
+  Result   : WaveShareBoardCmdResult;
+  /// Count
+  Count    : INT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

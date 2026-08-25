@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+	<Structure name="OpconTxtLoggerParImm">
+      <Item name="LoggingActive"                     varType="BOOL"/>
+	  <Item name="LogLevel"                          enumRef="OpconLoggerLogLevel" />
+    </Structure>
+	</TypesDef>
+</OpconStdDefinition>

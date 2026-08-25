@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrIndexOf" Id="{61aecc3a-3e49-49e3-84a4-553583865d35}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the position index of the given sub string in the string
+FUNCTION StrIndexOf : INT
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string with the characters to find    
+  SubStr   : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrIndexOf := FIND(Str,SubStr); ]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

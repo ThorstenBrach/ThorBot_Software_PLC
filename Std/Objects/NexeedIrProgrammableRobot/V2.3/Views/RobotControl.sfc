@@ -1,0 +1,63 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="223, 223, 224" Size="928, 584" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label2" ForeColor="226, 0, 21" Location="99, 521" Size="824, 48" TabIndex="2384">
+        <property.LocalizedText TextPrefix="DescriptionRobotControlWizardIsRunning" TextGroup="ProgrammableRobot" Text="DescriptionRobotControlWizardIsRunning" TextOn="DescriptionRobotControlWizardIsRunning" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.WizardIsRunning" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox3" ImageSizeMode="StretchImage" Location="43, 521" Size="48, 48" TabIndex="2383">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.WizardIsRunning" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="532, 153" Size="48, 48" TabIndex="2381">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.WizardIsRunning" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="StretchImage" Location="532, 209" Size="48, 48" TabIndex="2382">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.WizardIsRunning" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_ComboBox wfml:ID="Mod_ComboBox2" Location="346, 209" Size="200, 48" TabIndex="2344">
+        <property.VWItemComboItems Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewRobotControlManager.SelectableTools" />
+        <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewRobotControlManager.SelectedTool" />           
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewRobotControlManager.ToolSelectionVisible" PropertyName="Enabled" />
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.WizardIsRunning" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_ComboBox>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompactBaseMode" Location="3, 64" Size="300, 450" TabIndex="2380">
+      </Mod_SmartControlHost>
+      <Mod_ComboBox wfml:ID="Mod_ComboBox1" Location="346, 153" Size="200, 48" TabIndex="2343">
+        <property.VWItemComboItems Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewRobotControlManager.SelectableReferenceCoordinateSystems" />
+        <property.VWItemSelectedIndex Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewRobotControlManager.SelectedReferenceCoordinateSystem" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewRobotControlManager.ReferenceCoordinateSystemSelectionVisible" PropertyName="Enabled" />
+          <VWDigitalItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewGlobal.WizardIsRunning" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_ComboBox>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" Location="16, 16" Size="856, 32" TabIndex="2141">
+        <property.LocalizedText TextPrefix="Control" TextGroup="ProgrammableRobot" Text="RobotControl" TextOn="RobotControl" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost2" SmartControlName="RobotControlCompactBaseType" Location="303, 64" Size="560, 450" TabIndex="2379" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

@@ -1,0 +1,972 @@
+﻿<%using Bosch.OpCon.Engineering.Types %>
+<%using Bosch.OpCon.Engineering.Variables %>
+<%using Bosch.OpCon.Engineering.ControlSystems %>
+<%para 7A47E75B-2F86-44E5-95B4-D4B5BA14EE13; RobotUnit %>
+<%para 2112C4CE-0132-440A-9BF1-53A1F56DD395; ActivateTemplate %>
+<%para EA9F4298-B9A7-4CB5-874E-44BBB84F8A6E; NestGripper1Enum %>
+<%para 19C8871D-66D3-44E6-8D9E-91D2049CFA4E; NestGripper2Enum %>
+<%para A5F33CE6-CFD6-4E82-A01F-172432A66E3C; NestGripper3Enum %>
+<%para BBE46259-91B1-495A-8CD2-89940EDB6565; HelpEnum %>
+<%para 4E756AE0-05E0-466E-84AD-0D5B76A9E1BC; ActivateApplicationList %>
+<%para 119FECAB-3ADE-4834-93B7-DE5DC6E895FA; ApplicationList %>
+
+<% bool btc = @configurationRoot.PlcType == Bosch.OpCon.Engineering.ControlSystems.Interfaces.PlcType.BTC; %>
+<% 
+        // Collect all nest enums in one array
+        
+        EnumDrop[] nestEnums = new EnumDrop[] {NestGripper1Enum,NestGripper2Enum,NestGripper3Enum};
+        // Get number of 'not null' nest enums
+        int nestEnumsCount = GetNumberOfAvailableNestEnums(nestEnums);
+%>
+
+<* FunctionBlock name="<%=@this.Name%>" extends="<%=@this.BaseType%>" comment="Extension for <%=@hostingObject.Name %>" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+////<OES_CODE MergeId="LocalVars">{{{
+
+VAR
+<% if (btc) {%>
+  {attribute 'OPC.UA.DA' := '0'}
+<% }%>
+  /// rising edge of any manual function of this unit
+  _manStartTrigR : R_TRIG;  
+
+  /// Reference to extended robot unit
+<% if (btc) {%>
+  {attribute 'OPC.UA.DA' := '0'}
+<% }%>
+  _rUnitExt : REFERENCE TO <%=@hostingObject.UnitCodeEntity.Name%>;
+<%if(ActivateApplicationList.Value){
+%>
+  // Robot point list which is used in ApplicationList view
+  {attribute 'OPC.UA.DA' := '0'}
+  _rApplicationViewList : REFERENCE TO ProgrammableRobotRobotPointList;
+<%}%>
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+
+<%T= ?system?_Common\ExtensionOnManRelease.otd %>
+<%// ------------------------------------------------------------------------------------------------------------%>
+<% foreach (var manualFunction in @ownerObject.ProjectManualFunctions) { %>
+<%=manualFunction.ExecutionCode%>
+<% } %>
+<%// ------------------------------------------------------------------------------------------------------------%>
+<% if(@ownerObject.ProjectManualFunctions.Count > 0) { %>
+<%T= ?system?_Common\ExtensionOnManFinished.otd %>
+<%T= ?system?_Common\ExtensionOnManRun.otd %>
+<%T= ?system?_Common\ExtensionOnManStart.otd %>
+<% } %>
+
+
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="FB_init" type="BOOL" comment="FB Init"*>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
+  bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+LabelUserPosition1Button :='User Position 1';
+LabelUserPosition2Button :='User Position 2';
+LabelUserPosition3Button :='User Position 3';
+
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="OnCall" type="VOID" accessSpecifier="PROTECTED" comment="User specific manual function"*>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  _pUnit : POINTER TO <%=@hostingObject.UnitCodeEntity.Name%>;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+// Call basic method
+SUPER^.OnCall(pUnit,CommonManRelease,ActiveToken,OnlineChange);
+
+// Get reference of extended unit
+_pUnit := ADR(<%=ownerObject.UnitInstance.FullName%>);
+_rUnitExt REF= _pUnit^;
+<%if(ActivateApplicationList.Value){
+%>
+_rApplicationViewList REF= <%=ApplicationList.FullName%>;
+<%}%>
+
+////<END_OES_CODE>}}}
+
+
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="UserPosition1" type="DINT" accessSpecifier="PUBLIC" comment="User specific manual function"*>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+
+VAR  
+END_VAR
+
+////<END_OES_CODE>}}}
+
+<* DeclarationEnd *>
+// Throw warning event if this method is used not overwritten. If you overwrite this method delete the following line.
+_rUnit.SetExtEvent(OpconEventClass.WARNING,ProgrammableRobotErrorCodes.WAR_USER_POSITION_1_METHOD_NOT_OVERWRITTEN,DINT_TO_STRING(ProgrammableRobotErrorCodes.WAR_USER_POSITION_1_METHOD_NOT_OVERWRITTEN),ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_OOID,FALSE);
+
+// -------------------------------------------
+// Example of move to a special position
+// -------------------------------------------
+// Delete comment brackets to enable the code
+(* 
+
+UserPosition1 := RUNNING;
+
+// Change label of the button in HMI (is initial set in FB_init method)
+// LabelUserPosition1Button :='User Position 1';
+
+CASE _step OF 
+  0: // Move to specific axis configuration  
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.TargetJoints     := ProgrammableRobotStructureAssignment.AssignJointAngles(0,-25,0,0,-90,0);
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.MovePar          := ProgrammableRobotStructureAssignment.AssignMoveParameters(50,50,0);
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.MoveMode          := ProgrammableRobotMoveMode.JOINTS_ABSOLUTE;
+
+    _rUnit.ParCmd.ExecuteRobotPoint.AsyncExecution              := FALSE;
+    _rUnit.Command                                               := ProgrammableRobotCmd.EXECUTE_ROBOT_POINT;
+    
+    IF(_rUnit.ExecState = OpconExecState.READY)
+    THEN
+      _rUnit.Execute := TRUE;
+      _step := _step + 1;
+    END_IF
+    
+  1: // Wait until movement is done    
+    IF(_rUnit.ExecState <> OpconExecState.RUNNING)
+    THEN
+      _rUnit.Execute := FALSE;
+      _step := 0;
+      UserPosition1 := OK;
+    END_IF
+END_CASE
+
+*)
+
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="UserPosition2" type="DINT" accessSpecifier="PUBLIC" comment="User specific manual function"*>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+
+VAR  
+END_VAR
+////<END_OES_CODE>}}}
+
+<* DeclarationEnd *>
+// Throw warning event if this method is used not overwritten. If you overwrite this method delete the following line.
+_rUnit.SetExtEvent(OpconEventClass.WARNING,ProgrammableRobotErrorCodes.WAR_USER_POSITION_2_METHOD_NOT_OVERWRITTEN,DINT_TO_STRING(ProgrammableRobotErrorCodes.WAR_USER_POSITION_2_METHOD_NOT_OVERWRITTEN),ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_OOID,FALSE);
+
+// -------------------------------------------
+// Example of move to a special position
+// -------------------------------------------
+// Delete comment brackets to enable the code
+(* 
+
+UserPosition2 := RUNNING;
+
+// Change label of the button in HMI (is initial set in FB_init method)
+// LabelUserPosition2Button :='User Position 2';
+
+CASE _step OF 
+  0: // Move to specific axis configuration  
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.TargetJoints     := ProgrammableRobotStructureAssignment.AssignJointAngles(0,-25,0,0,-90,0);
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.MovePar          := ProgrammableRobotStructureAssignment.AssignMoveParameters(50,50,0);
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.MoveMode          := ProgrammableRobotMoveMode.JOINTS_ABSOLUTE;
+
+    _rUnit.ParCmd.ExecuteRobotPoint.AsyncExecution              := FALSE;
+    _rUnit.Command                                               := ProgrammableRobotCmd.EXECUTE_ROBOT_POINT;
+    
+    IF(_rUnit.ExecState = OpconExecState.READY)
+    THEN
+      _rUnit.Execute := TRUE;
+      _step := _step + 1;
+    END_IF
+    
+  1: // Wait until movement is done    
+    IF(_rUnit.ExecState <> OpconExecState.RUNNING)
+    THEN
+      _rUnit.Execute := FALSE;
+      _step := 0;
+      UserPosition2 := OK;
+    END_IF
+END_CASE
+<%=RobotUnit.Name%>
+*)
+
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="UserPosition3" type="DINT" accessSpecifier="PUBLIC" comment="User specific manual function"*>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+
+VAR  
+END_VAR
+////<END_OES_CODE>}}}
+
+<* DeclarationEnd *>
+// Throw warning event if this method is used not overwritten. If you overwrite this method delete the following line.
+_rUnit.SetExtEvent(OpconEventClass.WARNING,ProgrammableRobotErrorCodes.WAR_USER_POSITION_3_METHOD_NOT_OVERWRITTEN,DINT_TO_STRING(ProgrammableRobotErrorCodes.WAR_USER_POSITION_3_METHOD_NOT_OVERWRITTEN),ProgrammableRobotConstants.PROGRAMMABLE_ROBOT_OOID,FALSE);
+
+// -------------------------------------------
+// Example of move to a special position
+// -------------------------------------------
+// Delete comment brackets to enable the code
+(* 
+
+UserPosition3 := RUNNING;
+
+// Change label of the button in HMI (is initial set in FB_init methode)
+// LabelUserPosition3Button :='User Position 3';
+
+CASE _step OF 
+  0: // Move to specific axis configuration  
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.TargetJoints     := ProgrammableRobotStructureAssignment.AssignJointAngles(0,-25,0,0,-90,0);
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.MovePar          := ProgrammableRobotStructureAssignment.AssignMoveParameters(50,50,0);
+    _rUnit.ParCmd.ExecuteRobotPoint.RobotPoint.MoveMode          := ProgrammableRobotMoveMode.JOINTS_ABSOLUTE;
+
+    _rUnit.ParCmd.ExecuteRobotPoint.AsyncExecution              := FALSE;
+    _rUnit.Command                                               := ProgrammableRobotCmd.EXECUTE_ROBOT_POINT;
+    
+    IF(_rUnit.ExecState = OpconExecState.READY)
+    THEN
+      _rUnit.Execute := TRUE;
+      _step := _step + 1;
+    END_IF
+    
+  1: // Wait until movement is done    
+    IF(_rUnit.ExecState <> OpconExecState.RUNNING)
+    THEN
+      _rUnit.Execute := FALSE;
+      _step := 0;
+      UserPosition3 := OK;
+    END_IF
+END_CASE
+
+*)
+
+
+<%if(ActivateApplicationList.Value){
+%>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="ExecuteApplicationList" type="DINT" accessSpecifier="PUBLIC" comment="Manual function for application list view"*>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+
+VAR  
+END_VAR
+////<END_OES_CODE>}}}
+
+<* DeclarationEnd *>
+ExecuteApplicationList := RUNNING;
+
+// Sequence for the manual function
+CASE _step OF
+  0: // Start command                     
+    _rUnit.ParCmd.ExecuteRobotPathByRobotPointList.RobotPointList    := _rApplicationViewList;                   
+    _rUnit.Command                                                   := ProgrammableRobotCmd.EXECUTE_ROBOT_PATH_BY_ROBOT_POINT_LIST;
+    _rUnit.Execute                                                   := TRUE; 
+   
+    _manStartTime  := TIME();
+    
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    _rUnit.ParImm.AbortMovement    := AbortMovement;
+  
+    ExecTimeExecuteApplicationList := TIME() - _manStartTime;
+    IF(_rUnit.ExecState <> OpconExecState.RUNNING) OR
+      Cancel OR
+      (NOT ExecExecuteApplicationList)
+    THEN
+      _rUnit.Execute                              := FALSE;
+      _step                                       := 0;
+      ExecuteApplicationList                      := OK;
+    END_IF
+END_CASE
+
+<%}%>
+
+
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="HmiInteractionTemplate" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+
+VAR
+  _ret  : DINT;
+  _ind  : INT;
+  _ind2 : INT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+// ------------------------------------
+// Cyclic update 
+// ------------------------------------
+<%
+if(!ActivateTemplate.Value)
+{
+%>
+// Set template view visibility
+TemplateViewVisible := FALSE;
+<%
+}
+else
+{
+%>
+// Set template view visibility
+TemplateViewVisible := TRUE;
+
+// Update selected enum types ---
+IF(Template_SelectedEnum <> _selectedEnumLastCycle)
+THEN
+  // Trigger list update
+  IF(NOT Template_CurrPosUndefined) OR
+    (NOT Template_CurrAreaUndefined)
+  THEN
+    Template_ExecBuildList := TRUE;  
+  END_IF
+
+  // Update target enum values (reset)
+  Template_EnumValues_Target[1] := <%=HelpEnum.Name%>.<%=HelpEnum.EnumItems[0].Name%>;
+<%
+    for(var i = 0; i < nestEnumsCount; i ++)
+{%>
+  Template_EnumValues_Target[<%=i+2%>] := <%=nestEnums[i].Name%>.<%=nestEnums[i].EnumItems[0].Name%>;
+<%}%>
+  Template_EnumValues_Target[Template_SelectedEnum+1] := 1;  
+// Update selected enum of the current selected type
+ELSIF(Template_EnumValues_Target[Template_SelectedEnum+1] <> _selectedEnumElementLastCycle)
+THEN
+  // Trigger list update
+  IF(NOT Template_CurrPosUndefined) OR
+    (NOT Template_CurrAreaUndefined)
+  THEN
+    Template_ExecBuildList := TRUE;  
+  END_IF  
+END_IF
+
+// Update Target enum values ---
+FOR _ind := 1 TO UDINT_TO_INT(PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS) BY 1 DO  
+  // Update visibility
+  IF(_ind <= UDINT_TO_INT(_rUnitExt.Template_NumAvailableNestEnums+1)) AND ((Template_SelectedEnum + 1) = _ind)
+   THEN
+    Template_EnumValues_TargetVisibility[_ind] := TRUE;
+  ELSE
+    Template_EnumValues_TargetVisibility[_ind] := FALSE;
+  END_IF
+END_FOR
+
+
+// Update areas and pos ---
+// Get values from unit
+Template_EnumValues_CurrArea      := _rUnitExt.Template_EnumValues_CurrArea;
+Template_EnumValues_CurrPos       := _rUnitExt.Template_EnumValues_CurrPos;
+// Reset undefined values. These values should be resetted in for loop
+Template_CurrPosUndefined         := TRUE;
+Template_CurrAreaUndefined         := TRUE;
+
+<%
+for(var i = 0; i < nestEnumsCount+1; i ++)
+{
+    if(i==0)
+    {%>
+IF(Template_EnumValues_CurrPos[<%=i+1%>] <> <%=HelpEnum.Name%>.<%=HelpEnum.EnumItems[0].Name%>)
+THEN
+  Template_CurrPosUndefined := FALSE;
+  Template_EnumValues_PosVisibility[<%=i+1%>] := TRUE;    
+ELSE
+  Template_EnumValues_PosVisibility[<%=i+1%>] := FALSE; 
+END_IF
+
+IF(Template_EnumValues_CurrArea[<%=i+1%>] <> <%=HelpEnum.Name%>.<%=HelpEnum.EnumItems[0].Name%>)
+THEN
+  Template_CurrAreaUndefined := FALSE;
+  Template_EnumValues_AreaVisibility[<%=i+1%>] := TRUE;    
+ELSE
+  Template_EnumValues_AreaVisibility[<%=i+1%>] := FALSE; 
+END_IF
+
+<%}
+    else
+    {%>
+IF(Template_EnumValues_CurrPos[<%=i+1%>] <> <%=nestEnums[i-1].Name%>.<%=nestEnums[i-1].EnumItems[0].Name%>)
+THEN
+  Template_CurrPosUndefined := FALSE;
+  Template_EnumValues_PosVisibility[<%=i+1%>] := TRUE;  
+ELSE 
+  Template_EnumValues_PosVisibility[<%=i+1%>] := FALSE;  
+END_IF
+
+IF(Template_EnumValues_CurrArea[<%=i+1%>] <> <%=nestEnums[i-1].Name%>.<%=nestEnums[i-1].EnumItems[0].Name%>)
+THEN
+  Template_CurrAreaUndefined := FALSE;
+  Template_EnumValues_AreaVisibility[<%=i+1%>] := TRUE;    
+ELSE
+  Template_EnumValues_AreaVisibility[<%=i+1%>] := FALSE; 
+END_IF
+<%}
+}%>
+
+// Update Template variables
+IF((NOT Template_CurrPosUndefined) OR (NOT Template_CurrAreaUndefined) OR Template_RemainingPathVisible)
+THEN
+  Template_NumRobotPointsInList       := Template_RobotPointList.NumbOfAvailablePoints;
+  Template_RobotPointListHasPoints   := UDINT_TO_BOOL(Template_RobotPointList.NumbOfAvailablePoints);
+ELSE
+  Template_NumRobotPointsInList      := 0;
+  Template_RobotPointListHasPoints   := FALSE;
+END_IF
+Template_EnumNames                   := _rUnitExt.Template_EnumNames;
+Template_NumAvailableNestEnums       := _rUnitExt.Template_NumAvailableNestEnums;
+
+
+
+
+// -----------------------------------------------
+// State machine 
+// -----------------------------------------------
+CASE _hmiInteractionTemplateStep OF
+  0: // Wait for user input
+    IF(Template_ExecBuildList) OR 
+      (Template_ExecList) OR  
+      (
+      (((NOT Template_CurrPosUndefined) OR (NOT Template_CurrAreaUndefined))) AND
+      (rManualFunctionsActive) AND
+      (
+        (_firstUpdateTemplateView) OR 
+        (OpconMemCmp(ADR(Template_EnumValues_CurrArea),ADR(_currAreaLastCycle),SIZEOF(_currAreaLastCycle)) <> 0) OR
+        (OpconMemCmp(ADR(Template_EnumValues_CurrPos),ADR(_currPosLastCycle),SIZEOF(_currPosLastCycle)) <> 0)
+      )
+      )
+    THEN      
+      // Manual function has been called. Empty the structure so that the command call is delayed until the path in the application view has been assembled.
+      OpconMemSet(ADR(ParCmd.ExecuteRobotPathByRobotPointList.RobotPointList),0,SIZEOF(ParCmd.ExecuteRobotPathByRobotPointList.RobotPointList)); 
+      _hmiInteractionTemplateStep := 10;
+    END_IF
+      
+  // Update list elements
+  10: // Clear list
+    OpconMemSet(ADR(Template_RobotPointList),0,SIZEOF(Template_RobotPointList));
+    _hmiInteractionTemplateStep := _hmiInteractionTemplateStep + 1;
+    
+  11: // Build list
+<%
+  string inputNestPar = "";
+  
+  if(NestGripper1Enum != null)
+  {
+    inputNestPar += "Template_EnumValues_Target[2],";
+  }
+  if(NestGripper2Enum != null)
+  {
+    inputNestPar += "Template_EnumValues_Target[3],";
+  }
+  if(NestGripper3Enum != null)
+  {
+    inputNestPar += "Template_EnumValues_Target[4],";
+  }
+  // Delete comma
+  inputNestPar = inputNestPar.Substring(0, inputNestPar.Length - 1);
+%>
+    _ret := _rUnitExt._calcTemplateAreaToPos(<%=inputNestPar%>,Template_EnumValues_Target[1],Template_RobotPointList);
+    IF(_ret = OK)
+    THEN
+      _hmiInteractionTemplateStep := _hmiInteractionTemplateStep + 1;
+    END_IF
+    
+  12: // Write list elements
+    FOR _ind := 1 TO MIN(UDINT_TO_INT(Template_RobotPointList.NumbOfAvailablePoints),20) BY 1 DO
+      Template_List_ID[_ind]        := INT_TO_STRING(_ind);
+      Template_List_X[_ind]         := Template_RobotPointList.Points[_ind].TargetPos.X;
+      Template_List_Y[_ind]         := Template_RobotPointList.Points[_ind].TargetPos.Y;
+      Template_List_Z[_ind]         := Template_RobotPointList.Points[_ind].TargetPos.Z;
+      Template_List_MM[_ind]        := Template_RobotPointList.Points[_ind].MoveMode;
+      Template_List_Comment[_ind]  := Template_RobotPointList.Points[_ind].Comment;
+    END_FOR
+    // Reset first flag
+    _firstUpdateTemplateView := FALSE;
+
+    // Check if list needs to be executed
+    IF(Template_ExecList)
+    THEN
+      _hmiInteractionTemplateStep := 20;
+    ELSE
+      // Reset flag
+      Template_ExecBuildList := FALSE;  
+    
+      _hmiInteractionTemplateStep := 0;
+    END_IF
+  // Execute list
+  20: 
+    ParCmd.ExecuteRobotPathByRobotPointList.RobotPointList := Template_RobotPointList;
+    ParCmd.ExecuteRobotPathByRobotPointList.StartIndex := 0;
+    ParCmd.ExecuteRobotPathByRobotPointList.EndIndex := 0;
+    ParCmd.ExecuteRobotPathByRobotPointList.AsyncExecution := FALSE;
+    
+    _hmiInteractionTemplateStep := _hmiInteractionTemplateStep + 1;
+
+  21: // 
+      IF(NOT Template_CurrAreaUndefined) OR (NOT Template_CurrPosUndefined)
+      THEN
+        OpconMemSet(ADR(Template_RobotPointList),0,SIZEOF(Template_RobotPointList));
+        _ret := _rUnitExt._calcTemplateAreaToPos(<%=inputNestPar%>,Template_EnumValues_Target[1],Template_RobotPointList);
+        
+        IF(_ret = OK)
+        THEN
+          FOR _ind := 1 TO MIN(UDINT_TO_INT(Template_RobotPointList.NumbOfAvailablePoints),20) BY 1 DO
+            Template_List_ID[_ind]        := INT_TO_STRING(_ind);
+            Template_List_X[_ind]         := Template_RobotPointList.Points[_ind].TargetPos.X;
+            Template_List_Y[_ind]         := Template_RobotPointList.Points[_ind].TargetPos.Y;
+            Template_List_Z[_ind]         := Template_RobotPointList.Points[_ind].TargetPos.Z;
+            Template_List_MM[_ind]        := Template_RobotPointList.Points[_ind].MoveMode;
+            Template_List_Comment[_ind]  := Template_RobotPointList.Points[_ind].Comment;
+          END_FOR
+          // Reset first flag
+          _firstUpdateTemplateView := FALSE;
+        END_IF
+      END_IF 
+       
+      IF(ManState = OpconManState.DONE)
+      THEN
+        Template_ExecList := FALSE;
+        _hmiInteractionTemplateStep := _hmiInteractionTemplateStep + 1;
+      ELSIF(ManState = OpconManState.READY)
+      THEN
+        Template_ExecList := FALSE;
+        _hmiInteractionTemplateStep := 0;      
+      END_IF
+
+    22:        
+      _ret := _rUnitExt._calcTemplateAreaToPos(<%=inputNestPar%>,Template_EnumValues_Target[1],Template_RobotPointList);
+        
+      IF(ManState = OpconManState.READY) AND ((_ret = OK) OR (_ret < 0)) 
+      THEN  
+        IF(_rUnit.OutImm.LastRemainingNumberOfPoints <> 0)
+        THEN
+          FOR _ind := 1 TO UDINT_TO_INT(_rUnit.OutImm.LastRemainingNumberOfPoints) BY 1 DO
+            Template_List_ID[_ind]        := INT_TO_STRING(_ind);
+            Template_List_X[_ind]         := _rUnit.OutImm.LastRemainingExecutionQueue[_ind].TargetPos.X;
+            Template_List_Y[_ind]         := _rUnit.OutImm.LastRemainingExecutionQueue[_ind].TargetPos.Y;
+            Template_List_Z[_ind]         := _rUnit.OutImm.LastRemainingExecutionQueue[_ind].TargetPos.Z;
+            Template_List_MM[_ind]        := _rUnit.OutImm.LastRemainingExecutionQueue[_ind].MoveMode;
+            Template_List_Comment[_ind]   := _rUnit.OutImm.LastRemainingExecutionQueue[_ind].Comment;
+          END_FOR
+          Template_RobotPointList.Points                := _rUnit.OutImm.LastRemainingExecutionQueue;
+          Template_RobotPointList.NumbOfAvailablePoints := _rUnit.OutImm.LastRemainingNumberOfPoints;
+          Template_NumRobotPointsInList                 := _rUnit.OutImm.LastRemainingNumberOfPoints;
+          Template_RemainingPathVisible := TRUE;
+          Template_ExecList := FALSE;
+          _hmiInteractionTemplateStep := 30;   
+        ELSE
+          _hmiInteractionTemplateStep := 0;    
+        END_IF
+      END_IF
+
+    30: // User decide moving new path or abort
+      IF(Template_ExecList)
+      THEN
+        Template_RemainingPathVisible := FALSE; 
+        _hmiInteractionTemplateStep := 20;               
+      ELSIF(Template_DeleteRemainingPath)
+      THEN
+        Template_RemainingPathVisible := FALSE;
+        Template_DeleteRemainingPath := FALSE;
+        _firstUpdateTemplateView := TRUE;
+        _hmiInteractionTemplateStep := 0;  
+      END_IF
+      
+      
+  END_CASE
+
+// Update LastCylce variables 
+_selectedEnumElementLastCycle := Template_EnumValues_Target[Template_SelectedEnum+1];
+_selectedEnumLastCycle         := Template_SelectedEnum;
+_currAreaLastCycle            := Template_EnumValues_CurrArea;
+_currPosLastCycle             := Template_EnumValues_CurrPos;
+<%
+}
+%>
+////<END_OES_CODE>}}}
+
+
+<%if(ActivateApplicationList.Value){
+%>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="HmiInteractionApplicationList" type="VOID" accessSpecifier="PUBLIC" comment="" Overwrite="false" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR
+  _ind  : INT;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+// ------------------------------------
+// Cyclic update 
+// ------------------------------------
+  FOR _ind := 1 TO MIN(UDINT_TO_INT(<%=ApplicationList.FullName%>.NumbOfAvailablePoints),20) BY 1 DO
+    ApplicationList_List_ID[_ind]        := INT_TO_STRING(_ind);
+    ApplicationList_List_X[_ind]         := <%=ApplicationList.FullName%>.Points[_ind].TargetPos.X;
+    ApplicationList_List_Y[_ind]         := <%=ApplicationList.FullName%>.Points[_ind].TargetPos.Y;
+    ApplicationList_List_Z[_ind]         := <%=ApplicationList.FullName%>.Points[_ind].TargetPos.Z;
+    ApplicationList_List_MM[_ind]        := <%=ApplicationList.FullName%>.Points[_ind].MoveMode;
+    ApplicationList_List_Comment[_ind]   := <%=ApplicationList.FullName%>.Points[_ind].Comment;
+  END_FOR
+  ApplicationList_NumRobotPointsInList   := <%=ApplicationList.FullName%>.NumbOfAvailablePoints;
+////<END_OES_CODE>}}}
+<%}%>
+
+<%
+// ------------------------------------------------------------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------------------------------------------------------------
+%>
+
+<%CodeMemberStart
+
+// Get a single string with the definition of the plc enums of the template
+string GetTemplatePlcVariablesString(EnumDrop HelpEnum,EnumDrop[] NestEnums)
+{
+
+    string nestEnumDefStr = "  ";
+    string nestEnumDefStrSingle = "";
+    // Get number of available nest enums
+    int nestEnumsCount = GetNumberOfAvailableNestEnums(NestEnums);
+
+    // Create help enum variables
+    nestEnumDefStr += "Template_Help_CurrPos  : " + HelpEnum.Name + "; \n  ";
+    nestEnumDefStr += "Template_Help_CurrArea : " + HelpEnum.Name + "; \n \n"; 
+  
+    // Create nest enum variables
+    for(int z=0; z < nestEnumsCount; z++)
+    {
+        nestEnumDefStrSingle = "  Template_Nest";
+        // Add number
+        nestEnumDefStrSingle += (z+1).ToString(); 
+        // Add to string
+        nestEnumDefStr += nestEnumDefStrSingle +"_CurrPos  : " + NestEnums[z].Name + "; \n";
+        nestEnumDefStr += nestEnumDefStrSingle +"_CurrArea : " + NestEnums[z].Name + "; \n \n";
+    }
+
+    nestEnumDefStr += "  /// Number of used nest enums in application template \n";
+    nestEnumDefStr += "  Template_NumAvailableNestEnums   : UDINT := " + nestEnumsCount + ";\n";
+    nestEnumDefStr += "  Template_EnumValues_CurrPos      : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS] OF UDINT; \n";
+    nestEnumDefStr += "  Template_EnumValues_CurrArea     : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS] OF UDINT; \n";
+    nestEnumDefStr += "  Template_EnumNames                : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS] OF STRING := [";
+    nestEnumDefStr += "'" + HelpEnum.Name + "',";
+    for (int i=0; i < nestEnumsCount; i ++)
+    {
+        nestEnumDefStr += "'"+ NestEnums[i].Name +"'";
+        if(i != (nestEnumsCount-1))
+        {
+            nestEnumDefStr += ",";
+        }
+        else
+        {
+            nestEnumDefStr += "]; \n";
+        }
+    }
+    nestEnumDefStr += "  Template_HelpEnumEntryNames : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF STRING := [";
+    for (int i=0; i < HelpEnum.EnumItems.Count; i ++)
+    {          
+      nestEnumDefStr += "'" + HelpEnum.EnumItems[i].Name + "'";
+      if(i != (HelpEnum.EnumItems.Count-1))
+      {
+          nestEnumDefStr += ",";
+      }
+      else
+      {
+          nestEnumDefStr += "]; \n";
+      }
+    }
+    nestEnumDefStr += "  Template_HelpEnumEntryValues : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF UDINT := [";
+    for (int i=0; i < HelpEnum.EnumItems.Count; i ++)
+    {          
+      nestEnumDefStr += HelpEnum.EnumItems[i].Index;
+      if(i != (HelpEnum.EnumItems.Count-1))
+      {
+          nestEnumDefStr += ",";
+      }
+      else
+      {
+          nestEnumDefStr += "]; \n";
+      }
+    }    
+  
+    for (int j=0; j < nestEnumsCount;j++)
+    {
+      
+    
+      nestEnumDefStr += "  Template_Nest" + (j+1).ToString() + "EnumEntryNames : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF STRING := [";
+      for (int i=0; i < NestEnums[j].EnumItems.Count; i ++)
+      {          
+        nestEnumDefStr += "'" + NestEnums[j].EnumItems[i].Name + "'";
+        if(i != (NestEnums[j].EnumItems.Count-1))
+        {
+            nestEnumDefStr += ",";
+        }
+        else
+        {
+            nestEnumDefStr += "]; \n";
+        }
+      }
+      nestEnumDefStr += "  Template_Nest" + (j+1).ToString() + "EnumEntryValues : ARRAY[1..PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ENTRIES] OF UDINT := [";
+      for (int i=0; i < NestEnums[j].EnumItems.Count; i ++)
+      {          
+        nestEnumDefStr += NestEnums[j].EnumItems[i].Index;
+        if(i != (NestEnums[j].EnumItems.Count-1))
+        {
+            nestEnumDefStr += ",";
+        }
+        else
+        {
+            nestEnumDefStr += "]; \n";
+        }
+      }
+    }
+        
+    return nestEnumDefStr;
+}
+
+// Get number of "not null" nest enums
+int GetNumberOfAvailableNestEnums(EnumDrop[] NestEnums)
+{
+    int nestEnumsCount = 0;
+    for(int i=0; i<NestEnums.Length; i++)
+    {
+        if(NestEnums[i] != null)
+        {
+            nestEnumsCount++;
+        }
+    }
+
+    return nestEnumsCount;
+}
+
+// Method returns VAR_INPUT structure for nest enum.
+// Example:
+//   VAR_INPUT
+//     ///Enumeration of start nest1
+//     NestStartIndex1: NestEnumDef; 
+//     ///Enumeration of start nest2
+//     NestStartIndex2: Nest2EnumDef; 
+//   
+//     ///Enumeration of target nest1
+//     NestTargetIndex1: NestEnumDef; 
+//     ///Enumeration of target nest2
+//     NestTargetIndex2: Nest2EnumDef;
+//  
+string NestInput(EnumDrop[] NestGripperEnums,string EnumName,string EnumComment)
+{
+    string returnValue = "";
+
+
+
+    int i = 1;
+
+    foreach (EnumDrop element in NestGripperEnums)
+    {
+        if(element != null)
+        {
+            // Build comment
+            returnValue = returnValue + "  ///" + EnumComment + i.ToString() + "\n";
+            // Build value
+            returnValue = returnValue + "  " + EnumName + i.ToString() + ": " + element.Name + "; \n";    
+            
+        }    
+        i++;
+    }
+
+    return returnValue;
+
+}
+
+// Returns a case block
+// Parameters:
+//     - CaseName:              Name in the case header
+//     - EnumType:              EnumDrop
+//     - FirstEntryContent:     String with first method fill text
+//     - StandardEntryContent:  String with standard element fill text
+//     - Padding:               Number of spaces before block
+//     - ElseContent:      If not empty and else step with content is created    
+string EnumCase(string CaseName,EnumDrop EnumType,string FirstEntyContent, string StandardEntryContent, string ElseContent, int Padding)
+{
+  // Set aux. variable to get first item in enum
+  bool firstEntry = true;
+    
+  // Create padding string
+  string paddingString = GetPaddingString(Padding);
+
+  // Init string with first line of CASE block
+  string returnValue = paddingString + "CASE " + CaseName + " OF \n";
+  
+  for(var i = 0; i < EnumType.EnumItems.Count; i ++)
+  {
+      // Ignore enum with name UNDEFINED
+      if(EnumType.EnumItems[i].Name == "UNDEFINED")
+      {
+          continue;
+      }
+  
+      // Add case element
+      returnValue = returnValue + paddingString + "  " + EnumType.Name + "." + EnumType.EnumItems[i].Name + ": \n";
+
+      // Add case content
+      if(firstEntry)
+      {
+        firstEntry = false;
+
+        returnValue = returnValue + paddingString + FirstEntyContent + "\n";
+      }
+      else
+      {
+        returnValue = returnValue + paddingString + StandardEntryContent + "\n";
+      }
+
+  }
+
+  if(ElseContent!="")
+  {
+    returnValue += paddingString + "ELSE \n" + ElseContent + "\n";
+  }
+
+  // Add end case
+  returnValue = returnValue + paddingString + "END_CASE \n";
+
+  return returnValue;
+}
+
+
+// Returns a padding string (string with specific number of empty spaces)
+string GetPaddingString(int Padding)
+{
+  string paddingString = "";  
+
+  for(int i = 0; i < Padding; i++)
+  {
+    paddingString += " ";
+  }
+
+  return paddingString;
+}
+
+// Returns a string with all available nest enums. The enums are seperated by a comma
+string NestEnumsStringCommaSeperated(string EnumBaseName,EnumDrop[] NestGripperEnums)
+{
+    string returnValue = "";
+
+    int i = 1;
+
+    foreach (EnumDrop element in NestGripperEnums)
+    {
+        if(element != null)
+        {
+            // Build value
+            returnValue = returnValue + EnumBaseName + i.ToString() + ",";                
+        }    
+        i++;
+    }
+
+    // Delete last comma
+    returnValue = returnValue.Substring(0, returnValue.Length - 1);
+
+    return returnValue;
+}
+
+
+
+// Get strings of plc variables in form of a string array
+string[] GetTemplatePlcVariables(EnumDrop HelpEnum,EnumDrop[] NestEnums)
+{    
+    int numAvailEnums = GetNumberOfAvailableNestEnums(NestEnums);
+
+    // Define string array (number of available nest enums *2 + 2 variables for help enums)
+    int numEntries = (numAvailEnums*2)+2;
+    string[] result = new string[numEntries];
+    int nestEnumIndex = 1;
+
+
+    result[0] = "Template_Help_CurrPos";
+    result[1] = "Template_Help_CurrArea";
+
+    for(int i=2;i < numEntries; i++)
+    {
+        result[i] = "Template_Nest";
+        // Add number
+        result[i] += nestEnumIndex.ToString(); 
+        // Add to string
+        if((i % 2) != 0)
+        {
+          result[i]   += "_CurrPos";
+          nestEnumIndex ++;
+        }
+        else
+        {
+          result[i]   += "_CurrArea";
+        }    
+    }
+
+    return result;
+}
+
+
+/// Create input term with undefined and exact one not undefined value (e.g. "0,0,TestElement,0") 
+/// NumberItems: Number of items in term (starts with 1)
+/// ElementNotUndefined: Which element of NumberItems is not equal to undefined (first entry)
+/// NameNotUndefinedElement: Name of the not undefined element 
+string CreateUndefinedValueInput(EnumDrop HelpEnum,EnumDrop[] NestEnums,int NumberItems, int ElementNotUndefined, string NameNotUndefinedElement)
+{
+    string result = "";
+    for(int i=1; i<=NumberItems; i++)
+    {
+        // Add zero or name of the non zero element
+        if(i == ElementNotUndefined)
+        {
+          result += NameNotUndefinedElement;
+        }
+        else
+        {
+                    if(i == 1)
+                    {
+                        result += HelpEnum.Name + "." + HelpEnum.EnumItems[0].Name;
+                    }
+                    else
+                    {
+                        result += NestEnums[i-2].Name + "." + NestEnums[i-2].EnumItems[0].Name;
+                    }                    
+        }        
+
+        // Add comma
+        if(i != NumberItems)
+        {
+          result += ",";
+        }
+    }
+
+    return result;
+}
+
+CodeMemberEnd%>

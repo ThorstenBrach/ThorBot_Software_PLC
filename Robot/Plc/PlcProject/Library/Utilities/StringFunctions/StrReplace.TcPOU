@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrReplace" Id="{e2771c74-a4e2-4340-906e-3858eedce8f5}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns a given string where a given substing is replaced by another substring
+FUNCTION StrReplace : STRING(255)
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string with the old characters
+  SubStr1  : STRING(255);
+  /// sub string with the new characters
+  SubStr2  : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[WHILE (FIND(Str, SubStr1) > 0)
+DO  
+  Str := Replace(Str, SubStr2, LEN(SubStr1), FIND(Str, SubStr1)); 
+END_WHILE
+
+StrReplace := Str;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="Unit" refId="A467FB03-013E-11E1-8619-000423132FC8" version="1.0.12.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="Unit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textDe="Zwischenobjekt für eine Unit (wird nie direkt verwendet)" textEn="Intermediate object of a unit. Is never used directly"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Events>
+      <EventText name="Events for error messages" link="Events\EventTexts.osd" refId="80D2D978-0840-46E1-923E-4F4A3816ECAE"/>
+    </Events>
+  </Content>
+</Object>

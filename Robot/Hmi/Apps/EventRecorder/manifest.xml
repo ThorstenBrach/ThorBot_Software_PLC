@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Manifest>
+  <Apps>
+    <App>
+      <LocalizedNames>
+        <Name text="Event History" lcid="1033" />
+        <Name text="Meldungshistorie" lcid="1031" />
+        <Name text="Historie hlášení" lcid="1029" />
+        <Name text="Enregistreur d'événements" lcid="1036" />
+        <Name text="事件记录" lcid="2052" />
+      </LocalizedNames>
+      <SerializedIcon />
+      <IconFile>EventHistory.png</IconFile>
+      <AppAssembly>Opcon.EventRecorder.Client.dll</AppAssembly>
+      <AppClass>Bosch.Opcon.EventRecorder.Client.EventRecorderShopfloorApp</AppClass>
+    </App>
+  </Apps>
+</Manifest>

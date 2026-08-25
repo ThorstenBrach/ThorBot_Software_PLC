@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetArmStatus" Id="{17d4527f-0e65-423c-80cb-f3da41bf3176}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetArmStatus :
+STRUCT
+  /// Motion status
+  MotionStatus  : DINT;
+  /// Arm status
+  ArmStatus     : DINT;
+  /// Mode feedback
+  ModeFeedback  : DINT;
+  /// Trajectory number
+  TrajectoryNum : DINT;
+  /// Error code
+  ErrCode       : DINT;
+  /// Feedback rate in hertz
+  Hz            : LREAL;
+  /// Message timestamp
+  MsgTs         : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

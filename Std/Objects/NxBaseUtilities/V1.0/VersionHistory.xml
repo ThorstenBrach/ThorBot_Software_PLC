@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.1.0" date="2025-02-17">
+    <ChangeItem category="Maintenance" text="Added comments in the declaration part" textDe="Kommentare in dem Deklarationsteil hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2025-02-10">
+    <ChangeItem category="NewRelease" text="Initial release" textDe="Initiale Freigabe"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

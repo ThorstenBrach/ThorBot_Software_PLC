@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="TxtFileHandlerAddonParCmdCreateFile" Id="{5ca88d3c-3795-43bd-8726-69701ed2f808}">
+    <Declaration><![CDATA[TYPE TxtFileHandlerAddonParCmdCreateFile :
+STRUCT
+  /// file to create
+  FilePath : OPCONFILENAME_T;  
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="DataStreamExtension" Id="{ca1180c4-8853-4e73-9145-dde9c0969aa8}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for DataStream
+FUNCTION_BLOCK DataStreamExtension EXTENDS AtmoDataStreamExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+
+
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  {attribute 'OPC.UA.DA' := '0'}
+  /// Rising edge of any manual function of this unit
+  _manStartTrigR : R_TRIG;  
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnManRelease" Id="{2a04d30f-4559-400a-b041-7df951937a5f}">
+      <Declaration><![CDATA[/// Release conditions for manual functions of DataStream
+METHOD PROTECTED OnManRelease
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+// Release condition for manual function "SendRecv"
+ReleaseSendRecv := CommonManRelease AND // manual functions generally allowed
+                   FALSE;               // add your conditions here
+// Release condition for manual function "Send"
+ReleaseSend :=     CommonManRelease AND // manual functions generally allowed
+                   FALSE;               // add your conditions here
+// Release condition for manual function "Recv"
+ReleaseRecv :=     CommonManRelease AND // manual functions generally allowed
+                   FALSE;               // add your conditions here
+
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

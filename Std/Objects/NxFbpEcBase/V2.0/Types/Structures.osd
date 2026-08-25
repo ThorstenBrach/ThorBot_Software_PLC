@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">
+    <Structure name="OpconEcBusInfo">
+      <Item name="BusOk" varType="BOOL" />
+      <Item name="CheckedBusOk" varType="BOOL" />
+      <Item name="MasterOk" varType="BOOL" />
+      <Item name="SlavesOk" varType="BOOL" />
+      <Item name="CheckedSlavesOk" varType="BOOL" />
+    </Structure>
+
+    <Structure name="OpconEcMasterInfoSlaves">
+      <Item name="Configured" varType="UDINT" >
+        <Properties>
+          <Property name="UseInHmi" value="True"/>
+        </Properties>
+      </Item>
+      <Item name="Detected" varType="UDINT" >
+        <Properties>
+          <Property name="UseInHmi" value="True"/>
+        </Properties>
+      </Item>
+      <Item name="CheckedSync" varType="UDINT" />
+      <Item name="CheckedAsync" varType="UDINT" />
+      <Item name="RoundtripAsync" varType="TIME" />
+      <Item name="UsingSlavePool" varType="UDINT" />
+      <Item name="UsingSlaveLocal" varType="UDINT" />
+      <Item name="UsingCoeSdoPool" varType="UDINT" />
+      <Item name="UsingCoeSdoLocal" varType="UDINT" />
+      <Item name="UsingSoePool" varType="UDINT" />
+      <Item name="UsingSoeLocal" varType="UDINT" />
+    </Structure>
+
+    <Structure name="OpconEcMasterOutImm">
+      <Item name="BusInfo" structRef="OpconEcBusInfo" />
+    </Structure>
+
+    <Structure name="OpconEcSlaveIdentity">
+      <Item name="VendorId"       varType="UDINT" />
+      <Item name="ProductCode"    varType="UDINT" />
+      <Item name="RevisionNumber" varType="UDINT" />
+      <Item name="SerialNumber"   varType="UDINT" />
+    </Structure>
+
+    <Structure name="OpconEcSlavePortCounter">
+      <Item name="PortA" varType="UDINT" />
+      <Item name="PortB" varType="UDINT" />
+      <Item name="PortC" varType="UDINT" />
+      <Item name="PortD" varType="UDINT" />
+    </Structure>
+
+    <Structure name="OpconEcSlaveState">
+      <Item name="DeviceState" varType="BYTE" initialValue="255"/>
+      <Item name="LinkState"   varType="BYTE" initialValue="255" />
+    </Structure>
+
+    </TypesDef>
+</OpconStdDefinition>

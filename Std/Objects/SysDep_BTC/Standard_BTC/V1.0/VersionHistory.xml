@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.6.0" date="2024-10-23">
+    <ChangeItem category="Maintenance" text="Updated Beckhoff library from V3.3.3.0 to V3.4.5.0 (supplied with TwinCAT 3.1.4024.60)" textDe="Beckhoff Bibliothek aktualisiert von V3.3.3.0 auf V3.4.5.0 (ausgeliefert mit TwinCAT 3.1.4024.60)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.5.0" date="2024-04-02">
+    <ChangeItem category="Maintenance" text="OOD: No support of ctrlX" textDe="OOD: Kein Support von ctrlX"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.4.0" date="2022-03-01">
+    <ChangeItem category="Library" text="updated Beckhoff library"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.3.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.2.0" date="2017-04-24">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2016-11-28">
+    <ChangeItem category="Library" text="updated Beckhoff library"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2014-03-28">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

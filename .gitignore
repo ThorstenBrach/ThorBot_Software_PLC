@@ -2,17 +2,19 @@
 # website: https://www.beckhoff.com/twincat3/
 
 # TwinCAT PLC
+# Hinweis: *.library / *.compiled-library werden im Std-Bereich BENOETIGT
+# (HMI-/TwinCAT-Standardbibliotheken) und daher NICHT global ignoriert.
 *.plcproj.bak
 *.plcproj.orig
 *.tpy
 *.tclrs
-*.library
-*.compiled-library
 *.compileinfo
 *.asm
 *.core
 LineIDs.dbg
 LineIDs.dbg.bak
+Robot/**/*.library
+Robot/**/*.compiled-library
 
 # TwinCAT C++ and shared types
 # ignoring the TMC file is only useful for plain PLC programming
@@ -58,3 +60,35 @@ LineIDs.dbg.bak
 
 # TwinCAT Measurement
 *.vsm
+
+# Binary files (HMI Apps, Tools, etc.) - nur im Robot-Bereich ignorieren
+# Im Std-Bereich sollen DLLs/EXEs/Bilder mit ins Repo (HMI-Standardbibliotheken)
+Robot/**/*.dll
+Robot/**/*.exe
+Robot/**/*.pdf
+Robot/**/*.zip
+Robot/**/*.jpg
+Robot/**/*.jpeg
+Robot/**/*.png
+Robot/**/*.gif
+Robot/**/*.ico
+
+# CHM-Hilfedateien: gross und potenzielles Sicherheitsrisiko (aktiver Inhalt)
+# gelten global, auch im Std-Bereich
+*.chm
+
+# TwinCAT Engineering Data (temporary)
+~Engineering_Data.xml
+*.tcmproj
+*.tcscopex
+
+# Nexeed / Bosch specific binaries (nur im Robot-Bereich)
+Robot/**/NexeedLegal/
+Robot/**/OpCon.*/
+Robot/**/Bosch.Nexeed.*/
+Robot/**/NLog.dll
+Robot/**/cecho.exe
+
+# Lokale Konfiguration / Exporte (nicht Teil des Repos)
+Robot/PublicConfig/
+Robot/StdExport/

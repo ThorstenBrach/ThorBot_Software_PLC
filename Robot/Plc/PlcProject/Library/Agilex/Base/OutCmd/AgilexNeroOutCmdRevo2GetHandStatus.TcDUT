@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdRevo2GetHandStatus" Id="{ddecd925-952a-4744-887e-7ecb59d8ef80}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdRevo2GetHandStatus :
+STRUCT
+  /// revo2 status
+  revo2_status : DINT;
+  /// revo2 mode
+  revo2_mode   : STRING(16);
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

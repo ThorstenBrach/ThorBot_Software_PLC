@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="GameControllerState" Id="{3cd19fe2-c854-4e09-8f23-1bc4036c64bc}">
+    <Declaration><![CDATA[/// Status
+{attribute 'OPC.UA.DA.StructuredType':='1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE GameControllerState :
+STRUCT
+  /// X Achse
+  X                      : DINT;
+  /// X Achse invertiert
+  X_Inverted             : BOOL;
+  /// Bewegung X+
+  X_Plus                 : BOOL;
+  /// Pos. Flange Bewegung X+
+  X_PlusR                : BOOL;
+  /// Neg. Flanke Bewegung X+
+  X_PlusF                : BOOL;
+  /// Bewegung X-
+  X_Minus                : BOOL;
+  /// Pos. Flange Bewegung X-
+  X_MinusR               : BOOL;
+  /// Neg. Flanke Bewegung X-
+  X_MinusF               : BOOL;
+  /// Y Achse
+  Y                      : DINT;
+  /// Y Achse invertiert
+  Y_Inverted             : BOOL;
+  /// Bewegung Y+
+  Y_Plus                 : BOOL;
+  /// Pos. Flange Bewegung Y+
+  Y_PlusR                : BOOL;
+  /// Neg. Flanke Bewegung Y+
+  Y_PlusF                : BOOL;
+  /// Bewegung Y-
+  Y_Minus                : BOOL;
+  /// Pos. Flange Bewegung Y-
+  Y_MinusR               : BOOL;
+  /// Neg. Flanke Bewegung Y-
+  Y_MinusF               : BOOL;
+  /// Z Achse
+  Z                      : DINT;
+  /// Z Achse invertiert
+  Z_Inverted             : BOOL;
+  /// Bewegung Z+
+  Z_Plus                 : BOOL;
+  /// Pos. Flange Bewegung Z+
+  Z_PlusR                : BOOL;
+  /// Neg. Flanke Bewegung Z+
+  Z_PlusF                : BOOL;
+  /// Bewegung Z-
+  Z_Minus                : BOOL;
+  /// Pos. Flange Bewegung Z-
+  Z_MinusR               : BOOL;
+  /// Neg. Flanke Bewegung Z-
+  Z_MinusF               : BOOL;
+  /// Rx Achse
+  Rx                     : DINT;
+  /// Rx Achse invertiert
+  Rx_Inverted            : BOOL;
+  /// Bewegung Rx+
+  Rx_Plus                : BOOL;
+  /// Pos. Flange Bewegung Rx+
+  Rx_PlusR               : BOOL;
+  /// Neg. Flanke Bewegung Rx+
+  Rx_PlusF               : BOOL;
+  /// Bewegung Rx-
+  Rx_Minus               : BOOL;
+  /// Pos. Flange Bewegung Rx-
+  Rx_MinusR              : BOOL;
+  /// Neg. Flanke Bewegung Rx-
+  Rx_MinusF              : BOOL;
+  /// Ry Achse
+  Ry                     : DINT;
+  /// Ry Achse invertiert
+  Ry_Inverted            : BOOL;
+  /// Bewegung Ry+
+  Ry_Plus                : BOOL;
+  /// Pos. Flange Bewegung Ry+
+  Ry_PlusR               : BOOL;
+  /// Neg. Flanke Bewegung Ry+
+  Ry_PlusF               : BOOL;
+  /// Bewegung Ry-
+  Ry_Minus               : BOOL;
+  /// Pos. Flange Bewegung Ry-
+  Ry_MinusR              : BOOL;
+  /// Neg. Flanke Bewegung Ry-
+  Ry_MinusF              : BOOL;
+  /// Rz Achse
+  Rz                     : DINT;
+  /// Rz Achse invertiert
+  Rz_Inverted            : BOOL;
+  /// Bewegung Rz+
+  Rz_Plus                : BOOL;
+  /// Pos. Flange Bewegung Rz+
+  Rz_PlusR               : BOOL;
+  /// Neg. Flanke Bewegung Rz+
+  Rz_PlusF               : BOOL;
+  /// Bewegung Rz-
+  Rz_Minus               : BOOL;
+  /// Pos. Flange Bewegung Rz-
+  Rz_MinusR              : BOOL;
+  /// Neg. Flanke Bewegung Rz-
+  Rz_MinusF              : BOOL;
+  /// X Geschwindigkeit
+  Vx                     : DINT;
+  /// Y Geschwindigkeit
+  Vy                     : DINT;
+  /// Z Geschwindigkeit
+  Vz                     : DINT;
+  /// Rx Geschwindigkeit
+  VRx                    : DINT;
+  /// Ry Geschwindigkeit
+  VRy                    : DINT;
+  /// Rz Geschwindigkeit
+  VRz                    : DINT;
+  /// X Beschleunigung
+  Ax                     : DINT;
+  /// Y Beschleunigung
+  Ay                     : DINT;
+  /// Z Beschleunigung
+  Az                     : DINT;
+  /// Rx Beschleunigung
+  ARx                    : DINT;
+  /// Ry Beschleunigung
+  ARy                    : DINT;
+  /// Rz Beschleunigung
+  ARz                    : DINT;
+  /// X Kraft
+  Fx                     : DINT;
+  /// Y Kraft
+  Fy                     : DINT;
+  /// Z Kraft
+  Fz                     : DINT;
+  /// Rx Kraft
+  FRx                    : DINT;
+  /// Ry Kraft
+  FRy                    : DINT;
+  /// Rz Kraft
+  FRz                    : DINT;
+  /// Tasten
+  Button                 : ARRAY [1..16] OF BOOL;
+  /// Beschleunigungsregler
+  AccelerationSliders    : ARRAY [1..10] OF DINT;
+  /// Kraftregler
+  ForceSliders           : ARRAY [1..10] OF DINT;
+  /// Regler
+  Sliders                : ARRAY [1..10] OF DINT;
+  /// Sichtweise der Steuerung
+  PointOfViewControllers : ARRAY [1..10] OF DINT;
+  /// Geschwindigkeitsregler
+  VelocitySliders        : ARRAY [1..10] OF DINT;
+  /// Schwellwert für Bewegung
+  Threshold              : DINT;
+  /// Verbindungstoggle
+  ConnectionToggle       : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

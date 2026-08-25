@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Nx Base" refId="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.102.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Base object" textDe="Basisobjekt"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId refLink="A467FB0E-013E-11E1-8619-000423132FC8" version="1.0.7" name="NxBaseSysDep"/>
+      <BaseRefId refLink="A467FB0F-013E-11E1-8619-000423132FC8" version="1.0.1" name="NxBaseCommonDef"/>
+    </BaseRefIds>
+    <Documentation link="Documentation\Control_plus_Framework_TechnicalManual_EN.chm" linkDe="Documentation\Control_plus_Framework_TechnicalManual_DE.chm" />
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code enities from the Base LIB" link="Types\CodeEntities.osd" refId="Y11E4594-E847-4d51-84D4-A0ABC3475D10"/>
+      <Structure name="The structures from the Base LIB" link="Types\Structures.osd" refId="BF6A8B60-7325-447C-BACC-333C510AED22"/>
+      <Enum name="The enums from the Base LIB" link="Types\Enumerations.osd" refId="4D9DC6D6-4911-469C-976E-36F6267965A1"/>
+    </Types>
+    <Variables>
+      <Variable name="Variables" link="Variables\Variables.osd" refId="27836BAA-AD53-40B1-A550-434058B0F576" />
+    </Variables>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="B6959A61-537E-4AD5-A837-C4EBD0EADF53"/>
+    </PlcContent>
+  </Content>
+</Object>

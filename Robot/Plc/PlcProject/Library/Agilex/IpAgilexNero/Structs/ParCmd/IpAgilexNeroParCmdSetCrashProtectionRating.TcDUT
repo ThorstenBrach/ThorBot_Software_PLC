@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdSetCrashProtectionRating" Id="{b2f57e57-bc8c-4a62-8758-3bb27d49d052}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdSetCrashProtectionRating :
+STRUCT
+  /// Joint index
+  JointIndex : DINT;
+  /// Crash protection rating
+  Rating     : DINT;
+  /// Timeout in seconds
+  TimeoutSec : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

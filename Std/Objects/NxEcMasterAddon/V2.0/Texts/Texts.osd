@@ -1,0 +1,26 @@
+<OpconStdDefinition def="1.0">
+	<HmiTextsDef def="1.0">
+		<HmiTextGroup name="EtherCatDiag">			
+			<HmiText name="NoCrcStatistic">
+				<Text lcid="1031" value="Keine Slaves mit CRC Fehler"/>
+				<Text lcid="1033" value="No slave with CRC error"/>				
+				<Text lcid="1038" value="Nincs slave CRC hiba"/>
+			</HmiText>
+			<HmiText name="CrcStatisticTitle">
+				<Text lcid="1031" value="Top CRC Slaves"/>
+				<Text lcid="1033" value="Top CRC Slaves"/>				
+				<Text lcid="1038" value="Top CRC Slaves"/>
+			</HmiText>
+			<HmiText name="NoLinkLostStatistic">
+				<Text lcid="1031" value="Keine Slaves mit Link Lost"/>
+				<Text lcid="1033" value="No slave with Link Lost"/>				
+				<Text lcid="1038" value="Nincs slave Link vesztéssel"/>
+			</HmiText>
+			<HmiText name="LinkLostStatisticTitle">
+				<Text lcid="1031" value="Top Link Lost Slaves"/>
+				<Text lcid="1033" value="Top Link Lost Slaves"/>				
+				<Text lcid="1038" value="Top Link Lost Slaves"/>
+			</HmiText>			
+        </HmiTextGroup>
+	</HmiTextsDef>
+</OpconStdDefinition>

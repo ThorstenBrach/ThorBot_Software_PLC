@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="944, 624" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey5" ManualFunctionName="PlaceAfter" Location="4, 260" Size="168, 56" TabIndex="4" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey4" ManualFunctionName="Place" Location="4, 196" Size="168, 56" TabIndex="3" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey3" ManualFunctionName="PickAfter" Location="4, 132" Size="168, 56" TabIndex="2" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="Pick" Location="4, 68" Size="168, 56" TabIndex="1" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="Home" Location="4, 4" Size="168, 56" TabIndex="0" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

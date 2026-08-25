@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetConfig" Id="{d7825302-9e40-4d08-aa93-2553b35bad2e}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetConfig :
+STRUCT
+  /// Interface name
+  CanInterface        : STRING(64);
+  /// Channel value
+  Channel             : STRING(32);
+  /// Firmware selection
+  Firmware            : STRING(32);
+  /// Connection state
+  Connected           : BOOL;
+  /// Simulation flag
+  Simulation          : BOOL;
+  /// Effector name
+  Effector            : STRING(32);
+  /// Writable interface flag
+  Writable_Interface  : BOOL;
+  /// Writable channel flag
+  Writable_Channel    : BOOL;
+  /// Writable server port flag
+  Writable_ServerPort : BOOL;
+  /// Writable simulation flag
+  Writable_Simulation : BOOL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

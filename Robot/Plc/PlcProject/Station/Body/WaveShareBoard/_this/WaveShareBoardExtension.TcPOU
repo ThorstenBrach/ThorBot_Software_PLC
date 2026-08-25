@@ -1,0 +1,422 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="WaveShareBoardExtension" Id="{7c9fc665-b8a6-4c64-929a-8c1e4f2b134a}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for WaveShareBoardUnit
+FUNCTION_BLOCK WaveShareBoardExtension EXTENDS OpconCmdHandlerExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  ExecWriteTorqueEnable   : BOOL;
+  ExecWriteGoalSpeed      : BOOL;
+  ExecWriteGoalPosition   : BOOL;
+  ExecReadPresentPosition : BOOL;
+END_VAR
+VAR_OUTPUT
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseWriteTorqueEnable    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningWriteTorqueEnable    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeWriteTorqueEnable   : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseWriteGoalSpeed       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningWriteGoalSpeed       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeWriteGoalSpeed      : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseWriteGoalPosition    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningWriteGoalPosition    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeWriteGoalPosition   : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseReadPresentPosition  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningReadPresentPosition  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeReadPresentPosition : TIME;
+END_VAR
+VAR
+  ParCmd : WaveShareBoardParCmd;
+  OutCmd : WaveShareBoardOutCmd;
+END_VAR
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// Rising edge of any manual function of this unit
+  {attribute 'OPC.UA.DA' := '0'}
+  _manStartR : R_TRIG;
+  /// Reference to unit of this extension
+  {attribute 'OPC.UA.DA' := '0'}
+  _rUnit     : REFERENCE TO WaveShareBoardUnit;
+  /// Stepping variable for case chain of manual functions
+  {attribute 'OPC.UA.DA' := '0'}
+  _step      : DWORD;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="ManReadPresentPosition" Id="{d9e72520-ddd4-41d4-8b32-ec5025eade5b}">
+      <Declaration><![CDATA[/// Manual function ReadPresentPosition sequence
+METHOD PROTECTED ManReadPresentPosition : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManReadPresentPosition := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0:IF( _rUnit.ExecState = OpconExecState.READY )
+    THEN
+      // Start command
+     _rUnit.Command                    := WaveShareBoardCmd.READ_PRESENT_POSITION;
+     _rUnit.ParCmd.ReadPresentPosition := ParCmd.ReadPresentPosition;
+     _rUnit.Execute                    := TRUE;
+     _step := _step + 1;
+    END_IF
+    
+   _manStartTime := TIME();
+
+    
+  1: // Wait until finished
+    ExecTimeReadPresentPosition := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      OutCmd.ReadPresentPosition := _rUnit.OutCmd.ReadPresentPosition;
+     _rUnit.Execute              :=  FALSE;
+     _step                       :=  0;
+      ManReadPresentPosition     :=  OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManWriteGoalPosition" Id="{9e586973-bcd4-4289-830f-a515a015fd02}">
+      <Declaration><![CDATA[/// Manual function WriteGoalPosition sequence
+METHOD PROTECTED ManWriteGoalPosition : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManWriteGoalPosition := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0:IF( _rUnit.ExecState = OpconExecState.READY )
+    THEN
+      // Start command
+     _rUnit.ParCmd.WriteGoalPosition := ParCmd.WriteGoalPosition;
+     _rUnit.Command                  := WaveShareBoardCmd.WRITE_GOAL_POSITION;
+     _rUnit.Execute                  := TRUE;
+     _step := _step + 1;
+    END_IF
+    
+   _manStartTime := TIME();
+
+    
+  1: // Wait until finished
+    ExecTimeWriteGoalPosition := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      OutCmd.WriteGoalPosition := _rUnit.OutCmd.WriteGoalPosition;
+     _rUnit.Execute            :=  FALSE;
+     _step                     :=  0;
+      ManWriteGoalPosition     :=  OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManWriteGoalSpeed" Id="{6db645ed-eccb-4300-ab1f-c472ad6846ce}">
+      <Declaration><![CDATA[/// Manual function WriteGoalSpeed sequence
+METHOD PROTECTED ManWriteGoalSpeed : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManWriteGoalSpeed := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0:IF( _rUnit.ExecState = OpconExecState.READY )
+    THEN
+     // Start command
+     _rUnit.ParCmd.WriteGoalSpeed := ParCmd.WriteGoalSpeed;
+     _rUnit.Command               := WaveShareBoardCmd.WRITE_GOAL_SPEED;
+     _rUnit.Execute               := TRUE;
+     _step := _step + 1;
+    END_IF
+    
+   _manStartTime := TIME();
+
+    
+  1: // Wait until finished
+    ExecTimeWriteGoalSpeed := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      OutCmd.WriteGoalSpeed := _rUnit.OutCmd.WriteGoalSpeed;
+     _rUnit.Execute         := FALSE;
+     _step                  := 0;
+      ManWriteGoalSpeed     := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManWriteTorqueEnable" Id="{4ed2aded-96b1-4b7e-aac7-f703371ebefa}">
+      <Declaration><![CDATA[/// Manual function WriteTorqueEnable sequence
+METHOD PROTECTED ManWriteTorqueEnable : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManWriteTorqueEnable := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0:IF( _rUnit.ExecState = OpconExecState.READY )
+    THEN
+      // Start command
+     _rUnit.ParCmd.WriteTorqueEnable := ParCmd.WriteTorqueEnable;
+     _rUnit.Command                  := WaveShareBoardCmd.WRITE_TORQUE_ENABLE;
+     _rUnit.Execute                  := TRUE;
+     _step := _step + 1;
+    END_IF
+    
+   _manStartTime := TIME();
+
+    
+  1: // Wait until finished
+    ExecTimeWriteTorqueEnable := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      OutCmd.WriteTorqueEnable := _rUnit.OutCmd.WriteTorqueEnable;    
+     _rUnit.Execute          := FALSE;
+     _step                   := 0;
+      ManWriteTorqueEnable    := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{34418869-7ed2-4b7c-a8ea-252c10ff32bc}">
+      <Declaration><![CDATA[/// Cyclic actions
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO WaveShareBoardUnit;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit, CommonManRelease, ActiveToken, OnlineChange);
+////<END_OES_CODE>}}}]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManFinish" Id="{142c4b62-55dd-4485-aaf9-dcd3fd1f7f7a}">
+      <Declaration><![CDATA[/// Finish manual functions
+METHOD PROTECTED OnManFinish
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="ResetFlags">{{{
+_onManFinish := OK;
+
+// Call base
+SUPER^.OnManFinish();
+
+// Reset active flags
+RunningWriteTorqueEnable   := FALSE;
+RunningWriteGoalSpeed      := FALSE;
+RunningWriteGoalPosition   := FALSE;
+RunningReadPresentPosition := FALSE;
+
+// Reset Exec if state delay elapsed
+IF( NOT _stdUnitExtData.ManStateDelayActive )
+THEN
+  ExecWriteTorqueEnable   := FALSE;
+  ExecWriteGoalSpeed      := FALSE;
+  ExecWriteGoalPosition   := FALSE;
+  ExecReadPresentPosition := FALSE;
+END_IF
+
+// Wait Exec of all functions is reset by external application
+IF( ExecWriteTorqueEnable   ) OR
+  ( ExecWriteGoalSpeed      ) OR
+  ( ExecWriteGoalPosition   ) OR
+  ( ExecReadPresentPosition )
+THEN
+  _onManFinish := RUNNING;
+END_IF
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRelease" Id="{eecd53b4-0367-402e-8c12-5c14c478af34}">
+      <Declaration><![CDATA[/// Release conditions for manual functions of WaveShareBoard
+METHOD PROTECTED OnManRelease
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+// Release condition for manual function "WriteTorqueEnable"
+ReleaseWriteTorqueEnable :=   CommonManRelease AND // manual functions generally allowed
+                              TRUE;               // add your conditions here
+
+// Release condition for manual function "WriteGoalSpeed"
+ReleaseWriteGoalSpeed :=      CommonManRelease AND // manual functions generally allowed
+                              TRUE;               // add your conditions here
+
+// Release condition for manual function "WriteGoalPosition"
+ReleaseWriteGoalPosition :=   CommonManRelease AND // manual functions generally allowed
+                              TRUE;               // add your conditions here
+
+// Release condition for manual function "ReadPresentPosition"
+ReleaseReadPresentPosition := CommonManRelease AND // manual functions generally allowed
+                              TRUE;               // add your conditions here
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRun" Id="{f447b27c-c7a0-4146-be20-3975ad47282c}">
+      <Declaration><![CDATA[/// Run manual functions
+METHOD PROTECTED OnManRun : DINT
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnManRun := SUPER^.OnManRun(Cancel);
+
+// Handle cancel or lost connection to external application
+IF( Cancel                           ) OR
+  ( _stdUnitExtData.RemoteCallerLost )
+THEN
+  ExecWriteTorqueEnable   := FALSE;
+  ExecWriteGoalSpeed      := FALSE;
+  ExecWriteGoalPosition   := FALSE;
+  ExecReadPresentPosition := FALSE;
+END_IF
+
+// Call manual function "WriteTorqueEnable"
+IF( RunningWriteTorqueEnable )
+THEN
+  OnManRun := ManWriteTorqueEnable(Cancel);
+END_IF
+
+// Call manual function "WriteGoalSpeed"
+IF( RunningWriteGoalSpeed )
+THEN
+  OnManRun := ManWriteGoalSpeed(Cancel);
+END_IF
+
+// Call manual function "WriteGoalPosition"
+IF( RunningWriteGoalPosition )
+THEN
+  OnManRun := ManWriteGoalPosition(Cancel);
+END_IF
+
+// Call manual function "ReadPresentPosition"
+IF( RunningReadPresentPosition )
+THEN
+  OnManRun := ManReadPresentPosition(Cancel);
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManStart" Id="{79bfeb57-b2af-4c69-939b-5417ff949bcc}">
+      <Declaration><![CDATA[/// Start manual functions
+METHOD PROTECTED OnManStart : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="Start manual functions">{{{
+OnManStart := RUNNING;
+
+// Start manual function "WriteTorqueEnable"
+IF( ExecWriteTorqueEnable      ) AND
+  ( ReleaseWriteTorqueEnable   )
+THEN
+  RunningWriteTorqueEnable   := TRUE;
+  OnManStart                 := OK;
+END_IF
+
+// Start manual function "WriteGoalSpeed"
+IF( ExecWriteGoalSpeed         ) AND
+  ( ReleaseWriteGoalSpeed      )
+THEN
+  RunningWriteGoalSpeed      := TRUE;
+  OnManStart                 := OK;
+END_IF
+
+// Start manual function "WriteGoalPosition"
+IF( ExecWriteGoalPosition      ) AND
+  ( ReleaseWriteGoalPosition   )
+THEN
+  RunningWriteGoalPosition   := TRUE;
+  OnManStart                 := OK;
+END_IF
+
+// Start manual function "ReadPresentPosition"
+IF( ExecReadPresentPosition    ) AND
+  ( ReleaseReadPresentPosition )
+THEN
+  RunningReadPresentPosition := TRUE;
+  OnManStart                 := OK;
+END_IF
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="IpAgilexNeroOutCmd" Id="{8c786ef6-c2af-481b-8d49-f6283c90661a}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmd :
+STRUCT
+  /// Get Version
+  GetVersion                : IpAgilexNeroOutCmdGetVersion;
+  /// Initialize Communication
+  InitCom                   : IpAgilexNeroOutCmdInitCom;
+  /// Get configuration
+  GetConfig                 : IpAgilexNeroOutCmdGetConfig;
+  /// Connectg
+  ConnectArm                : IpAgilexNeroOutCmdConnectArm;
+  /// Disconnect
+  DisconnectArm             : IpAgilexNeroOutCmdDisconnectArm;
+  /// Enable
+  Enable                    : IpAgilexNeroOutCmdEnable;
+  /// Disable
+  Disable                   : IpAgilexNeroOutCmdDisable;
+  /// EStop
+  EStop                     : IpAgilexNeroOutCmdEStop;
+  /// Reset Robot
+  ResetRobot                : IpAgilexNeroOutCmdResetRobot;
+  /// Set Speed Percent
+  SetSpeedPercent           : IpAgilexNeroOutCmdSetSpeedPercent;
+  /// Set Motion Mode
+  SetMotionMode             : IpAgilexNeroOutCmdSetMotionMode;
+  /// MoveJ
+  MoveJ                     : IpAgilexNeroOutCmdMoveJ;
+  /// MoveJs
+  MoveJs                    : IpAgilexNeroOutCmdMoveJs;
+  /// MoveP
+  MoveP                     : IpAgilexNeroOutCmdMoveP;
+  /// MoveL
+  MoveL                     : IpAgilexNeroOutCmdMoveL;
+  /// MoveC
+  MoveC                     : IpAgilexNeroOutCmdMoveC;
+  /// Wait Motion Done
+  WaitMotionDone            : IpAgilexNeroOutCmdWaitMotionDone;
+  /// Get Command State
+  GetCommandState           : IpAgilexNeroOutCmdGetCommandState;
+  /// Get Arm Status
+  GetArmStatus              : IpAgilexNeroOutCmdGetArmStatus;
+  /// Get Joint Angles
+  GetJointAngles            : IpAgilexNeroOutCmdGetJointAngles;
+  /// Get Flange Pose
+  GetFlangePose             : IpAgilexNeroOutCmdGetFlangePose;
+  /// Set Tcp Offset
+  SetTcpOffset              : IpAgilexNeroOutCmdSetTcpOffset;
+  /// Get Tcp Pose
+  GetTcpPose                : IpAgilexNeroOutCmdGetTcpPose;
+  /// Get Firmware
+  GetFirmware               : IpAgilexNeroOutCmdGetFirmware;
+  /// Get Joint Enable Status
+  GetJointEnableStatus      : IpAgilexNeroOutCmdGetJointEnableStatus;
+  /// Get Joints Enable Status List
+  GetJointsEnableStatusList : IpAgilexNeroOutCmdGetJointsEnableStatusList;
+  /// GetF ps
+  GetFps                    : IpAgilexNeroOutCmdGetFps;
+  /// Is Ok
+  IsOk                      : IpAgilexNeroOutCmdIsOk;
+  /// Get Driver States
+  GetDriverStates           : IpAgilexNeroOutCmdGetDriverStates;
+  /// Get Motor States
+  GetMotorStates            : IpAgilexNeroOutCmdGetMotorStates;
+  /// Get Leader Joint Angles
+  GetLeaderJointAngles      : IpAgilexNeroOutCmdGetLeaderJointAngles;
+  /// Get Flange2Tcp Pose
+  GetFlange2TcpPose         : IpAgilexNeroOutCmdGetFlange2TcpPose;
+  /// Get Tcp2Flange Pose
+  GetTcp2FlangePose         : IpAgilexNeroOutCmdGetTcp2FlangePose;
+  /// FK
+  Fk                        : IpAgilexNeroOutCmdFk;
+  /// Move MIT
+  MoveMit                   : IpAgilexNeroOutCmdMoveMit;
+  /// Set Auto Motion Mode
+  SetAutoMotionMode         : IpAgilexNeroOutCmdSetAutoMotionMode;
+  /// Set Joint Limits Enabled
+  SetJointLimitsEnabled     : IpAgilexNeroOutCmdSetJointLimitsEnabled;
+  /// Set Normal Mode
+  SetNormalMode             : IpAgilexNeroOutCmdSetNormalMode;
+  /// Set Leader Mode
+  SetLeaderMode             : IpAgilexNeroOutCmdSetLeaderMode;
+  /// Set Follower Mode
+  SetFollowerMode           : IpAgilexNeroOutCmdSetFollowerMode;
+  /// Init Effector
+  InitEffector              : IpAgilexNeroOutCmdInitEffector;
+  /// Gripper Disable
+  GripperDisable            : IpAgilexNeroOutCmdGripperDisable;
+  /// Gripper Calibrate
+  GripperCalibrate          : IpAgilexNeroOutCmdGripperCalibrate;
+  /// Gripper MoveM
+  GripperMoveM              : IpAgilexNeroOutCmdGripperMoveM;
+  /// Gripper Move Deg
+  GripperMoveDeg            : IpAgilexNeroOutCmdGripperMoveDeg;
+  /// Gripper Get Status
+  GripperGetStatus          : IpAgilexNeroOutCmdGripperGetStatus;
+  /// Gripper Get Ctrl States
+  GripperGetCtrlStates      : IpAgilexNeroOutCmdGripperGetCtrlStates;
+  /// Gripper Set Teaching Param
+  GripperSetTeachingParam   : IpAgilexNeroOutCmdGripperSetTeachingParam;
+  /// Gripper Get Teaching Param
+  GripperGetTeachingParam   : IpAgilexNeroOutCmdGripperGetTeachingParam;
+  /// Revo2Position Ctrl 
+  Revo2PositionCtrl         : IpAgilexNeroOutCmdRevo2PositionCtrl;
+  /// Revo2Position Time Ctrl
+  Revo2PositionTimeCtrl     : IpAgilexNeroOutCmdRevo2PositionTimeCtrl;
+  /// Revo2 Get Hand Status
+  Revo2GetHandStatus        : IpAgilexNeroOutCmdRevo2GetHandStatus;
+  /// Revo2 Get Finger Pos
+  Revo2GetFingerPos         : IpAgilexNeroOutCmdRevo2GetFingerPos;
+  /// Revo2 Get Finger Current
+  Revo2GetFingerCurrent     : IpAgilexNeroOutCmdRevo2GetFingerCurrent;
+  /// Revo2 Get Finger Speed
+  Revo2GetFingerSpd         : IpAgilexNeroOutCmdRevo2GetFingerSpd;
+  /// Move CpvPos
+  MoveCpvPos                : IpAgilexNeroOutCmdMoveCpvPos;
+  /// Move CpvVel
+  MoveCpvVel                : IpAgilexNeroOutCmdMoveCpvVel;
+  /// Get CpvPos
+  GetCpvPos                 : IpAgilexNeroOutCmdGetCpvPos;
+  /// Get CpvVel
+  GetCpvVel                 : IpAgilexNeroOutCmdGetCpvVel;
+  /// Get CpvAcc
+  GetCpvAcc                 : IpAgilexNeroOutCmdGetCpvAcc;
+  /// Get CpvDcc
+  GetCpvDcc                 : IpAgilexNeroOutCmdGetCpvDcc;
+  /// Get CpvCv
+  GetCpvCv                  : IpAgilexNeroOutCmdGetCpvCv;
+  /// Get CpvPp
+  GetCpvPp                  : IpAgilexNeroOutCmdGetCpvPp;
+  /// Get CpvKp
+  GetCpvKp                  : IpAgilexNeroOutCmdGetCpvKp;
+  /// Get CpvKi
+  GetCpvKi                  : IpAgilexNeroOutCmdGetCpvKi;
+  /// Set CpvAcc
+  SetCpvAcc                 : IpAgilexNeroOutCmdSetCpvAcc;
+  /// Set CpvDcc
+  SetCpvDcc                 : IpAgilexNeroOutCmdSetCpvDcc;
+  /// Set CpvCv
+  SetCpvCv                  : IpAgilexNeroOutCmdSetCpvCv;
+  /// Set CpvPp
+  SetCpvPp                  : IpAgilexNeroOutCmdSetCpvPp;
+  /// Set CpvKp
+  SetCpvKp                  : IpAgilexNeroOutCmdSetCpvKp;
+  /// Set CpvKi
+  SetCpvKi                  : IpAgilexNeroOutCmdSetCpvKi;
+  /// Get Joint Angle Vel Limits
+  GetJointAngleVelLimits    : IpAgilexNeroOutCmdGetJointAngleVelLimits;
+  /// Get Joint Acc Limits
+  GetJointAccLimits         : IpAgilexNeroOutCmdGetJointAccLimits;
+  /// Get Flange VelAcc Limits
+  GetFlangeVelAccLimits     : IpAgilexNeroOutCmdGetFlangeVelAccLimits;
+  /// Get Crash Protection Rating
+  GetCrashProtectionRating  : IpAgilexNeroOutCmdGetCrashProtectionRating;
+  /// Calibrate Joint
+  CalibrateJoint            : IpAgilexNeroOutCmdCalibrateJoint;
+  /// Clear Joint Error
+  ClearJointError           : IpAgilexNeroOutCmdClearJointError;
+  /// Set Joint Angle Vel Limits
+  SetJointAngleVelLimits    : IpAgilexNeroOutCmdSetJointAngleVelLimits;
+  /// Set Joint Acc Limits
+  SetJointAccLimits         : IpAgilexNeroOutCmdSetJointAccLimits;
+  /// Set Flange Vel Acc Limits
+  SetFlangeVelAccLimits     : IpAgilexNeroOutCmdSetFlangeVelAccLimits;
+  /// Set Crash Protection Rating
+  SetCrashProtectionRating  : IpAgilexNeroOutCmdSetCrashProtectionRating;
+  /// Get robot status
+  GetRobotState             : IpAgilexNeroOutCmdGetRobotState;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

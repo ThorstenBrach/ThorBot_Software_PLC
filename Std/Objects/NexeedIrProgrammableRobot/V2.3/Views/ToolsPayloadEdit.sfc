@@ -1,0 +1,207 @@
+<%para 593122EF-C416-496B-B0A8-79F806AEFB60; WizardTool %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label6" Font="Bosch Sans Bold, 12pt" Location="649, 104" Size="184, 32" TabIndex="2338">
+        <property.LocalizedText TextPrefix="MomentOfInertia" TextGroup="ProgrammableRobot" Text="MomentOfInertia" TextOn="MomentOfInertia" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Bold, 12pt" Location="262, 104" Size="256, 32" TabIndex="2337">
+        <property.LocalizedText TextPrefix="CenterOfMass" TextGroup="ProgrammableRobot" Text="CenterOfMass" TextOn="CenterOfMass" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 12pt" Location="0, 48" Size="571, 56" TabIndex="2336">
+        <property.LocalizedText TextPrefix="DescriptionTeachToolPayload" TextGroup="ProgrammableRobot" Text="DescriptionTeachToolPayload" TextOn="DescriptionTeachToolPayload" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="872, 32" TabIndex="2335">
+        <property.LocalizedText TextPrefix="TeachToolPayload" TextGroup="ProgrammableRobot" Text="TeachToolPayload" TextOn="TeachToolPayload" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <GroupBox wfml:ID="GroupBox1" BackColor="248, 191, 197" ForeColor="248, 191, 197" Location="0, 344" Size="880, 184" TabIndex="2334">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ValueConflict" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button1" SecondaryBtn="True" SetMode="BitOn" Location="278, 112" Size="192, 56" TabIndex="2334">
+            <property.VWItemMonitor Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.TransferControllerValuesIntoFile" />
+            <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.TransferControllerValuesIntoFile" />
+            <property.LocalizedText TextPrefix="ControllerValues" TextGroup="ProgrammableRobot" Text="ControllerValues" TextOn="ControllerValues" />
+          </Mod_Button>
+          <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 14pt" Location="64, 18" Size="396, 32" TabIndex="2335">
+            <property.LocalizedText TextPrefix="Conflict" TextGroup="ProgrammableRobot" Text="Conflict" TextOn="Conflict" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Regular, 12pt" Location="64, 50" Size="460, 48" TabIndex="2334">
+            <property.LocalizedText TextPrefix="DescriptionToolConflict" TextGroup="ProgrammableRobot" Text="DescriptionToolConflict" TextOn="DescriptionToolConflict" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="CenterImage" Location="0, 5" Size="56, 56" TabIndex="2331">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+          <Mod_Button wfml:ID="Mod_Button2" BoschStyleBackColorOn="LightBlue" BackColorOn="0, 142, 207" SetMode="BitOn" Location="64, 112" Size="192, 56" TabIndex="2321">
+            <property.VWItemMonitor Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.TransferFileValuesIntoController" />
+            <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.TransferFileValuesIntoController" />
+            <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+            <property.LocalizedText TextPrefix="SavedValues" TextGroup="ProgrammableRobot" Text="SavedValues" TextOn="SavedValues" />
+          </Mod_Button>
+        </property.Controls>
+      </GroupBox>
+      <Mod_VarIn wfml:ID="Mod_VarIn8" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="649, 268" Size="150, 56" TabIndex="2320">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.MassMomentOfInertia.JZ" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="JZ" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.MomentOfInertiaUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn9" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="649, 206" Size="150, 56" TabIndex="2319">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.MassMomentOfInertia.JY" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="JY" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.MomentOfInertiaUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn10" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="649, 144" Size="150, 56" TabIndex="2318">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.MassMomentOfInertia.JX" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="JX" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.MomentOfInertiaUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn7" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="4, 206" Size="228, 56" TabIndex="2317">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.Payload" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.4" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Payload" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.WeightUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="418, 268" Size="150, 56" TabIndex="2316">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.CenterOfGravity.RZ" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RZ" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="418, 206" Size="150, 56" TabIndex="2315">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.CenterOfGravity.RY" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RY" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn3" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="418, 144" Size="150, 56" TabIndex="2314">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.CenterOfGravity.RX" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="RX" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn4" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="262, 268" Size="150, 56" TabIndex="2313">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.CenterOfGravity.Z" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Z" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn5" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="262, 206" Size="150, 56" TabIndex="2312">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.CenterOfGravity.Y" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Y" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn6" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="262, 144" Size="150, 56" TabIndex="2311">
+        <property.VWItem Name="<%=WizardTool.HmiFullName%>._stepPayloadEdit.ToolPayload.CenterOfGravity.X" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.2" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="X" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+    </property.Controls>
+  </SmartControl>
+</wfml>

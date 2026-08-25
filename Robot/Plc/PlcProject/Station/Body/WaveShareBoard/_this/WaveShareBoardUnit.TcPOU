@@ -1,0 +1,436 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="WaveShareBoardUnit" Id="{522c0578-e3a2-4fef-b6b4-128be0d9af13}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK WaveShareBoardUnit EXTENDS OpconCmdHandler
+////<OES_INFO Mode="Merge" Areas="1/1" />
+
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  ParCmd : WaveShareBoardParCmd;
+END_VAR
+VAR_OUTPUT
+  OutCmd : WaveShareBoardOutCmd;
+END_VAR
+VAR
+  SendData        : STRING(255);
+  SendDataLen     : DWORD := 256;
+  RecvData        : STRING(255);
+  RecvDataLen     : DWORD := 256;
+  AllDataReceived : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+
+VAR
+ _step : DINT;  
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Property Name="AllDataReveiced" Id="{8ac63199-c6a1-4170-a860-3a6f43867430}">
+      <Declaration><![CDATA[PROPERTY AllDataReveiced : BOOL]]></Declaration>
+      <Get Name="Get" Id="{a53bffb0-e682-43ee-b62d-afd1f8a056eb}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[AllDataReveiced := THIS^.AllDataReceived := StrEndsWith(RecvData,'$R$N');
+
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="CreateSendData" Id="{10bdb63a-3bf7-4110-8f57-6401724458e6}">
+      <Declaration><![CDATA[METHOD CreateSendData
+VAR
+   /// send string
+  _sendString : STRING;
+END_VAR
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OpconMemSet( pDst := ADR(SendData), Val := 0, DataLen := SIZEOF(SendData));
+
+
+CASE Command OF  
+  
+  WaveShareBoardCmd.WRITE_TORQUE_ENABLE :
+  
+    SendData := StrFormatPara3( 'Cmd={1};servo_id={2};mode={3}$R$N;'    , BYTE_TO_STRING(Command), INT_TO_STRING(ParCmd.WriteTorqueEnable.ServoID), INT_TO_STRING(ParCmd.WriteTorqueEnable.Mode));
+  
+  WaveShareBoardCmd.WRITE_GOAL_SPEED :
+
+    SendData := StrFormatPara3( 'Cmd={1};servo_id={2};speed={3}$R$N;'   , BYTE_TO_STRING(Command), INT_TO_STRING(ParCmd.WriteGoalSpeed.ServoID)   , INT_TO_STRING(ParCmd.WriteGoalSpeed.Speed));
+
+  WaveShareBoardCmd.WRITE_GOAL_POSITION :
+  
+    SendData := StrFormatPara3( 'Cmd={1};servo_id={2};position={3}$R$N;', BYTE_TO_STRING(Command), INT_TO_STRING(ParCmd.WriteGoalPosition.ServoID), INT_TO_STRING(ParCmd.WriteGoalPosition.Position));
+
+  WaveShareBoardCmd.READ_PRESENT_POSITION :
+
+    SendData := StrFormatPara2( 'Cmd={1};servo_id={2}$R$N;'             , BYTE_TO_STRING(Command), INT_TO_STRING(ParCmd.ReadPresentPosition.ServoID));
+
+  WaveShareBoardCmd.SYNC_WRITE_RAW_GOAL_POSITION : 
+
+    {warning 'ToDo : create CSV for Ids and position'}
+
+    SendData := StrFormatPara3( 'Cmd={1};ids={2};positions={3}$R$N;'    , BYTE_TO_STRING(Command), INT_TO_STRING(ParCmd.SyncWriteRawGoalPosition.ServoIDs[1]), INT_TO_STRING(ParCmd.SyncWriteRawGoalPosition.Positions[1]));
+
+
+END_CASE
+
+
+
+SendDataLen := INT_TO_DWORD(LEN(SendData)); ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnApplyOutputs" Id="{dbc99285-6494-42e2-9e13-7bdc0321bf41}">
+      <Declaration><![CDATA[/// Set output values of this handler
+METHOD PROTECTED OnApplyOutputs
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyOutputsReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE Reason
+OF
+  OpconApplyOutputsReason.EXECUTION_DONE:
+    // executed when a command finished (e.g. for OutCmd)
+
+  OpconApplyOutputsReason.IMMEDIATELY:
+    // executed every PLC cycle (e.g. for immediate outputs)
+  
+    // Home position calculation (parsed)
+    IsInHomePosition := FALSE;
+	
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnApplyParameters" Id="{3a55135b-cbb4-4803-a04f-8b01569e594b}">
+      <Declaration><![CDATA[/// Set/copy parameters to internal symbols, children, chains and addons
+METHOD PROTECTED OnApplyParameters
+////<OES_INFO Mode="Merge" Areas="4/4" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyParReason;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnApplyParameters(Reason);
+
+CASE Reason OF
+
+  OpconApplyParReason.STARTUP:
+    // executed once after PLC start
+    ////<OES_CODE MergeId="Startup">{{{
+    WaveShareBoard.SqC_WriteTorqueEnable.rUnit        REF= THIS^;
+    WaveShareBoard.SqC_WriteGoalSpeed.rUnit           REF= THIS^;
+    WaveShareBoard.SqC_WriteGoalPosition.rUnit        REF= THIS^;
+    WaveShareBoard.SqC_ReadPresentPosition.rUnit      REF= THIS^;
+    WaveShareBoard.SqC_SyncWriteRawGoalPosition.rUnit REF= THIS^;
+
+    // DataStream ()
+    DataStream.Unit.ParCfg.iChannel  := _WaveshareServoBoard;
+
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.CONFIGURATION:
+    // executed once every time the unit state changes to OPERATIONAL (e.g. for ParCfg)
+    ////<OES_CODE MergeId="Configuration">{{{
+
+    // DataStream ()
+    DataStream.Unit.ParCfg.iChannel  := _WaveshareServoBoard;
+
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.EXECUTION_STARTED:
+    // executed once every time execution of unit is started (e.g. for ParCmd)
+
+  OpconApplyParReason.ONLINE_CHANGE:
+    // executed once after an online change (e.g. reinitialization of pointers and references)
+    ////<OES_CODE MergeId="OnlineChange">{{{
+    WaveShareBoard.SqC_WriteTorqueEnable.rUnit        REF= THIS^;
+    WaveShareBoard.SqC_WriteGoalSpeed.rUnit           REF= THIS^;
+    WaveShareBoard.SqC_WriteGoalPosition.rUnit        REF= THIS^;
+    WaveShareBoard.SqC_ReadPresentPosition.rUnit      REF= THIS^;
+    WaveShareBoard.SqC_SyncWriteRawGoalPosition.rUnit REF= THIS^;
+    ////<END_OES_CODE>}}}
+
+  OpconApplyParReason.IMMEDIATELY:
+    // executed every cycle (e.g. for ParImm)
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{33d5b518-3bce-4b53-a4fa-e61af2d6ba29}">
+      <Declaration><![CDATA[/// Cyclical actions beginning with first PLC cycle (i.e. data not yet loaded, parameters not yet applied)
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CyclicCall">{{{
+////<END_OES_CODE>}}}
+
+
+CASE _step OF
+  
+  0 : IF ( RootNode.FlashBits.Pulse200ms ) AND FALSE
+      THEN
+       _step := _step + 1;
+      END_IF
+
+  1 : IF (ExecState = OpconExecState.READY )
+      THEN
+        ParCmd.ReadPresentPosition.ServoID := 1; 
+        Command := WaveShareBoardCmd.READ_PRESENT_POSITION;
+        Execute := TRUE;
+       _step    := _step + 1;
+      END_IF
+
+  2 : IF (ExecState <> OpconExecState.RUNNING )
+      THEN
+        Execute := FALSE;
+       _step    := _step + 1;
+      END_IF
+
+  3 : IF (ExecState = OpconExecState.READY )
+      THEN
+        ParCmd.ReadPresentPosition.ServoID := 2; 
+        Command := WaveShareBoardCmd.READ_PRESENT_POSITION;
+        Execute := TRUE;
+       _step    := _step + 1;
+      END_IF
+
+  4 : IF (ExecState <> OpconExecState.RUNNING )
+      THEN
+        Execute := FALSE;
+       _step    := _step + 1;
+      END_IF
+
+      
+  5 : _step := 0;
+
+END_CASE
+
+IF ( ExecState = OpconExecState.ERROR )
+THEN
+ _step := 0;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecCanel" Id="{151f242e-0a7e-4265-8810-332a51ca7627}">
+      <Declaration><![CDATA[METHOD OnExecCanel : DINT
+VAR_INPUT
+  LastExecState : OpconExecState;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecCanel := OK;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnInitHierarchy" Id="{f4f9dcd6-6937-4511-8c91-25ce19ee2a4c}">
+      <Declaration><![CDATA[/// Initialize hierarchy (automatically generated)
+METHOD PUBLIC OnInitHierarchy
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnInitHierarchy();
+
+////<OES_CODE MergeId="InitHierarchy">{{{
+
+// Set own object ID
+_stdObjectData.ObjectId := OpconObjectIdFromString('C9CD2D7C-CA0B-4058-B49D-4429AB8FA947');
+
+// Add DataStream
+DataStream.Unit.InstanceID := 12;
+DataStream.Unit.AddExtension(DataStream.Extension);
+AddUnit(DataStream.Unit);
+
+// Add commands
+AddCommand(WaveShareBoard.SqC_WriteTorqueEnable,        WaveShareBoardCmd.WRITE_TORQUE_ENABLE);
+AddCommand(WaveShareBoard.SqC_WriteGoalSpeed,           WaveShareBoardCmd.WRITE_GOAL_SPEED);
+AddCommand(WaveShareBoard.SqC_WriteGoalPosition,        WaveShareBoardCmd.WRITE_GOAL_POSITION);
+AddCommand(WaveShareBoard.SqC_ReadPresentPosition,      WaveShareBoardCmd.READ_PRESENT_POSITION);
+AddCommand(WaveShareBoard.SqC_SyncWriteRawGoalPosition, WaveShareBoardCmd.SYNC_WRITE_RAW_GOAL_POSITION);
+
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ParseRecvData" Id="{ae17a00f-2229-4439-9088-db10e70bc28a}">
+      <Declaration><![CDATA[/// Method for parsing the receive data
+METHOD ParseRecvData : DINT
+VAR
+  /// internal index for loops
+ _idx           : DINT;
+  /// temporary string
+ _tmpStr        : STRING;
+  /// temporary key name
+ _tmpKey        : STRING(255);
+  /// temporary key value
+ _tmpValue      : STRING(255);
+  /// command
+ _cmd           : INT;
+END_VAR
+
+
+VAR_STAT
+  /// string split array
+ _splitArray    : ARRAY[1..255] OF STRING(255);
+  /// string split array
+ _splitArrayCSV : ARRAY[1..255] OF STRING(255);
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OpconMemSet( pDst := ADR(OutCmd), Val := 0, DataLen := SIZEOF(OutCmd));
+
+// delete CR LF at the end
+_tmpStr := StrRemove(RecvData, '$R$N');
+// split the string by ';'
+StrSplit( _tmpStr, ';', _splitArray);
+// get the value of the 1st Key/Value pair (cmd=x)
+StrGetKeyValue(_splitArray[1], Key => _tmpKey, Value => _tmpValue);
+// apply command ID
+_cmd := STRING_TO_INT(_tmpValue);
+
+
+CASE _cmd OF  
+  
+  WaveShareBoardCmd.WRITE_TORQUE_ENABLE :
+  
+    // get the value of the 2nd Key/Value pair (Servo_id=1)
+    StrGetKeyValue(_splitArray[2], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.WriteTorqueEnable.ServoID  
+    OutCmd.WriteTorqueEnable.ServoID := STRING_TO_INT(_tmpValue);
+    
+    // get the value of the 3rd Key/Value pair (result=OK)
+    StrGetKeyValue(_splitArray[3], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.WriteTorqueEnable.Result  
+    IF ( StrEquals( _tmpValue, 'OK' )) 
+    THEN 
+      OutCmd.WriteTorqueEnable.Result := WaveShareBoardCmdResult.OK;
+    ELSE 
+      OutCmd.WriteTorqueEnable.Result := WaveShareBoardCmdResult.ERR; 
+    END_IF
+    
+    // finished OK
+    ParseRecvData := OK;
+  
+  WaveShareBoardCmd.WRITE_GOAL_SPEED :
+
+    // get the value of the 2nd Key/Value pair (Servo_id=1)
+    StrGetKeyValue(_splitArray[2], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.WriteGoalSpeed.ServoID  
+    OutCmd.WriteGoalSpeed.ServoID := STRING_TO_INT(_tmpValue);
+    
+    // get the value of the 3rd Key/Value pair (result=OK)
+    StrGetKeyValue(_splitArray[3], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.WriteGoalSpeed.Result  
+    IF ( StrEquals( _tmpValue, 'OK' )) 
+    THEN 
+      OutCmd.WriteGoalSpeed.Result := WaveShareBoardCmdResult.OK;
+    ELSE 
+      OutCmd.WriteGoalSpeed.Result := WaveShareBoardCmdResult.ERR; 
+    END_IF
+
+    // finished OK
+    ParseRecvData := OK;
+
+  WaveShareBoardCmd.WRITE_GOAL_POSITION :
+  
+    // get the value of the 2nd Key/Value pair (Servo_id=1)
+    StrGetKeyValue(_splitArray[2], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.WriteGoalPosition.ServoID  
+    OutCmd.WriteGoalPosition.ServoID := STRING_TO_INT(_tmpValue);
+    
+    // get the value of the 3rd Key/Value pair (result=OK)
+    StrGetKeyValue(_splitArray[3], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.WriteGoalPosition.Result  
+    IF ( StrEquals( _tmpValue, 'OK' )) 
+    THEN 
+      OutCmd.WriteGoalPosition.Result := WaveShareBoardCmdResult.OK;
+    ELSE 
+      OutCmd.WriteGoalPosition.Result := WaveShareBoardCmdResult.ERR; 
+    END_IF
+
+    // finished OK
+    ParseRecvData := OK;
+
+  WaveShareBoardCmd.READ_PRESENT_POSITION :
+
+    // get the value of the 2nd Key/Value pair (Servo_id=1)
+    StrGetKeyValue(_splitArray[2], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.ReadPresentPosition.ServoID  
+    OutCmd.ReadPresentPosition.ServoID := STRING_TO_INT(_tmpValue);
+    
+    // get the value of the 3rd Key/Value pair (result=OK)
+    StrGetKeyValue(_splitArray[3], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.ReadPresentPosition.Result  
+    IF ( StrEquals( _tmpValue, 'OK' )) 
+    THEN 
+      OutCmd.ReadPresentPosition.Result := WaveShareBoardCmdResult.OK;
+    ELSE 
+      OutCmd.ReadPresentPosition.Result := WaveShareBoardCmdResult.ERR; 
+    END_IF
+
+    // get the value of the 4th Key/Value pair (position=1.23456)
+    StrGetKeyValue(_splitArray[4], Key => _tmpKey, Value => _tmpValue);
+    // delete '[' and ']'
+    _tmpValue := StrReplace(_tmpValue, '[','');
+    _tmpValue := StrReplace(_tmpValue, ']','');
+    
+    // apply value to OutCmd.ReadPresentPosition.Result  
+    OutCmd.ReadPresentPosition.Position := STRING_TO_INT(_tmpValue);
+
+    // finished OK
+    ParseRecvData := OK;
+
+  WaveShareBoardCmd.SYNC_WRITE_RAW_GOAL_POSITION : 
+
+    // get the value of the 2nd Key/Value pair (ids=1,2,3,x)
+    StrGetKeyValue(_splitArray[2], Key => _tmpKey, Value => _tmpValue);
+    // split the string by ',',
+    StrSplit( RecvData, ',', _splitArrayCSV);   
+
+    FOR _idx := 1 TO WaveShareBoard.MAX_SERVOS
+    DO
+      // apply value to OutCmd.ReadPresentPosition.ServoID  
+      OutCmd.SyncWriteRawGoalPosition.ServoIDs[_idx] := STRING_TO_INT(_splitArrayCSV[_idx]);
+    END_FOR
+    
+    // get the value of the 3rd Key/Value pair (result=OK)
+    StrGetKeyValue(_splitArray[3], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.ReadPresentPosition.Result  
+    IF ( StrEquals( _tmpValue, 'OK' )) 
+    THEN 
+      OutCmd.SyncWriteRawGoalPosition.Result := WaveShareBoardCmdResult.OK;
+    ELSE 
+      OutCmd.SyncWriteRawGoalPosition.Result := WaveShareBoardCmdResult.ERR; 
+    END_IF
+
+    // get the value of the 4th Key/Value pair (count=2)
+    StrGetKeyValue(_splitArray[4], Key => _tmpKey, Value => _tmpValue);
+    // apply value to OutCmd.ReadPresentPosition.Result  
+    OutCmd.SyncWriteRawGoalPosition.Count := STRING_TO_INT(_tmpValue);
+    // finished OK
+    ParseRecvData := OK;
+
+ELSE
+  // Return eroor
+  ParseRecvData := -1;
+  // Set error for invalid command
+  SetEvent(Class:= OpconEventClass.ERROR, Number := WaveShareBoard.ERR_INVALID_CMD, AddText := StrFormatPara1('Cmd={0}', INT_TO_STRING(_cmd)), Lock := FALSE);
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

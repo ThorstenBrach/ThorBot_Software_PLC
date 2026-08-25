@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="License" refId="A46802D8-013E-11E1-8619-000423132FC8" version="1.0.2.0" formatVersion="1" toolVersions="5.3" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\NexeedAutomationObjectSchema_V5_3.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Base object for Nexeed license handling on the plc (Required: Local License Server V1.2)" textDe="Basisobjekt für die Nexeed-Lizenzverwaltung auf der SPS (Benötigt: Local License Server V1.2)"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="No"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBase" refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.81"/>
+      <BaseRefId name="NxSocketSysDep" refLink="A467FB15-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Events>
+      <EventText name="Texts for event messages" link="Events\EventTexts.osd" refId="FF166B21-CBB3-445F-AED1-B9716F89F4B8"/>
+    </Events>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="A8FC21F9-746C-418B-8281-C0F7C3697870">
+      </Library>
+    </PlcContent>
+  </Content>
+</Object>

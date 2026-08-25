@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Mode Forwarder" refId="A467FB08-013E-11E1-8619-000423132FC8" version="1.0.10.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="ModeForwarder" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Unit to forward operation modes to lower levels" textDe="Unit zur Weiterleitung von Betriebsarten an unterlagerte Einheiten"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxExecHandler" refLink="A467FB05-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Events>
+      <EventText name="Events for error messages" link="Events\EventTexts.osd" refId="67A4C356-200C-4E37-A3B5-D043081A528D"/>
+    </Events>
+  </Content>
+</Object>

@@ -1,0 +1,631 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="BinIo" Id="{ee297643-d8af-44f1-97f1-55a07fdb5a7b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK BinIo EXTENDS OpconPeripheralBase IMPLEMENTS IOpconBinaryIo
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  // --- Digital Outputs ---
+  ///  [PLC output]
+  _Term1_Channel_1  : BOOL;
+  ///  [PLC output]
+  _Term1_Channel_2  : BOOL;
+  ///  [PLC output]
+  _Term1_Channel_3  : BOOL;
+  ///  [PLC output]
+  _Term1_Channel_4  : BOOL;
+  ///  [PLC output]
+  _Term1_Channel_5  : BOOL;
+  ///  [PLC output]
+  _Term1_Channel_6  : BOOL;
+  ///  [PLC output]
+  _Term1_Channel_7  : BOOL;
+  ///  [PLC output]
+  _Term1_Channel_8  : BOOL;
+  /// _EmStop.ErrAck  [PLC output]
+  _EmStopErrAck     : BOOL;
+  /// _EmStop.Run_Stop  [PLC output]
+  _EmStopRun_Stop   : BOOL;
+  ///  [PLC output]
+  _Enable_K911      : BOOL;
+  ///  [PLC output]
+  _Enable_OpenBrake : BOOL;
+END_VAR
+VAR_OUTPUT
+  // --- Digital Inputs ---
+  ///  [PLC input]
+  _Term2_InfoData01_In1_Bit00  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData01_In1_Bit01  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData01_In1_Bit02  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData01_In1_Bit03  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData02_In1_Bit00  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData02_In1_Bit01  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData02_In1_Bit02  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData02_In1_Bit03  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData03_In1_Bit00  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData03_In1_Bit01  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData03_In1_Bit02  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData03_In1_Bit03  : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData04_Out1_Bit00 : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData04_Out1_Bit01 : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData04_Out1_Bit02 : BOOL;
+  ///  [PLC input]
+  _Term2_InfoData04_Out1_Bit03 : BOOL;
+  ///  [PLC input]
+  _In_Run                      : BOOL;
+  ///  [PLC input]
+  _FB_Err                      : BOOL;
+  ///  [PLC input]
+  _FB_Run                      : BOOL;
+  ///  [PLC input]
+  _Com_Err                     : BOOL;
+  ///  [PLC input]
+  _Other_Err                   : BOOL;
+  ///  [PLC input]
+  _Com_Startup                 : BOOL;
+  ///  [PLC input]
+  _FB_Deactive                 : BOOL;
+  ///  [PLC input]
+  _EmStopOK                    : BOOL;
+END_VAR
+VAR
+  bus_Term2_InfoData01_In1_Bit00  AT %I* : BOOL;
+  bus_Term2_InfoData01_In1_Bit01  AT %I* : BOOL;
+  bus_Term2_InfoData01_In1_Bit02  AT %I* : BOOL;
+  bus_Term2_InfoData01_In1_Bit03  AT %I* : BOOL;
+  bus_Term2_InfoData02_In1_Bit00  AT %I* : BOOL;
+  bus_Term2_InfoData02_In1_Bit01  AT %I* : BOOL;
+  bus_Term2_InfoData02_In1_Bit02  AT %I* : BOOL;
+  bus_Term2_InfoData02_In1_Bit03  AT %I* : BOOL;
+  bus_Term2_InfoData03_In1_Bit00  AT %I* : BOOL;
+  bus_Term2_InfoData03_In1_Bit01  AT %I* : BOOL;
+  bus_Term2_InfoData03_In1_Bit02  AT %I* : BOOL;
+  bus_Term2_InfoData03_In1_Bit03  AT %I* : BOOL;
+  bus_Term2_InfoData04_Out1_Bit00 AT %I* : BOOL;
+  bus_Term2_InfoData04_Out1_Bit01 AT %I* : BOOL;
+  bus_Term2_InfoData04_Out1_Bit02 AT %I* : BOOL;
+  bus_Term2_InfoData04_Out1_Bit03 AT %I* : BOOL;
+  bus_In_Run                      AT %I* : BOOL;
+  bus_FB_Err                      AT %I* : BOOL;
+  bus_FB_Run                      AT %I* : BOOL;
+  bus_Com_Err                     AT %I* : BOOL;
+  bus_Other_Err                   AT %I* : BOOL;
+  bus_Com_Startup                 AT %I* : BOOL;
+  bus_FB_Deactive                 AT %I* : BOOL;
+  bus_EmStopOK                    AT %I* : BOOL;
+  bus_Term1_Channel_1             AT %Q* : BOOL;
+  bus_Term1_Channel_2             AT %Q* : BOOL;
+  bus_Term1_Channel_3             AT %Q* : BOOL;
+  bus_Term1_Channel_4             AT %Q* : BOOL;
+  bus_Term1_Channel_5             AT %Q* : BOOL;
+  bus_Term1_Channel_6             AT %Q* : BOOL;
+  bus_Term1_Channel_7             AT %Q* : BOOL;
+  bus_Term1_Channel_8             AT %Q* : BOOL;
+  bus_EmStopErrAck                AT %Q* : BOOL;
+  bus_EmStopRun_Stop              AT %Q* : BOOL;
+  bus_Enable_K911                 AT %Q* : BOOL;
+  bus_Enable_OpenBrake            AT %Q* : BOOL;
+END_VAR
+VAR_OUTPUT CONSTANT
+  ///  [PLC input]
+  IDX_Term2_InfoData01_In1_Bit00  : UDINT := 1;
+  ///  [PLC input]
+  IDX_Term2_InfoData01_In1_Bit01  : UDINT := 2;
+  ///  [PLC input]
+  IDX_Term2_InfoData01_In1_Bit02  : UDINT := 3;
+  ///  [PLC input]
+  IDX_Term2_InfoData01_In1_Bit03  : UDINT := 4;
+  ///  [PLC input]
+  IDX_Term2_InfoData02_In1_Bit00  : UDINT := 5;
+  ///  [PLC input]
+  IDX_Term2_InfoData02_In1_Bit01  : UDINT := 6;
+  ///  [PLC input]
+  IDX_Term2_InfoData02_In1_Bit02  : UDINT := 7;
+  ///  [PLC input]
+  IDX_Term2_InfoData02_In1_Bit03  : UDINT := 8;
+  ///  [PLC input]
+  IDX_Term2_InfoData03_In1_Bit00  : UDINT := 9;
+  ///  [PLC input]
+  IDX_Term2_InfoData03_In1_Bit01  : UDINT := 10;
+  ///  [PLC input]
+  IDX_Term2_InfoData03_In1_Bit02  : UDINT := 11;
+  ///  [PLC input]
+  IDX_Term2_InfoData03_In1_Bit03  : UDINT := 12;
+  ///  [PLC input]
+  IDX_Term2_InfoData04_Out1_Bit00 : UDINT := 13;
+  ///  [PLC input]
+  IDX_Term2_InfoData04_Out1_Bit01 : UDINT := 14;
+  ///  [PLC input]
+  IDX_Term2_InfoData04_Out1_Bit02 : UDINT := 15;
+  ///  [PLC input]
+  IDX_Term2_InfoData04_Out1_Bit03 : UDINT := 16;
+  ///  [PLC input]
+  IDX_In_Run                      : UDINT := 17;
+  ///  [PLC input]
+  IDX_FB_Err                      : UDINT := 18;
+  ///  [PLC input]
+  IDX_FB_Run                      : UDINT := 19;
+  ///  [PLC input]
+  IDX_Com_Err                     : UDINT := 20;
+  ///  [PLC input]
+  IDX_Other_Err                   : UDINT := 21;
+  ///  [PLC input]
+  IDX_Com_Startup                 : UDINT := 22;
+  ///  [PLC input]
+  IDX_FB_Deactive                 : UDINT := 23;
+  ///  [PLC input]
+  IDX_EmStopOK                    : UDINT := 24;
+  ///  [PLC output]
+  IDX_Term1_Channel_1  : UDINT := 25;
+  ///  [PLC output]
+  IDX_Term1_Channel_2  : UDINT := 26;
+  ///  [PLC output]
+  IDX_Term1_Channel_3  : UDINT := 27;
+  ///  [PLC output]
+  IDX_Term1_Channel_4  : UDINT := 28;
+  ///  [PLC output]
+  IDX_Term1_Channel_5  : UDINT := 29;
+  ///  [PLC output]
+  IDX_Term1_Channel_6  : UDINT := 30;
+  ///  [PLC output]
+  IDX_Term1_Channel_7  : UDINT := 31;
+  ///  [PLC output]
+  IDX_Term1_Channel_8  : UDINT := 32;
+  /// _EmStop.ErrAck  [PLC output]
+  IDX_EmStopErrAck     : UDINT := 33;
+  /// _EmStop.Run_Stop  [PLC output]
+  IDX_EmStopRun_Stop   : UDINT := 34;
+  ///  [PLC output]
+  IDX_Enable_K911      : UDINT := 35;
+  ///  [PLC output]
+  IDX_Enable_OpenBrake : UDINT := 36;
+
+  EVT_S0_Term2_InfoData01_In1_Bit00  : DINT := -99;
+  EVT_S1_Term2_InfoData01_In1_Bit00  : DINT := -100;
+  EVT_S0_Term2_InfoData01_In1_Bit01  : DINT := -101;
+  EVT_S1_Term2_InfoData01_In1_Bit01  : DINT := -102;
+  EVT_S0_Term2_InfoData01_In1_Bit02  : DINT := -103;
+  EVT_S1_Term2_InfoData01_In1_Bit02  : DINT := -104;
+  EVT_S0_Term2_InfoData01_In1_Bit03  : DINT := -105;
+  EVT_S1_Term2_InfoData01_In1_Bit03  : DINT := -106;
+  EVT_S0_Term2_InfoData02_In1_Bit00  : DINT := -107;
+  EVT_S1_Term2_InfoData02_In1_Bit00  : DINT := -108;
+  EVT_S0_Term2_InfoData02_In1_Bit01  : DINT := -109;
+  EVT_S1_Term2_InfoData02_In1_Bit01  : DINT := -110;
+  EVT_S0_Term2_InfoData02_In1_Bit02  : DINT := -111;
+  EVT_S1_Term2_InfoData02_In1_Bit02  : DINT := -112;
+  EVT_S0_Term2_InfoData02_In1_Bit03  : DINT := -113;
+  EVT_S1_Term2_InfoData02_In1_Bit03  : DINT := -114;
+  EVT_S0_Term2_InfoData03_In1_Bit00  : DINT := -115;
+  EVT_S1_Term2_InfoData03_In1_Bit00  : DINT := -116;
+  EVT_S0_Term2_InfoData03_In1_Bit01  : DINT := -117;
+  EVT_S1_Term2_InfoData03_In1_Bit01  : DINT := -118;
+  EVT_S0_Term2_InfoData03_In1_Bit02  : DINT := -119;
+  EVT_S1_Term2_InfoData03_In1_Bit02  : DINT := -120;
+  EVT_S0_Term2_InfoData03_In1_Bit03  : DINT := -121;
+  EVT_S1_Term2_InfoData03_In1_Bit03  : DINT := -122;
+  EVT_S0_Term2_InfoData04_Out1_Bit00 : DINT := -123;
+  EVT_S1_Term2_InfoData04_Out1_Bit00 : DINT := -124;
+  EVT_S0_Term2_InfoData04_Out1_Bit01 : DINT := -125;
+  EVT_S1_Term2_InfoData04_Out1_Bit01 : DINT := -126;
+  EVT_S0_Term2_InfoData04_Out1_Bit02 : DINT := -127;
+  EVT_S1_Term2_InfoData04_Out1_Bit02 : DINT := -128;
+  EVT_S0_Term2_InfoData04_Out1_Bit03 : DINT := -129;
+  EVT_S1_Term2_InfoData04_Out1_Bit03 : DINT := -130;
+  EVT_S0_In_Run                      : DINT := -135;
+  EVT_S1_In_Run                      : DINT := -136;
+  EVT_S0_FB_Err                      : DINT := -137;
+  EVT_S1_FB_Err                      : DINT := -138;
+  EVT_S0_FB_Run                      : DINT := -139;
+  EVT_S1_FB_Run                      : DINT := -140;
+  EVT_S0_Com_Err                     : DINT := -141;
+  EVT_S1_Com_Err                     : DINT := -142;
+  EVT_S0_Other_Err                   : DINT := -143;
+  EVT_S1_Other_Err                   : DINT := -144;
+  EVT_S0_Com_Startup                 : DINT := -145;
+  EVT_S1_Com_Startup                 : DINT := -146;
+  EVT_S0_FB_Deactive                 : DINT := -147;
+  EVT_S1_FB_Deactive                 : DINT := -148;
+  EVT_S0_EmStopOK                    : DINT := -149;
+  EVT_S1_EmStopOK                    : DINT := -150;
+  EVT_S0_Term1_Channel_1             : DINT := -75;
+  EVT_S1_Term1_Channel_1             : DINT := -76;
+  EVT_S0_Term1_Channel_2             : DINT := -77;
+  EVT_S1_Term1_Channel_2             : DINT := -78;
+  EVT_S0_Term1_Channel_3             : DINT := -79;
+  EVT_S1_Term1_Channel_3             : DINT := -80;
+  EVT_S0_Term1_Channel_4             : DINT := -81;
+  EVT_S1_Term1_Channel_4             : DINT := -82;
+  EVT_S0_Term1_Channel_5             : DINT := -83;
+  EVT_S1_Term1_Channel_5             : DINT := -84;
+  EVT_S0_Term1_Channel_6             : DINT := -85;
+  EVT_S1_Term1_Channel_6             : DINT := -86;
+  EVT_S0_Term1_Channel_7             : DINT := -87;
+  EVT_S1_Term1_Channel_7             : DINT := -88;
+  EVT_S0_Term1_Channel_8             : DINT := -89;
+  EVT_S1_Term1_Channel_8             : DINT := -90;
+  EVT_S0_EmStopErrAck                : DINT := -131;
+  EVT_S1_EmStopErrAck                : DINT := -132;
+  EVT_S0_EmStopRun_Stop              : DINT := -133;
+  EVT_S1_EmStopRun_Stop              : DINT := -134;
+  EVT_S0_Enable_K911                 : DINT := -151;
+  EVT_S1_Enable_K911                 : DINT := -152;
+  EVT_S0_Enable_OpenBrake            : DINT := -153;
+  EVT_S1_Enable_OpenBrake            : DINT := -154;
+END_VAR
+VAR_STAT
+  /// GUID for BinIo events
+  {attribute 'hide'}
+  _myId : OOID_T := OpconObjectIdFromString('E2219939-52D1-459B-90D7-B5B0929A4402');
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="BusIsOK" Id="{452b6813-4331-43d2-aff1-cd36e200cad8}">
+      <Declaration><![CDATA[/// Tells if bus node for given binary IO is OK. Returns FALSE if index is invalid.
+METHOD PUBLIC BusIsOK : BOOL
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Index of binary IO variable (IDX_...)
+  IoIndex : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[BusIsOK := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetAddress" Id="{7a4943d5-2c28-4b2c-be62-4c4e86fc3b7d}">
+      <Declaration><![CDATA[/// Gets address of binary IO variable. Returns XNULL if index is invalid.
+METHOD PUBLIC GetAddress : POINTER TO BYTE
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Index of binary IO variable (IDX_...)
+  IoIndex : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE IoIndex
+OF
+  IDX_Term2_InfoData01_In1_Bit00:  GetAddress := ADR(_Term2_InfoData01_In1_Bit00);
+  IDX_Term2_InfoData01_In1_Bit01:  GetAddress := ADR(_Term2_InfoData01_In1_Bit01);
+  IDX_Term2_InfoData01_In1_Bit02:  GetAddress := ADR(_Term2_InfoData01_In1_Bit02);
+  IDX_Term2_InfoData01_In1_Bit03:  GetAddress := ADR(_Term2_InfoData01_In1_Bit03);
+  IDX_Term2_InfoData02_In1_Bit00:  GetAddress := ADR(_Term2_InfoData02_In1_Bit00);
+  IDX_Term2_InfoData02_In1_Bit01:  GetAddress := ADR(_Term2_InfoData02_In1_Bit01);
+  IDX_Term2_InfoData02_In1_Bit02:  GetAddress := ADR(_Term2_InfoData02_In1_Bit02);
+  IDX_Term2_InfoData02_In1_Bit03:  GetAddress := ADR(_Term2_InfoData02_In1_Bit03);
+  IDX_Term2_InfoData03_In1_Bit00:  GetAddress := ADR(_Term2_InfoData03_In1_Bit00);
+  IDX_Term2_InfoData03_In1_Bit01:  GetAddress := ADR(_Term2_InfoData03_In1_Bit01);
+  IDX_Term2_InfoData03_In1_Bit02:  GetAddress := ADR(_Term2_InfoData03_In1_Bit02);
+  IDX_Term2_InfoData03_In1_Bit03:  GetAddress := ADR(_Term2_InfoData03_In1_Bit03);
+  IDX_Term2_InfoData04_Out1_Bit00: GetAddress := ADR(_Term2_InfoData04_Out1_Bit00);
+  IDX_Term2_InfoData04_Out1_Bit01: GetAddress := ADR(_Term2_InfoData04_Out1_Bit01);
+  IDX_Term2_InfoData04_Out1_Bit02: GetAddress := ADR(_Term2_InfoData04_Out1_Bit02);
+  IDX_Term2_InfoData04_Out1_Bit03: GetAddress := ADR(_Term2_InfoData04_Out1_Bit03);
+  IDX_In_Run:                      GetAddress := ADR(_In_Run);
+  IDX_FB_Err:                      GetAddress := ADR(_FB_Err);
+  IDX_FB_Run:                      GetAddress := ADR(_FB_Run);
+  IDX_Com_Err:                     GetAddress := ADR(_Com_Err);
+  IDX_Other_Err:                   GetAddress := ADR(_Other_Err);
+  IDX_Com_Startup:                 GetAddress := ADR(_Com_Startup);
+  IDX_FB_Deactive:                 GetAddress := ADR(_FB_Deactive);
+  IDX_EmStopOK:                    GetAddress := ADR(_EmStopOK);
+  IDX_Term1_Channel_1:             GetAddress := ADR(_Term1_Channel_1);
+  IDX_Term1_Channel_2:             GetAddress := ADR(_Term1_Channel_2);
+  IDX_Term1_Channel_3:             GetAddress := ADR(_Term1_Channel_3);
+  IDX_Term1_Channel_4:             GetAddress := ADR(_Term1_Channel_4);
+  IDX_Term1_Channel_5:             GetAddress := ADR(_Term1_Channel_5);
+  IDX_Term1_Channel_6:             GetAddress := ADR(_Term1_Channel_6);
+  IDX_Term1_Channel_7:             GetAddress := ADR(_Term1_Channel_7);
+  IDX_Term1_Channel_8:             GetAddress := ADR(_Term1_Channel_8);
+  IDX_EmStopErrAck:                GetAddress := ADR(_EmStopErrAck);
+  IDX_EmStopRun_Stop:              GetAddress := ADR(_EmStopRun_Stop);
+  IDX_Enable_K911:                 GetAddress := ADR(_Enable_K911);
+  IDX_Enable_OpenBrake:            GetAddress := ADR(_Enable_OpenBrake);
+
+  ELSE                             GetAddress := XNULL;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetError" Id="{d0b8ce6b-b37c-4f5c-bbce-9f8c51d73090}">
+      <Declaration><![CDATA[/// Gets error event (state error) for a binary IO variable. Returns OpconDeviceError.Number = 0 if index is invalid.
+METHOD PUBLIC GetError : OpconDeviceError
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Index of binary IO variable (IDX_...)
+  IoIndex       : UDINT;
+  /// Get error event for according setpoint state
+  SetpointState : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE IoIndex
+OF
+  IDX_Term2_InfoData01_In1_Bit00:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData01_In1_Bit00;  ELSE GetError.Number := EVT_S0_Term2_InfoData01_In1_Bit00;  END_IF; GetError.AddText := '_Term2_InfoData01_In1_Bit00';
+  IDX_Term2_InfoData01_In1_Bit01:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData01_In1_Bit01;  ELSE GetError.Number := EVT_S0_Term2_InfoData01_In1_Bit01;  END_IF; GetError.AddText := '_Term2_InfoData01_In1_Bit01';
+  IDX_Term2_InfoData01_In1_Bit02:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData01_In1_Bit02;  ELSE GetError.Number := EVT_S0_Term2_InfoData01_In1_Bit02;  END_IF; GetError.AddText := '_Term2_InfoData01_In1_Bit02';
+  IDX_Term2_InfoData01_In1_Bit03:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData01_In1_Bit03;  ELSE GetError.Number := EVT_S0_Term2_InfoData01_In1_Bit03;  END_IF; GetError.AddText := '_Term2_InfoData01_In1_Bit03';
+  IDX_Term2_InfoData02_In1_Bit00:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData02_In1_Bit00;  ELSE GetError.Number := EVT_S0_Term2_InfoData02_In1_Bit00;  END_IF; GetError.AddText := '_Term2_InfoData02_In1_Bit00';
+  IDX_Term2_InfoData02_In1_Bit01:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData02_In1_Bit01;  ELSE GetError.Number := EVT_S0_Term2_InfoData02_In1_Bit01;  END_IF; GetError.AddText := '_Term2_InfoData02_In1_Bit01';
+  IDX_Term2_InfoData02_In1_Bit02:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData02_In1_Bit02;  ELSE GetError.Number := EVT_S0_Term2_InfoData02_In1_Bit02;  END_IF; GetError.AddText := '_Term2_InfoData02_In1_Bit02';
+  IDX_Term2_InfoData02_In1_Bit03:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData02_In1_Bit03;  ELSE GetError.Number := EVT_S0_Term2_InfoData02_In1_Bit03;  END_IF; GetError.AddText := '_Term2_InfoData02_In1_Bit03';
+  IDX_Term2_InfoData03_In1_Bit00:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData03_In1_Bit00;  ELSE GetError.Number := EVT_S0_Term2_InfoData03_In1_Bit00;  END_IF; GetError.AddText := '_Term2_InfoData03_In1_Bit00';
+  IDX_Term2_InfoData03_In1_Bit01:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData03_In1_Bit01;  ELSE GetError.Number := EVT_S0_Term2_InfoData03_In1_Bit01;  END_IF; GetError.AddText := '_Term2_InfoData03_In1_Bit01';
+  IDX_Term2_InfoData03_In1_Bit02:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData03_In1_Bit02;  ELSE GetError.Number := EVT_S0_Term2_InfoData03_In1_Bit02;  END_IF; GetError.AddText := '_Term2_InfoData03_In1_Bit02';
+  IDX_Term2_InfoData03_In1_Bit03:  IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData03_In1_Bit03;  ELSE GetError.Number := EVT_S0_Term2_InfoData03_In1_Bit03;  END_IF; GetError.AddText := '_Term2_InfoData03_In1_Bit03';
+  IDX_Term2_InfoData04_Out1_Bit00: IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData04_Out1_Bit00; ELSE GetError.Number := EVT_S0_Term2_InfoData04_Out1_Bit00; END_IF; GetError.AddText := '_Term2_InfoData04_Out1_Bit00';
+  IDX_Term2_InfoData04_Out1_Bit01: IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData04_Out1_Bit01; ELSE GetError.Number := EVT_S0_Term2_InfoData04_Out1_Bit01; END_IF; GetError.AddText := '_Term2_InfoData04_Out1_Bit01';
+  IDX_Term2_InfoData04_Out1_Bit02: IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData04_Out1_Bit02; ELSE GetError.Number := EVT_S0_Term2_InfoData04_Out1_Bit02; END_IF; GetError.AddText := '_Term2_InfoData04_Out1_Bit02';
+  IDX_Term2_InfoData04_Out1_Bit03: IF (SetpointState) THEN GetError.Number := EVT_S1_Term2_InfoData04_Out1_Bit03; ELSE GetError.Number := EVT_S0_Term2_InfoData04_Out1_Bit03; END_IF; GetError.AddText := '_Term2_InfoData04_Out1_Bit03';
+  IDX_In_Run:                      IF (SetpointState) THEN GetError.Number := EVT_S1_In_Run;                      ELSE GetError.Number := EVT_S0_In_Run;                      END_IF; GetError.AddText := '_In_Run';
+  IDX_FB_Err:                      IF (SetpointState) THEN GetError.Number := EVT_S1_FB_Err;                      ELSE GetError.Number := EVT_S0_FB_Err;                      END_IF; GetError.AddText := '_FB_Err';
+  IDX_FB_Run:                      IF (SetpointState) THEN GetError.Number := EVT_S1_FB_Run;                      ELSE GetError.Number := EVT_S0_FB_Run;                      END_IF; GetError.AddText := '_FB_Run';
+  IDX_Com_Err:                     IF (SetpointState) THEN GetError.Number := EVT_S1_Com_Err;                     ELSE GetError.Number := EVT_S0_Com_Err;                     END_IF; GetError.AddText := '_Com_Err';
+  IDX_Other_Err:                   IF (SetpointState) THEN GetError.Number := EVT_S1_Other_Err;                   ELSE GetError.Number := EVT_S0_Other_Err;                   END_IF; GetError.AddText := '_Other_Err';
+  IDX_Com_Startup:                 IF (SetpointState) THEN GetError.Number := EVT_S1_Com_Startup;                 ELSE GetError.Number := EVT_S0_Com_Startup;                 END_IF; GetError.AddText := '_Com_Startup';
+  IDX_FB_Deactive:                 IF (SetpointState) THEN GetError.Number := EVT_S1_FB_Deactive;                 ELSE GetError.Number := EVT_S0_FB_Deactive;                 END_IF; GetError.AddText := '_FB_Deactive';
+  IDX_EmStopOK:                    IF (SetpointState) THEN GetError.Number := EVT_S1_EmStopOK;                    ELSE GetError.Number := EVT_S0_EmStopOK;                    END_IF; GetError.AddText := '_EmStopOK';
+  IDX_Term1_Channel_1:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_1;             ELSE GetError.Number := EVT_S0_Term1_Channel_1;             END_IF; GetError.AddText := '_Term1_Channel_1';
+  IDX_Term1_Channel_2:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_2;             ELSE GetError.Number := EVT_S0_Term1_Channel_2;             END_IF; GetError.AddText := '_Term1_Channel_2';
+  IDX_Term1_Channel_3:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_3;             ELSE GetError.Number := EVT_S0_Term1_Channel_3;             END_IF; GetError.AddText := '_Term1_Channel_3';
+  IDX_Term1_Channel_4:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_4;             ELSE GetError.Number := EVT_S0_Term1_Channel_4;             END_IF; GetError.AddText := '_Term1_Channel_4';
+  IDX_Term1_Channel_5:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_5;             ELSE GetError.Number := EVT_S0_Term1_Channel_5;             END_IF; GetError.AddText := '_Term1_Channel_5';
+  IDX_Term1_Channel_6:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_6;             ELSE GetError.Number := EVT_S0_Term1_Channel_6;             END_IF; GetError.AddText := '_Term1_Channel_6';
+  IDX_Term1_Channel_7:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_7;             ELSE GetError.Number := EVT_S0_Term1_Channel_7;             END_IF; GetError.AddText := '_Term1_Channel_7';
+  IDX_Term1_Channel_8:             IF (SetpointState) THEN GetError.Number := EVT_S1_Term1_Channel_8;             ELSE GetError.Number := EVT_S0_Term1_Channel_8;             END_IF; GetError.AddText := '_Term1_Channel_8';
+  IDX_EmStopErrAck:                IF (SetpointState) THEN GetError.Number := EVT_S1_EmStopErrAck;                ELSE GetError.Number := EVT_S0_EmStopErrAck;                END_IF; GetError.AddText := '_EmStop.ErrAck';
+  IDX_EmStopRun_Stop:              IF (SetpointState) THEN GetError.Number := EVT_S1_EmStopRun_Stop;              ELSE GetError.Number := EVT_S0_EmStopRun_Stop;              END_IF; GetError.AddText := '_EmStop.Run_Stop';
+  IDX_Enable_K911:                 IF (SetpointState) THEN GetError.Number := EVT_S1_Enable_K911;                 ELSE GetError.Number := EVT_S0_Enable_K911;                 END_IF; GetError.AddText := '_Enable_K911';
+  IDX_Enable_OpenBrake:            IF (SetpointState) THEN GetError.Number := EVT_S1_Enable_OpenBrake;            ELSE GetError.Number := EVT_S0_Enable_OpenBrake;            END_IF; GetError.AddText := '_Enable_OpenBrake';
+END_CASE
+
+IF (GetError.Number <> 0)
+THEN
+  GetError.ObjectID := _myId;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetState" Id="{076f4361-c7d8-409c-a8ff-6aae6d0818e8}">
+      <Declaration><![CDATA[/// Gets the state of a binary IO variable. Returns FALSE if index is invalid.
+METHOD PUBLIC GetState : BOOL
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Index of binary IO variable (IDX_...)
+  IoIndex : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE IoIndex
+OF
+  IDX_Term2_InfoData01_In1_Bit00:  GetState := _Term2_InfoData01_In1_Bit00;
+  IDX_Term2_InfoData01_In1_Bit01:  GetState := _Term2_InfoData01_In1_Bit01;
+  IDX_Term2_InfoData01_In1_Bit02:  GetState := _Term2_InfoData01_In1_Bit02;
+  IDX_Term2_InfoData01_In1_Bit03:  GetState := _Term2_InfoData01_In1_Bit03;
+  IDX_Term2_InfoData02_In1_Bit00:  GetState := _Term2_InfoData02_In1_Bit00;
+  IDX_Term2_InfoData02_In1_Bit01:  GetState := _Term2_InfoData02_In1_Bit01;
+  IDX_Term2_InfoData02_In1_Bit02:  GetState := _Term2_InfoData02_In1_Bit02;
+  IDX_Term2_InfoData02_In1_Bit03:  GetState := _Term2_InfoData02_In1_Bit03;
+  IDX_Term2_InfoData03_In1_Bit00:  GetState := _Term2_InfoData03_In1_Bit00;
+  IDX_Term2_InfoData03_In1_Bit01:  GetState := _Term2_InfoData03_In1_Bit01;
+  IDX_Term2_InfoData03_In1_Bit02:  GetState := _Term2_InfoData03_In1_Bit02;
+  IDX_Term2_InfoData03_In1_Bit03:  GetState := _Term2_InfoData03_In1_Bit03;
+  IDX_Term2_InfoData04_Out1_Bit00: GetState := _Term2_InfoData04_Out1_Bit00;
+  IDX_Term2_InfoData04_Out1_Bit01: GetState := _Term2_InfoData04_Out1_Bit01;
+  IDX_Term2_InfoData04_Out1_Bit02: GetState := _Term2_InfoData04_Out1_Bit02;
+  IDX_Term2_InfoData04_Out1_Bit03: GetState := _Term2_InfoData04_Out1_Bit03;
+  IDX_In_Run:                      GetState := _In_Run;
+  IDX_FB_Err:                      GetState := _FB_Err;
+  IDX_FB_Run:                      GetState := _FB_Run;
+  IDX_Com_Err:                     GetState := _Com_Err;
+  IDX_Other_Err:                   GetState := _Other_Err;
+  IDX_Com_Startup:                 GetState := _Com_Startup;
+  IDX_FB_Deactive:                 GetState := _FB_Deactive;
+  IDX_EmStopOK:                    GetState := _EmStopOK;
+  IDX_Term1_Channel_1:             GetState := _Term1_Channel_1;
+  IDX_Term1_Channel_2:             GetState := _Term1_Channel_2;
+  IDX_Term1_Channel_3:             GetState := _Term1_Channel_3;
+  IDX_Term1_Channel_4:             GetState := _Term1_Channel_4;
+  IDX_Term1_Channel_5:             GetState := _Term1_Channel_5;
+  IDX_Term1_Channel_6:             GetState := _Term1_Channel_6;
+  IDX_Term1_Channel_7:             GetState := _Term1_Channel_7;
+  IDX_Term1_Channel_8:             GetState := _Term1_Channel_8;
+  IDX_EmStopErrAck:                GetState := _EmStopErrAck;
+  IDX_EmStopRun_Stop:              GetState := _EmStopRun_Stop;
+  IDX_Enable_K911:                 GetState := _Enable_K911;
+  IDX_Enable_OpenBrake:            GetState := _Enable_OpenBrake;
+
+  ELSE                             GetState := FALSE;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsInput" Id="{5a88830d-884d-4f8d-93bd-f43c7b799e1b}">
+      <Declaration><![CDATA[/// Checks if a binary IO variable is an input. Returns FALSE if index is invalid.
+METHOD PUBLIC IsInput : BOOL
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Index of binary IO variable (IDX_...)
+  IoIndex : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE IoIndex
+OF
+  IDX_Term2_InfoData01_In1_Bit00:  IsInput := TRUE;
+  IDX_Term2_InfoData01_In1_Bit01:  IsInput := TRUE;
+  IDX_Term2_InfoData01_In1_Bit02:  IsInput := TRUE;
+  IDX_Term2_InfoData01_In1_Bit03:  IsInput := TRUE;
+  IDX_Term2_InfoData02_In1_Bit00:  IsInput := TRUE;
+  IDX_Term2_InfoData02_In1_Bit01:  IsInput := TRUE;
+  IDX_Term2_InfoData02_In1_Bit02:  IsInput := TRUE;
+  IDX_Term2_InfoData02_In1_Bit03:  IsInput := TRUE;
+  IDX_Term2_InfoData03_In1_Bit00:  IsInput := TRUE;
+  IDX_Term2_InfoData03_In1_Bit01:  IsInput := TRUE;
+  IDX_Term2_InfoData03_In1_Bit02:  IsInput := TRUE;
+  IDX_Term2_InfoData03_In1_Bit03:  IsInput := TRUE;
+  IDX_Term2_InfoData04_Out1_Bit00: IsInput := TRUE;
+  IDX_Term2_InfoData04_Out1_Bit01: IsInput := TRUE;
+  IDX_Term2_InfoData04_Out1_Bit02: IsInput := TRUE;
+  IDX_Term2_InfoData04_Out1_Bit03: IsInput := TRUE;
+  IDX_In_Run:                      IsInput := TRUE;
+  IDX_FB_Err:                      IsInput := TRUE;
+  IDX_FB_Run:                      IsInput := TRUE;
+  IDX_Com_Err:                     IsInput := TRUE;
+  IDX_Other_Err:                   IsInput := TRUE;
+  IDX_Com_Startup:                 IsInput := TRUE;
+  IDX_FB_Deactive:                 IsInput := TRUE;
+  IDX_EmStopOK:                    IsInput := TRUE;
+
+  ELSE                             IsInput := FALSE;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsOutput" Id="{9288620d-3bf6-4ef6-be3c-a8a6c9186f2c}">
+      <Declaration><![CDATA[/// Checks if a binary IO variable is an output. Returns FALSE if index is invalid.
+METHOD PUBLIC IsOutput : BOOL
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Index of binary IO variable (IDX_...)
+  IoIndex : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE IoIndex
+OF
+  IDX_Term1_Channel_1:  IsOutput := TRUE;
+  IDX_Term1_Channel_2:  IsOutput := TRUE;
+  IDX_Term1_Channel_3:  IsOutput := TRUE;
+  IDX_Term1_Channel_4:  IsOutput := TRUE;
+  IDX_Term1_Channel_5:  IsOutput := TRUE;
+  IDX_Term1_Channel_6:  IsOutput := TRUE;
+  IDX_Term1_Channel_7:  IsOutput := TRUE;
+  IDX_Term1_Channel_8:  IsOutput := TRUE;
+  IDX_EmStopErrAck:     IsOutput := TRUE;
+  IDX_EmStopRun_Stop:   IsOutput := TRUE;
+  IDX_Enable_K911:      IsOutput := TRUE;
+  IDX_Enable_OpenBrake: IsOutput := TRUE;
+
+  ELSE                  IsOutput := FALSE;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetState" Id="{ab7e72a1-0c9e-44a7-b87e-b76dcb679014}">
+      <Declaration><![CDATA[/// Set the state of a binary IO variable. Returns FALSE if index is invalid or if index belongs to an input.
+METHOD PUBLIC SetState : BOOL
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Index of binary IO variable (IDX_...)
+  IoIndex       : UDINT;
+  /// State to be set
+  SetpointState : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SetState := TRUE;
+CASE IoIndex
+OF
+  IDX_Term1_Channel_1:  _Term1_Channel_1  := SetpointState;
+  IDX_Term1_Channel_2:  _Term1_Channel_2  := SetpointState;
+  IDX_Term1_Channel_3:  _Term1_Channel_3  := SetpointState;
+  IDX_Term1_Channel_4:  _Term1_Channel_4  := SetpointState;
+  IDX_Term1_Channel_5:  _Term1_Channel_5  := SetpointState;
+  IDX_Term1_Channel_6:  _Term1_Channel_6  := SetpointState;
+  IDX_Term1_Channel_7:  _Term1_Channel_7  := SetpointState;
+  IDX_Term1_Channel_8:  _Term1_Channel_8  := SetpointState;
+  IDX_EmStopErrAck:     _EmStopErrAck     := SetpointState;
+  IDX_EmStopRun_Stop:   _EmStopRun_Stop   := SetpointState;
+  IDX_Enable_K911:      _Enable_K911      := SetpointState;
+  IDX_Enable_OpenBrake: _Enable_OpenBrake := SetpointState;
+
+  ELSE SetState := FALSE;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateInputs" Id="{d9fe6373-f5a8-4674-acce-07acc3dfba34}">
+      <Declaration><![CDATA[/// Updates inputs. This method will be called at every PLC cycle start. Input signals are copied from field bus to application variables.
+METHOD PUBLIC UpdateInputs
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Configuration of peripherals (set only one cycle, no need to detect rising edge)
+  Configuration : BOOL;
+  /// OnlineChange of peripherals (set only one cycle, no need to detect rising edge)
+  OnlineChange  : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="UpdateInputs">{{{
+_Term2_InfoData01_In1_Bit00  := bus_Term2_InfoData01_In1_Bit00;
+_Term2_InfoData01_In1_Bit01  := bus_Term2_InfoData01_In1_Bit01;
+_Term2_InfoData01_In1_Bit02  := bus_Term2_InfoData01_In1_Bit02;
+_Term2_InfoData01_In1_Bit03  := bus_Term2_InfoData01_In1_Bit03;
+_Term2_InfoData02_In1_Bit00  := bus_Term2_InfoData02_In1_Bit00;
+_Term2_InfoData02_In1_Bit01  := bus_Term2_InfoData02_In1_Bit01;
+_Term2_InfoData02_In1_Bit02  := bus_Term2_InfoData02_In1_Bit02;
+_Term2_InfoData02_In1_Bit03  := bus_Term2_InfoData02_In1_Bit03;
+_Term2_InfoData03_In1_Bit00  := bus_Term2_InfoData03_In1_Bit00;
+_Term2_InfoData03_In1_Bit01  := bus_Term2_InfoData03_In1_Bit01;
+_Term2_InfoData03_In1_Bit02  := bus_Term2_InfoData03_In1_Bit02;
+_Term2_InfoData03_In1_Bit03  := bus_Term2_InfoData03_In1_Bit03;
+_Term2_InfoData04_Out1_Bit00 := bus_Term2_InfoData04_Out1_Bit00;
+_Term2_InfoData04_Out1_Bit01 := bus_Term2_InfoData04_Out1_Bit01;
+_Term2_InfoData04_Out1_Bit02 := bus_Term2_InfoData04_Out1_Bit02;
+_Term2_InfoData04_Out1_Bit03 := bus_Term2_InfoData04_Out1_Bit03;
+_In_Run                      := bus_In_Run;
+_FB_Err                      := bus_FB_Err;
+_FB_Run                      := bus_FB_Run;
+_Com_Err                     := bus_Com_Err;
+_Other_Err                   := bus_Other_Err;
+_Com_Startup                 := bus_Com_Startup;
+_FB_Deactive                 := bus_FB_Deactive;
+_EmStopOK                    := bus_EmStopOK;
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateOutputs" Id="{eb013f48-bb8c-41c6-9d41-7ec63e3cc4db}">
+      <Declaration><![CDATA[/// Updates outputs. This method will be called at every PLC cycle end. Output signals are copied from application variables to field bus.
+METHOD PUBLIC UpdateOutputs
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="UpdateOutputs">{{{
+bus_Term1_Channel_1  := _Term1_Channel_1;
+bus_Term1_Channel_2  := _Term1_Channel_2;
+bus_Term1_Channel_3  := _Term1_Channel_3;
+bus_Term1_Channel_4  := _Term1_Channel_4;
+bus_Term1_Channel_5  := _Term1_Channel_5;
+bus_Term1_Channel_6  := _Term1_Channel_6;
+bus_Term1_Channel_7  := _Term1_Channel_7;
+bus_Term1_Channel_8  := _Term1_Channel_8;
+bus_EmStopErrAck     := _EmStopErrAck;
+bus_EmStopRun_Stop   := _EmStopRun_Stop;
+bus_Enable_K911      := _Enable_K911;
+bus_Enable_OpenBrake := _Enable_OpenBrake;
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

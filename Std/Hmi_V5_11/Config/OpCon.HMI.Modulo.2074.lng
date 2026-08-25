@@ -1,0 +1,460 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="Prikaži podatke na mreži" />
+                  <Text Name="BackButton" Text="Nazad" />
+                  <Text Name="SaveButton" Text="Sačuvaj" />
+                  <Text Name="SaveAsButton" Text="Sačuvaj kao..." />
+                  <Text Name="FileLoadHeader" Text="Otvori datoteku" />
+                  <Text Name="FileMismatch" Text="Datoteka ne odgovara konfiguraciji!" />
+                  <Text Name="FileSaveAsHeader" Text="Sačuvaj podatke kao" />
+                  <Text Name="OpcMismatch" Text="PLC skup podataka ne odgovara konfiguraciji!" />
+                  <Text Name="OverwriteQuestion" Text="Ova datoteka već postoji. Zameniti?" />
+                  <Text Name="YesButton" Text="Da" />
+                  <Text Name="NoButton" Text="Ne" />
+                  <Text Name="SaveChangesQuestion" Text="Datoteka je promenjena. Sačuvati?" />
+                  <Text Name="Cancel" Text="Prekini" />
+                  <Text Name="CancelButton" Text="Prekini" />
+                  <Text Name="DataEditor" Text="Uređivač podataka" />
+                  <Text Name="OkButton" Text="U redu" />
+                  <Text Name="ManualMenuHeading" Text="Ručni režim" />
+                  <Text Name="BasPosHeading" Text="Početni položaj" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Dijagnostika industrijske magistrale" />
+                  <Text Name="FieldbusReady" Text="Industrijska magistrala je spremna" />
+                  <Text Name="MasterReady" Text="Busmaster je spreman" />
+                  <Text Name="AllSlavesOk" Text="Svi podređeni uređaji u redu" />
+                  <Text Name="CloseButton" Text="Zatvori" />
+                  <Text Name="Running" Text="U toku" />
+                  <Text Name="Fault" Text="Greška" />
+                  <Text Name="Disabled" Text="Poništen izbor" />
+                  <Text Name="StartCondition" Text="Početni uslov" />
+                  <Text Name="NoConfig" Text="Konfiguracija nije pronađena" />
+                  <Text Name="ReleaseCondition" Text="Uslov odobravanja" />
+                  <Text Name="Expand" Text="Prikaži\nsve" />
+                  <Text Name="SmartExpansion" Text="Samo\nnedostajući" />
+                  <Text Name="Activate" Text="Aktiviraj" />
+                  <Text Name="IoDiagnostics" Text="U/I dijagnoza" />
+                  <Text Name="FindButton" Text="Pretraživanje..." />
+                  <Text Name="ShowButton" Text="Prikaži" />
+                  <Text Name="ClearButton" Text="Resetuj\nunos" />
+                  <Text Name="NotFound" Text="Nije pronađeno" />
+                  <Text Name="Diag" Text="Dijagnoza" />
+                  <Text Name="ConfigFlt" Text="Greška u konfiguraciji" />
+                  <Text Name="Error" Text="Greška" />
+                  <Text Name="FltNo" Text="Broj" />
+                  <Text Name="CleanScreenMessage" Text="Očistite ekran" />
+                  <Text Name="RemainingTime" Text="Preostalo vreme:" />
+                  <Text Name="Seconds" Text="s" />
+                  <Text Name="UserManagement_NewPassword" Text="Nova lozinka" />
+                  <Text Name="UserManagement_OldPassword" Text="Stara lozinka" />
+                  <Text Name="UserManagement_LogOn" Text="Prijava" />
+                  <Text Name="UserManagement_LogOff" Text="Odjava" />
+                  <Text Name="UserManagement_Password" Text="Lozinka" />
+                  <Text Name="UserManagement" Text="Upravljanje korisnicima" />
+                  <Text Name="UserManagement_ChangePassword" Text="Promeni lozinku" />
+                  <Text Name="UserManagement_User" Text="Korisnik" />
+                  <Text Name="UserManagement_UserName" Text="Korisničko ime" />
+                  <Text Name="UserManagement_Twice" Text="(2 puta)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Želite li zaista da izbrišete ovog korisnika?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Dodaj" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Obradi korisnika" />
+                  <Text Name="UserManagement_Rights" Text="Prava" />
+                  <Text Name="UserManagement_DataAccess" Text="Pristup uređivaču podataka" />
+                  <Text Name="Shift" Text="Smena" />
+                  <Text Name="Count" Text="Komada" />
+                  <Text Name="Percent" Text="Procenat" />
+                  <Text Name="Begin" Text="Početak" />
+                  <Text Name="End" Text="Kraj" />
+                  <Text Name="Target" Text="Zadato" />
+                  <Text Name="Sum" Text="Zbir" />
+                  <Text Name="Io" Text="U/I" />
+                  <Text Name="Nio" Text="NIO ukupno" />
+                  <Text Name="TypesButton" Text="Poslednji\nnadograđeni\ntipovi" />
+                  <Text Name="TypeNo" Text="Broj tipa" />
+                  <Text Name="TimeSpan" Text="Vremenski raspon" />
+                  <Text Name="ActivateButton" Text="Aktiviraj" />
+                  <Text Name="PanelInactive" Text="Panel nije aktivan!" />
+                  <Text Name="PanelLocked" Text="Panel je blokiran!" />
+                  <Text Name="ActivePanel" Text="Aktivni panel:" />
+                  <Text Name="RecentTypes" Text="Poslednji nadograđeni tipovi" />
+                  <Text Name="ShiftCounter" Text="Brojač smena" />
+                  <Text Name="DisplayText" Text="Tekst" />
+                  <Text Name="Device" Text="Uređaj" />
+                  <Text Name="Source" Text="Izvor:" />
+                  <Text Name="WaitForOMC" Text="Povezivanje sa OMC serverom..." />
+                  <Text Name="IgnoreButton" Text="Zanemari" />
+                  <Text Name="RetryButton" Text="Ponovi" />
+                  <Text Name="AlarmDetails" Text="Detalji alarma" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Dijagnostika lanca koraka" />
+                  <Text Name="EventHistoryWinHeading" Text="Istorija događaja" />
+                  <Text Name="FilterButton" Text="Filtriranje" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Broj minuta do automatske odjave (0 = nikad)" />
+                  <Text Name="Messages" Text="Poruke" />
+                  <Text Name="HideSubUnitMessages" Text="Sakrij poruke podređenih objekata" />
+                  <Text Name="ShowSubUnitMessages" Text="Prikaži poruke podređenih objekata" />
+                  <Text Name="InstanceId" Text="ID instance" />
+                  <Text Name="Texts" Text="Tekstovi" />
+                  <Text Name="General" Text="Sistemski tekst:" />
+                  <Text Name="InstanceSpecific" Text="Karakteristično za instancu:" />
+                  <Text Name="Enhanced" Text="Korisnički tekst:" />
+                  <Text Name="SituationSpecific" Text="U zavisnosti od situacije (npr. lanca ili koraka):" />
+                  <Text Name="MessageDetails" Text="Detalji poruke" />
+                  <Text Name="ChainInfo" Text="Informacije o lancima koraka" />
+                  <Text Name="ChainOwner" Text="Vlasnik lanca:" />
+                  <Text Name="ChainNo" Text="Broj lanca:" />
+                  <Text Name="StepNo" Text="Broj koraka:" />
+                  <Text Name="TimeStamp" Text="Vremenski žig:" />
+                  <Text Name="ObjectType" Text="Tip objekta:" />
+                  <Text Name="EventNo" Text="Broj događaja:" />
+                  <Text Name="TechInfo" Text="Tehničke informacije" />
+                  <Text Name="AdditionalText" Text="Dodatni tekst:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Za ovu radnju potrebna su administratorska prava. Unesite lozinku:" />
+                  <Text Name="UserManagement_Users" Text="Korisnik" />
+                  <Text Name="UserManagement_DeleteUser" Text="Izbriši korisnika" />
+                  <Text Name="MachineOperation" Text="Rukovanje mašinom" />
+                  <Text Name="VersionInfo" Text="Informacije o verziji" />
+                  <Text Name="FileInUse" Text="Datoteku nije moguće otvoriti jer je trenutno obrađuje drugi HMI!" />
+                  <Text Name="FileListError" Text="Greška pri učitavanju liste datoteka!" />
+                  <Text Name="CreateArchiveError" Text="Greška pri pravljenju kopije u arhivi!" />
+                  <Text Name="Online" Text="Na mreži" />
+                  <Text Name="FileFormatError" Text="Nevažeći format datoteke!" />
+                  <Text Name="FileAccessError" Text="Greška pri učitavanju datoteke!" />
+                  <Text Name="NextError" Text="Sledeća greška" />
+                  <Text Name="SearchIO" Text="Pretraga U/I..." />
+                  <Text Name="SearchPeripheral" Text="Pretraga uređaja..." />
+                  <Text Name="PeripheralState" Text="Status uređaja" />
+                  <Text Name="IOState" Text="Status U/I" />
+                  <Text Name="NoComm" Text="Nema komunikacije" />
+                  <Text Name="MissingLink" Text="Nedostaje veza na portu" />
+                  <Text Name="LinkWithoutComm" Text="Veza bez komunik. putem porta" />
+                  <Text Name="UnknownLink" Text="Nepoznata veza na portu" />
+                  <Text Name="StateCheckActive" Text="Nadzor statusa je aktivan" />
+                  <Text Name="Type" Text="Tip:" />
+                  <Text Name="Name" Text="Naziv:" />
+                  <Text Name="Address" Text="Adresa:" />
+                  <Text Name="BusMasterOk" Text="Busmaster u redu" />
+                  <Text Name="BusReady" Text="Magistrala spremna" />
+                  <Text Name="SlavesOk" Text="Podređeni uređaji u redu" />
+                  <Text Name="ConfSlaves" Text="Konfigurisani podređeni uređaji:" />
+                  <Text Name="NbrSlaves" Text="Detektovani podređeni uređaji:" />
+                  <Text Name="Counter" Text="Brojač" />
+                  <Text Name="NoStateCheck" Text="Nadzor statusa nije podržan!" />
+                  <Text Name="Cursors" Text="Izmeri" />
+                  <Text Name="Print" Text="Štampanje..." />
+                  <Text Name="Export" Text="Izvoz..." />
+                  <Text Name="Reload" Text="Učitaj ponovo" />
+                  <Text Name="Localization" Text="Lokalizacija:" />
+                  <Text Name="OperationReleaseDenied" Text="Zahtev je odbijen za" />
+                  <Text Name="OperationRequest" Text="Čekanje na pravo rukovanja za" />
+                  <Text Name="OpReleaseReq" Text="Pravo rukovanja je zatraženo za" />
+                  <Text Name="Permit" Text="Prihvati" />
+                  <Text Name="Deny" Text="Odbij" />
+                  <Text Name="CurrentUser" Text="Trenutni korisnik" />
+                  <Text Name="Language" Text="Jezik" />
+                  <Text Name="DurationManualFunct" Text="Prikaži trajanje ručnih funkcija" />
+                  <Text Name="PrintScreen" Text="Odštampaj snimak ekrana" />
+                  <Text Name="SaveScreen" Text="Sačuvaj snimak ekrana" />
+                  <Text Name="LockScreen" Text="Blokada ekrana" />
+                  <Text Name="EndHmi" Text="Završi HMI" />
+                  <Text Name="Settings" Text="Postavke" />
+                  <Text Name="SystemFunctions" Text="Funkcije sistema" />
+                  <Text Name="OpenApps" Text="Prikaži učitane aplikacije" />
+                  <Text Name="ScreenshotSaved" Text="Snimak ekrana je sačuvan." />
+                  <Text Name="LicenseInfos" Text="Informacije o licenci" />
+                  <Text Name="Application" Text="Aplikacija" />
+                  <Text Name="Objects" Text="Objekti" />
+                  <Text Name="GeneralInfo" Text="Opšte" />
+                  <Text Name="Version" Text="Verzija" />
+                  <Text Name="CloseAll" Text="Zatvori sve" />
+                  <Text Name="LoadedApps" Text="Učitane aplikacije" />
+                  <Text Name="NoLoadedApps" Text="Nema učitanih aplikacija" />
+                  <Text Name="ShowUserRight" Text="Prikaži prava korisnika" />
+                  <Text Name="ScreenLocked" Text="Ekran je blokiran." />
+                  <Text Name="ScreenUnlockedIn" Text="Deblokiranje za" />
+                  <Text Name="DeleteUser" Text="Želite li zaista da izbrišete „{0}“?" />
+                  <Text Name="Actions" Text="Radnje" />
+                  <Text Name="RepeatPassword" Text="Ponovite lozinku" />
+                  <Text Name="ShowUser" Text="Prikaži korisnika" />
+                  <Text Name="NewUser" Text="Kreiraj novog korisnika" />
+                  <Text Name="PwChanged" Text="Lozinka je promenjena." />
+                  <Text Name="UserAdded" Text="„{0}“ je uspešno kreiran." />
+                  <Text Name="NewUserHeader" Text="Novi korisnik" />
+                  <Text Name="UserRights" Text="Prava korisnika" />
+                  <Text Name="AppStopsResponding" Text="Aplikacija više ne reaguje." />
+                  <Text Name="NoLanguageSelected" Text="Jezik nije ispravan" />
+                  <Text Name="SetStartView" Text="Sačuvaj aktivni prikaz kao početni ekran" />
+                  <Text Name="NoStartViewSet" Text="Trenutno nije izabran nijedan početni ekran" />
+                  <Text Name="StartView" Text="Početni ekran" />
+                  <Text Name="plcRuntimeInStop" Text="Vreme rada PLC-a je zaustavljeno!" />
+                  <Text Name="plcRuntimesInStop" Text="Zaustavljena su sledeća vremena rada PLC-a:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Ne postoji veza sa vremenom rada PLC-a!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Ne postoji veza sa sledećim vremenima rada PLC-a:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Ne postoji veza sa OMC serverom!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Ne postoji veza sa sledećim OMC serverima:" />
+                  <Text Name="Hints" Text="Napomene i saveti" />
+                  <Text Name="Hint" Text="Napomena" />
+                  <Text Name="HintsToSolution" Text="Napomene o poruci" />
+                  <Text Name="HintTitle" Text="Naslov" />
+                  <Text Name="HintComment" Text="Komentar" />
+                  <Text Name="NoHintsFound" Text="Nisu pronađene napomene!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Povezivanje sa bazom znanja nije uspelo!" />
+                  <Text Name="SaveHintsOk" Text="Napomene su uspešno sačuvane!" />
+                  <Text Name="SaveHintsHeader" Text="Baza znanja" />
+                  <Text Name="SaveHintsFailed" Text="Čuvanje napomena nije uspelo!" />
+                  <Text Name="SaveHintChanges" Text="Želite li da sačuvate izmene?" />
+                  <Text Name="HintTranslation" Text="Želite li da prevedete napomenu na trenutni jezik?" />
+                  <Text Name="Translation" Text="Prevod" />
+                  <Text Name="ActiveStep" Text="Aktivni korak" />
+                  <Text Name="SubChain" Text="Podlanac" />
+                  <Text Name="Mode" Text="Režim rada" />
+                  <Text Name="Command" Text="Komanda" />
+                  <Text Name="LastActiveSequence" Text="Poslednji aktivni lanac koraka" />
+                  <Text Name="FileIsReadonly" Text="Čuvanje nije uspelo. Datoteka je samo za čitanje!" />
+                  <Text Name="ExitHmi" Text="Zatvori HMI?" />
+                  <Text Name="QuestionExitHmi" Text="Da li želite da isključite HMI?" />
+                  <Text Name="ScreenshotTool" Text="Alatka za snimanje ekrana" />
+                  <Text Name="Create" Text="Kreiraj" />
+                  <Text Name="FrequentlyUsed" Text="Često korišćeno" />
+                  <Text Name="Operation" Text="Operacija" />
+                  <Text Name="Misc" Text="Razno" />
+                  <Text Name="System" Text="Sistem" />
+                  <Text Name="Apps" Text="Aplikacije" />
+                  <Text Name="Devices" Text="Uređaji" />
+                  <Text Name="NoLicense" Text="Nije pronađena licenca za dodatnu kontrolu. Proverite informacije o licenci. " />
+                  <Text Name="More" Text="Više" />
+                  <Text Name="Functions" Text="Funkcije" />
+                  <Text Name="Machine" Text="Mašina" />
+                  <Text Name="Status" Text="Status" />
+                  <Text Name="CloseAppDialog_Header" Text="Zatvori aplikaciju?" />
+                  <Text Name="CloseAppDialog" Text="Da li zaista želite da zatvorite aplikaciju? Aplikacija više neće raditi na uređaju u pozadini dok je ponovo ne otvorite." />
+                  <Text Name="Administration" Text="Administracija" />
+                  <Text Name="Station" Text="Stanica" />
+                  <Text Name="Module" Text="Naziv modula" />
+                  <Text Name="PerformanceClass" Text="Klasa-rada:" />
+                  <Text Name="HardwareId" Text="ID hardvera:" />
+                  <Text Name="FeatureName" Text="Naziv funkcije" />
+                  <Text Name="ExpirationDate" Text="Datum važenja" />
+                  <Text Name="LicServerUnavailable" Text="Nije dostupna nijedna licenca servera!" />
+                  <Text Name="PartsInComparision" Text="Razlika" />
+                  <Text Name="Good" Text="Dobri djelovi" />
+                  <Text Name="Bad" Text="Loši djelovi" />
+                  <Text Name="CommLost" Text="Veza je prekinuta" />
+                  <Text Name="WaitForData" Text="Čekanje podataka" />
+                  <Text Name="CurrentTarget" Text="u trenutnom cilju" />
+                  <Text Name="Average" Text="Prosječno" />
+                  <Text Name="TargetCycle" Text="Cilj" />
+                  <Text Name="CurrentCycle" Text="Trenutni ciklus" />
+                  <Text Name="Minutes" Text="minute" />
+                  <Text Name="TheLast" Text="posljednje" />
+                  <Text Name="CycleTimeOverrunIn" Text="Prekoračenje za" />
+                  <Text Name="CycleTime" Text="Vrijeme ciklusa" />
+                  <Text Name="PartCounter" Text="Brojač djelova" />
+                  <Text Name="CurrentlyNoMessages" Text="Nema aktivnih poruke" />
+                  <Text Name="Simulation" Text="Simulacija" />
+                  <Text Name="SimStateMismatch" Text="Status simulacije konfiguracije interfejsa između čovjeka i računara ne odgovara pokrenutom programu na programabilnom logičkom kontroleru" />
+                  <Text Name="SimConfigError" Text="Konfiguracija interfejsa između čovjeka i računara je u načinu rada simulacije, ali status simulacije programabilnog logičkog kontrolera ne može da bude utvrđen" />
+                  <Text Name="SelectFolder" Text="Izaberi fasciklu" />
+                  <Text Name="FallbackOnStatus" Text="Ako nema aktivnosti, povratak na stranu statusa" />
+                  <Text Name="NoLicenseText" Text="Nema licence" />
+                  <Text Name="NoShiftMode" Text="Nije definisan model promene!" />
+                  <Text Name="ResetFreqUserData" Text="Resetovanje istorije" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Da li zaista želite resetovati istoriju?" />
+                  <Text Name="Search" Text="Pretraga" />
+                  <Text Name="SearchInAllCategories" Text="Pretraga u svim kategorijama" />
+                  <Text Name="SearchResult" Text="Rezultati pretrage" />
+                  <Text Name="SelectAll" Text="Izaberi sve" />
+                  <Text Name="Close3DNav" Text="Zatvori 3D navigaciju" />
+                  <Text Name="DeviceTypes" Text="Tipovi uređaja" />
+                  <Text Name="PerfClassError" Text="Klasa izvršenja u control plus licenci nije dovoljna za pronađenu opremu!" />
+                  <Text Name="NoCpLicFound" Text="Nije pronađena control plus licenca!" />
+                  <Text Name="LogFile" Text="Datoteka zapisnika" />
+                  <Text Name="Designator" Text="Oznaka:" />
+                  <Text Name="Discard" Text="Odbaciti" />
+                  <Text Name="ProjectVersion" Text="Verzija projekta:" />
+                  <Text Name="VersionMismatch" Text="Neusklađenost verzije između HMI konfiguracije i PLC programa" />
+                  <Text Name="ShowEventHistory" Text="Prikaži istoriju poruka" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="192" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="191" />
+                      <Text Name="cmd0_12" Text="187" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="90" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="219" />
+                      <Text Name="cmd1_11" Text="221" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="186" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="220" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="89" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="189" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="Caption" Text="Unos" />
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="~\n‚" />
+                  <Text Name="cmd0_01" Text="!\n1   ~" />
+                  <Text Name="cmd0_02" Text="&quot;\n2   ˇ" />
+                  <Text Name="cmd0_03" Text="#\n3   ^" />
+                  <Text Name="cmd0_04" Text="$\n4   ˘" />
+                  <Text Name="cmd0_05" Text="%\n5   °" />
+                  <Text Name="cmd0_06" Text="&amp;\n6   ˛" />
+                  <Text Name="cmd0_07" Text="/\n7   `" />
+                  <Text Name="cmd0_08" Text="(\n8   ˙" />
+                  <Text Name="cmd0_09" Text=")\n9   ´" />
+                  <Text Name="cmd0_10" Text="=\n0   ˝" />
+                  <Text Name="cmd0_11" Text="?\n'   ¨" />
+                  <Text Name="cmd0_12" Text="*\n+   ¸" />
+                  <Text Name="cmd1_00" Text="Q\n    \" />
+                  <Text Name="cmd1_01" Text="W\n    |" />
+                  <Text Name="cmd1_02" Text="E\n    €" />
+                  <Text Name="cmd1_03" Text="R" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Z" />
+                  <Text Name="cmd1_06" Text="U" />
+                  <Text Name="cmd1_07" Text="I" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="Š\n    ÷" />
+                  <Text Name="cmd1_11" Text="Đ\n    ×" />
+                  <Text Name="cmd2_00" Text="A" />
+                  <Text Name="cmd2_01" Text="S" />
+                  <Text Name="cmd2_02" Text="D" />
+                  <Text Name="cmd2_03" Text="F\n    [" />
+                  <Text Name="cmd2_04" Text="G\n    ]" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J" />
+                  <Text Name="cmd2_07" Text="K\n    ł" />
+                  <Text Name="cmd2_08" Text="L\n    Ł" />
+                  <Text Name="cmd2_09" Text="Č" />
+                  <Text Name="cmd2_10" Text="Ć\n    ß" />
+                  <Text Name="cmd2_11" Text="Ž\n    ¤" />
+                  <Text Name="cmd3_00" Text="&gt;\n&lt;" />
+                  <Text Name="cmd3_01" Text="Y" />
+                  <Text Name="cmd3_02" Text="X" />
+                  <Text Name="cmd3_03" Text="C" />
+                  <Text Name="cmd3_04" Text="V\n    @" />
+                  <Text Name="cmd3_05" Text="B\n    {" />
+                  <Text Name="cmd3_06" Text="N\n    }" />
+                  <Text Name="cmd3_07" Text="M\n    §" />
+                  <Text Name="cmd3_08" Text=";\n,   &lt;" />
+                  <Text Name="cmd3_09" Text=":\n.   &gt;" />
+                  <Text Name="cmd3_10" Text="_\n-" />
+                  <Text Name="cmdEnter" Text="Unos" />
+                  <Text Name="cmdSpace" Text="Razmak" />
+                  <Text Name="tabDecInput" Text="Numerički" />
+                  <Text Name="tabDirectInput" Text="Inkrementalni" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="d. M. 'yy." />
+                  <Text Name="LongDate" Text="d. M. yyyy." />
+                  <Text Name="NamedShortDate" Text="ddd, d. MMM 'yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d. MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

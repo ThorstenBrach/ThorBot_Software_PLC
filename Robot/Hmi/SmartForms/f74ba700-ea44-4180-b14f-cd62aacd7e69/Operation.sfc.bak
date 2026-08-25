@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="944, 624" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" UseItemText="True" RegionLayout="LabelLeft" Location="650, 68" Size="286, 56">
+        <property.VWItem Name="Ch1.L1.Gripper_L.Extension.OutImm.Torque" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" UseItemText="True" RegionLayout="LabelLeft" Location="356, 68" Size="286, 56">
+        <property.VWItem Name="Ch1.L1.Gripper_L.Extension.OutImm.Position" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_Led wfml:ID="Mod_Led1" LedPosition="Right" UseItemText="True" Location="356, 4" Size="218, 56" TabIndex="7">
+        <property.VWItem Name="Ch1.L1.Gripper_L.Extension.OutImm.Power" />
+        <property.LocalizedText Text="Mod_Led1" />
+      </Mod_Led>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="650, 132" Size="286, 56" TabIndex="6">
+        <property.VWItem Name="Ch1.L1.Gripper_L.Extension.ParCmd.MoveToPos.Speed" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="356, 132" Size="286, 56" TabIndex="5">
+        <property.VWItem Name="Ch1.L1.Gripper_L.Extension.ParCmd.MoveToPos.Position" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionMoveToPos" ManualFunctionName="MoveToPos" Location="4, 132" Size="168, 56" TabIndex="4" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionClose" ManualFunctionName="Close" Location="180, 68" Size="168, 56" TabIndex="3" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionOpen" ManualFunctionName="Open" Location="4, 68" Size="168, 56" TabIndex="2" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionPowerOff" ManualFunctionName="PowerOff" Location="4, 4" Size="168, 56" TabIndex="1" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionPowerOn" ManualFunctionName="PowerOn" Location="180, 4" Size="168, 56" TabIndex="0" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

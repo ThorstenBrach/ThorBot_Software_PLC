@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="Gripper_LParCfg" Id="{5d6b2c49-25fb-44f4-b67a-2e9056f6b3b6}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE Gripper_LParCfg :
+STRUCT
+  OffsetZeroPos : REAL;
+  SpeedOpen     : INT;
+  SpeedClose    : INT;
+  MinPos        : INT;
+  MaxPos        : INT;
+  /// ServoID
+  ServoID       : INT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

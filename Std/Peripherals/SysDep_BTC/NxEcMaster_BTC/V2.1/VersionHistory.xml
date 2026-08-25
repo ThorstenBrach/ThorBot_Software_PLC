@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="2.1.65.0" date="2025-10-29">
+    <ChangeItem category="Maintenance" text="Dependency to PeripheralRoot allows V2.1 as well" textDe="Abhängigkeit zum NxPeripheralRoot erlaubt zusätzlich V2.1"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.64.0" date="2021-11-05">
+    <ChangeItem category="Export" text="Generate IDX constant for all slaves, not only the ones deriving from OpconEcSlave" textDe="IDX-Konstante wird für alle Slaves generiert, nicht nur für die von OpconEcSlave abgeleiteten"/>
+    <ChangeItem category="Export" text="Use IDX constants in OnInitHierachy" textDe="IDX-Konstanten werden in OnInitHierarchy verwendet"/>
+    <ChangeItem category="Export" text="Adapted exported code to coding directives, improved indentation (no functional changes)" textDe="Exportierter Code wurde an Kodierrichtlinien angepasst, verbesserte Einrückungen (keine funktionalen Änderungen)"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.63.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.62.0" date="2019-04-23">
+    <ChangeItem category="OOD" text="Added SupportedPlcTypes"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.61.0" date="2018-11-27">
+    <ChangeItem category="OOD" text="Export of slave indices in master FB"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.60.0" date="2018-07-27">
+    <ChangeItem category="OOD" text="Additional flags for hotplug handling"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.3.0" date="2018-04-18">
+    <ChangeItem category="OOD" text="Change type from Coupler to Master"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.2.0" date="2018-04-18">
+    <ChangeItem category="Documentation" text="Current documentation in german and english"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.1.0" date="2018-02-21">
+    <ChangeItem category="OOD" text="Bugfix: Increased required version of OpconFbpEcBase baseref to 2.0.30 because of relocated structure definitions"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.1.0.0" date="2017-12-04">
+    <ChangeItem category="" text="Support for disabled slaves in configuration (requires OES 4.7 or later)"/>
+    <ChangeItem category="OOD" text="Configured variables for HMI usage (necessary for OES 4.7 or later)"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.12.0" date="2017-05-05">
+    <ChangeItem category="OOD" text="Corrected export of methods (type=VOID)"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.11.0" date="2016-12-30">
+    <ChangeItem category="OOD" text="Changed peripheral type from 'Coupler' to 'Master'"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.10.0" date="2016-11-24">
+    <ChangeItem category="Documentation" text="Current version in german and english"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.0.0" date="2015-08-25">
+    <ChangeItem category="" text="initial release version V2 with fieldbus status check"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2014-11-04">
+    <ChangeItem category="OOD" text="Replaces image file"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2014-03-28">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

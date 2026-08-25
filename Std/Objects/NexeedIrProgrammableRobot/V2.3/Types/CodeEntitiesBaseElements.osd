@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+    <CodeEntity name="ProgrammableRobotViewBase">
+      <Item name="ViewBaseWizardFrame"           structRef="ProgrammableRobotViewBaseWizardFrame" />
+      <Item name="ViewBaseWizardInformation"     structRef="ProgrammableRobotViewBaseWizardInformation" />
+      <Item name="ViewBaseRobotPointListEditor"  structRef="ProgrammableRobotViewBaseRobotPointListEditor" />
+      <Item name="ViewBaseSelectValidRefSystem"  structRef="ProgrammableRobotViewBaseSelectValidRefSystem" />
+      <Item name="ViewBaseRobotControl"          structRef="ProgrammableRobotViewRobotControl" />
+      <Item name="ViewBaseSelectValidTool"       structRef="ProgrammableRobotViewBaseSelectValidTool" />
+      <Item name="ViewBasePalletLevelPicture"    structRef="ProgrammableRobotViewBasePalletLevelPicture" />
+      <Item name="ViewBaseWaitDialog"            structRef="ProgrammableRobotViewBaseWaitDialog" />
+      <Item name="ViewBaseOffsetFunction"        structRef="ProgrammableRobotViewBaseOffsetFunction" />
+    </CodeEntity>
+   
+    <CodeEntity name="ProgrammableRobotViewBaseWizardFrame">
+      <Item name="WizardStructure"        structRef="ProgrammableRobotWizardStructure"/>
+      <Item name="SetViewBackColorGrey"   varType="BOOL"/> 
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotViewBaseWizardInformation">
+      <Item name="CurrentName"                                     varType="STRING" />
+      <Item name="Id"                                              varType="STRING" />
+      <Item name="HardDiskPath"                                    varType="STRING" />
+      <Item name="Comment"                                         varType="STRING" />
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotViewBaseRobotPointListEditor">
+      
+      <Item name="DeleteSelectedRobotPoint"                             varType="BOOL" />
+      <Item name="AddRobotPointBeforeSelected"                          varType="BOOL" />
+      <Item name="ReplaceSelectedRobotPoint"                            varType="BOOL" />
+      <Item name="AddRobotPointAfterSelected"                           varType="BOOL" />
+      <Item name="EnablePointManipulation"                              varType="BOOL" />
+      <Item name="EnableAddAfterButton"                                 varType="BOOL" />
+      <Item name="EnableExecuteButtons"                                 varType="BOOL" />
+      <Item name="EnableApplyButton"                                    varType="BOOL" />
+      <Item name="EnableSettingButton"                                  varType="BOOL" />
+      <Item name="ExecuteSpecificRobotPointInRobotPointList"            varType="DINT" />
+      <Item name="ID"                                                   varType="STRING"  limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseVariableList.PROGRAMMABLE_ROBOT_MAX_POINTS_IN_ROBOT_POINT_LIST" 		exportMembers="False"	/>
+      <Item name="RobotPointsValid"                                     varType="INT"     limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseVariableList.PROGRAMMABLE_ROBOT_MAX_POINTS_IN_ROBOT_POINT_LIST"       exportMembers="False"	/>
+      <Item name="SelectedPointValid"                                   varType="INT" />
+      <Item name="PointCommentsCircle"                                  varType="STRING"  limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseVariableList.PROGRAMMABLE_ROBOT_MAX_POINTS_IN_ROBOT_POINT_LIST" 		exportMembers="False"	/>
+      <Item name="PointCircleIndex"                                     varType="INT" />
+      <Item name="PointCircleVisible"                                   varType="BOOL" />
+   
+      <Item name="CurrentTeachRobotPoint"                               structRef="ProgrammableRobotRobotPoint" />
+      <Item name="SelectedRobotPoint"                                   varType="INT" />
+      <Item name="SelectedRobotPointDisplay"                            varType="INT" />
+      <Item name="SelectedRobotPointValues"                             structRef="ProgrammableRobotRobotPoint" />
+      <Item name="SelectedRobotPointNotIgnoreConfig"                    varType="BOOL" />       
+      <Item name="OpenCurrentPointDetails"                              varType="BOOL" />
+      <Item name="CloseCurrentPointDetails"                             varType="BOOL" />
+	    <Item name="OpenAndSetOffsetFunction"                             varType="BOOL" />
+      <Item name="AdditionalAxesAvailable"                              varType="BOOL" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_ADDITIONAL_AXES" exportMembers="False"	/>
+      <Item name="DisplayCartesianCoordinatesSelectedPoint"             varType="BOOL" />
+      <Item name="DisplayJointAnglesSelectedPoint"                      varType="BOOL" />
+      <Item name="DisplayAdditionalAxesSelectedPoint"                   varType="BOOL" />
+      <Item name="DisableEditPointComment"                              varType="BOOL" />  
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotViewBaseSelectValidRefSystem">
+      <Item name="SystemListName"                        varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_REF_COORD_SYSTEMS" exportMembers="False"	/>     
+      <Item name="SelectedSystemIndex"  varType="INT"/>
+      <Item name="SelectedSystemName"   varType="STRING"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotViewBaseSelectValidTool">                                                                                                                                        
+      <Item name="ToolListName"       varType="STRING" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotVariableList.PROGRAMMABLE_ROBOT_MAX_NUM_OF_TOOLS" exportMembers="False"	/>
+      <Item name="SelectedToolIndex"  varType="INT"/>
+      <Item name="SelectedToolName"   varType="STRING"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotViewRobotControl">
+      <Item name="SwitchRobotControlWindowSize"                   varType="BOOL" />
+      <Item name="PixelsPropertyLeftWhenWindowExpanding"          varType="DINT" />
+      
+      <Item name="RequestControlViewCartesian"                    varType="BOOL" />
+      <Item name="RequestControlViewJoint"                        varType="BOOL" />
+      <Item name="RequestControlViewPoses"                        varType="BOOL" />
+      <Item name="RequestControlViewTcp"                          varType="BOOL" />
+      <Item name="RequestControlViewAdditionalAxes"               varType="BOOL" />
+
+      <Item name="RequestControlViewOptionStepping"               varType="BOOL" />
+      <Item name="RequestControlViewOptionContinuous"             varType="BOOL" />
+
+      <Item name="NewOverrideValue"                               varType="DINT" />
+      <Item name="MaxOverrideValue"                               varType="DINT" />
+      <Item name="MoveDirection"                                  varType="DINT" />
+      <Item name="StepIncrementMetric"                            varType="LREAL" />
+      <Item name="StepIncrementMetricVisible"                     varType="BOOL" />
+      <Item name="StepIncrementMetricUnit"                        varType="STRING" />
+      <Item name="StepIncrementAngular"                           varType="LREAL" />
+      <Item name="StepIncrementAngularVisible"                    varType="BOOL" />
+      <Item name="StepIncrementAngularUnit"                       varType="STRING" />
+      <Item name="AddAxesMoveHoldTcp"                             varType="BOOL" />
+      
+      <Item name="ControlViewCartesianActive"                    varType="BOOL" />
+      <Item name="ControlViewJointActive"                        varType="BOOL" />
+      <Item name="ControlViewPosesActive"                        varType="BOOL" />
+      <Item name="ControlViewTcpActive"                          varType="BOOL" />
+      <Item name="ControlViewAdditionalAxesActive"               varType="BOOL" />
+
+      <Item name="ControlViewOptionSteppingActive"               varType="BOOL" />
+      <Item name="ControlViewOptionContinuousActive"             varType="BOOL" />
+
+      <Item name="ControlViewSubOptionRcsActive"                 varType="BOOL" />
+
+      <Item name="ControlViewOptionSteppingVisible"               varType="BOOL" />
+      <Item name="ControlViewOptionContinuousVisible"             varType="BOOL" />
+
+      <Item name="ControlViewSubOptionRcsVisible"                 varType="BOOL" />
+
+      <Item name="CurrentRobotControlViewName"                    varType="STRING" />
+
+      <Item name="CurrentReferenceCoordinateSystemName"           varType="STRING" />
+      <Item name="CurrentReferenceCoordinateSystemVisible"        varType="BOOL" />
+
+      <Item name="CurrentToolName"                                varType="STRING" />
+      <Item name="CurrentToolVisible"                             varType="BOOL" />
+      
+      <Item name="StopButtonVisible"                              varType="BOOL" />
+
+      <Item name="JPlusButtonsEnabled"                            varType="BOOL" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_JOINT_ANGLES" exportMembers="False"	/>
+      <Item name="JMinusButtonsEnabled"                           varType="BOOL" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_JOINT_ANGLES" exportMembers="False"	/>
+      <Item name="CartCoordPlusButtonsEnabled"                    varType="BOOL" minLim_Dim1="1" maxLim_Dim1="6" exportMembers="False"	/>
+      <Item name="CartCoordMinusButtonsEnabled"                   varType="BOOL" minLim_Dim1="1" maxLim_Dim1="6" exportMembers="False"	/>
+
+      <Item name="RobotControlViewIsExpanded"                     varType="BOOL" />
+      <Item name="PropertyLeftValue"                              varType="DINT" />
+
+      <Item name="ActiveControlType"                              enumRef="ProgrammableRobotRobotControlControlType" />
+
+      <Item name="LabelUserPosition1Button"                       varType="STRING" />
+      <Item name="LabelUserPosition2Button"                       varType="STRING" />
+      <Item name="LabelUserPosition3Button"                       varType="STRING" />
+      <Item name="RobotControllerOperationModeSelectable"         varType="BOOL" />
+
+      <Item name="RobotControllerOperationModeEnumSelect"         enumRef="ProgrammableRobotRobotControllerOperationMode" />
+      <Item name="RobotControllerOperationModeEnumDisplay"        enumRef="ProgrammableRobotRobotControllerOperationMode" />
+      <Item name="RobotControllerOperationModeEnumDisplayVisible" varType="BOOL" />
+      <Item name="RobotControllerOperationModeLabelVisible"       varType="BOOL" />
+      <Item name="RobotControllerOperationModeSelectionVisible"   varType="BOOL" />
+
+      <Item name="Picture6AxisRobotVisible"                       varType="BOOL" />
+      <Item name="PictureScaraRobotVisible"                       varType="BOOL" />
+
+      <Item name="AdditionalAxesAvailable"                        varType="BOOL" limSrc_Dim1="ConstByName" minLim_Dim1="1" maxLim_Dim1="ProgrammableRobotBaseConstants.PROGRAMMABLE_ROBOT_MAX_NUM_OF_ADDITIONAL_AXES" exportMembers="False"	/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotViewBasePalletLevelPicture">
+      <Item name="ValueHorizontalLeftDown"                         varType="UDINT" />
+      <Item name="ValueHorizontalLeftUp"                           varType="UDINT" />
+      <Item name="ValueHorizontalRightDown"                        varType="UDINT" />
+      <Item name="ValueHorizontalRightUp"                          varType="UDINT" />
+      <Item name="IndexLevel"                                      varType="UDINT" />
+      <Item name="IsIndexLevelVisible"                             varType="BOOL" />
+      <Item name="IsPallet1D"                                      varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotViewBaseWaitDialog">     
+      <Item name="WaitDialogText"                                  varType="STRING"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotViewBaseOffsetFunction">
+      <Item name="OffsetFunctionValues"                            structRef="ProgrammableRobotCartesianCoordinates"/>
+      <Item name="CloseOffsetFunction"                             varType="BOOL" />
+      <Item name="OrientationDisabled"                             varType="BOOL" />
+    </CodeEntity>
+
+    
+  </TypesDef>
+</OpconStdDefinition>

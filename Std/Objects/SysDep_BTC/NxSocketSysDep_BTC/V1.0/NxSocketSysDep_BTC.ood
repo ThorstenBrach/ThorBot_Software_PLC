@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="Socket Sys Dep (BTC)" refId="A467FFE6-013E-11E1-8619-000423132FC8" version="1.0.15.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation" />
+    <Type name="_Basic" />
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com" />
+    <Vendor name="Nexeed Automation Team" />
+    <Visibility value="Never" />
+    <Interface name="None" />
+    <Description textEn="System dependent socket functionalities" textDe="Systemabhängige Socketfunktionalitäten" />
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes" />
+      <PlcType name="RIL" supported="No" />
+      <PlcType name="CXA" supported="No" />
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxBaseCommonDef" refLink="A467FB0F-013E-11E1-8619-000423132FC8" version="1.0" />
+      <BaseRefId name="NxBaseSysDep" refLink="A467FB0E-013E-11E1-8619-000423132FC8" version="1.0" />
+      <BaseRefId name="Tc2_TcpIp" refLink="A467FBD5-013E-11E1-8619-000423132FC8" version="1.0" />
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code entites from the LIB" link="Types\CodeEntities.osd" refId="46504B7C-C9A7-4C11-B325-737FFB2EE75A" />
+    </Types>
+    <Events>
+      <EventText name="Events for error messages" link="Events\EventTexts.osd" refId="92D22642-8ADE-4F09-A74D-2BA4520E8CFB" />
+    </Events>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="DC7CC437-E9CA-4405-913F-9D590F3FDA4F" />
+    </PlcContent>
+  </Content>
+</Object>

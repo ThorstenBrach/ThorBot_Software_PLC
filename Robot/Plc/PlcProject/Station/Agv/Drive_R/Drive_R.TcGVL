@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="Drive_R" Id="{5f2c591e-30ce-4d06-8253-eaf80ea821ba}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  Unit      : AxisUnit;
+  Extension : Drive_RExtension;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

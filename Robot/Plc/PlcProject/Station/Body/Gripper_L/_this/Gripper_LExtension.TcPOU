@@ -1,0 +1,467 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="Gripper_LExtension" Id="{1ba7045b-1552-4ac9-b441-b5745185c13c}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for Gripper_LUnit
+FUNCTION_BLOCK Gripper_LExtension EXTENDS OpconCmdHandlerExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  ExecPowerOn   : BOOL;
+  ExecPowerOff  : BOOL;
+  ExecOpen      : BOOL;
+  ExecClose     : BOOL;
+  ExecMoveToPos : BOOL;
+  ParCmd        : Gripper_LParCmd;
+END_VAR
+VAR_OUTPUT
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleasePowerOn    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningPowerOn    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimePowerOn   : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleasePowerOff   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningPowerOff   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimePowerOff  : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseOpen       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningOpen       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeOpen      : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseClose      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningClose      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeClose     : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveToPos  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveToPos  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveToPos : TIME;
+END_VAR
+VAR
+  OutImm : Gripper_LOutImm;
+END_VAR
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// Rising edge of any manual function of this unit
+  {attribute 'OPC.UA.DA' := '0'}
+  _manStartR : R_TRIG;
+  /// Reference to unit of this extension
+  {attribute 'OPC.UA.DA' := '0'}
+  _rUnit     : REFERENCE TO Gripper_LUnit;
+  /// Stepping variable for case chain of manual functions
+  {attribute 'OPC.UA.DA' := '0'}
+  _step      : DWORD;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="ManClose" Id="{e9c3f6a8-803a-4306-aeff-fe62af238b8d}">
+      <Declaration><![CDATA[/// Manual function Close sequence
+METHOD PROTECTED ManClose : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManClose := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := Gripper_LCmd.CLOSE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimeClose    := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManClose       := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveToPos" Id="{80fa4591-8612-47eb-871e-b59f70509a26}">
+      <Declaration><![CDATA[/// Manual function MoveToPos sequence
+METHOD PROTECTED ManMoveToPos : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveToPos := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    
+    _rUnit.ParCmd.MoveToPos := ParCmd.MoveToPos;
+    _rUnit.Command := Gripper_LCmd.MOVE_TO_POS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimeMoveToPos := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute  := FALSE;
+      _step           := 0;
+      ManMoveToPos    := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManOpen" Id="{dc05190f-f417-4cde-a33f-203036d56793}">
+      <Declaration><![CDATA[/// Manual function Open sequence
+METHOD PROTECTED ManOpen : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManOpen := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := Gripper_LCmd.OPEN;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimeOpen     := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManOpen        := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManPowerOff" Id="{3e86919c-b249-491a-b1ca-5c4841f8ffa5}">
+      <Declaration><![CDATA[/// Manual function PowerOff sequence
+METHOD PROTECTED ManPowerOff : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManPowerOff := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := Gripper_LCmd.POWER_OFF;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimePowerOff := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManPowerOff    := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManPowerOn" Id="{ad04afb2-e439-4ca9-8eb9-0b94a31def56}">
+      <Declaration><![CDATA[/// Manual function PowerOn sequence
+METHOD PROTECTED ManPowerOn : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManPowerOn := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := Gripper_LCmd.POWER_ON;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimePowerOn  := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute := FALSE;
+      _step          := 0;
+      ManPowerOn     := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{e604d6c9-27c4-4b6b-82a4-f7ffa7a43b31}">
+      <Declaration><![CDATA[/// Cyclic actions
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO Gripper_LUnit;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit, CommonManRelease, ActiveToken, OnlineChange);
+////<END_OES_CODE>}}}
+
+// Place any application code here that shall be executed with every cycle of this extension
+// (note: the extension might not be called every PLC cycle!)
+OutImm := _rUnit.OutImm; ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManFinish" Id="{571034dc-79c3-4ced-8a76-bca5544ce0e8}">
+      <Declaration><![CDATA[/// Finish manual functions
+METHOD PROTECTED OnManFinish
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="ResetFlags">{{{
+_onManFinish := OK;
+
+// Call base
+SUPER^.OnManFinish();
+
+// Reset active flags
+RunningPowerOn   := FALSE;
+RunningPowerOff  := FALSE;
+RunningOpen      := FALSE;
+RunningClose     := FALSE;
+RunningMoveToPos := FALSE;
+
+// Reset Exec if state delay elapsed
+IF( NOT _stdUnitExtData.ManStateDelayActive )
+THEN
+  ExecPowerOn   := FALSE;
+  ExecPowerOff  := FALSE;
+  ExecOpen      := FALSE;
+  ExecClose     := FALSE;
+  ExecMoveToPos := FALSE;
+END_IF
+
+// Wait Exec of all functions is reset by external application
+IF( ExecPowerOn   ) OR
+  ( ExecPowerOff  ) OR
+  ( ExecOpen      ) OR
+  ( ExecClose     ) OR
+  ( ExecMoveToPos )
+THEN
+  _onManFinish := RUNNING;
+END_IF
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRelease" Id="{06b5a393-0f63-41cf-a790-3f4eae15e236}">
+      <Declaration><![CDATA[/// Release conditions for manual functions of Gripper_L
+METHOD PROTECTED OnManRelease
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+// Release condition for manual function "PowerOn"
+ReleasePowerOn :=   CommonManRelease AND
+                    NOT OutImm.Power;
+
+// Release condition for manual function "PowerOff"
+ReleasePowerOff :=  CommonManRelease AND 
+                    OutImm.Power; 
+
+// Release condition for manual function "Open"
+ReleaseOpen :=      CommonManRelease AND
+                    OutImm.Power;
+
+// Release condition for manual function "Close"
+ReleaseClose :=     CommonManRelease AND
+                    OutImm.Power;
+
+// Release condition for manual function "MoveToPos"
+ReleaseMoveToPos := CommonManRelease AND
+                    OutImm.Power; 
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRun" Id="{599813cf-8312-4072-ae13-73665b7acee9}">
+      <Declaration><![CDATA[/// Run manual functions
+METHOD PROTECTED OnManRun : DINT
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnManRun := SUPER^.OnManRun(Cancel);
+
+// Handle cancel or lost connection to external application
+IF( Cancel                           ) OR
+  ( _stdUnitExtData.RemoteCallerLost )
+THEN
+  ExecPowerOn   := FALSE;
+  ExecPowerOff  := FALSE;
+  ExecOpen      := FALSE;
+  ExecClose     := FALSE;
+  ExecMoveToPos := FALSE;
+END_IF
+
+// Call manual function "PowerOn"
+IF( RunningPowerOn )
+THEN
+  OnManRun := ManPowerOn(Cancel);
+END_IF
+
+// Call manual function "PowerOff"
+IF( RunningPowerOff )
+THEN
+  OnManRun := ManPowerOff(Cancel);
+END_IF
+
+// Call manual function "Open"
+IF( RunningOpen )
+THEN
+  OnManRun := ManOpen(Cancel);
+END_IF
+
+// Call manual function "Close"
+IF( RunningClose )
+THEN
+  OnManRun := ManClose(Cancel);
+END_IF
+
+// Call manual function "MoveToPos"
+IF( RunningMoveToPos )
+THEN
+  OnManRun := ManMoveToPos(Cancel);
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManStart" Id="{af581347-4dc4-4ca3-a442-7e68fba36d8f}">
+      <Declaration><![CDATA[/// Start manual functions
+METHOD PROTECTED OnManStart : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="Start manual functions">{{{
+OnManStart := RUNNING;
+
+// Start manual function "PowerOn"
+IF( ExecPowerOn      ) AND
+  ( ReleasePowerOn   )
+THEN
+  RunningPowerOn   := TRUE;
+  OnManStart       := OK;
+END_IF
+
+// Start manual function "PowerOff"
+IF( ExecPowerOff     ) AND
+  ( ReleasePowerOff  )
+THEN
+  RunningPowerOff  := TRUE;
+  OnManStart       := OK;
+END_IF
+
+// Start manual function "Open"
+IF( ExecOpen         ) AND
+  ( ReleaseOpen      )
+THEN
+  RunningOpen      := TRUE;
+  OnManStart       := OK;
+END_IF
+
+// Start manual function "Close"
+IF( ExecClose        ) AND
+  ( ReleaseClose     )
+THEN
+  RunningClose     := TRUE;
+  OnManStart       := OK;
+END_IF
+
+// Start manual function "MoveToPos"
+IF( ExecMoveToPos    ) AND
+  ( ReleaseMoveToPos )
+THEN
+  RunningMoveToPos := TRUE;
+  OnManStart       := OK;
+END_IF
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

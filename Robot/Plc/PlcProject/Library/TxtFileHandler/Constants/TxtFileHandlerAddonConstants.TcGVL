@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="TxtFileHandlerAddonConstants" Id="{1bd599bd-c609-4686-bfe6-4d29eb67e86c}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+  /// Object OOID for event texts
+  OOID : OOID_T  := OpconObjectIdFromString('74FE546D-78DD-4DFF-B285-30F4FE5CC30A');
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition>
+  <VariablesDef>
+    <VariablesList name="OpconBaseCommonDefParam" isParameterList="True">
+      <Variable name="OPCONFILENAME_T_LEN" varType="BYTE" initialValue="127">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>  
+    </VariablesList>
+  </VariablesDef>
+</OpconStdDefinition>

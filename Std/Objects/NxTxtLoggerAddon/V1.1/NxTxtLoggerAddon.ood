@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="Text Logger" refId="8C7CB6E6-90CE-490C-823A-22CA1477E8A0" version="1.1.1.0" formatVersion="1" toolVersions="5.3" hierarchyNodeType="AddOn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\NexeedAutomationObjectSchema_V5_3.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="Add-on"/>
+    <Picture path="Common\Picture.png"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Always"/>
+    <Interface name="None"/>
+    <Description textEn="This Addon allows to save user specific messages (with time stamp) during runtime in a .txt file." textDe="Mit dem Addon können nutzerspezifische Meldungen mit Zeitstempel zur Laufzeit in einer .txt-Datei geschrieben werden."/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="NxAddonExec" refLink="A467FB0B-013E-11E1-8619-000423132FC8" version="1.0"/>
+      <BaseRefId name="NxLoggerBase" refLink="91F007B1-BC75-4D4D-8491-84940534B766" version="1.0"/>
+      <BaseRefId name="NxFileSysDep" refLink="A467FB12-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+    <UseAs>
+      <Unit refLink="545AD2E8-B68E-4F2F-8CBF-AD6B2E519147"/>
+    </UseAs>
+    <Documentation link="Documentation\NxTxtLoggerAddon_TechnicalManual_EN.chm" linkDe="Documentation\NxTxtLoggerAddon_TechnicalManual_DE.chm"/>
+    <Templates>
+      <Template name="ApplyParametersStartup" path="Export\StartupParams.otd"/>
+    </Templates>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code entities from the LIB" link="Types\CodeEntities.osd" refId="5360AFA7-E911-4B91-9006-B5396B7D0200"/>
+      <Structure name="The structures from the LIB" link="Types\Structures.osd" refId="4927B832-F4AC-47BC-8850-E0E552E80FA1"/>
+    </Types>
+    <Variables>
+      <Variable name="Addon" structRef="OpconTxtLoggerAddon" refId="545AD2E8-B68E-4F2F-8CBF-AD6B2E519147">
+      </Variable>
+    </Variables>
+    <Events>
+      <EventText name="Events for error messages" link="Events\EventTexts.osd" refId="81888489-687D-4796-8BE9-2F614EA47AEE"/>
+    </Events>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="C5D25170-7643-40A7-BFD6-DCEA0D0F3A49"/>
+    </PlcContent>
+  </Content>
+  <Parameters>
+    <ParameterValue name="LogFile" refId="9CECE5EE-31D1-4843-8A1C-058C0CFAEB9A" initialValue="D:\OpconData\Logging.txt" varType="STRING" textDe="Pfad der Loggingdatei" textEn="Path of logging file">
+    </ParameterValue>
+  </Parameters>
+</Object>

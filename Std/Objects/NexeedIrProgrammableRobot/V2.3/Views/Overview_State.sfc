@@ -1,0 +1,59 @@
+<%para 6996D6C9-D6C7-42A2-9543-F47AB7461189; IProgrammableRobotBase %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms.GraphicLayer;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<% 
+
+  // Get names of the views
+  string periPictureNameComplete = IProgrammableRobotBase.Parent.PeripheralInstance.Name + "Picture";
+  string serviceViewName = IProgrammableRobotBase.Parent.PeripheralInstance.Name + "Service";
+  string errorDiagnosisViewName = IProgrammableRobotBase.Parent.PeripheralInstance.Name + "ErrorDiagnosis";
+  
+  bool serviceViewAvailable = false;
+  bool errorDiagnosisViewAvailable = false;
+  
+  for (int i = 0; i < @hostingObject.Views.Count; i++)
+  {
+    if(@hostingObject.Views[i].Name == serviceViewName)
+    {
+      serviceViewAvailable = true;
+    }
+    
+    if(@hostingObject.Views[i].Name == errorDiagnosisViewName)
+    {
+      errorDiagnosisViewAvailable = true;
+    }    
+  }
+%>
+
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="890, 616" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Components>
+      <LineShape wfml:ID="LineShape1" LineColor="82, 95, 107" StartPoint="419, 194" EndPoint="510, 194" />
+    </property.Components>
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" Location="16, 16" Size="856, 32" TabIndex="2145">
+        <property.LocalizedText TextPrefix="Overview" TextGroup="ProgrammableRobot" Text="Overview" TextOn="Overview" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button3" Visible="<%=errorDiagnosisViewAvailable%>" SecondaryBtn="True" ImageBorderPadding="8" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" ImageDown="@SFCRes:Mod_Button1.ImageDown" Location="96, 541" Size="264, 56" TabIndex="2148">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.OpenErrorDiagnosisView" />
+        <property.LocalizedText TextPrefix="ErrorDiagnosis" TextGroup="ProgrammableRobot" Text="ErrorDiagnosis" TextOn="ErrorDiagnosis" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button2" Visible="<%=serviceViewAvailable%>" SecondaryBtn="True" ImageBorderPadding="8" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" ImageDown="@SFCRes:Mod_Button1.ImageDown" Location="96, 477" Size="264, 56" TabIndex="2147">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.OpenServiceView" />
+        <property.LocalizedText TextPrefix="Service" TextGroup="ProgrammableRobot" Text="Service" TextOn="Service" />
+      </Mod_Button>    
+      <Mod_Button wfml:ID="Mod_Button1" SecondaryBtn="True" ImageBorderPadding="8" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" ImageDown="@SFCRes:Mod_Button1.ImageDown" Location="96, 413" Size="264, 56" TabIndex="2143">
+        <property.VWItem Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.ViewOverview.OpenLoggingView" />
+        <property.LocalizedText TextPrefix="Logger" TextGroup="ProgrammableRobot" Text="Logger" TextOn="Logger" />
+      </Mod_Button>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="CompactStateOverview" Location="96, 73" Size="320, 256" TabIndex="108" />
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost2" SmartControlName="<%=periPictureNameComplete%>" Location="483, 73" Size="345, 250" TabIndex="105" />
+      <ShapeContainer wfml:ID="ShapeContainer1" Location="0, 0" Size="890, 616">
+        <property.Shapes>
+          <wfml:var Name="LineShape1" />
+        </property.Shapes>
+      </ShapeContainer>
+    </property.Controls>
+  </SmartControl>
+</wfml>

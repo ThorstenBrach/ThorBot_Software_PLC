@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--ProgrammableRobotBase-->
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="2.3.1.0" date="2025-12-10">
+    <ChangeItem category="NewFeature" text="Rename and restructure referencing method AdjustBasePoints --> OrthogonalizeSystemBasePointsWithAdjustedO" textDe="Umbenennung und Umstrukturierung der Referenzierungsmethode AdjustBasePoints --> OrthogonalizeSystemBasePointsWithAdjustedO ." />
+    <ChangeItem category="NewFeature" text="Rename and restructure referencing method Adjust3PointsToGetOrthogonalVector --> OrthogonalizeSystemBasePointsWithAdjustedY" textDe="Umbenennung und Umstrukturierung der Referenzierungsmethode Adjust3PointsToGetOrthogonalVector --> OrthogonalizeSystemBasePointsWithAdjustedY ." />
+    <ChangeItem category="Maintenance" text="Resolving the dependencies between the Helper FB's." textDe="Auflösung der Abhängigkeiten zwischen den Helfer-FB's." />
+  </ObjectVersion>
+  <ObjectVersion version="2.2.0.0" date="2024-06-28">
+    <ChangeItem category="NewFeature" text="Restructuring of helper method FB's." textDe="Umstrukturierung der Helfermethoden FB's." />
+  </ObjectVersion>
+  <ObjectVersion version="2.1.0.0" date="2024-05-17">
+    <ChangeItem category="NewFeature"          text="Additional pallet creation parameters implemented." textDe="Zusätzliche Parameter für die Palettenerstellung implementiert."/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.2.0" date="2023-11-21">
+    <ChangeItem category="Maintenance"          text="Adaptation for Integrated Robotics V2" textDe="Anpassung für Integrated Robotics V2"/>
+    <ChangeItem category="Maintenance"          text="Optimization of the inverse kinematics calculation for KUKA" textDe="Optimierung der Inversen Kinematikberechnung für KUKA"/>
+    <ChangeItem category="Translation"          text="Added czech translation" textDe="Tschechische Übersetzung hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.14.0" date="2023-03-21">
+    <ChangeItem category="Bugfix" text="Consider robot configuration for Stäubli Scara robots" textDe="Berücksichtigung der Roboterkonfiguration für Stäubli Scara Roboter"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.13.0" date="2022-10-21">
+    <ChangeItem category="Bugfix" text="Added newe base reference in ood 'NxTxtLoggerAddon'" textDe="Neue Basisreferenz in der ood hinzugefügt 'NxTxtLoggerAddon'"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.12.0" date="2022-05-05">
+    <ChangeItem category="Bugfix" text="Fixed a floating point exception in InverseKinematicsStaeubli" textDe="Floating Point Exception in InverseKinematicsStaeubli behoben"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.11.0" date="2022-04-12">
+    <ChangeItem category="Bugfix" text="Fix dependency problem NxTxtLoggerAddon for ctrlX." textDe="Löse Abhängigkeitsproblem zum NxTxtLoggerAddon bei der ctrlX."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.10.0" date="2022-03-18">
+    <ChangeItem category="" text="Added new methode InverseKinematicsKuka_Agilus for Kuka Agilus robots." textDe="Neue Methode InverseKinematicsKuka_Agilus für Kuka Agilus Roboter hinzugefügt."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.9.0" date="2022-03-18">
+    <ChangeItem category="Bugfix" text="Fix possible problem with dependency to logger library." textDe="Behebe mögliches Abhängigkeitsproblem zu Loggerbibliothek."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.8.0" date="2021-11-16">
+    <ChangeItem category="OSD" text="Add structures and variables to .osd files"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.7.0" date="2021-10-01">
+    <ChangeItem category="Library" text="Optimize memory Palletizing."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.6.0" date="2021-05-17">
+    <ChangeItem category="Library" text="Add own Arccos() method into MathBaseFB."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.5.0" date="2021-04-23">
+    <ChangeItem category="Library" text="Add methods to calculate angle difference between two cartesian coordinates"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.4.0" date="2021-04-12">
+    <ChangeItem category="Library" text="Adjust inverse kinematics Stäubli Scara."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.3.0" date="2021-03-25">
+    <ChangeItem category="Library" text="Change FastIo interface."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.2.0" date="2021-03-24">
+    <ChangeItem category="Library" text="Change safety interface."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.1.0" date="2021-03-24">
+    <ChangeItem category="Library" text="Change tool number in base interface."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.0.10" date="2021-03-19">
+    <ChangeItem category="Library" text="Optimize inverse kinematics Stäubli."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.0.1" date="2021-01-22">
+    <ChangeItem category="OOD"     text="Test version."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.0.0" date="2020-08-07">
+    <ChangeItem category="OOD"     text="Initial version Bundle 1.5."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.4.0" date="2019-01-10">
+    <ChangeItem category="Library" text="Handle rounding errors in transformation functions."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.3.0" date="2019-12-06">
+    <ChangeItem category="Library" text="Adjust inverse kinematics."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.2.0" date="2019-12-06">
+    <ChangeItem category="Library" text="Adjust inverse kinematics."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.1.0" date="2019-08-08">
+    <ChangeItem category="OOD"     text="Rename Atmo to Nexeed"/>
+    <ChangeItem category="OOD"     text="Dependency to AtmoIdManagerBase V1.3."/>
+    <ChangeItem category="Library" text="Implement inverse kinematics algorithm."/>
+    <ChangeItem category="Library" text="Implement algorithm to calc sphere with 4 points."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.2.0" date="2019-08-08">
+    <ChangeItem category="Translations"         text="Add Hungarian texts."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.1.0" date="2019-07-10">
+    <ChangeItem category="OOD"     text="First official 1.3 version."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.0.0" date="2019-03-29">
+    <ChangeItem category="Library" text="Change tool payload."/>
+    <ChangeItem category="Library" text="Add interface methods to set and load tool payload."/>
+    <ChangeItem category="Library" text="Add moment of inertia to specific informations."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.3.0" date="2019-03-15">
+    <ChangeItem category="Library" text="Add LastInfo and LastWarning in base interface."/>
+    <ChangeItem category="Library" text="Add info about arm power."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.2.0" date="2019-02-15">
+    <ChangeItem category="OSD" text="Change in structures."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.1.3" date="2019-02-15">
+    <ChangeItem category="Library" text="Fix error in ConfigArray functions."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.1.2" date="2019-01-21">
+    <ChangeItem category="Library" text="Optimize transformation functions."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.1.1" date="2019-01-03">
+    <ChangeItem category="Library" text="Add initial override value to specific informations."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.1.0" date="2018-11-27">
+    <ChangeItem category="Library" text="Change input parameters of safety interface."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.0.0" date="2018-11-26">
+    <ChangeItem category="Library" text="Change in robot point list structure."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.1.0" date="2018-11-13">
+    <ChangeItem category="Library" text="Released Version for Integrated Robotics V1.1 bundle."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.16" date="2018-10-24">
+    <ChangeItem category="Library" text="Change PROGRAMMABLE_ROBOT_NUM_SIGNS_SINGLE_ROBOT_CONFIG_PAR_VALUE to value 6"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.16" date="2018-10-24">
+  	<ChangeItem category="Library" text="Change PROGRAMMABLE_ROBOT_NUM_SIGNS_SINGLE_ROBOT_CONFIG_PAR_VALUE to value 6"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.12" date="2018-09-25">
+    <ChangeItem category="Library" text="Change in base interface."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.9" date="2018-09-14">
+    <ChangeItem category="Library" text="Change pointer in SpecificRobotInformations."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.8" date="2018-09-13">
+    <ChangeItem category="Library" text="Add set robot controller operation mode method in basic interface."/>
+    <ChangeItem category="Library" text="Add informations about robot IO's into SpecificRobotInformations."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.7" date="2018-09-07">
+    <ChangeItem category="Library" text="Change ABSOLUT to ABSOLUTE in ProgrammableRobotMoveMode"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.6" date="2018-08-23">
+    <ChangeItem category="OSD"     text="Add Enumerations.osd with ProgrammableRobotMoveMode and ProgrammableRobotRobotType"/>
+    <ChangeItem category="Library" text="Delete Fanuc interface flag in SpecificInformations. And change name of other flags"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.5" date="2018-08-10">
+    <ChangeItem category="Library" text="Change inputs palletizing algorithms."/>    
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.4" date="2018-08-08">
+    <ChangeItem category="Library" text="Add robot point list id of teached parameters to reference coordinate system."/>
+    <ChangeItem category="Library" text="Add enumeration for number of robot axis."/>
+    <ChangeItem category="Library" text="Modify the referencing algorithm to handle different euler notations."/>
+    <ChangeItem category="Library" text="Create an array for information of angle unit to handle e.g. scara robots with combination of rotation and ."/>
+    <ChangeItem category="Library" text="Create an array for information of angle unit to handle e.g. scara robots with combination of rotation and ."/>
+    <ChangeItem category="OOD"     text="Include structure and variable .osd file"/>
+    <ChangeItem category="OSD"     text="Get basic structures from ProgrammableRobot."/>
+  </ObjectVersion>  
+  <ObjectVersion version="1.1.0.3" date="2018-08-02">
+    <ChangeItem category="Library" text="Change enum pallet."/>
+    <ChangeItem category="Library" text="Bug: Add number of generated points in pallet."/>
+    <ChangeItem category="Library" text="Add pallet generating method for 2d pallet with 4 points."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.2" date="2018-07-31">
+    <ChangeItem category="Library" text="Adding round real method"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.1" date="2018-07-24">
+    <ChangeItem category="Library" text="Adding Flange transformation"/>
+    <ChangeItem category="Library" text="Adding math functions scalar product and vector magnitude"/>
+  </ObjectVersion>
+	<ObjectVersion version="1.1.0.0" date="2018-07-24">
+		<ChangeItem category="" text="Restruct of files and extending interfaces."/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.0.0" date="2018-03-16">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="WaveShareBoard" Id="{f0224f8d-53d1-4ca1-bdc6-e34763a29e19}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  Unit                         : WaveShareBoardUnit;
+  Extension                    : WaveShareBoardExtension;
+  SqC_WriteTorqueEnable        : SqC_WaveShareBoard_WriteTorqueEnable;
+  SqC_WriteGoalSpeed           : SqC_WaveShareBoard_WriteGoalSpeed;
+  SqC_WriteGoalPosition        : SqC_WaveShareBoard_WriteGoalPosition;
+  SqC_ReadPresentPosition      : SqC_WaveShareBoard_ReadPresentPosition;
+  SqC_SyncWriteRawGoalPosition : SqC_WaveShareBoard_SyncWriteRawGoalPosition;
+END_VAR
+
+VAR_GLOBAL CONSTANT
+  MAX_SERVOS      : DINT := 10;
+  /// Fehler ungültige Kommando ID
+  ERR_INVALID_CMD : DINT := -1;
+END_VAR
+////<END_OES_CODE>}}}
+
+
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

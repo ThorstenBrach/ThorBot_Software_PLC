@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrTrimEnd" Id="{e7654e76-8c9e-4db5-be95-1e8a02ff030e}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the given string without ending whitespaces
+FUNCTION StrTrimEnd : STRING(255)
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[WHILE (StrEndsWith(Str,' ' ))
+DO  
+  Str := LEFT(STR,LEN(Str)-1); 
+END_WHILE
+
+StrTrimEnd := Str;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

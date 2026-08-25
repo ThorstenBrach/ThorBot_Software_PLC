@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="2.0.14.0" date="2018-04-18">
+    <ChangeItem category="Documentation" text="Current documentation in german and english"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.13.0" date="2017-05-10">
+    <ChangeItem category="OOD"     text="added target system dependency"/>
+  </ObjectVersion>
+	<ObjectVersion version="2.0.12.0" date="2017-04-21">
+		<ChangeItem category="Translations" text="added Hungarian"/>
+	</ObjectVersion>
+	<ObjectVersion version="2.0.11.0" date="2017-04-05">
+		<ChangeItem category="" text="Add text.osd for the new slavestatistic functionality in the hmi control"/>
+	</ObjectVersion>
+	<ObjectVersion version="2.0.10.0" date="2016-11-24">
+		<ChangeItem category="Documentation" text="Current version in german and english"/>
+	</ObjectVersion>
+	<ObjectVersion version="2.0.2.0" date="2016-06-14">
+		<ChangeItem category="OOD" text="Changed default value of IssueErrorAsSoftError to be consistent with Profibus addon"/>
+		<ChangeItem category="OOD" text="Added actual documentation"/>
+	</ObjectVersion>
+	<ObjectVersion version="2.0.1.0" date="2015-01-22">
+		<ChangeItem category="OSD" text="Added OutImm to unit"/>
+	</ObjectVersion>
+	<ObjectVersion version="2.0.0.0" date="2015-08-20">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

@@ -1,0 +1,463 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="Показать данные PLC" />
+                  <Text Name="BackButton" Text="Назад" />
+                  <Text Name="SaveButton" Text="Сохранить" />
+                  <Text Name="SaveAsButton" Text="Сохранить как..." />
+                  <Text Name="FileLoadHeader" Text="Загрузить файл" />
+                  <Text Name="FileMismatch" Text="Файл не подходит для данной конфигурации!" />
+                  <Text Name="FileSaveAsHeader" Text="Сохранить файл как" />
+                  <Text Name="OpcMismatch" Text="Данные PLC не подходят для данной конфигурации!" />
+                  <Text Name="OverwriteQuestion" Text="Файл с таким именем уже существует. Перезаписать?" />
+                  <Text Name="YesButton" Text="Да" />
+                  <Text Name="NoButton" Text="Нет" />
+                  <Text Name="SaveChangesQuestion" Text="Файл изменен. Сохранить изменения?" />
+                  <Text Name="Cancel" Text="Отмена" />
+                  <Text Name="CancelButton" Text="Отмена" />
+                  <Text Name="DataEditor" Text="Редактирование данных" />
+                  <Text Name="OkButton" Text="OK" />
+                  <Text Name="ManualMenuHeading" Text="Выбор функций вручную" />
+                  <Text Name="BasPosHeading" Text="Исходное положение" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Диагностика магистральной шины" />
+                  <Text Name="FieldbusReady" Text="Магистральная шина готова" />
+                  <Text Name="MasterReady" Text="Контроллер шины готов" />
+                  <Text Name="AllSlavesOk" Text="Все управляемые исполнительные механизмы в норме" />
+                  <Text Name="CloseButton" Text="Закрыть" />
+                  <Text Name="Running" Text="работает" />
+                  <Text Name="Fault" Text="Ошибка" />
+                  <Text Name="Disabled" Text="неисправный" />
+                  <Text Name="StartCondition" Text="Условия запуска" />
+                  <Text Name="NoConfig" Text="Конфигурация не найдена!" />
+                  <Text Name="ReleaseCondition" Text="Условия запуска" />
+                  <Text Name="Expand" Text="Показать\nвсе" />
+                  <Text Name="SmartExpansion" Text="Только\nнедостающие" />
+                  <Text Name="Activate" Text="Активировать" />
+                  <Text Name="IoDiagnostics" Text="Диагностика EA" />
+                  <Text Name="FindButton" Text="Поиск..." />
+                  <Text Name="ShowButton" Text="Показать" />
+                  <Text Name="ClearButton" Text="Отменить\nввод" />
+                  <Text Name="NotFound" Text="Не найдено" />
+                  <Text Name="Diag" Text="Диагностика" />
+                  <Text Name="ConfigFlt" Text="Ошибка конфигурации" />
+                  <Text Name="Error" Text="Ошибка" />
+                  <Text Name="FltNo" Text="Номер" />
+                  <Text Name="CleanScreenMessage" Text="Удалить сообщение с экрана" />
+                  <Text Name="RemainingTime" Text="Оставшееся время:" />
+                  <Text Name="Seconds" Text="Сек." />
+                  <Text Name="UserManagement_NewPassword" Text="Новый пароль" />
+                  <Text Name="UserManagement_OldPassword" Text="Старый пароль" />
+                  <Text Name="UserManagement_LogOn" Text="Зарегистрироваться" />
+                  <Text Name="UserManagement_LogOff" Text="Выйти" />
+                  <Text Name="UserManagement_Password" Text="Пароль" />
+                  <Text Name="UserManagement" Text="Управление пользователя" />
+                  <Text Name="UserManagement_ChangePassword" Text="Изменить пароль" />
+                  <Text Name="UserManagement_User" Text="Пользователь" />
+                  <Text Name="UserManagement_UserName" Text="Имя пользователя:" />
+                  <Text Name="UserManagement_Twice" Text="(2 раза)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Удалить этого пользователя?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Создать пользователя" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Правка пользователя" />
+                  <Text Name="UserManagement_Rights" Text="Полномочия" />
+                  <Text Name="UserManagement_DataAccess" Text="Доступ к редактированию данных" />
+                  <Text Name="Shift" Text="Сдвиг" />
+                  <Text Name="Count" Text="Количество" />
+                  <Text Name="Percent" Text="Процент" />
+                  <Text Name="Begin" Text="Начало" />
+                  <Text Name="End" Text="Конец" />
+                  <Text Name="Target" Text="Заданная величина" />
+                  <Text Name="Sum" Text="Всего" />
+                  <Text Name="Io" Text="В норме" />
+                  <Text Name="Nio" Text="Всего не в норме" />
+                  <Text Name="TypesButton" Text="Последние\nустановленные\nтипы" />
+                  <Text Name="TypeNo" Text="Номер типа" />
+                  <Text Name="TimeSpan" Text="Период времени" />
+                  <Text Name="ActivateButton" Text="Активировать" />
+                  <Text Name="PanelInactive" Text="Панель управления деактивирована!" />
+                  <Text Name="PanelLocked" Text="Панель управления заблокирована!" />
+                  <Text Name="ActivePanel" Text="Активная панель:" />
+                  <Text Name="RecentTypes" Text="Последние установленные типы" />
+                  <Text Name="ShiftCounter" Text="Счетчик со сдвигом" />
+                  <Text Name="DisplayText" Text="Текст" />
+                  <Text Name="Device" Text="Устройство" />
+                  <Text Name="Source" Text="Источник:" />
+                  <Text Name="WaitForOMC" Text="Соединение с сервером OMC..." />
+                  <Text Name="IgnoreButton" Text="Пропустить" />
+                  <Text Name="RetryButton" Text="Повторить" />
+                  <Text Name="AlarmDetails" Text="Информация о сигналах тревоги" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Пошаговая диагностика" />
+                  <Text Name="EventHistoryWinHeading" Text="Журнал ошибок" />
+                  <Text Name="FilterButton" Text="Фильтр" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Время в минутах до автоматического выхода (0 = никогда)" />
+                  <Text Name="Messages" Text="Сообщения" />
+                  <Text Name="HideSubUnitMessages" Text="Деактивировать сообщения подчиненных объектов" />
+                  <Text Name="ShowSubUnitMessages" Text="Показать сообщения подчиненных объектов" />
+                  <Text Name="InstanceId" Text="ID экземпляра объекта" />
+                  <Text Name="Texts" Text="Тексты" />
+                  <Text Name="General" Text="Системный текст:" />
+                  <Text Name="InstanceSpecific" Text="Специфика экземпляра объекта:" />
+                  <Text Name="Enhanced" Text="Пользовательский текст:" />
+                  <Text Name="SituationSpecific" Text="В зависимости от ситуации (напр. последовательность или шаг):" />
+                  <Text Name="MessageDetails" Text="Подробности сообщения" />
+                  <Text Name="ChainInfo" Text="Информация о ЦПУ" />
+                  <Text Name="ChainOwner" Text="Владелец ЦПУ:" />
+                  <Text Name="ChainNo" Text="Цепочка:" />
+                  <Text Name="StepNo" Text="Номер шага:" />
+                  <Text Name="TimeStamp" Text="Временная метка:" />
+                  <Text Name="ObjectType" Text="Тип объекта:" />
+                  <Text Name="EventNo" Text="Номер события:" />
+                  <Text Name="TechInfo" Text="Техническая информация" />
+                  <Text Name="AdditionalText" Text="Дополнительный текст:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Выполнение этого действия требует прав администратора. Введите пароль:" />
+                  <Text Name="UserManagement_Users" Text="Пользователь" />
+                  <Text Name="UserManagement_DeleteUser" Text="Удалить пользователя" />
+                  <Text Name="MachineOperation" Text="Управление машиной" />
+                  <Text Name="VersionInfo" Text="Информация о версии" />
+                  <Text Name="FileInUse" Text="Невозможно открыть файл, так как он в настоящее время обрабатывается другим HMI!" />
+                  <Text Name="FileListError" Text="Ошибка при загрузке списка файлов!" />
+                  <Text Name="CreateArchiveError" Text="Ошибка при создании копии в архиве!" />
+                  <Text Name="Online" Text="Онлайн" />
+                  <Text Name="FileFormatError" Text="Недействительный формат файла!" />
+                  <Text Name="FileAccessError" Text="Ошибка при загрузке файла!" />
+                  <Text Name="NextError" Text="Следующая ошибка" />
+                  <Text Name="SearchIO" Text="Поиск входа/выхода..." />
+                  <Text Name="SearchPeripheral" Text="Поиск устройства ..." />
+                  <Text Name="PeripheralState" Text="Статус устройства" />
+                  <Text Name="IOState" Text="Статус входа/выхода" />
+                  <Text Name="NoComm" Text="Нет связи" />
+                  <Text Name="MissingLink" Text="Отсутствующая ссылка - порт" />
+                  <Text Name="LinkWithoutComm" Text="Ссылка без связи - порт" />
+                  <Text Name="UnknownLink" Text="Неизвестная ссылка - порт" />
+                  <Text Name="StateCheckActive" Text="Контроль статуса активирован" />
+                  <Text Name="Type" Text="Тип:" />
+                  <Text Name="Name" Text="Имя:" />
+                  <Text Name="Address" Text="Адрес:" />
+                  <Text Name="BusMasterOk" Text="Контроллер шины в норме" />
+                  <Text Name="BusReady" Text="Шина готова" />
+                  <Text Name="SlavesOk" Text="Исполнительные механизмы в норме" />
+                  <Text Name="ConfSlaves" Text="Сконфигурированные исполнительные механизмы:" />
+                  <Text Name="NbrSlaves" Text="Распознанные исполнительные механизмы:" />
+                  <Text Name="Counter" Text="Счетчик" />
+                  <Text Name="NoStateCheck" Text="Контроль статуса не поддерживается!" />
+                  <Text Name="Cursors" Text="Измерить" />
+                  <Text Name="Print" Text="Распечатать ..." />
+                  <Text Name="Export" Text="Экспорт ..." />
+                  <Text Name="Reload" Text="Загрузить заново" />
+                  <Text Name="Localization" Text="Локализация:" />
+                  <Text Name="OperationReleaseDenied" Text="Требования было отменено для" />
+                  <Text Name="OperationRequest" Text="Ждать право администрирования для" />
+                  <Text Name="OpReleaseReq" Text="Требуется право администрирования для" />
+                  <Text Name="Permit" Text="Принять" />
+                  <Text Name="Deny" Text="Отменить" />
+                  <Text Name="CurrentUser" Text="Текущий пользователь" />
+                  <Text Name="Language" Text="Язык" />
+                  <Text Name="DurationManualFunct" Text="Показать длительность ручных функций" />
+                  <Text Name="PrintScreen" Text="Распечатать скриншот" />
+                  <Text Name="SaveScreen" Text="Сохранить скриншот" />
+                  <Text Name="LockScreen" Text="Блокировка экрана" />
+                  <Text Name="EndHmi" Text="Завершить работу HMI" />
+                  <Text Name="Settings" Text="Настройки" />
+                  <Text Name="SystemFunctions" Text="Системные функции" />
+                  <Text Name="OpenApps" Text="Показать загруженные приложения" />
+                  <Text Name="ScreenshotSaved" Text="Скриншот был сохранен." />
+                  <Text Name="LicenseInfos" Text="Информация о лицензии" />
+                  <Text Name="Application" Text="Приложение" />
+                  <Text Name="Objects" Text="Объекты" />
+                  <Text Name="GeneralInfo" Text="Общая информация" />
+                  <Text Name="Version" Text="Версия" />
+                  <Text Name="CloseAll" Text="Закрыть все" />
+                  <Text Name="LoadedApps" Text="Загруженные приложения" />
+                  <Text Name="NoLoadedApps" Text="Приложения не загружены" />
+                  <Text Name="ShowUserRight" Text="Показать права пользователя" />
+                  <Text Name="ScreenLocked" Text="Экран заблокирован." />
+                  <Text Name="ScreenUnlockedIn" Text="Отмена блокировки через" />
+                  <Text Name="DeleteUser" Text="Действительно удалить «{0}»?" />
+                  <Text Name="Actions" Text="Действия" />
+                  <Text Name="RepeatPassword" Text="Повторить пароль" />
+                  <Text Name="ShowUser" Text="Показать пользователя" />
+                  <Text Name="NewUser" Text="Создать нового пользователя" />
+                  <Text Name="PwChanged" Text="Пароль был изменен." />
+                  <Text Name="UserAdded" Text="«{0}» успешно создан." />
+                  <Text Name="NewUserHeader" Text="Новый пользователь" />
+                  <Text Name="UserRights" Text="Права пользователя" />
+                  <Text Name="AppStopsResponding" Text="Приложение не реагирует." />
+                  <Text Name="NoLanguageSelected" Text="Не выбран язык" />
+                  <Text Name="SetStartView" Text="Не сохранять активный вид в качестве начального" />
+                  <Text Name="NoStartViewSet" Text="В настоящий момент не выбран начальный вид" />
+                  <Text Name="StartView" Text="Начальный вид" />
+                  <Text Name="plcRuntimeInStop" Text="Рабочий цикл ПЛК остановлен!" />
+                  <Text Name="plcRuntimesInStop" Text="Следующие рабочие циклы ПЛК остановлены:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Нет связи с рабочим циклом ПЛК!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Нет связи со следующими рабочими циклами ПЛК:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Отсутствует связь с сервером OMC!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Нет связи со следующими серверами OMC:" />
+                  <Text Name="Hints" Text="Указания и советы" />
+                  <Text Name="Hint" Text="Указание" />
+                  <Text Name="HintsToSolution" Text="Указание к сообщению" />
+                  <Text Name="HintTitle" Text="Заголовок" />
+                  <Text Name="HintComment" Text="Комментарий" />
+                  <Text Name="NoHintsFound" Text="Ни одного указания не найдено!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Сбой соединения с учебным порталом!" />
+                  <Text Name="SaveHintsOk" Text="Указания успешно сохранены!" />
+                  <Text Name="SaveHintsHeader" Text="Учебный портал" />
+                  <Text Name="SaveHintsFailed" Text="Сохранение указаний не удалось!" />
+                  <Text Name="SaveHintChanges" Text="Сохранить изменения?" />
+                  <Text Name="HintTranslation" Text="Перевести указание на текущий язык?" />
+                  <Text Name="Translation" Text="Перевод" />
+                  <Text Name="ActiveStep" Text="Активный шаг" />
+                  <Text Name="SubChain" Text="Подцепочка" />
+                  <Text Name="Mode" Text="Режим работы" />
+                  <Text Name="Command" Text="Команда" />
+                  <Text Name="LastActiveSequence" Text="Последняя активная цепочка шагов" />
+                  <Text Name="FileIsReadonly" Text="Ошибка сохранения. Файл только для чтения!" />
+                  <Text Name="ExitHmi" Text="Закрыть ЧМИ?" />
+                  <Text Name="QuestionExitHmi" Text="Вы хотите закрыть ЧМИ?" />
+                  <Text Name="ScreenshotTool" Text="Инструмент для сохранения снимков экрана" />
+                  <Text Name="Create" Text="Создать" />
+                  <Text Name="FrequentlyUsed" Text="Часто используемые" />
+                  <Text Name="Operation" Text="Работа" />
+                  <Text Name="Misc" Text="Разное" />
+                  <Text Name="System" Text="Система" />
+                  <Text Name="Apps" Text="Приложения" />
+                  <Text Name="Devices" Text="Устройства" />
+                  <Text Name="NoLicense" Text="Лицензия на Control plus не найдена. Проверьте информацию о лицензии." />
+                  <Text Name="More" Text="Подробнее" />
+                  <Text Name="Functions" Text="Функции" />
+                  <Text Name="Machine" Text="Машина" />
+                  <Text Name="Status" Text="Состояние" />
+                  <Text Name="CloseAppDialog_Header" Text="Закрыть приложение?" />
+                  <Text Name="CloseAppDialog" Text="Вы действительно хотите выйти из приложения? Приложение больше не будет работать в фоновом режиме на вашем устройстве, пока вы не откроете его снова." />
+                  <Text Name="Administration" Text="Управление" />
+                  <Text Name="Station" Text="Станция" />
+                  <Text Name="Module" Text="Имя модуля" />
+                  <Text Name="PerformanceClass" Text="Класс исполнения:" />
+                  <Text Name="HardwareId" Text="Идентификационный код оборудования:" />
+                  <Text Name="FeatureName" Text="Название функции" />
+                  <Text Name="ExpirationDate" Text="Дата истечения срока" />
+                  <Text Name="LicServerUnavailable" Text="Сервер лицензий недоступен!" />
+                  <Text Name="PartsInComparision" Text="Разницаs" />
+                  <Text Name="Good" Text="Хорош." />
+                  <Text Name="Bad" Text="Плох." />
+                  <Text Name="CommLost" Text="Нет подключения к сервису" />
+                  <Text Name="WaitForData" Text="Ожидание данных" />
+                  <Text Name="CurrentTarget" Text="от текущей цели" />
+                  <Text Name="Average" Text="Средн." />
+                  <Text Name="TargetCycle" Text="Целевой цикл" />
+                  <Text Name="CurrentCycle" Text="Текущий цикл" />
+                  <Text Name="Minutes" Text="минут" />
+                  <Text Name="TheLast" Text="последн." />
+                  <Text Name="CycleTimeOverrunIn" Text="Превышение через" />
+                  <Text Name="CycleTime" Text="Время цикла" />
+                  <Text Name="PartCounter" Text="Счетчик деталей" />
+                  <Text Name="CurrentlyNoMessages" Text="Нет активных сообщений" />
+                  <Text Name="Simulation" Text="Моделирование" />
+                  <Text Name="SimStateMismatch" Text="Состояние моделирования конфигурации ИЧМ не соответствует запущенной программе ПЛК" />
+                  <Text Name="SimConfigError" Text="Конфигурация ИЧМ находится в режиме моделирования, но состояние моделирования ПЛК не может быть определено" />
+                  <Text Name="SelectFolder" Text="Выбрать папку" />
+                  <Text Name="FallbackOnStatus" Text="В случае отсутствия активности вернитесь на страницу состояния" />
+                  <Text Name="NoLicenseText" Text="Лицензия отсутствует" />
+                  <Text Name="NoShiftMode" Text="Модель сдвига не определена!" />
+                  <Text Name="ResetFreqUserData" Text="Сбросить архивные данные" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Вы действительно хотите сбросить архивные данные?" />
+                  <Text Name="Search" Text="Поиск" />
+                  <Text Name="SearchInAllCategories" Text="Поиск по всем категориям" />
+                  <Text Name="SearchResult" Text="Поиск результатов" />
+                  <Text Name="SelectAll" Text="Выбрать все" />
+                  <Text Name="Close3DNav" Text="Закрыть 3D Navigation" />
+                  <Text Name="DeviceTypes" Text="Типы устройств" />
+                  <Text Name="PerfClassError" Text="Класс исполнения лицензии на control plus недостаточен для обнаруженного оборудования!" />
+                  <Text Name="NoCpLicFound" Text="Лицензия control plus не найдена!" />
+                  <Text Name="LogFile" Text="Файл журнала" />
+                  <Text Name="Designator" Text="Обозначение:" />
+                  <Text Name="Discard" Text="Отмена" />
+                  <Text Name="ProjectVersion" Text="Версия проекта:" />
+                  <Text Name="VersionMismatch" Text="Несоответствие версий конфигурации HMI и программы ПЛК" />
+                  <Text Name="ShowEventHistory" Text="Показать историю сообщений" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="192" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="189" />
+                      <Text Name="cmd0_12" Text="187" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="89" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="219" />
+                      <Text Name="cmd1_11" Text="221" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="186" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="220" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="90" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="191" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="Ё" />
+                  <Text Name="cmd0_01" Text="!\n1" />
+                  <Text Name="cmd0_02" Text="&quot;\n2" />
+                  <Text Name="cmd0_03" Text="№\n3" />
+                  <Text Name="cmd0_04" Text=";\n4" />
+                  <Text Name="cmd0_05" Text=":\n6" />
+                  <Text Name="cmd0_06" Text="?\n7" />
+                  <Text Name="cmd0_07" Text="&amp;\n7" />
+                  <Text Name="cmd0_08" Text="*\n8" />
+                  <Text Name="cmd0_09" Text="(\n9" />
+                  <Text Name="cmd0_10" Text=")\n0" />
+                  <Text Name="cmd0_11" Text="_\n-" />
+                  <Text Name="cmd0_12" Text="+\n=" />
+                  <Text Name="cmd1_00" Text="Й" />
+                  <Text Name="cmd1_01" Text="Ц" />
+                  <Text Name="cmd1_02" Text="У" />
+                  <Text Name="cmd1_03" Text="К" />
+                  <Text Name="cmd1_04" Text="Е" />
+                  <Text Name="cmd1_05" Text="Н" />
+                  <Text Name="cmd1_06" Text="Г" />
+                  <Text Name="cmd1_07" Text="Ш" />
+                  <Text Name="cmd1_08" Text="Щ" />
+                  <Text Name="cmd1_09" Text="З" />
+                  <Text Name="cmd1_10" Text="Х" />
+                  <Text Name="cmd1_11" Text="Ъ" />
+                  <Text Name="cmd2_00" Text="Ф" />
+                  <Text Name="cmd2_01" Text="Ы" />
+                  <Text Name="cmd2_02" Text="В" />
+                  <Text Name="cmd2_03" Text="А" />
+                  <Text Name="cmd2_04" Text="П" />
+                  <Text Name="cmd2_05" Text="Р" />
+                  <Text Name="cmd2_06" Text="О" />
+                  <Text Name="cmd2_07" Text="Л" />
+                  <Text Name="cmd2_08" Text="Д" />
+                  <Text Name="cmd2_09" Text="Ж" />
+                  <Text Name="cmd2_10" Text="Э" />
+                  <Text Name="cmd2_11" Text="/\n\" />
+                  <Text Name="cmd3_00" Text="/\n\" />
+                  <Text Name="cmd3_01" Text="Я" />
+                  <Text Name="cmd3_02" Text="Ч" />
+                  <Text Name="cmd3_03" Text="С" />
+                  <Text Name="cmd3_04" Text="М" />
+                  <Text Name="cmd3_05" Text="И" />
+                  <Text Name="cmd3_06" Text="Т" />
+                  <Text Name="cmd3_07" Text="Ь" />
+                  <Text Name="cmd3_08" Text="Б" />
+                  <Text Name="cmd3_09" Text="Ю" />
+                  <Text Name="cmd3_10" Text=",\n." />
+                  <Text Name="cmdEnter" Text="возвращение" />
+                  <Text Name="cmdSpace" Text="Космос" />
+                  <Text Name="tabDecInput" Text="\nчисловой" />
+                  <Text Name="tabDirectInput" Text="дополнительный" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Texts>
+              <Text Name="FirstDayOfWeek" Text="2" />
+              <Text Name="FirstWeekOfYear" Text="2" />
+            </Texts>
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="dd.MM.yy" />
+                  <Text Name="LongDate" Text="dd.MM.yyyy" />
+                  <Text Name="NamedShortDate" Text="ddd, d. MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d. MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

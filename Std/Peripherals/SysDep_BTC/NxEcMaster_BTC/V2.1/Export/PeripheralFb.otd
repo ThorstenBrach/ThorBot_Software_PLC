@@ -1,0 +1,114 @@
+﻿<%using Bosch.OpCon.Engineering.Types %>
+<%para F6970531-BED8-4F7D-B789-1CD649AC4711; slaveCount %>
+<* FunctionBlock name="<%= @this.Name %>" extends="<%= @this.BaseType %>"  pragma="attribute 'call_after_init'" path="<%= @this.Path %>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+////<OES_CODE MergeId="Declaration1">{{{
+VAR_INPUT
+  /// State check flag each slave
+  StateCheck               : ARRAY [1..<%=slaveCount.FullName %>] OF BOOL := [<%=slaveCount.FullName %>(TRUE)];
+  /// State check flag link lost each slave
+  StateCheckLinkLost       : ARRAY [1..<%=slaveCount.FullName %>] OF BOOL := [<%=slaveCount.FullName %>(TRUE)];
+  /// Issue WcState events
+  SlaveIssueWcStateEvents  : ARRAY [1..<%=slaveCount.FullName %>] OF BOOL := [<%=slaveCount.FullName %>(TRUE)];
+  /// Issue CRC state events
+  SlaveIssueCrcStateEvents : ARRAY [1..<%=slaveCount.FullName %>] OF BOOL := [<%=slaveCount.FullName %>(TRUE)];
+END_VAR
+VAR_OUTPUT CONSTANT
+  // Index for each slave (e.g. for enabling/disabling state check)
+<%
+  int j = 1;
+  foreach (var peripheral in @ownerPeripheral.PhysicalSlaveList)
+  {
+    if (peripheral.Disabled)
+    {
+      if (peripheral.PeripheralInstance != null)
+      { %>
+  /// <%=peripheral.Name%>
+//IDX<%=peripheral.PeripheralInstance.Name%> <% *luAssign* %>: DISABLED
+<%    }
+    }
+    else
+    {
+      if (peripheral.PeripheralInstance != null)
+      { %>
+  /// <%=peripheral.Name%>
+  IDX<%=peripheral.PeripheralInstance.Name%> <% *luAssign* %>: UINT := <%=j%>;
+<%    }
+      j++;
+    }
+  } %>
+END_VAR
+VAR
+  /// Peripheral interface each slave for master -> slave communication
+  {attribute 'hide'}
+  _slavePeripheral : ARRAY [1..<%=slaveCount.FullName %>] OF IOpconEcSlave;
+  /// Standard parameters each slave (updated once at startup)
+  {attribute 'hide'}
+  _slaveStdPar     : ARRAY [1..<%=slaveCount.FullName %>] OF OpconEcSlaveStdPar;
+  /// Handling data each slave  
+  {attribute 'hide'}
+  _slaveHandling   : ARRAY [1..<%=slaveCount.FullName %>] OF OpconEcSlaveHandling;
+  /// Count of CRC errors each slave for comparison
+  {attribute 'hide'}
+  _slaveCrcOld     : ARRAY [1..<%=slaveCount.FullName %>] OF OpconEcSlavePortCounter;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="OnInitHierarchy" type="VOID" accessSpecifier="PUBLIC" comment="Called when the peripherals are added. Internal usage, do NOT call from outside!" *>
+<* DeclarationEnd *>
+////<OES_CODE MergeId="AddPeripheral">{{{
+
+//Assign CRC check flag on master
+<%=@ownerPeripheral.PeripheralInstance.FullName%>.CrcCheckIsConfigured := <%=@ownerPeripheral.ContinuousCrcCheck.ToString().ToUpperInvariant()%>;
+
+<%
+  foreach (var peripheral in @ownerPeripheral.PhysicalSlaveList)
+  {
+    if(peripheral.Disabled)
+    {
+      if(peripheral.PeripheralInstance != null &&
+         peripheral.PeripheralInstance.DefinitionType is CodeEntityDrop &&
+         ((CodeEntityDrop)peripheral.PeripheralInstance.DefinitionType).DerivesFrom("OpconEcSlave"))
+      { %>
+// <%=peripheral.PeripheralInstance.FullName%>.EcStdPar.FinalState := OCEC_DEVICE_STATE_<%=peripheral.FinalState%>;
+// <%=peripheral.PeripheralInstance.FullName%>.EcStdPar.Timeout    := DWORD_TO_TIME(<%=peripheral.Timeout_I2P%> + <%=peripheral.Timeout_P2S2O%>);
+// AddPeripheral(<%=peripheral.PeripheralInstance.FullName%>, IDX<%=peripheral.PeripheralInstance.Name%>);
+
+<%    }
+    }
+    else
+    {
+      if(peripheral.PeripheralInstance != null &&
+         peripheral.PeripheralInstance.DefinitionType is CodeEntityDrop &&
+         ((CodeEntityDrop)peripheral.PeripheralInstance.DefinitionType).DerivesFrom("OpconEcSlave"))
+      { %>
+<%=peripheral.PeripheralInstance.FullName%>.EcStdPar.FinalState := OCEC_DEVICE_STATE_<%=peripheral.FinalState%>;
+<%=peripheral.PeripheralInstance.FullName%>.EcStdPar.Timeout    := DWORD_TO_TIME(<%=peripheral.Timeout_I2P%> + <%=peripheral.Timeout_P2S2O%>);
+AddPeripheral(<%=peripheral.PeripheralInstance.FullName%>, IDX<%=peripheral.PeripheralInstance.Name%>);
+
+<%    }
+    }
+  } %>
+////<END_OES_CODE>}}}
+<* method name="SetInstanceBufferData" type="VOID" accessSpecifier="PROTECTED" Overwrite="True" pragma="attribute 'call_after_init'" comment="Set instance buffer data. No need to call base class." *>
+<* DeclarationEnd *>
+_instBufferData.SlaveCount                := <%=slaveCount.FullName %>;
+_instBufferData.pStateCheck               := ADR(StateCheck); 
+_instBufferData.pStateCheckLinkLost       := ADR(StateCheckLinkLost); 
+_instBufferData.pSlaveIssueWcStateEvents  := ADR(SlaveIssueWcStateEvents); 
+_instBufferData.pSlaveIssueCrcStateEvents := ADR(SlaveIssueCrcStateEvents);
+_instBufferData.pSlaveAddress             := ADR(SlaveAddress); 
+_instBufferData.pSlaveItemDesignator      := ADR(SlaveItemDesignator); 
+_instBufferData.pSlaveLinkState           := ADR(SlaveLinkState); 
+_instBufferData.pSlaveDeviceState         := ADR(SlaveDeviceState); 
+_instBufferData.pSlaveStateCheck          := ADR(SlaveStateCheck);
+_instBufferData.pSlaveWcState             := ADR(SlaveWcState);
+_instBufferData.pSlaveWcStateErrorCnt     := ADR(SlaveWcStateErrorCnt);
+_instBufferData.pSlaveLinkLostCnt         := ADR(SlaveLinkLostCnt);
+_instBufferData.pSlaveCrcCnt              := ADR(SlaveCrcCnt);
+
+_instBufferData.piSlavePeripheral         := ADR(_slavePeripheral);
+_instBufferData.pSlavePar                 := ADR(_slaveStdPar);
+_instBufferData.pSlaveHandling            := ADR(_slaveHandling);
+_instBufferData.pSlaveCrcOld              := ADR(_slaveCrcOld);

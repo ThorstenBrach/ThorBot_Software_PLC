@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrToLower" Id="{2552e9d7-9c1f-4111-9793-0aa3207f224f}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the given string in lower case
+FUNCTION StrToLower : STRING(255)
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[Str := StrReplace(Str,'A','a');
+Str := StrReplace(Str,'B','b');
+Str := StrReplace(Str,'C','c');
+Str := StrReplace(Str,'D','d');
+Str := StrReplace(Str,'E','e');
+Str := StrReplace(Str,'F','f');
+Str := StrReplace(Str,'G','g');
+Str := StrReplace(Str,'H','h');
+Str := StrReplace(Str,'I','i');
+Str := StrReplace(Str,'J','j');
+Str := StrReplace(Str,'K','k');
+Str := StrReplace(Str,'L','l');
+Str := StrReplace(Str,'M','m');
+Str := StrReplace(Str,'N','n');
+Str := StrReplace(Str,'O','o');
+Str := StrReplace(Str,'P','p');
+Str := StrReplace(Str,'Q','q');
+Str := StrReplace(Str,'R','r');
+Str := StrReplace(Str,'S','s');
+Str := StrReplace(Str,'T','t');
+Str := StrReplace(Str,'U','u');
+Str := StrReplace(Str,'V','v');
+Str := StrReplace(Str,'W','w');
+Str := StrReplace(Str,'X','x');
+Str := StrReplace(Str,'Y','y');
+Str := StrReplace(Str,'Z','z');
+                                
+StrToLower := Str;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

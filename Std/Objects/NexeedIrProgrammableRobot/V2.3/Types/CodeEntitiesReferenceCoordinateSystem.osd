@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+    <CodeEntity name="ProgrammableRobotWizardManagerRefCoordSystem" baseType="ProgrammableRobotWizardManagerTemplate">
+      <Item name="SelectedReferenceCoordinateSystemBaseSystemName"                 varType="STRING" />
+      <Item name="SelectedReferenceCoordinateSystemComment"                        varType="STRING" />
+      <Item name="SelectedReferenceCoordinateSystemValues"                         structRef="ProgrammableRobotCartesianCoordinates" />
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotWizardRefCoordSystem">
+      <Item name="ReferenceCoordinateSystemName"                        varType="STRING" />
+      <Item name="ReferenceCoordinateSystemCurrentName"                 varType="STRING" />
+      <Item name="_stepBase"                                            structRef="ProgrammableRobotWizardStepRefCoordSystemsBase" />
+      <Item name="_stepEditOptions"                                     structRef="ProgrammableRobotWizardStepRefCoordSystemsEditOptions" />
+      <Item name="_stepTool"                                            structRef="ProgrammableRobotWizardStepRefCoordSystemsTool" />
+      <Item name="_stepEditManual"                                      structRef="ProgrammableRobotWizardStepRefCoordSystemsEditManual" />
+      <Item name="_stepEditCurrPos"                                     structRef="ProgrammableRobotWizardStepRefCoordSystemsEditCurrPos" />
+      <Item name="_stepEdit3Points"                                     structRef="ProgrammableRobotWizardStepRefCoordSystemsEdit3Points" />
+      <Item name="_stepTest"                                            structRef="ProgrammableRobotWizardStepRefCoordSystemsTest" />
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotWizardStepRefCoordSystemsBase">
+      <Item name="BaseSystemNotInList"                                 varType="BOOL" />
+      <Item name="TakeSystemFromList"                                  varType="BOOL" />
+      <Item name="UseRcs"                                              varType="BOOL" />
+      <Item name="UseFlange"                                           varType="BOOL" />
+      <Item name="UseSystemInList"                                     varType="BOOL" />
+      <Item name="UseNotRcs"                                           varType="BOOL" />
+      <Item name="EnableReuseRefSystemButton"                          varType="BOOL" />
+      <Item name="BaseSystemNotValid"                                  varType="BOOL" />
+      <Item name="NameRobotReferenceCoordinateSystem"                  varType="STRING" />
+      <Item name="NameFlangeReferenceCoordinateSystem"                 varType="STRING" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRefCoordSystemsEditOptions">
+      <Item name="EditOptionManual"                                 varType="BOOL" />
+      <Item name="EditOptionTakeCurrentPosition"                    varType="BOOL" />
+      <Item name="EditOptionTeach3Points"                           varType="BOOL" />
+      <Item name="EditOptionManualAvailable"                        varType="BOOL" />
+      <Item name="EditOptionTakeCurrentPositionAvailable"           varType="BOOL" />
+      <Item name="EditOptionTeach3PointsAvailable"                  varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRefCoordSystemsTool">
+      <Item name="UseToolFlange"                                        varType="BOOL" />
+      <Item name="UseNotToolFlange"                                     varType="BOOL" />
+      <Item name="EnableReuseToolButton"                                varType="BOOL" />
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotWizardStepRefCoordSystemsEditManual">
+      <Item name="ReferenceCoordinateSystemManualInput"             structRef="ProgrammableRobotCartesianCoordinates" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRefCoordSystemsEditCurrPos">
+      <Item name="ReferenceCoordinateSystemSetPosition"             structRef="ProgrammableRobotCartesianCoordinates" />
+      <Item name="TakeCurrentPosition"                              varType="BOOL" />
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"      varType="DINT" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRefCoordSystemsEdit3Points">
+      <Item name="TakeCurrentPosition"                                          varType="BOOL" />      
+      <Item name="PointOriginSelected"                                          varType="BOOL" />
+      <Item name="PointXSelected"                                               varType="BOOL" />
+      <Item name="PointYSelected"                                               varType="BOOL" />
+      <Item name="PointOriginSet"                                               varType="BOOL" />
+      <Item name="PointXSet"                                                    varType="BOOL" />
+      <Item name="PointYSet"                                                    varType="BOOL" />
+      <Item name="ReferenceCoordinateSystemCreationPoints"                      structRef="ProgrammableRobotPalletCreationPoints" />
+      <Item name="SelectedReferenceCoordinateSystemCreationPoint"               structRef="ProgrammableRobotPoint" />
+      <Item name="OpenCurrentPointDetails"                                      varType="BOOL" />
+      <Item name="CloseCurrentPointDetails"                                     varType="BOOL" />
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"                  varType="DINT" />
+      <Item name="SelectedRobotPointSet"                                        varType="BOOL" />
+      <Item name="OpenAndSetOffsetFunction"                                     varType="BOOL" />
+      <Item name="EditButtonsEnabled"                                           varType="BOOL" />
+      <Item name="CurrentSystemValid"                                           varType="BOOL" />
+      <Item name="CurrentSystemValidVisible"                                    varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepRefCoordSystemsTest">
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"          varType="DINT" />
+    </CodeEntity>
+	</TypesDef>
+</OpconStdDefinition>

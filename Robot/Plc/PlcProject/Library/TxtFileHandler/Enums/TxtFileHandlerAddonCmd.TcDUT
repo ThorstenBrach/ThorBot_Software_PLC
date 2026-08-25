@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="TxtFileHandlerAddonCmd" Id="{4ef95d23-42ac-4e8a-9711-3ce95d152215}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+TYPE TxtFileHandlerAddonCmd :
+(
+  /// Undefined
+  UNDEFINED   := 0,
+  /// Create file
+	CREATE_FILE := 1,
+  /// Read file
+  READ_FILE   := 2,
+  /// Write file
+  WRITE_FILE  := 3
+)BYTE;
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,17 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="288, 312" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Grid wfml:ID="Mod_Grid1" HeaderVisible="False" RowHeight="56" BorderStyle="FixedSingle" Location="0, 0" Size="280, 310" TabIndex="516">
+        <property.Columns>
+          <GridColumnInfo Alignment="MiddleLeft" Width="160" NumericFormat="{0:F0}" EnumMaxValue="0" EnumMinValue="0">
+            <property.VWItemColumnData Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseSelectValidRefSystem.SystemListName" />
+          </GridColumnInfo>
+        </property.Columns>
+        <property.VWItemSelectedRow Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseSelectValidRefSystem.SelectedSystemIndex" />
+      </Mod_Grid>
+    </property.Controls>
+  </SmartControl>
+</wfml>

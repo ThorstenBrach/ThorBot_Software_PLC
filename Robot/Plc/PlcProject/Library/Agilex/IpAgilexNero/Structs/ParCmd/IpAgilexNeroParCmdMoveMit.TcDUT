@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdMoveMit" Id="{2ac57c15-936d-4451-8085-5119bad0620b}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdMoveMit :
+STRUCT
+  /// Joint index
+  JointIndex : DINT;
+  /// Desired joint position
+  PDes       : LREAL;
+  /// Desired joint velocity
+  VDes       : LREAL;
+  /// Proportional gain
+  Kp         : LREAL;
+  /// Derivative gain
+  Kd         : LREAL;
+  /// Feed-forward torque
+  TFf        : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

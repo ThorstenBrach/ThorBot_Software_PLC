@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroArmStatus" Id="{987aaf65-6672-41cb-a33a-ccb3b1140dff}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroArmStatus :
+(
+  NORMAL                                := 0,
+  EMERGENCY_STOP                        := 1,
+  NO_SOLUTION                           := 2,
+  SINGULARITY_POINT                     := 3,
+  TARGET_POS_EXCEEDS_LIMIT              := 4,
+  JOINT_COMMUNICATION_ERR               := 5,
+  JOINT_BRAKE_NOT_RELEASED              := 6,
+  COLLISION_OCCURRED                    := 7,
+  OVERSPEED_DURING_TEACHING_DRAG        := 8,
+  JOINT_STATUS_ERR                      := 9,
+  OTHER_ERR                             := 10,
+  TEACHING_RECORD                       := 11,
+  TEACHING_EXECUTION                    := 12,
+  TEACHING_PAUSE                        := 13,
+  MAIN_CONTROLLER_NTC_OVER_TEMPERATURE  := 14,
+  RELEASE_RESISTOR_NTC_OVER_TEMPERATURE := 15,
+  UNKNOWN                               := 255
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

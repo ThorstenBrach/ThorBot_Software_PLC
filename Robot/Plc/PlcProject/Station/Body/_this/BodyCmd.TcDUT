@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="BodyCmd" Id="{0a248d06-723b-41aa-9e98-4e8f275bfc83}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE BodyCmd :
+(
+  UNDEFINED := 0,
+  TEST,
+  HOME,
+  PICK,
+  PICK_AFTER,
+  PLACE,
+  PLACE_AFTER
+) BYTE;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

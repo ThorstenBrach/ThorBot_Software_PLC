@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="WaveShareBoardCmdResult" Id="{cd8b3f78-b37b-43b7-af7f-293cc71875d5}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE WaveShareBoardCmdResult :
+(
+  ERR := -1,
+  OK
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

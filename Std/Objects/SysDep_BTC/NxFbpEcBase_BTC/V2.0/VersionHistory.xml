@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="2.0.66.0" date="2024-03-04">
+    <ChangeItem category="Translation" text="Czech translations added" textDe="Tschechische Übersetzungen hinzugefügt"/>
+    <ChangeItem category="Maintenance" text="Change library vendor to Bosch Group" textDe="Änderung Vendor in Bibliothek zu Bosch Group"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.65.0" date="2022-06-15">
+    <ChangeItem category="NewFeature" text="Renamed all internal variables named 'Class' that do not affect interfaces (new IEC keywords compiler info)" textDe="Alle internen Variablen mit dem Name 'Class' umbenannt (Compiler Info neue IEC Schlüsselworte)"/>
+    <ChangeItem category="" text="Moved OpconEcMasterAddon to OSD file of system independent NxFpbEcBase" textDe="OpconEcMasterAddon in OSD-Datei der systemunabhängigen NxFbpEcBase verschoben"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.64.0" date="2021-11-23">
+    <ChangeItem category="Translation" text="Chinese translations added" textDe="Chinesische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.63.0" date="2020-09-29">
+    <ChangeItem category="Library" text="Bugfix: throw error if instance exceeds OCEC_MAX_MASTER"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.62.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.61.0" date="2019-02-20">
+    <ChangeItem category="Translation" text="Serbian translations added" textDe="Serbische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.60.0" date="2018-07-27">
+    <ChangeItem category="Library" text="Preparation for compiler 4022 - removed attribute 'hide_all_locals', 'hide' from %I*, %Q* variables"/>
+    <ChangeItem category="Library" text="Bugfix events are not thrown for missing slaves after re-enabling check"/>
+    <ChangeItem category="Library" text="Additional flags for hotplug handling"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.52.0" date="2018-03-29">
+    <ChangeItem category="OOD" text="Removed documentation (moved up to system independent level)"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.51.0" date="2018-03-15">
+    <ChangeItem category="Documentation" text="Current version in german"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.50.0" date="2018-02-09">
+    <ChangeItem category="Library" text="added support for SoE command procedures"/>
+    <ChangeItem category="Library" text="Bugfix SoeRead did not work after SoeWrite"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.40.0" date="2018-01-26">
+    <ChangeItem category="OOD" text="reorganized object definitions"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.31.0" date="2017-12-04">
+    <ChangeItem category="Library" text="removed split for multi target compilation due to incompatibility of existing peripherals"/>
+    <ChangeItem category="OOD" text="removed split for multi target compilation due to incompatibility of existing peripherals"/>
+    <ChangeItem category="OSD" text="Configured variables for HMI usage (necessary for OES 4.7 or later)"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.30.0" date="2017-11-17">
+    <ChangeItem category="Library" text="added method OpconEcSlave.CancelPendingCalls()"/>
+    <ChangeItem category="Library" text="corrected compiler 4022 error"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.20.0" date="2017-08-09">
+    <ChangeItem category="OOD" text="additional dependencies for multi target compilation"/>
+    <ChangeItem category="Library" text="additional dependencies for multi target compilation"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.15.0" date="2017-04-24">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.14.0" date="2017-04-21">
+    <ChangeItem category="Translation" text="Hungarian translations added" textDe="Ungarische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.13.0" date="2017-03-07">
+    <ChangeItem category="Translation" text="French translations added" textDe="Französische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.12.0" date="2017-02-16">
+    <ChangeItem category="Library" text="Added flags for disabling WcState, CRC state events"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.11.0" date="2017-02-06">
+    <ChangeItem category="Translation" text="Czech translations added" textDe="Tschechische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.10.0" date="2016-11-24">
+    <ChangeItem category="Library" text="Checked with 4020.28, removed unused variables"/>
+    <ChangeItem category="Documentation" text="Current version in german and english"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.6.0" date="2016-08-24">
+    <ChangeItem category="Translation" text="Hungarian translations added" textDe="Ungarische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.5.0" date="2016-06-14">
+    <ChangeItem category="Library" text="Bugfix : rMasterAddress is no reference"/>
+    <ChangeItem category="Library" text="Bugfix : IssueErrorAsSoftError has wrong logic, changed initial value"/>
+    <ChangeItem category="Library" text="Bugfix : OnFbpErrorEnter() is called only once, doesn't evaluate return value of OnEcErrorEnter"/>
+    <ChangeItem category="Library" text="Bugfix : Reset() doesn't return return code of base class"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.4.0" date="2016-02-18">
+    <ChangeItem category="Library" text="Recompile due to change in OpconFbpBase"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.3.0" date="2016-01-27">
+    <ChangeItem category="Library" text="Corrected placeholders for libs"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.2.0" date="2016-01-27">
+    <ChangeItem category="Library" text="Bugfix: Legacy slave was no scanned if it was the last EtherCAT slave"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.1.0" date="2015-12-02">
+    <ChangeItem category="OOD" text="added references to Beckhoff library objects"/>
+  </ObjectVersion>
+  <ObjectVersion version="2.0.0.0" date="2015-08-20">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

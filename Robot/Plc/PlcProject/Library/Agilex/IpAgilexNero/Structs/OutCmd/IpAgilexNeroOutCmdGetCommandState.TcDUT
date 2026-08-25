@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetCommandState" Id="{16967f3b-379d-4024-9afa-21d3d3fa7cc4}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetCommandState :
+STRUCT
+  /// Motion ID
+  MotionID    : DINT;
+  /// Command state
+  State       : STRING(16);
+  /// Accepted timestamp
+  AcceptedAt  : LREAL;
+  /// Completed timestamp
+  CompletedAt : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

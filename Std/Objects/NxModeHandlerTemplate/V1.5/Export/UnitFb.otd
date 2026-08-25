@@ -1,0 +1,107 @@
+﻿<%para D4D097AE-4669-4C3B-8509-0D3E4E05724F; OnUnitOperationalEnter %>
+<%para 6BAC754D-FE53-47C2-BA3F-8471B7F285A7; OnUnitOperationalLeave %>
+<%para 7BE2C396-1328-4A5C-921B-78602DCE1B8D; OnCheckDataConsistency %>
+<* FunctionBlock name="<%= @this.Name %>" extends="<%= @this.BaseType %>" path="<%= @this.Path %>" comment="<%= @this.Comment %>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+////<OES_CODE MergeId="DdlErrorVars">{{{
+<% if (@ownerObject == @configurationRoot.RootUnit && @configurationRoot.ActiveComFbs.Count > 0) { %>
+VAR
+<% for (int i = 0; i < @configurationRoot.ActiveComFbs.Count; i++) { %>
+  /// Last DDL error event that has been thrown and not acknowledged
+  _lastDdlError<%= (i == 0) ? string.Empty : (i + 1).ToString() %> <% *luDdlErrorVar* %>: DINT;
+<% } %>
+END_VAR
+<% } %>
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<%T= ?system?_Common\UnitOnApplyParameters.otd %>
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnCall" type="VOID" accessSpecifier="PROTECTED" comment="Cyclical actions beginning with first PLC cycle (i.e. data not yet loaded, parameters not yet applied)" *>
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+////<END_OES_CODE>}}}
+<% // ------------------------------------------------------------------------------------------------------------%>
+<* method name="OnApplyOutputs" type="VOID" accessSpecifier="PROTECTED" comment="Set output values of this handler" *>
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reason of this method's call
+  Reason : OpconApplyOutputsReason;
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+CASE Reason
+OF
+  OpconApplyOutputsReason.EXECUTION_DONE:
+    // executed when a command finished (e.g. for OutCmd)
+
+  OpconApplyOutputsReason.IMMEDIATELY:
+    // executed every cycle (e.g. for immediate outputs)
+
+    // condition for "location is in home position" (parsed)
+    IsInHomePosition := FALSE;
+
+    // condition for "location is empty" (parsed)
+    IsEmpty := FALSE;
+
+END_CASE
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="OnInitHierarchy" type="VOID" accessSpecifier="PUBLIC" comment="Initialize hierarchy (automatically generated)" *>
+<* DeclarationEnd *>
+<%T= ?system?_Common\UnitOnInitHierarchy.otd %>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<% if(OnCheckDataConsistency.Value) {%>
+<* method name="OnCheckDataConsistency" type="OpconDataConsistency" accessSpecifier="PROTECTED" comment="Define data consistency"*>
+<* DeclarationEnd *>
+// Initialize return value
+OnCheckDataConsistency := OpconDataConsistency.DATA_CONSISTENT;
+<% } %>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="OnUnitOperational" type="DINT" accessSpecifier="PROTECTED" comment="Called while in unit state OPERATIONAL (data have already been loaded)" *>
+<* DeclarationEnd *>
+// Call base method (do not change the return value of OnUnitOperational)
+OnUnitOperational := SUPER^.OnUnitOperational();
+
+////<OES_CODE MergeId="DdlConnections">{{{
+<% if (@ownerObject == @configurationRoot.RootUnit && @configurationRoot.ActiveComFbs.Count > 0) { %>
+<% for (int i = 0; i < @configurationRoot.ActiveComFbs.Count; i++) { %>
+<% var activeComFb = @configurationRoot.ActiveComFbs[i]; %>
+<% string variableSuffix = (i == 0) ? string.Empty : (i + 1).ToString(); %>
+
+// call DDL communication FB
+<%=activeComFb.Name%>();
+// check DDL communication errors
+IF( <%=activeComFb.Name%>.LastError.Number <> 0 <% *luDdlComError* %>) AND
+  ( <%=activeComFb.Name%>.LastError.Number <> _lastDdlError<%=variableSuffix%> <% *luDdlComError* %>)
+THEN
+  SetExtEvent(OpconEventClass.SOFTERROR,
+              <%=activeComFb.Name%>.LastError.Number,
+              <%=activeComFb.Name%>.LastError.AddText,
+              <%=activeComFb.Name%>.LastError.ObjectId,
+              Lock := FALSE);
+  // remember last error event thrown in order not to throw it again
+  _lastDdlError<%=variableSuffix%> := <%=activeComFb.Name%>.LastError.Number;
+ELSIF ( _stdUnitData.EventClearR.Q )
+THEN
+  // clear helper variable for last event that has been thrown
+  _lastDdlError<%=variableSuffix%> := 0;
+END_IF
+<% } %>
+<% } %>
+////<END_OES_CODE>}}}
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<% if(OnUnitOperationalEnter.Value) {%>
+<* method name="OnUnitOperationalEnter" type="DINT" accessSpecifier="PROTECTED" comment="Called before entering unit state OPERATIONAL" *>
+<* DeclarationEnd *>
+// Call base method
+OnUnitOperationalEnter := SUPER^.OnUnitOperationalEnter();
+<% } %>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<% if(OnUnitOperationalLeave.Value) {%>
+<* method name="OnUnitOperationalLeave" type="DINT" accessSpecifier="PROTECTED" comment="Called after leaving unit state OPERATIONAL" *>
+<* DeclarationEnd *>
+// Call base method
+OnUnitOperationalLeave := SUPER^.OnUnitOperationalLeave();
+<% } %>

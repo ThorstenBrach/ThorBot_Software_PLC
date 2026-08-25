@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="TxtFileHandlerAddonParCmdReadFile" Id="{3acb7838-7b5b-4c90-88dd-f35c28b19f3e}">
+    <Declaration><![CDATA[TYPE TxtFileHandlerAddonParCmdReadFile :
+STRUCT
+  /// File Path
+  FilePath : OPCONFILENAME_T;  
+  /// Pointer to data
+  //pData    : POINTER TO BYTE;
+  /// Length of the data
+  //DataLen  : UDINT;  
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

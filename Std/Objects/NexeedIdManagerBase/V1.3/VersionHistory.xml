@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.3.6.0" date="2023-12-01">
+    <ChangeItem category="Maintenance" text="Smaller adjustments in .ood"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.5.0" date="2022-01-20">
+    <ChangeItem category="Library" text="Adjustment for ctrlX."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.4.0" date="2021-10-04">
+    <ChangeItem category="Library" text="Support ctrlX."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.3.0" date="2021-03-16">
+    <ChangeItem category="Library" text="Fix control system independency bug."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.2.0" date="2021-03-15">
+    <ChangeItem category="Library" text="Support underlines in filenames."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.1.0" date="2021-03-09">
+    <ChangeItem category="Library" text="Support Indra Works."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.0.0" date="2019-07-12">
+    <ChangeItem category="OOD"     text="Rename Atmo to Nexeed"/>
+    <ChangeItem category="Library" text="Resolve dependency to TwinCAT."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.2.0" date="2019-01-21">
+    <ChangeItem category="Library" text="Add method BuildFilePath()."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.1.0" date="2018-07-24">
+    <ChangeItem category="Library" text="Bug fix: Generated ID can be not unique."/>
+    <ChangeItem category="Library" text="Change type of parameters from DINT to UDINT."/>
+    <ChangeItem category="" text="Restructering and renaming methods. Optimization of method calls"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.1.0" date="2018-03-09">
+    <ChangeItem category="" text="Bug. Id generator creates wrong number of id signs. Add german documentation"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.0" date="2018-01-13">
+    <ChangeItem category="" text="Renaming and structuring of methods. Generalization of method calls."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2018-01-02">
+    <ChangeItem category="" text="Bug fixes and performance optimization."/>
+  </ObjectVersion>
+	<ObjectVersion version="1.0.0.0" date="2017-09-01">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

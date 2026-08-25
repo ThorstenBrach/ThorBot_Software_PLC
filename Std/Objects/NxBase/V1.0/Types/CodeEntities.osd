@@ -1,0 +1,720 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">
+    <!--Interfaces-->
+    <CodeEntity name="IOpconUnit">
+    </CodeEntity>
+    <CodeEntity name="IOpconMemBlock">
+    </CodeEntity>
+    <CodeEntity name="IOpconPeripheral">
+    </CodeEntity>
+    <CodeEntity name="IOpconBinaryIo">
+    </CodeEntity>
+    <!--Extensions-->
+    <CodeEntity name="OpconExtensionBase">
+    </CodeEntity>
+    <CodeEntity name="OpconUnitExtension" baseType="OpconExtensionBase">
+      <Item name="UnitStateRequest" enumRef="OpconUnitStateReq">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="EventClear" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+        </Properties>
+      </Item>
+      <Item name="Heartbeat" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="UnitState" enumRef="OpconUnitState">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="UnitStateRequested" enumRef="OpconUnitStateReq">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="HasError" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="HasWarning" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="HasInfo" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="HasParent" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="InstanceId" varType="19">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="The instance ID of this unit" />
+            <Text lcid="1031" value="Die Instanz-ID dieser Unit" />
+            <Text lcid="3082" value="Instancia ID de la unidad" />
+            <Text lcid="1029" value="Instance ID této jednotky" />
+            <Text lcid="1036" value="L'identification de l'instance de cette unité" />
+            <Text lcid="1038" value="A Unit példány azonosítója" />
+            <Text lcid="2074" value="ID instance ove jedinice" />
+            <Text lcid="2052" value="此Unit的实例号" />
+            <Text lcid="2070" value="A ID de instância desta Unit" />
+          </Property>
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="UnclearedEvent" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="An uncleared event is present" />
+            <Text lcid="1031" value="Es steht ein unquittiertes Event an" />
+            <Text lcid="3082" value="Evento sin declarar presente" />
+            <Text lcid="1029" value="Je přítomno nepotvrzené hlášení" />
+            <Text lcid="1036" value="Un événement reste non-acquitté" />
+            <Text lcid="1038" value="Van egy nyugtázatlan esemény" />
+            <Text lcid="2074" value="Preostao je jedan nepotvrđeni događaj" />
+            <Text lcid="2052" value="存在未清除的事件" />
+            <Text lcid="2070" value="Existe um evento por confirmar" />
+          </Property>
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="Token" varType="17">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Active operating panel" />
+            <Text lcid="1031" value="Aktives Bedienpanel" />
+            <Text lcid="1029" value="Aktivní ovládací panel" />
+            <Text lcid="1036" value="Panneau de commande actif" />
+            <Text lcid="1038" value="Aktív kezelőpanel" />
+            <Text lcid="2074" value="Aktivna komandna ploča" />
+            <Text lcid="2052" value="操作面板（Panel）" />
+            <Text lcid="2070" value="Painel de controlo ativo" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="ExecutionRunning" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Manual function currently running" />
+            <Text lcid="1031" value="Handfunktion momentan aktiv" />
+            <Text lcid="3082" value="La función manual se esta ejecutando" />
+            <Text lcid="1029" value="Právě probíhá ruční funkce" />
+            <Text lcid="1036" value="Fonction manuelle momentanément active" />
+            <Text lcid="1038" value="Kézi funkció aktív" />
+            <Text lcid="2074" value="Ručna funkcija je trenutno aktivna" />
+            <Text lcid="2052" value="手动功能当前正在运行" />
+            <Text lcid="2070" value="Função manual neste momento ativa" />
+          </Property>
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="DcmActive" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Dummy command mode active" />
+            <Text lcid="1031" value="Dummy command mode aktiv" />
+            <Text lcid="2052" value="激活虚拟命令模式" />
+            <Text lcid="1029" value="Režim příkazů dummy aktivní" />
+          </Property>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <CodeEntity name="OpconExecUnitExtension" baseType="OpconUnitExtension">
+      <Item name="ExecState" enumRef="OpconExecState">
+        <Properties>
+          <Property name="ParameterDirection" value="2">
+            <Text lcid="1033" value="Execution state of this unit" />
+            <Text lcid="1031" value="Bearbeitungszustand dieser Unit" />
+            <Text lcid="3082" value="Estado de ejecución de esta unidad" />
+            <Text lcid="1029" value="Stav spuštění této jednotky" />
+            <Text lcid="1036" value="État du traitement de cette unité" />
+            <Text lcid="1038" value="A Unit végrehajtási állapota" />
+            <Text lcid="2074" value="Stanje obrade za ovu jedinicu" />
+            <Text lcid="2052" value="此Unit的指令触发状态" />
+            <Text lcid="2070" value="Estado de processamento desta Unit" />
+          </Property>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <CodeEntity name="OpconCmdHandlerExtension" baseType="OpconExecUnitExtension">
+      <Item name="CommandId" varType="17">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Currently active command" />
+            <Text lcid="1031" value="Aktuell aktives Kommando" />
+            <Text lcid="1038" value="Jelenleg aktív parancs" />
+            <Text lcid="2074" value="Trenutno aktivna komanda" />
+            <Text lcid="2052" value="当前激活的命令" />
+            <Text lcid="2070" value="Comando atualmente ativo" />
+            <Text lcid="1029" value="Aktuálně aktivní příkaz" />
+          </Property>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="ModeRunning" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Mode chain is running" />
+            <Text lcid="1031" value="Betriebsartenkette läuft" />
+            <Text lcid="2052" value="Mode chain正在运行" />
+            <Text lcid="1029" value="Řetězec provozních režimů běží" />
+          </Property>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="EventClear">
+        <!-- repeat inherited element of base class OpconUnitExtension -->
+        <Properties>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <CodeEntity name="OpconModeHandlerExtension" baseType="OpconExecUnitExtension">
+      <Item name="ModeIdRequest" varType="17">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="Start" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Starts the currently active operation mode" />
+            <Text lcid="1031" value="Start der aktuell gewählten Betriebsart" />
+            <Text lcid="3082" value="Inicio del modo de funcionamiento activo" />
+            <Text lcid="1029" value="Start aktivního provozního režimu" />
+            <Text lcid="1036" value="Démarrage du mode de fonctionnement actuel" />
+            <Text lcid="1038" value="Az aktuális működési mód indítása" />
+            <Text lcid="2074" value="Pokretanje trenutno izabranog režima rada" />
+            <Text lcid="2052" value="开启当前运行模式" />
+            <Text lcid="2070" value="Início do modo de operação atualmente selecionado" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="Stop" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Stops the currently active operation mode" />
+            <Text lcid="1031" value="Stop der aktuell gewählten Betriebsart" />
+            <Text lcid="3082" value="Parada del modo de funcionamiento activo" />
+            <Text lcid="1029" value="Stop aktivního provozního režimu" />
+            <Text lcid="1036" value="Arrêt du mode de fonctionnement actuellement sélectionné" />
+            <Text lcid="1038" value="Az aktuális működési mód megállítása" />
+            <Text lcid="2074" value="Zaustavljanje trenutno izabranog režima rada" />
+            <Text lcid="2052" value="停止当前运行模式" />
+            <Text lcid="2070" value="Paragem do modo de operação atualmente selecionado" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="Step" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Activates stepping for all active chains" />
+            <Text lcid="1031" value="Aktiviert den Stepbetrieb für alle aktiven Schrittketten" />
+            <Text lcid="3082" value="Activación paso a paso para todas las cadenas activas" />
+            <Text lcid="1029" value="Aktivuje krokovací režim pro všechny řetězce" />
+            <Text lcid="1036" value="Active le fonctionnement d'étape pour toutes les chaînes de pas actives" />
+            <Text lcid="1038" value="Az összes lépéslánca vonatkozó léptetési mód aktiválása" />
+            <Text lcid="2074" value="Aktivira koračni režim za sve aktivne lance koraka" />
+            <Text lcid="2052" value="为所有激活的进程激活步进模式" />
+            <Text lcid="2070" value="Ativa a operação passo a passo para todas as sequências de passos ativas" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="StepPulse" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Steps forward when stepping is active" />
+            <Text lcid="1031" value="Springt zum nächsten Step wenn Stepbetrieb aktiv ist" />
+            <Text lcid="3082" value="Siguiente paso cuando el paso a paso está activo" />
+            <Text lcid="1029" value="Posun o krok pokud je aktivní krokování" />
+            <Text lcid="1036" value="Passe à l'étape suivante si le fonctionnement d'étape est activé" />
+            <Text lcid="1038" value="Továbbléptetés, ha a léptető mód aktív" />
+            <Text lcid="2074" value="Prelazi na sledeći korak kada je koračni režim aktivan" />
+            <Text lcid="2052" value="步进模式-下一步" />
+            <Text lcid="2070" value="Salta para o passo seguinte quando está ativo o modo passo a passo" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="RunEmpty" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Request machine to run empty" />
+            <Text lcid="1031" value="Anforderung zum Leerfahren der Anlage" />
+            <Text lcid="3082" value="Solicitar vaciado de maquina" />
+            <Text lcid="1029" value="Požadavek na vyprázdnění stroje" />
+            <Text lcid="1036" value="Demande de course à vide de l'installation" />
+            <Text lcid="1038" value="Gép leürítés kérése" />
+            <Text lcid="2074" value="Zahtev za pražnjenje postrojenja" />
+            <Text lcid="2052" value="请求设备运行清空模式" />
+            <Text lcid="2070" value="Pedido para esvaziar instalação" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="TokenRequest" varType="17">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Panel activation request" />
+            <Text lcid="1031" value="Anforderung Panelaktivierung" />
+            <Text lcid="1029" value="Požadavek na aktivaci panelu" />
+            <Text lcid="1036" value="Demande d'activation du panneau" />
+            <Text lcid="1038" value="Kezelőpanel aktiválás kérése" />
+            <Text lcid="2074" value="Zahtev za aktiviranje ploče" />
+            <Text lcid="2052" value="激活请求" />
+            <Text lcid="2070" value="Pedido de ativação do painel" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="TokenChangeResponse" enumRef="OpconTokenChangeResponse">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Response to panel activation request" />
+            <Text lcid="1031" value="Antwort auf Anforderung Panelaktivierung" />
+            <Text lcid="1029" value="Odpověď na požadavek aktivace panelu" />
+            <Text lcid="1036" value="Réponse à la demande d'activation du panneau" />
+            <Text lcid="1038" value="Válasz a kezelőpanel aktiválás kérésre" />
+            <Text lcid="2074" value="Odgovor na zahtev za aktiviranje ploče" />
+            <Text lcid="2052" value="激活请求响应" />
+            <Text lcid="2070" value="Resposta a pedido de ativação do painel" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="ModeId" varType="17">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Currently active operation mode" />
+            <Text lcid="1031" value="Aktuell aktive Betriebsart" />
+            <Text lcid="3082" value="Modo de operación activo" />
+            <Text lcid="1029" value="Aktivní provozní režim" />
+            <Text lcid="1036" value="Mode de fonctionnement actif actuel" />
+            <Text lcid="1038" value="Jelenleg aktív működési mód" />
+            <Text lcid="2074" value="Trenutno aktivni režim rada" />
+            <Text lcid="2052" value="当前激活的运行模式" />
+            <Text lcid="2070" value="Modo de operação atualmente ativo" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="ModeRelease" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Currently chosen operation mode has fulfilled release condition" />
+            <Text lcid="1031" value="Die aktuell gewählt Betriebsart ist freigegeben" />
+            <Text lcid="3082" value="Cumplida la condición del modo de funcionamiento elegido" />
+            <Text lcid="1029" value="Aktualní provozní režim má splněné podmínky pro spuštění" />
+            <Text lcid="1036" value="Le mode de fonctionnement actuellement sélectionné est autorisé" />
+            <Text lcid="1038" value="A jelenleg kiválasztott működési mód engedélyezve van" />
+            <Text lcid="2074" value="Trenutno izabrani režim rada je odobren" />
+            <Text lcid="2052" value="当前模式释放条件满足" />
+            <Text lcid="2070" value="O modo de operação atualmente selecionado é libertado" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="ModeState" enumRef="OpconModeState">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="State of the mode change" />
+            <Text lcid="1031" value="Status des Betriebsartenwechsels" />
+            <Text lcid="3082" value="Cambio del modo de estado" />
+            <Text lcid="1029" value="Status pro změnu režimu" />
+            <Text lcid="1036" value="Statut du changement de mode de fonctionnement" />
+            <Text lcid="1038" value="Mód váltás állapota" />
+            <Text lcid="2074" value="Status promene režima rada" />
+            <Text lcid="2052" value="模式切换状态" />
+            <Text lcid="2070" value="Estado da mudança de modo de operação" />
+          </Property>
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="IsStopping" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Active operation mode is currently stopping" />
+            <Text lcid="1031" value="Aktive Betriebsart stoppt bei nächster Gelegenheit" />
+            <Text lcid="3082" value="Modo de operación activa parado" />
+            <Text lcid="1029" value="Aktivní provozní režim právě zastavuje" />
+            <Text lcid="1036" value="Le mode de fonctionnement actif s'arrête à la prochaine occurrence" />
+            <Text lcid="1038" value="Az aktív működési mód megáll a következő lehetőségnél" />
+            <Text lcid="2074" value="Aktivni režim rada će se zaustaviti sledećom prilikom" />
+            <Text lcid="2052" value="激活运行模式停止中" />
+            <Text lcid="2070" value="Modo de operação ativo para na próxima oportunidade" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="IsRunning" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Active operation mode is currently running" />
+            <Text lcid="1031" value="Aktive Betriebsart läuft" />
+            <Text lcid="3082" value="Modo de ejecución activa parado" />
+            <Text lcid="1029" value="Aktivní provozní režim právě probíhá" />
+            <Text lcid="1036" value="Mode de fonctionnement actif en cours" />
+            <Text lcid="1038" value="Az aktív működési mód fut" />
+            <Text lcid="2074" value="Aktivni režim rada je u toku" />
+            <Text lcid="2052" value="激活运行模式进行中" />
+            <Text lcid="2070" value="Modo de operação ativo em funcionamento" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="IsRunningEmpty" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Machine is running empty" />
+            <Text lcid="1031" value="Leerfahren aktiv" />
+            <Text lcid="3082" value="Máquina en funcionamiento de vaciado" />
+            <Text lcid="1029" value="Probíhá vyprázdnění stroje" />
+            <Text lcid="1036" value="Course à vide active" />
+            <Text lcid="1038" value="Leürítés aktív" />
+            <Text lcid="2074" value="Pražnjenje je aktivno" />
+            <Text lcid="2052" value="设备清空模式中" />
+            <Text lcid="2070" value="Esvaziar ativo" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="IsStepping" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Stepping is active" />
+            <Text lcid="1031" value="Stepbetrieb ist aktiv" />
+            <Text lcid="3082" value="Paso a Paso activado" />
+            <Text lcid="1029" value="Krokování je aktivní" />
+            <Text lcid="1036" value="Le fonctionnement d'étape est actif" />
+            <Text lcid="1038" value="Léptetés aktív" />
+            <Text lcid="2074" value="Koračni režim je aktivan" />
+            <Text lcid="2052" value="步进模式已激活" />
+            <Text lcid="2070" value="Operação passo a passo está ativa" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="StartVisible" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Start button for current operation mode is visible" />
+            <Text lcid="1031" value="Startknopf der aktuellen Betriebsart ist sichtbar" />
+            <Text lcid="3082" value="Botón de comienzo para el modo de operación actual visible" />
+            <Text lcid="1029" value="Tlačítko Start pro aktivní provozní režim je viditelné" />
+            <Text lcid="1036" value="Le bouton de démarrage du mode de fonctionnement actuel est visible" />
+            <Text lcid="1038" value="A Start gomb a jelenlegi működési módhoz látható" />
+            <Text lcid="2074" value="Dugme za pokretanje trenutnog režima rada je vidljivo" />
+            <Text lcid="2052" value="当前运行模式开始按钮可见" />
+            <Text lcid="2070" value="Botão de início do modo de operação atual está visível" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="StopVisible" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Stop button of current operation mode is visible" />
+            <Text lcid="1031" value="Stopknopf der aktuellen Betriebsart ist sichtbar" />
+            <Text lcid="3082" value="Botón de parado para el modo de operación actual visible" />
+            <Text lcid="1029" value="Tlačítko Stop pro aktivní provozní režim je viditelné" />
+            <Text lcid="1036" value="La touche d'arrêt du mode de fonctionnement actuel est visible" />
+            <Text lcid="1038" value="A Stop gomb a jelenlegi működési módhoz látható" />
+            <Text lcid="2074" value="Dugme za zaustavljanje trenutnog režima rada je vidljivo" />
+            <Text lcid="2052" value="当前运行模式停止按钮可见" />
+            <Text lcid="2070" value="Botão de paragem do modo de operação atual está visível" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="StepVisible" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Step button of current operation mode is visible" />
+            <Text lcid="1031" value="Stepknopf der aktuellen Betriebsart ist sichtbar" />
+            <Text lcid="3082" value="Botón de paso para el modo de operación actual visible" />
+            <Text lcid="1029" value="Tlačítko Krokování pro aktivní provozní režim je viditelné" />
+            <Text lcid="1036" value="Le bouton d'étape du mode de fonctionnement actuel est visible" />
+            <Text lcid="1038" value="A Léptetés gomb a jelenlegi működési módhoz látható" />
+            <Text lcid="2074" value="Dugme za korak trenutnog režima rada je vidljivo" />
+            <Text lcid="2052" value="当前运行模式步进按钮可见" />
+            <Text lcid="2070" value="Botão de passo do modo de operação atual está visível" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="RunEmptyVisible" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Run empty button is visible" />
+            <Text lcid="1031" value="Leerfahrknopf der aktuellen Betriebsart ist sichtbar" />
+            <Text lcid="3082" value="Botón de funcionamiento de vacío visible" />
+            <Text lcid="1029" value="Tlačítko Vyprádznění pro aktivní provozní režim je viditelné" />
+            <Text lcid="1036" value="Le bouton de course à vide du mode de fonctionnement actuel est visible" />
+            <Text lcid="1038" value="A Leürítés gomb a jelenlegi működési módhoz látható" />
+            <Text lcid="2074" value="Dugme za pražnjenje trenutnog režima rada je vidljivo" />
+            <Text lcid="2052" value="清空模式按钮可见" />
+            <Text lcid="2070" value="Botão de marcha em vazio do modo de operação atual está visível" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="ManualFunctionsActive" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Manual functions are activated" />
+            <Text lcid="1031" value="Handfunktionen sind aktiviert" />
+            <Text lcid="3082" value="Manual activado" />
+            <Text lcid="1029" value="Ruční funkce jsou aktivovány" />
+            <Text lcid="1036" value="Les fonctions manuelles sont activées" />
+            <Text lcid="1038" value="Kézi funkciók aktiválva" />
+            <Text lcid="2074" value="Ručne funkcije su aktivirane" />
+            <Text lcid="2052" value="手动功能被激活" />
+            <Text lcid="2070" value="As funções manuais estão ativadas" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="ManualFunctionRunning" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Manual function running" />
+            <Text lcid="1031" value="Handfunktion aktiv" />
+            <Text lcid="1038" value="Kézi funkció aktív" />
+            <Text lcid="2074" value="Ručna funkcija je aktivirana" />
+            <Text lcid="2052" value="手动功能运行中" />
+            <Text lcid="2070" value="Função manual ativa" />
+            <Text lcid="1029" value="Ruční funkce aktivní" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="TokenChangeCountdown" varType="22">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+          <Property name="Label">
+            <Text lcid="1033" value="Countdown for panel change" />
+            <Text lcid="1031" value="Countdown bis Panelumschaltung" />
+            <Text lcid="1029" value="Odpočítávání pro změnu panelu" />
+            <Text lcid="1036" value="Décompte avant la commutation de panneau" />
+            <Text lcid="1038" value="Visszaszámlálás a kezelőpanel váltáshoz" />
+            <Text lcid="2074" value="Odbrojavanje do prebacivanja ploče" />
+            <Text lcid="2052" value="面板更换倒计时" />
+            <Text lcid="2070" value="Contagem decrescente até comutação do painel" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="OperationModeInfo" structRef="OpconOperationModeInfo">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="OpcUaVisible" value="True" />
+          <Property name="OpcUaAccess" value="1" />
+          <Property name="Label">
+            <Text lcid="1033" value="Operation mode information" />
+            <Text lcid="1031" value="Betriebsarteninformationen" />
+            <Text lcid="1029" value="Informace o provozním režimu" />
+            <Text lcid="1036" value="Informations sur le mode de fonctionnement" />
+            <Text lcid="1038" value="Működési mód információ" />
+            <Text lcid="2074" value="Informacije o režimu rada" />
+            <Text lcid="2052" value="运行模式信息" />
+            <Text lcid="2070" value="Informações de modo de operação" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="Token">
+        <!-- repeat inherited element of base class OpconUnitExtension -->
+        <Properties>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="EventClear">
+        <!-- repeat inherited element of base class OpconUnitExtension -->
+        <Properties>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="ModeRunning" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Mode chain is running" />
+            <Text lcid="1031" value="Betriebsartenkette läuft" />
+            <Text lcid="2052" value="Mode chain正在运行" />
+            <Text lcid="1029" value="Řetězec provozních režimů běží" />
+          </Property>
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <!--Units-->
+    <CodeEntity name="OpconUnit" interfaces="IOpconUnit">
+    </CodeEntity>
+    <CodeEntity name="OpconExecUnit" baseType="OpconUnit">
+    </CodeEntity>
+    <CodeEntity name="OpconExecHandler" baseType="OpconExecUnit">
+      <Item name="IsInHomePosition" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Currently in home position" />
+            <Text lcid="1031" value="In Ausgangsstellung" />
+            <Text lcid="3082" value="En reposo" />
+            <Text lcid="1029" value="Ve výchozí poloze" />
+            <Text lcid="1036" value="En position initiale" />
+            <Text lcid="1038" value="Alaphelyzetben" />
+            <Text lcid="2074" value="U početnom položaju" />
+            <Text lcid="2052" value="设备当前在原点位" />
+            <Text lcid="2070" value="Na posição inicial" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="IsEmpty" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="Currently is empty" />
+            <Text lcid="1031" value="Ist leergefahren" />
+            <Text lcid="2052" value="设备当前为空" />
+            <Text lcid="1029" value="Doběhlo do vyprázdnění" />
+          </Property>
+        </Properties>
+      </Item>
+      <Item name="ManualFunctionRunning" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="Label">
+            <Text lcid="1033" value="A manual function is currently running" />
+            <Text lcid="1031" value="Es läuft aktuell eine Handfunktion" />
+            <Text lcid="3082" value="Una función manual esta siendo ejecutada" />
+            <Text lcid="1029" value="Ruční funkce právě probíhá" />
+            <Text lcid="1036" value="Une fonction manuelle est en cours" />
+            <Text lcid="1038" value="Kézi funkció jelenleg fut" />
+            <Text lcid="2074" value="Trenutno je u toku ručna funkcija" />
+            <Text lcid="2052" value="有手动功能正在运行" />
+            <Text lcid="2070" value="Está neste momento em funcionamento uma função manual" />
+          </Property>
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <CodeEntity name="OpconCmdHandler" baseType="OpconExecHandler">
+    </CodeEntity>
+    <CodeEntity name="OpconModeHandler" baseType="OpconExecHandler">
+    </CodeEntity>
+    <CodeEntity name="OpconModeForwarder" baseType="OpconExecHandler">
+    </CodeEntity>
+    <CodeEntity name="OpconRootNode">
+      <Item name="EnableRcHeartbeatCheck" varType="11">
+        <Properties>
+          <Property name="ParameterDirection" value="1" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <!--Chains-->
+    <CodeEntity name="OpconBaseChain">
+      <Item name="ChainExecState" enumRef="OpconExecState">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <CodeEntity name="OpConSfcChain" baseType="OpconBaseChain">
+      <Item name="SFCCurrentStep" varType="8">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <CodeEntity name="OpconCaseChain" baseType="OpconBaseChain">
+    </CodeEntity>
+    <!--AddOns-->
+    <CodeEntity name="OpconAddonBase">
+    </CodeEntity>
+    <CodeEntity name="OpconAddonEvHdl" baseType="OpconAddonBase">
+    </CodeEntity>
+    <CodeEntity name="OpconAddonExec" baseType="OpconAddonEvHdl">
+    </CodeEntity>
+    <CodeEntity name="OpconEventList" baseType="OpconAddonBase">
+      <Item name="Entry" structRef="OpconEventHandling" minLim_Dim1="1" maxLim_Dim1="50">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="OpcUaVisible" value="False" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="PublicEventList" structRef="OpconPublicEventList">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="OpcUaVisible" value="True" />
+          <Property name="OpcUaAccess" value="1" />
+          <Property name="ExcludeFromHmi" value="True" />
+        </Properties>
+      </Item>
+      <Item name="SyncCounter" varType="23">
+        <Properties>
+          <Property name="ParameterDirection" value="2" />
+          <Property name="OpcUaVisible" value="False" />
+          <Property name="UseInHmi" value="True" />
+        </Properties>
+      </Item>
+    </CodeEntity>
+    <CodeEntity name="OpconPeripheralRoot" interfaces="IOpconPeripheral">
+    </CodeEntity>
+  </TypesDef>
+</OpconStdDefinition>

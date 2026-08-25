@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!-- POUs -->
+		<CodeEntity name="EcStaubliCS9uniVALplc" baseType ="OpconEcSlave">
+			<Item name="OutImmSpecial" structRef="EcStaubliCS9UniValPlcOutImmSpecial">
+				<Properties>
+					<Property name="ParameterDirection" value="2"/>
+					<Property name="OpcUaAccess" value="Read"/>
+				</Properties>
+			</Item>
+      <Item name="ParImmSpecial" structRef="EcStaubliCS9UniValPlcParImmSpecial">
+        <Properties>
+          <Property name="ParameterDirection" value="1"/>
+          <Property name="OpcUaAccess" value="Write"/>
+        </Properties>
+      </Item>
+			<Item name="ParImmSpecialHMI" structRef="EcStaubliCS9UniValPlcParImmSpecialHMI">
+				<Properties>
+					<Property name="ParameterDirection" value="1"/>
+					<Property name="OpcUaAccess" value="Write"/>
+				</Properties>
+			</Item>
+    </CodeEntity>
+	<CodeEntity name="EcStaubliCS9uniVALplcProcessData" />
+	<CodeEntity name="EcStaubliCS9uniVALplcFSoE" />
+	</TypesDef>
+</OpconStdDefinition>

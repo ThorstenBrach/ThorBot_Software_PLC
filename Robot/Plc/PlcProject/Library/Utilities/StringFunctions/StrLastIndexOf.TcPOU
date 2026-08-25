@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrLastIndexOf" Id="{8f3f5c67-1a0e-407d-a576-1ddaec44d75f}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the last position index of the given sub string in the string
+FUNCTION StrLastIndexOf : INT
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string with the characters to find    
+  SubStr   : STRING(255);
+END_VAR
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrLastIndexOf := LEN(Str);
+
+WHILE (StrContains(Str,SubStr))
+DO
+  Str := RIGHT(Str, Len(Str) - FIND(Str,SubStr));
+END_WHILE
+
+StrLastIndexOf := StrLastIndexOf - LEN(Str);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

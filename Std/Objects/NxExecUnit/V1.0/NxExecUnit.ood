@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Exec Unit" refId="A467FB04-013E-11E1-8619-000423132FC8" version="1.0.11.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="Unit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Empty Unit with execution state machine (ExecFSM)" textDe="Leere Unit mit Execution State Machine (ExecFSM)"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="Unit" refLink="A467FB03-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Events>
+      <EventText name="Events for error messages" link="Events\EventTexts.osd" refId="BF206A0E-56FB-4110-B7B2-EBC114D2C9FB"/>
+    </Events>
+  </Content>
+</Object>

@@ -1,0 +1,32 @@
+﻿<%using System.Linq from System.Core%>
+<%using Bosch.OpCon.Engineering.ControlSystems %>
+<%using Bosch.OpCon.Engineering.Types %>
+<%using Bosch.OpCon.Engineering.Variables %>
+<* Program name="<%= @this.Name %>" path="<%= @this.Path %>" pragma="<%=@this.Pragma%>" comment="Dummy code that will generate a compiler error if the value of a library parameter is unexpected"*>
+////<OES_CODE MergeId="CpStudioDefinition">{{{
+// If this code causes compiler errors, that means that the value for a library parameter configured in CpStudio does not match the actual setting on the PLC side.
+// If you have adjusted the value on the PLC side, please adapt the value in CpStudio accordingly.
+// Otherwise, please adapt the value in the library manager to the one configured in CpStudio. This may be necessary after updating a library to a new version.
+// It is recommended to leave a comment outside of the OES_CODE export area why a parameter was changed.
+// For library parameters that are not available in CpStudio, you can do the same manually outside of the OES_CODE export area.
+VAR CONSTANT
+<%
+foreach (VarChapterDrop paraList in @configurationRoot.LibraryParameterLists)
+{
+  foreach (VariableDrop para in paraList.ConstVariables)
+  { 
+    if(para.IsInteger)
+    {%>
+  _<%= paraList.Name.ToUpperInvariant() %>_<%= para.Name.ToUpperInvariant() %> <% *luDecl* %>: <%= para.Type %>(<%= para.ValueString %>..<%= para.ValueString %>) <% *luDecl2* %>:= <%= para.FullName %>;
+<%
+    }
+    else if(para.Type == "TIME")
+    {%>
+  _<%= paraList.Name.ToUpperInvariant() %>_<%= para.Name.ToUpperInvariant() %> <% *luDecl* %>: DWORD(<%= para.Value %>..<%= para.Value %>) <% *luDecl2* %>:= TIME_TO_DWORD(<%= para.FullName %>);
+<%  }
+  }
+}
+%>
+END_VAR
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>

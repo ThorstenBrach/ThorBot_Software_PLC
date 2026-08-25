@@ -1,0 +1,67 @@
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="872, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Regular, 12pt" Location="0, 48" Size="872, 32" TabIndex="2145">
+        <property.LocalizedText TextPrefix="DescriptionReferenceCoordinateSystemEditOptions" TextGroup="ProgrammableRobot" Text="DescriptionReferenceCoordinateSystemEditOptions" TextOn="DescriptionReferenceCoordinateSystemEditOptions" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label6" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="872, 32" TabIndex="2144">
+        <property.LocalizedText TextPrefix="ReferenceCoordinateSystemEditOptions" TextGroup="ProgrammableRobot" Text="ReferenceCoordinateSystemEditOptions" TextOn="ReferenceCoordinateSystemEditOptions" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="CenterImage" Location="72, 226" Size="56, 56" TabIndex="8">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_Label wfml:ID="Mod_Label4" Location="136, 226" Size="622, 56" TabIndex="9">
+        <property.LocalizedText TextPrefix="DescriptionUseManualInput" TextGroup="ProgrammableRobot" Text="DescriptionUseManualInput" TextOn="DescriptionUseManualInput" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionManual" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" Location="136, 226" Size="622, 56" TabIndex="10">
+        <property.LocalizedText TextPrefix="DescriptionUse3PointsMethod" TextGroup="ProgrammableRobot" Text="DescriptionUse3PointsMethod" TextOn="DescriptionUse3PointsMethod" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTeach3Points" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" Location="136, 226" Size="622, 56" TabIndex="11">
+        <property.LocalizedText TextPrefix="DescriptionUseRobotPose" TextGroup="ProgrammableRobot" Text="DescriptionUseRobotPose" TextOn="DescriptionUseRobotPose" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTakeCurrentPosition" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button3" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="528, 144" Size="230, 56" TabIndex="2">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemEnabled Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionManualAvailable" />
+        <property.VWItemMonitor Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionManual" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionManual" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="UseManualInput" TextGroup="ProgrammableRobot" Text="UseManualInput" TextOn="UseManualInput" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button2" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="300, 144" Size="230, 56" TabIndex="1">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemEnabled Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTeach3PointsAvailable" />
+        <property.VWItemMonitor Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTeach3Points" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTeach3Points" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Use3PointsMethod" TextGroup="ProgrammableRobot" Text="Use3PointsMethod" TextOn="Use3PointsMethod" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button1" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="72, 144" Size="230, 56" TabIndex="0">
+        <property.MonitorLED ColorOn="LimeGreen" />
+        <property.VWItemEnabled Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTakeCurrentPositionAvailable" />
+        <property.VWItemMonitor Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTakeCurrentPosition" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditOptions.EditOptionTakeCurrentPosition" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="UseRobotPose" TextGroup="ProgrammableRobot" Text="UseRobotPose" TextOn="UseRobotPose" />
+      </Mod_Button>
+    </property.Controls>
+  </SmartControl>
+</wfml>

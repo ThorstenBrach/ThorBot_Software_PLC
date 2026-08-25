@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroParCfg" Id="{639197a9-e239-4ed3-b564-7a7ccd3faf08}">
+    <Declaration><![CDATA[/// SmartSight
+////<OES_INFO Mode="Template" />
+TYPE AgilexNeroParCfg :
+STRUCT
+  /// Interface to Agilex Nero peripheral
+  IChannel : IAgilexNero;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

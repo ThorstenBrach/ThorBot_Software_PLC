@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Peripheral objectName="CS9 uniVAL plc FSoE" refId="8600F153-6044-454D-B4C2-A41D5DA78742" formatVersion="1" toolVersions="4.6" version="2.0.0.0" type="EthercatModule" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodPeripheralSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="Robotics"/>
+    <Picture path="..\Common\Picture.jpg"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Staeubli"/>
+    <Visibility value="Never"/>
+    <Interface name="EtherCAT"/>
+    <Description textEn="Stäubli CS9 FSoE Data" textDe="Stäubli CS9 FSoE Daten"/>
+	<SupportedPlcTypes>
+	  <PlcType name="RIL" supported="No" />
+	  <PlcType name="BTC" supported="Yes" />
+	  <PlcType name="CXA" supported="NotTested" />
+	</SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <UseAs>
+      <Peripheral refLink="C48C7B21-6AFC-4F40-947C-D615EDA06920" />
+    </UseAs>
+    <DeviceTypes>
+      <DeviceType name="Module FSoE" id="1412_40|131072"/>
+    </DeviceTypes>
+  </Common>
+  <Content>
+    <Variables>
+      <Variable name="" structRef="EcStaubliCS9uniVALplcFSoE" refId="C48C7B21-6AFC-4F40-947C-D615EDA06920"/>
+    </Variables>
+  </Content>
+</Peripheral>
+

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroParCmdMoveCpvVel" Id="{e03c506a-cd4f-4a29-89b8-3deefdbcdf36}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParCmdMoveCpvVel :
+STRUCT
+  /// Joint index
+  JointIndex : DINT;
+  /// Target velocity
+  Vel        : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgvCmd" Id="{fc9ccc29-c58d-4819-bd48-e708190b7dab}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgvCmd :
+(
+  UNDEFINED := 0,
+  DRIVES_OFF,
+  DRIVES_SPEED_ON
+) BYTE;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

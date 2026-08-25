@@ -1,0 +1,287 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms.GraphicLayer;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1120, 592" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Components>
+      <OvalShape wfml:ID="OvalShape1" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 0" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[0]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape2" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 56" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[1]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape3" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 112" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[2]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape4" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 168" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[3]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape5" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 224" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[4]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape6" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 280" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[5]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape7" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 336" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[6]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape8" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 392" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[7]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape9" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 448" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[8]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape10" BorderColor="224, 224, 224" FillColor="224, 224, 224" FillStyle="Solid" Location="0, 504" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[9]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <LineShape wfml:ID="LineShape1" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 16" EndPoint="8, 56">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[1]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape2" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 72" EndPoint="8, 112">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[2]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape3" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 128" EndPoint="8, 168">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[3]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape4" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 184" EndPoint="8, 224">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[4]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape5" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 240" EndPoint="8, 280">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[5]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape6" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 296" EndPoint="8, 336">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[6]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape7" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 352" EndPoint="8, 392">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[7]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape8" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 408" EndPoint="8, 448">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[8]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape9" LineColor="224, 224, 224" LineWidth="4" StartPoint="8, 464" EndPoint="8, 504">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.AvailableStepsBoolArray&lt;[9]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <OvalShape wfml:ID="OvalShape11" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 336" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[6]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape12" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 56" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[1]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape13" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 112" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[2]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape14" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 168" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[3]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape15" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 224" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[4]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape16" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 280" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[5]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape17" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 0" Size="15, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[0]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape18" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 392" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[7]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape19" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 448" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[8]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <OvalShape wfml:ID="OvalShape20" BorderColor="0, 142, 207" FillColor="0, 142, 207" FillGradientColor="0, 142, 207" FillStyle="Solid" Location="0, 504" Size="16, 16">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[9]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </OvalShape>
+      <LineShape wfml:ID="LineShape10" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 464" EndPoint="8, 504">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[9]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape11" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 72" EndPoint="8, 112">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[2]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape12" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 128" EndPoint="8, 168">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[3]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape13" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 184" EndPoint="8, 224">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[4]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape14" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 240" EndPoint="8, 280">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[5]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape15" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 296" EndPoint="8, 336">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[6]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape16" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 352" EndPoint="8, 392">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[7]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape17" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 408" EndPoint="8, 448">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[8]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+      <LineShape wfml:ID="LineShape18" LineColor="0, 142, 207" LineWidth="4" StartPoint="8, 8" EndPoint="8, 56">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PassedStepsBoolArray&lt;[1]&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </LineShape>
+    </property.Components>
+    <property.Controls>
+      <GroupBox wfml:ID="GroupBox1" Location="23, 62" Size="24, 530" TabIndex="669">
+        <property.Border Style="None" />
+        <property.Controls>
+          <ShapeContainer wfml:ID="ShapeContainer2" Location="0, 0" Size="24, 530">
+            <property.Shapes>
+              <wfml:var Name="LineShape18" />
+              <wfml:var Name="LineShape17" />
+              <wfml:var Name="LineShape16" />
+              <wfml:var Name="LineShape15" />
+              <wfml:var Name="LineShape14" />
+              <wfml:var Name="LineShape13" />
+              <wfml:var Name="LineShape12" />
+              <wfml:var Name="LineShape11" />
+              <wfml:var Name="LineShape10" />
+              <wfml:var Name="OvalShape20" />
+              <wfml:var Name="OvalShape19" />
+              <wfml:var Name="OvalShape18" />
+              <wfml:var Name="OvalShape17" />
+              <wfml:var Name="OvalShape16" />
+              <wfml:var Name="OvalShape15" />
+              <wfml:var Name="OvalShape14" />
+              <wfml:var Name="OvalShape13" />
+              <wfml:var Name="OvalShape12" />
+              <wfml:var Name="OvalShape11" />
+              <wfml:var Name="LineShape9" />
+              <wfml:var Name="LineShape8" />
+              <wfml:var Name="LineShape7" />
+              <wfml:var Name="LineShape6" />
+              <wfml:var Name="LineShape5" />
+              <wfml:var Name="LineShape4" />
+              <wfml:var Name="LineShape3" />
+              <wfml:var Name="LineShape2" />
+              <wfml:var Name="LineShape1" />
+              <wfml:var Name="OvalShape10" />
+              <wfml:var Name="OvalShape9" />
+              <wfml:var Name="OvalShape8" />
+              <wfml:var Name="OvalShape7" />
+              <wfml:var Name="OvalShape6" />
+              <wfml:var Name="OvalShape5" />
+              <wfml:var Name="OvalShape4" />
+              <wfml:var Name="OvalShape3" />
+              <wfml:var Name="OvalShape2" />
+              <wfml:var Name="OvalShape1" />
+            </property.Shapes>
+          </ShapeContainer>
+        </property.Controls>
+      </GroupBox>
+      <GroupBox wfml:ID="GroupBox3" BackColor="White" ForeColor="239, 239, 240" Location="64, 8" Size="920, 600" TabIndex="667">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="BackColor">
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.SetViewBackColorGrey" />
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_Button wfml:ID="Mod_Button1" ImageAndTextAligned="True" ImageBorderPadding="16" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" TextAlign="MiddleLeft" Location="712, 520" Size="168, 56" TabIndex="665">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.NextButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.NextStep" />
+            <property.LocalizedText TextPrefix="Next" TextGroup="ProgrammableRobot" Text="Next" TextOn="Next" />
+          </Mod_Button>
+          <Mod_Button wfml:ID="Mod_Button2" SecondaryBtn="True" ImageAndTextAligned="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button2.Image" ImageDown="@SFCRes:Mod_Button2.ImageDown" TextAlign="MiddleLeft" Location="0, 520" Size="168, 56" TabIndex="668">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.SaveAndExitButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.LeaveWizard" />
+            <property.LocalizedText TextPrefix="SaveChangesAndQuitAction" TextGroup="ProgrammableRobot" Text="SaveChangesAndQuitAction" TextOn="SaveChangesAndQuitAction" />
+          </Mod_Button>
+          <Mod_Button wfml:ID="Mod_Button3" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="16" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button3.Image" ImageDown="@SFCRes:Mod_Button3.ImageDown" TextAlign="MiddleLeft" Location="514, 520" Size="168, 56" TabIndex="666">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.PreviousButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.PreviousStep" />
+            <property.LocalizedText TextPrefix="Back" TextGroup="ProgrammableRobot" Text="Back" TextOn="Back" />
+          </Mod_Button>
+          <Mod_Button wfml:ID="Mod_Button4" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="13" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button4.Image" ImageDown="@SFCRes:Mod_Button4.ImageDown" TextAlign="MiddleLeft" Location="197, 520" Size="168, 56" TabIndex="667">
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.CancelButtonEnabled" />
+            <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepNavigationVisible" />
+            <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.WizardControlStructure.AbortWizard" />
+            <property.LocalizedText TextPrefix="DiscardChangesAndQuitAction" TextGroup="ProgrammableRobot" Text="DiscardChangesAndQuitAction" TextOn="DiscardChangesAndQuitAction" />
+          </Mod_Button>
+          <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" BackColor="White" Location="0, 0" Size="880, 528" TabIndex="0">
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.SelectedWizardStepViewName" PropertyName="SmartControlName" />
+            </property.PropertyBindings>
+          </Mod_SmartControlHost>
+        </property.Controls>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

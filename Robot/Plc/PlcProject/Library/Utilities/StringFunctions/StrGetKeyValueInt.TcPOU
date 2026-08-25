@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrGetKeyValueInt" Id="{b045165b-42de-4f74-bb73-ff00411831d0}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION StrGetKeyValueInt
+VAR_INPUT
+  /// content string
+  Str   : STRING(255);
+END_VAR
+
+VAR_OUTPUT
+  /// Key Name
+  Key   : STRING(255);
+  /// Value of the key
+  Value : INT;
+END_VAR
+
+
+VAR
+  /// temporary value as string
+ _tmpValue : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrGetKeyValue(Str, Key => Key, Value => _tmpValue);
+
+Value := STRING_TO_INT(_tmpValue);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

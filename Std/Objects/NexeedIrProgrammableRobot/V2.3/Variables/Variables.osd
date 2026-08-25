@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition>
+  <VariablesDef>
+    <VariablesList name="ProgrammableRobotConstants">
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_WIZARD_MANAGER_LIST_ELEMENTS" varType="UDINT" initialValue="200">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_TEMPLATE_ENUM_ARRAYS" varType="UDINT" initialValue="4">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_NUM_TEMPLATE_VISU_POINTS" varType="UDINT" initialValue="20">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_HELPER_ERROR_LIST_ENTRIES" varType="UDINT" initialValue="10">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>  
+    </VariablesList>
+
+    <VariablesList name="ProgrammableRobotVariableList" isParameterList="True">
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_ROBOT_POINT_LISTS" varType="UDINT" initialValue="200">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_REF_COORD_SYSTEMS" varType="UDINT" initialValue="100">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_PALLETS" varType="UDINT" initialValue="50">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_TOOLS" varType="UDINT" initialValue="20">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_AREAS" varType="UDINT" initialValue="50">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+    </VariablesList>
+  </VariablesDef>
+</OpconStdDefinition>

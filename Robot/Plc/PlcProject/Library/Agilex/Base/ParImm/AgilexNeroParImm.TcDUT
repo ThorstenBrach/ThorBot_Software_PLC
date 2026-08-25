@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroParImm" Id="{abd11f26-e384-430d-a59a-6b2d66ddb341}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroParImm :
+STRUCT
+  /// Dummy
+  Dummy : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

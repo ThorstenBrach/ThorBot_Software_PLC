@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="CheckLibParams" Id="{6058fd2e-1c47-47e7-a5e5-a2d72fb2fcac}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Dummy code that will generate a compiler error if the value of a library parameter is unexpected
+PROGRAM CheckLibParams
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="CpStudioDefinition">{{{
+// If this code causes compiler errors, that means that the value for a library parameter configured in CpStudio does not match the actual setting on the PLC side.
+// If you have adjusted the value on the PLC side, please adapt the value in CpStudio accordingly.
+// Otherwise, please adapt the value in the library manager to the one configured in CpStudio. This may be necessary after updating a library to a new version.
+// It is recommended to leave a comment outside of the OES_CODE export area why a parameter was changed.
+// For library parameters that are not available in CpStudio, you can do the same manually outside of the OES_CODE export area.
+VAR CONSTANT
+  _OPCONBASECOMMONDEFPARAM_OPCONFILENAME_T_LEN                 : BYTE(127..127)                := OpconBaseCommonDefParam.OPCONFILENAME_T_LEN;
+  _OPCONBASECONFIG_OPCON_UNIT_ERROR_STORAGE_ENTRIES            : DWORD(2..2)                   := OpconBaseConfig.OPCON_UNIT_ERROR_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_UNIT_WARNING_STORAGE_ENTRIES          : DWORD(2..2)                   := OpconBaseConfig.OPCON_UNIT_WARNING_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_UNIT_INFO_STORAGE_ENTRIES             : DWORD(2..2)                   := OpconBaseConfig.OPCON_UNIT_INFO_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_UNIT_ATD_STORAGE_ENTRIES              : DWORD(2..2)                   := OpconBaseConfig.OPCON_UNIT_ATD_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_ADDON_ATD_STORAGE_ENTRIES             : DWORD(2..2)                   := OpconBaseConfig.OPCON_ADDON_ATD_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_UNIT_TRANSFER_ERROR_STORAGE_ENTRIES   : DWORD(32..32)                 := OpconBaseConfig.OPCON_UNIT_TRANSFER_ERROR_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_UNIT_TRANSFER_WARNING_STORAGE_ENTRIES : DWORD(32..32)                 := OpconBaseConfig.OPCON_UNIT_TRANSFER_WARNING_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_UNIT_TRANSFER_INFO_STORAGE_ENTRIES    : DWORD(32..32)                 := OpconBaseConfig.OPCON_UNIT_TRANSFER_INFO_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_UNIT_TRANSFER_ATD_STORAGE_ENTRIES     : DWORD(32..32)                 := OpconBaseConfig.OPCON_UNIT_TRANSFER_ATD_STORAGE_ENTRIES;
+  _OPCONBASECONFIG_OPCON_HANDLER_CHILDS_PER_HANDLER            : DWORD(32..32)                 := OpconBaseConfig.OPCON_HANDLER_CHILDS_PER_HANDLER;
+  _OPCONBASECONFIG_OPCON_HANDLER_CMDS_PER_CMDHANDLER           : DWORD(25..25)                 := OpconBaseConfig.OPCON_HANDLER_CMDS_PER_CMDHANDLER;
+  _OPCONBASECONFIG_OPCON_HANDLER_MODES_PER_MODEHANDLER         : DWORD(15..15)                 := OpconBaseConfig.OPCON_HANDLER_MODES_PER_MODEHANDLER;
+  _OPCONBASECONFIG_OPCON_HANDLER_SUBCHAINS_PER_HANDLER         : DWORD(10..10)                 := OpconBaseConfig.OPCON_HANDLER_SUBCHAINS_PER_HANDLER;
+  _OPCONBASECONFIG_OPCON_HANDLER_ECONSUMER_PER_HANDLER         : DWORD(3..3)                   := OpconBaseConfig.OPCON_HANDLER_ECONSUMER_PER_HANDLER;
+  _OPCONBASECONFIG_OPCON_HANDLER_ADDONS_PER_HANDLER            : DWORD(64..64)                 := OpconBaseConfig.OPCON_HANDLER_ADDONS_PER_HANDLER;
+  _OPCONBASECONFIG_OPCON_EXTENSION_MAX_CALL_DIVISOR            : DWORD(1..1)                   := OpconBaseConfig.OPCON_EXTENSION_MAX_CALL_DIVISOR;
+  _OPCONBASECONFIG_OPCON_ROOT_MAX_TASK_INSTANCE                : DWORD(4..4)                   := OpconBaseConfig.OPCON_ROOT_MAX_TASK_INSTANCE;
+  _OPCONBASECONFIG_OPCON_EXTENSION_ADAPTERS_PER_EXT            : DWORD(2..2)                   := OpconBaseConfig.OPCON_EXTENSION_ADAPTERS_PER_EXT;
+  _OPCONBASECONFIG_OPCON_PERIPHERALS_PER_PERIPHERALS_ROOT      : DWORD(100..100)               := OpconBaseConfig.OPCON_PERIPHERALS_PER_PERIPHERALS_ROOT;
+  _OPCONBASECONFIG_OPCON_CHAIN_MAX_UNIT_REPEATS                : DWORD(4294967295..4294967295) := OpconBaseConfig.OPCON_CHAIN_MAX_UNIT_REPEATS;
+  _OPCONBASECONFIG_OPCON_CHAIN_WAIT_CALL_IDX_MAX               : DWORD(9..9)                   := OpconBaseConfig.OPCON_CHAIN_WAIT_CALL_IDX_MAX;
+  _OPCONBASECONFIG_OPCON_CHAIN_WAIT_AUTO_CLEAR_TIME            : DWORD(200..200)               := TIME_TO_DWORD(OpconBaseConfig.OPCON_CHAIN_WAIT_AUTO_CLEAR_TIME);
+  _OPCONBASECONFIG_OPCON_REMOTE_CALL_ALIVE_TIMEOUT             : DWORD(1000..1000)             := TIME_TO_DWORD(OpconBaseConfig.OPCON_REMOTE_CALL_ALIVE_TIMEOUT);
+  _OPCONBASECONFIG_OPCON_REMOTE_CALL_ALIVE_TIMEOUT_DEBUG_MODE  : DWORD(300000..300000)         := TIME_TO_DWORD(OpconBaseConfig.OPCON_REMOTE_CALL_ALIVE_TIMEOUT_DEBUG_MODE);
+  _OPCONBASECONFIG_OPCON_EXTENSION_MANSTATE_TIMEOUT            : DWORD(1000..1000)             := TIME_TO_DWORD(OpconBaseConfig.OPCON_EXTENSION_MANSTATE_TIMEOUT);
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

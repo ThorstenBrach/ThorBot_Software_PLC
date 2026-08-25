@@ -1,0 +1,97 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="223, 223, 224" Size="300, 450" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Button wfml:ID="Mod_Button6" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="4" SetMode="BitOn" ImageOn="@SFCRes:Mod_Button6.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button6.Image" TextAlign="MiddleLeft" BackColor="White" Location="32, 8" Size="172, 48" TabIndex="2399">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewCartesianActive" />
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RequestControlViewCartesian" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Cartesian" TextGroup="ProgrammableRobot" Text="Cartesian" TextOn="Cartesian" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button7" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="4" SetMode="BitOn" ImageOn="@SFCRes:Mod_Button7.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button7.Image" TextAlign="MiddleLeft" BackColor="White" Location="32, 54" Size="172, 48" TabIndex="2402">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewJointActive" />
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RequestControlViewJoint" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="JointAngles" TextGroup="ProgrammableRobot" Text="JointAngles" TextOn="JointAngles" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button8" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="4" SetMode="BitOn" ImageOn="@SFCRes:Mod_Button8.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button8.Image" TextAlign="MiddleLeft" BackColor="White" Location="32, 100" Size="172, 48" TabIndex="2401">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewTcpActive" />
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RequestControlViewTcp" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="TCP" TextGroup="ProgrammableRobot" Text="TCP" TextOn="TCP" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button9" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="4" SetMode="BitOn" ImageOn="@SFCRes:Mod_Button9.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button9.Image" TextAlign="MiddleLeft" BackColor="White" Location="32, 146" Size="172, 48" TabIndex="2400">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewPosesActive" />
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RequestControlViewPoses" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Positions" TextGroup="ProgrammableRobot" Text="Positions" TextOn="Positions" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button5" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="4" SetMode="BitOn" ImageOn="@SFCRes:Mod_Button5.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button5.Image" TextAlign="MiddleLeft" BackColor="White" Location="32, 192" Size="172, 48" TabIndex="2398">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemVisible Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.AdditionalAxesAvailable[1]" />
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ControlViewAdditionalAxesActive" />
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RequestControlViewAdditionalAxes" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="AdditionalAxes" TextGroup="ProgrammableRobot" Text="AdditionalAxes" TextOn="AdditionalAxes" />
+      </Mod_Button>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="CenterImage" Location="36, 396" Size="48, 48" TabIndex="2396">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControllerOperationModeLabelVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_ComboBox wfml:ID="Mod_ComboBox1" EnumName="ProgrammableRobotRobotControllerOperationMode" EnumMaxValue="4" EnumMinValue="1" Location="84, 394" Size="172, 56" TabIndex="2394">
+        <property.VWItemSelectedIndex Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControllerOperationModeEnumSelect" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControllerOperationModeSelectionVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_ComboBox>
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay1" ForeColor="Black" EnumName="ProgrammableRobotRobotControllerOperationMode" Location="84, 396" Size="112, 48" TabIndex="2393">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControllerOperationModeEnumDisplay" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControllerOperationModeEnumDisplayVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_EnumDisplay>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Bold, 12pt" Location="36, 365" Size="229, 32" TabIndex="2395">
+        <property.LocalizedText TextPrefix="RobotControllerOperationMode" TextGroup="ProgrammableRobot" Text="RobotControllerOperationMode" TextOn="RobotControllerOperationMode" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControllerOperationModeLabelVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="38, 220" Size="160, 150" TabIndex="2370">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ActiveControlType" />
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.1" />
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.2" />
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.3" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.Picture6AxisRobotVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox3" ImageSizeMode="StretchImage" Location="38, 220" Size="160, 150" TabIndex="2397">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ActiveControlType" />
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.0" />
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.1" />
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.2" />
+          <Bitmap wfml:resource="Mod_PictureBox3.Images.3" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.PictureScaraRobotVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

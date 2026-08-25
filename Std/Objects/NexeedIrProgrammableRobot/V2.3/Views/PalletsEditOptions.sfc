@@ -1,0 +1,147 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Switch wfml:ID="Mod_Switch1" UseTokenHandling="True" UnitDisabled="False" TextAlign="MiddleLeft" Location="253, 364" Size="222, 56" TabIndex="2467">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentInvertRowsPrimeDirection" />
+        <property.LocalizedText TextPrefix="InvertRowsPrimeDirection" TextGroup="ProgrammableRobot" Text="InvertRowsPrimeDirection" TextOn="InvertRowsPrimeDirection" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentInvertRowsPrimeDirectionVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Switch>
+      <Mod_CheckBox wfml:ID="Mod_CheckBox1" TextAlign="MiddleLeft" Location="350, 461" Size="251, 56" TabIndex="2466">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletIgnoreConfiguration" />
+        <property.LocalizedText TextPrefix="IgnoreNestConfiguration" TextGroup="ProgrammableRobot" Text="IgnoreNestConfiguration" TextOn="IgnoreNestConfiguration" />
+      </Mod_CheckBox>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_PalletLevelPicture" Location="576, 80" Size="265, 280" TabIndex="2465" />
+      <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Bold, 12pt" Location="253, 331" Size="168, 32" TabIndex="2464">
+        <property.LocalizedText TextPrefix="FirstLevel" TextGroup="ProgrammableRobot" Text="FirstLevel" TextOn="FirstLevel" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirstVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <GroupBox wfml:ID="GroupBox1" Location="596, 338" Size="264, 183" TabIndex="2458">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirstVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_VarOut wfml:ID="Mod_VarOut12" TextAlign="Center" Location="159, 29" Size="64, 25">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.ValueVerticalUp" />
+            <property.Label ForeColor="Black" />
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirstNot" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut11" ForeColor="Black" TextAlign="Center" Location="160, 103" Size="64, 25">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.ValueVerticalDown" />
+            <property.Unit ForeColor="Black" />
+            <property.Label ForeColor="Black" />
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirst" PropertyName="Visible" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="StretchImage" Location="8, 17" Size="250, 150" TabIndex="2147">
+            <property.Images>
+              <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+            </property.Images>
+          </Mod_PictureBox>
+        </property.Controls>
+      </GroupBox>
+      <Mod_Button wfml:ID="Mod_Button5" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOff" Location="363, 364" Size="112, 56" TabIndex="2457">
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirstVisible" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirstNot" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirst" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Top" TextGroup="ProgrammableRobot" Text="Top" TextOn="Top" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button6" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="253, 364" Size="112, 56" TabIndex="2456">
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirstVisible" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirst" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletLowestLayerFirst" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="Bottom" TextGroup="ProgrammableRobot" Text="Bottom" TextOn="Bottom" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button4" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOff" Location="132, 364" Size="112, 56" TabIndex="2455">
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletPrimeDirectionXVisible" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletPrimeDirectionXNot" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletPrimeDirectionX" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="DirectionY" TextGroup="ProgrammableRobot" Text="DirectionY" TextOn="DirectionY" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button3" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="22, 364" Size="112, 56" TabIndex="2454">
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletPrimeDirectionXVisible" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletPrimeDirectionX" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletPrimeDirectionX" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="DirectionX" TextGroup="ProgrammableRobot" Text="DirectionX" TextOn="DirectionX" />
+      </Mod_Button>
+      <Mod_Label wfml:ID="Mod_Label7" Font="Bosch Sans Bold, 12pt" Location="22, 440" Size="168, 32" TabIndex="2424">
+        <property.LocalizedText TextPrefix="FurtherOptions" TextGroup="ProgrammableRobot" Text="FurtherOptions" TextOn="FurtherOptions" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label6" Font="Bosch Sans Bold, 12pt" Location="21, 331" Size="168, 32" TabIndex="2423">
+        <property.LocalizedText TextPrefix="FirstDirection" TextGroup="ProgrammableRobot" Text="FirstDirection" TextOn="FirstDirection" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentPalletPrimeDirectionXVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Bold, 12pt" Location="21, 95" Size="168, 32" TabIndex="2422">
+        <property.LocalizedText TextPrefix="Dimensions" TextGroup="ProgrammableRobot" Text="Dimensions" TextOn="Dimensions" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_CheckBox wfml:ID="Mod_CheckBox3" TextAlign="MiddleLeft" Location="21, 465" Size="321, 56" TabIndex="2419">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentCalculatePalletRobotPointsInOwnRefSystem" />
+        <property.LocalizedText TextPrefix="CalculatePalletRobotPointsInOwnRefSystem" TextGroup="ProgrammableRobot" Text="CalculatePalletRobotPointsInOwnRefSystem" TextOn="CalculatePalletRobotPointsInOwnRefSystem" />
+      </Mod_CheckBox>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 12pt" Location="0, 48" Size="872, 32" TabIndex="2145">
+        <property.LocalizedText TextPrefix="DescriptionPalletDimension" TextGroup="ProgrammableRobot" Text="DescriptionPalletDimension" TextOn="DescriptionPalletDimension" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="872, 32" TabIndex="2144">
+        <property.LocalizedText TextPrefix="ConfigurePallet" TextGroup="ProgrammableRobot" Text="ConfigurePallet" TextOn="ConfigurePallet" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarIn wfml:ID="Mod_VarIn3" RegionLayout="LabelLeft" Location="21, 256" Size="280, 56" TabIndex="3">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentNumberOfZElements" />
+        <property.LimitMin Value="1" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.8" TextAlign="Left">
+          <property.Text Text="NumberOfZElements" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" RegionLayout="LabelLeft" Location="21, 192" Size="280, 56" TabIndex="2">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentNumberOfYElements" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.8" TextAlign="Left">
+          <property.Text Text="NumberOfYElements" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" RegionLayout="LabelLeft" Location="21, 128" Size="280, 56" TabIndex="0">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepEditOptions.CurrentNumberOfXElements" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.8" TextAlign="Left">
+          <property.Text Text="NumberOfXElements" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+    </property.Controls>
+  </SmartControl>
+</wfml>

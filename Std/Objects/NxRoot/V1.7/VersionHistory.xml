@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.7.1.0" date="2025-05-19">
+    <ChangeItem category="NewFeature" text="Generate CheckLibParams to check whether the parameter list entries in the PLC have the same values as in CpStudio." textDe="Generiert CheckLibParams, um zu prüfen, ob die Einträge von Parameterlisten in der SPS dieselben Werte wie in CpStudio haben."/>
+    <ChangeItem category="UpdateInfo" text="Requires CpStudio 5.11" textDe="Erfordert CpStudio 5.11"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.6.0.0" date="2025-02-10">
+    <ChangeItem category="NewFeature" text="Added new sub-object NxBaseUtilities for additional functionalities in an open library. NxBaseUtilities currently includes WaitUnitDone etc. as successor for CheckUnitDone." textDe="Neues Sub-Objekt NxBaseUtilities hinzugefügt, um Zusatz-Funktionalitäten in einer offenen Bibliothek bereitzustellen. NxBaseUtilities enthält aktuell WaitUnitDone usw. als Nachfolger für CheckUnitDone."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.3.0" date="2025-01-17">
+    <ChangeItem category="NewFeature" text="Added ProjectVersion variable. (Used by CpStudio/CpHMI as of V5.10.)" textDe="ProjectVersion-Variable hinzugefügt. (Wird von CpStudio/CpHMI ab Version 5.10 verwendet.)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.2.0" date="2024-03-04">
+    <ChangeItem category="Bugfix" text="PLC code generated for initializing ParCfg did not compile" textDe="Generierter SPS-Code für Initialisierung von ParCfg war nicht kompilierbar"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.5.1.0" date="2024-02-29">
+    <ChangeItem category="Bugfix" text="This update is highly recommended if there are pointers or references in the export template of the topmost unit (exported to MAIN program). This update requires no additional effort for applications." textDe="Das Update wird dringend empfohlen, wenn es im Export-Template der obersten Unit (ModeForwarder/ModeHandler) Pointer oder Referenzen gibt (exportiert im MAIN Programm). Das Update erfordert keinen Zusatzaufwand für Applikationen."/>
+    <ChangeItem category="Bugfix" text="Online Change export template of the topmost unit is now exported to MAIN program" textDe="Online Change Export Template der obersten Unit wird nun im MAIN Programm exportiert"/>
+    <ChangeItem category="Bugfix" text="Code of the configuration export template for ParCfg of the topmost unit is now executed until all data are loaded. Before it was only executed once in the first PLC cycle." textDe="Code aus dem Configuration Export Template für ParCfg der obersten Unit wird nun ausgeführt bis alle Daten geladen sind. Zuvor wurde er nur einmal im ersten SPS-Zyklus ausgeführt."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.6.0" date="2021-11-11">
+    <ChangeItem category="Export" text="Improve StateOverview: prevent compiler warning regarding complex code" textDe="StateOverview verbessert: Compiler-Warnung bei komplexem Code verhindert"/>
+    <ChangeItem category="Export" text="Improve StateOverview: added DDL connections" textDe="StateOverview verbessert: DDL-Verbindung hinzugefügt"/>
+    <ChangeItem category="Export" text="Improve StateOverview: added DDL events" textDe="StateOverview verbessert: DDL-Events hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.5.0" date="2021-06-23">
+    <ChangeItem category="Export" text="Generate AddSubExtension for InternalElements of root unit"/>
+    <ChangeItem category="OOD" text="Support ctrlX"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.4.0" date="2021-02-05">
+    <ChangeItem category="OOD" text="Introduced PlcTargetType parameter"/>
+    <ChangeItem category="Export" text="Instantiate and call C6070 UPS FB in MAIN"/>
+    <ChangeItem category="Library" text="Bring Tc2_SUPS library"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.3.0" date="2020-11-18">
+    <ChangeItem category="Export" text="Fix export exception with subtree references"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.2.0" date="2020-11-09">
+    <ChangeItem category="Export" text="Fix export exception with functional objects"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.1.0" date="2020-11-05">
+    <ChangeItem category="Export" text="Improved StateOverview export template"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.4.0.0" date="2020-10-19">
+    <ChangeItem category="Export" text="Added StateOverview PRG for state analysis in PLC without HMI"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.2.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.1.0" date="2018-11-26">
+    <ChangeItem category="Export" text="Call of PeripheralRoot for generating pseudo call of all peripherals for Indraworks compiler"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.3.0.0" date="2018-10-19">
+    <ChangeItem category="OOD" text="Support RIL"/>
+    <ChangeItem category="OOD" text="Set toolVersions to 4.7"/>
+    <ChangeItem category="Export" text="Do not export TcCallAfterOutputUpdate attribute to IndraWorks"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.2.0" date="2017-07-21">
+    <ChangeItem category="Export" text="Optimized PLC export code (no functional changes)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.1.0" date="2017-04-26">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.2.0.0" date="2017-03-03">
+    <ChangeItem category="Export" text="Added call of QCD communication."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.0" date="2015-09-08">
+    <ChangeItem category="Export" text="Remove export of OPERATIONAL state for uppermost handler in MAIN program. This state is now set via backbone by OpconRoot unit."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.2.0" date="2015-09-08">
+    <ChangeItem category="Export" text="Added UseAs Root. This is used to identify the root node instance. "/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2015-04-21">
+    <ChangeItem category="Export" text="Startup and configuration parameters of topmost unit are added to MAIN method now"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2014-03-28">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

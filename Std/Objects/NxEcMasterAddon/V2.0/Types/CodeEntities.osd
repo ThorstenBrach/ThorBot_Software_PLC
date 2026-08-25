@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<CodeEntity name="OpconEcMasterAddon" baseType="OpconAddonEvHdl">
+			<Item name="OutImm" structRef="OpconEcMasterOutImm" >
+				<Properties>
+					<Property name="ParameterDirection" value="2"/>
+        </Properties>
+			</Item>
+    </CodeEntity>
+	</TypesDef>
+</OpconStdDefinition>

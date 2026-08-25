@@ -1,0 +1,16 @@
+﻿<* FunctionBlock name="<%=@this.Name%>" extends="<%=@this.BaseType%>" comment="Extension for <%=@hostingObject.Name %>" path="<%=@this.Path%>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+END_VAR
+////<END_OES_CODE>}}}
+
+<* DeclarationEnd *>
+<* method name="OnCall" type="VOID" accessSpecifier="PROTECTED" comment="Cyclical actions" *>
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+<* DeclarationEnd *>
+////<OES_CODE MergeId="CyclicCall">{{{
+SUPER^.OnCall();
+////<END_OES_CODE>}}}
+

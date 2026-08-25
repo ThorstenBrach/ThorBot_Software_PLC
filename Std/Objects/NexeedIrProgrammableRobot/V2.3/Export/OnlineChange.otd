@@ -1,0 +1,23 @@
+﻿<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<%para 290C7402-F034-4A62-8A96-E04D6438769E; WizardRobotPointList %>
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallets %>
+<%para 593122EF-C416-496B-B0A8-79F806AEFB60; WizardTool %>
+<%para 916BBDC8-A1AA-417F-B544-14D81C93F60C; WizardArea %>
+    // Programmable robot online change parameter -------------------------------------------------------
+    // Assign base view elements to extension and wizards
+    <%=@this.ExtensionInstance.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardRobotPointList.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardRefCoordSystem.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardPallets.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardTool.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+    <%=WizardArea.FullName%>.AssignViewBase(<%=WizardBaseElements.FullName%>);
+
+    //Get hosting mode handler or mode forwarder
+<%  if(@this.HostingModeHandler != null) { %>
+    <%=@this.ExtensionInstance.FullName%>.rManualFunctionsActive REF= <%=@this.HostingModeHandler.ExtensionInstance.FullName%>.ManualFunctionsActive;
+<% } 
+else 
+{ %>
+    <%=@this.ExtensionInstance.FullName%>.rManualFunctionsActive REF= <%=@this.AddOnHost.ExtensionInstance.FullName%>.ManualFunctionsActive;
+<% } %>

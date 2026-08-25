@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="Rad2Deg" Id="{8ab74197-887d-4004-a658-23a88fde8695}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION Rad2Deg : LREAL
+VAR_INPUT
+  Radiant : LREAL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[Rad2Deg := Radiant * (180 / PI);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

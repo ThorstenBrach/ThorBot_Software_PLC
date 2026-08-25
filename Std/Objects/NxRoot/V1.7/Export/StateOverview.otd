@@ -1,0 +1,275 @@
+﻿<%using System.Linq from System.Core%>
+<%using Bosch.OpCon.Engineering.ControlSystems %>
+<%using Bosch.OpCon.Engineering.Types %>
+<%GetMaxNameLen(@configurationRoot.RootUnit);%>
+<* Program name="<%= @this.Name %>" path="<%= @this.Path %>" pragma="<%=@this.Pragma%>" comment="State overview for whole hierarchy (as alternative to HMI step analysis view). All current states will be visible while logged in on target system."*>
+<* DeclarationEnd *>
+<% _ddlEvents = new StringBuilder(); %>
+// This code will not be called but the online state is visible when logged in to target system.
+
+////<OES_CODE MergeId="UnitState overview">{{{
+RETURN;
+// Disable the compiler warning 'this code has no effect'
+{warning disable C0139}
+
+// Hint: if the topmost element has UnitState OPERATIONAL all children are also OPERATIONAL (if children are backbone controlled).
+
+<%GetUnitState(@configurationRoot.RootUnit, sb, true);%>
+////<END_OES_CODE>}}}
+
+
+////<OES_CODE MergeId="ExecState overview">{{{
+// Hint: if the topmost element has ExecState READY no child has ExecState ERROR, but could be in NOT_READY or CANCEL.
+
+<%GetExecState(@configurationRoot.RootUnit, sb, true);%>
+////<END_OES_CODE>}}}
+
+
+////<OES_CODE MergeId="DDL events">{{{
+<%GetDdlConnections(@configurationRoot, sb);%>
+
+{warning restore C0139}
+////<END_OES_CODE>}}}
+<%CodeMemberStart
+
+private int _maxNameLen;
+private StringBuilder _ddlEvents;
+
+void GetMaxNameLen(Drop unit)
+{
+  ConfigUnitDrop unitDrop = unit as ConfigUnitDrop;
+
+  SubTreeReferenceDrop subtreeDrop = null;
+  if (unitDrop == null)
+  {
+    subtreeDrop = unit as SubTreeReferenceDrop;
+    if (subtreeDrop != null)
+    {
+      unitDrop = subtreeDrop.SubTreeDefinition;
+      Drop.CurrentSubTreeIndex = subtreeDrop.SubTreeInstanceIndex;
+    }
+  }
+
+  if (unitDrop == null || unitDrop.UnitInstance == null)
+    return;
+
+  string fullName;
+  fullName = unitDrop.UnitInstance.FullNameWithCurrentSubTreeIndex;
+  if (fullName.Length > _maxNameLen)
+    _maxNameLen = fullName.Length;
+  
+  foreach (Bosch.OpCon.Engineering.Sequences.ModeDrop mode in unitDrop.ProjectModes)
+  {
+    fullName = mode.CodeEntityInstance.FullNameWithCurrentSubTreeIndex;
+    if (fullName.Length > _maxNameLen)
+      _maxNameLen = fullName.Length;
+  }
+  
+  foreach (Bosch.OpCon.Engineering.Sequences.CommandDrop command in unitDrop.ProjectCommands)
+  {
+      fullName = command.CodeEntityInstance.FullNameWithCurrentSubTreeIndex;
+      if (fullName.Length > _maxNameLen)
+        _maxNameLen = fullName.Length;
+  } 
+  
+  foreach (Bosch.OpCon.Engineering.Sequences.SubChainDrop subchain in unitDrop.ProjectSubChains)
+  {
+    fullName = subchain.CodeEntityInstance.FullNameWithCurrentSubTreeIndex;
+    if (fullName.Length > _maxNameLen)
+      _maxNameLen = fullName.Length;
+  }
+  
+  foreach (ConfigUnitDrop addon in unitDrop.AddOns)
+  {
+    if (addon.UnitInstance != null)
+    {
+      fullName = addon.UnitInstance.FullNameWithCurrentSubTreeIndex;
+      if (fullName.Length > _maxNameLen)
+        _maxNameLen = fullName.Length;
+    }
+  }
+  
+  foreach (Drop child in unitDrop.ChildUnitsAndSubTreeReferences)
+  {
+    GetMaxNameLen(child);
+  }
+  
+  if (subtreeDrop != null)
+    Drop.CurrentSubTreeIndex = null;
+}
+
+
+void GetUnitState(Drop unit, StringBuilder sb, bool first)
+{
+  ConfigUnitDrop unitDrop = unit as ConfigUnitDrop;
+  SubTreeReferenceDrop subtreeDrop = null;
+  if (unitDrop == null)
+  {
+    subtreeDrop = unit as SubTreeReferenceDrop;
+    if (subtreeDrop != null)
+    {
+      unitDrop = subtreeDrop.SubTreeDefinition;
+      Drop.CurrentSubTreeIndex = subtreeDrop.SubTreeInstanceIndex;
+    }
+  }
+
+  if (unitDrop == null || unitDrop.UnitInstance == null)
+    return;
+  
+  string fullName = unitDrop.UnitInstance.FullNameWithCurrentSubTreeIndex;
+  sb.Append(' ', _maxNameLen - fullName.Length);
+  sb.Append(fullName);
+  sb.Append(".UnitState;\r\n");
+  
+  foreach (Drop child in unitDrop.ChildUnitsAndSubTreeReferences)
+    GetUnitState(child, sb, false);
+  
+  if (subtreeDrop != null)
+    Drop.CurrentSubTreeIndex = null;
+}
+
+
+void GetExecState(Drop unit, StringBuilder sb, bool first)
+{
+  ConfigUnitDrop unitDrop = unit as ConfigUnitDrop;
+
+  SubTreeReferenceDrop subtreeDrop = null;
+  if (unitDrop == null)
+  {
+    subtreeDrop = unit as SubTreeReferenceDrop;
+    if (subtreeDrop != null)
+    {
+      unitDrop = subtreeDrop.SubTreeDefinition;
+      Drop.CurrentSubTreeIndex = subtreeDrop.SubTreeInstanceIndex;
+    }
+  }
+
+  if (unitDrop == null || unitDrop.UnitInstance == null)
+    return;
+
+  bool isHandler = (unitDrop.NodeType == HierarchyNodeType.CommandHandler ||
+                    unitDrop.NodeType == HierarchyNodeType.ModeHandler ||
+                    unitDrop.NodeType == HierarchyNodeType.ModeForwarder);
+  
+  string subtreeIndex = string.Empty;
+  if (Drop.CurrentSubTreeIndex != null)
+    subtreeIndex = "[" + Drop.CurrentSubTreeIndex.Name + "]";
+  
+  if (first)
+    sb.Append("");
+  else
+  {
+    if (isHandler)
+      sb.Append("//{{{region \"" + unitDrop.Name + subtreeIndex + "\"}\r\n");
+  }
+  
+  string fullName;
+  fullName = unitDrop.UnitInstance.FullNameWithCurrentSubTreeIndex;
+  sb.Append(' ', _maxNameLen - fullName.Length);
+  sb.Append(fullName);
+  sb.Append(".ExecState;\r\n");
+  
+  foreach (Bosch.OpCon.Engineering.Sequences.ModeDrop mode in unitDrop.ProjectModes)
+  {
+    fullName = mode.CodeEntityInstance.FullNameWithCurrentSubTreeIndex;
+    sb.Append(' ', _maxNameLen - fullName.Length);
+    sb.Append(fullName);
+    sb.Append(".ExecState;\r\n");
+  }
+  
+  foreach (Bosch.OpCon.Engineering.Sequences.CommandDrop command in unitDrop.ProjectCommands)
+  {
+    fullName = command.CodeEntityInstance.FullNameWithCurrentSubTreeIndex;
+    sb.Append(' ', _maxNameLen - fullName.Length);
+    sb.Append(fullName);
+    sb.Append(".ExecState;\r\n");
+  }
+  
+  foreach (Bosch.OpCon.Engineering.Sequences.SubChainDrop subchain in unitDrop.ProjectSubChains)
+  {
+    fullName = subchain.CodeEntityInstance.FullNameWithCurrentSubTreeIndex;
+    sb.Append(' ', _maxNameLen - fullName.Length);
+    sb.Append(fullName);
+    sb.Append(".ExecState;\r\n");
+  }
+
+  foreach (ConfigUnitDrop addon in unitDrop.AddOns)
+  {
+    if (addon.UnitInstance != null)
+    {
+      if (((CodeEntityDrop)addon.UnitInstance.DefinitionType).DerivesFrom("OpconDdlEventAddon") || addon.BaseTypeId == "A467FB32-013E-11E1-8619-000423132FC8")
+      {
+        fullName = addon.UnitInstance.FullNameWithCurrentSubTreeIndex;
+        _ddlEvents.Append(' ', _maxNameLen - fullName.Length);
+        _ddlEvents.Append(fullName);
+        _ddlEvents.Append(".ExecState;\r\n");
+      }
+      else if (((CodeEntityDrop)addon.UnitInstance.DefinitionType).DerivesFrom("OpconAddonExec"))
+      {
+        fullName = addon.UnitInstance.FullNameWithCurrentSubTreeIndex;
+        sb.Append(' ', _maxNameLen - fullName.Length);
+        sb.Append(fullName);
+        sb.Append(".ExecState;\r\n");
+      }
+    }
+  }
+    
+  bool foundChild = false;
+  foreach (Drop child in unitDrop.ChildUnitsAndSubTreeReferences)
+  {
+    // Ignore internal child elements
+    ConfigUnitDrop childUnitDrop = child as ConfigUnitDrop;
+    if (childUnitDrop != null && childUnitDrop.UnitInstance == null)
+      continue;
+      
+    if (!foundChild)
+    {
+      sb.Append("//{{{region \"" + unitDrop.Name + subtreeIndex +  " children\"}\r\n");
+      foundChild = true;
+    }
+    
+    GetExecState(child, sb, false);
+  }
+  
+  if (foundChild)
+    sb.Append("//{endregion}}}\r\n");
+    
+  if (isHandler && !first)
+    sb.Append("//{endregion}}}\r\n");
+  
+  if (subtreeDrop != null)
+    Drop.CurrentSubTreeIndex = null;
+}
+
+void GetDdlConnections(ConfigurationSettingsDrop configRoot, StringBuilder sb)
+{
+  if (configRoot == null || configRoot.ActiveComFbs.Count == 0)
+    return;
+  
+  sb.Append("// Hint: Connection will be established as soon as a DDL event is sent\r\n\r\n");
+  
+  string fullName = "";
+  
+  for (int i = 0; i < configRoot.ActiveComFbs.Count; i++)
+  {
+    fullName = configRoot.ActiveComFbs[i].Name;
+    sb.Append(' ', _maxNameLen - fullName.Length);
+    sb.Append(fullName);
+    sb.Append(".Connected;\r\n");
+  }
+  
+  sb.Append("\r\n");
+  
+  for (int i = 0; i < configRoot.ActiveComFbs.Count; i++)
+  {
+    fullName = configRoot.ActiveComFbs[i].Name;
+    sb.Append(' ', _maxNameLen - fullName.Length + 4); // +4 because "Ready" is shorter than "ExecState"
+    sb.Append(fullName);
+    sb.Append(".Ready;\r\n");
+  }
+  
+  sb.Append("\r\n");
+  
+  sb.Append(_ddlEvents);
+}
+CodeMemberEnd%>

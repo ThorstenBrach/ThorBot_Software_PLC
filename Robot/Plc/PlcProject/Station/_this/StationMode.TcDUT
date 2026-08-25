@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="StationMode" Id="{6ad4b5c9-1ee8-4ab4-ba46-b351f5469760}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE StationMode :
+(
+  UNDEFINED := 0,
+  AUTO      := 1,
+  MANUAL    := 3,
+  HOME      := 4
+) BYTE;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

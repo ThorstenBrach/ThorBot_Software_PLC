@@ -1,0 +1,2266 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <HmiTextsDef def="1.0">
+    <HmiTextGroup name="ProgrammableRobot">
+      <HmiText name="CartesianCoordinatesOfTcpReferencedToCoordinateSystem">
+        <Text lcid="1029" value="Kartézské souřadnice nebo TCP reference do souřadného systémnu" />
+        <Text lcid="1031" value="Koordinaten des TCP referenzieren auf das Koordinatensystem" />
+        <Text lcid="1033" value="Cartesian Coordinates of TCP referenced to coordinate system" />
+        <Text lcid="2070" value="As coordenadas do TCP referem-se ao sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="JointAngles">
+        <Text lcid="1029" value="Úhlově" />
+        <Text lcid="1031" value="Achsbasiert" />
+        <Text lcid="1033" value="Joint based" />
+        <Text lcid="2070" value="Baseado no eixo" />
+      </HmiText>
+      <HmiText name="Velocity">
+        <Text lcid="1029" value="Rychlost" />
+        <Text lcid="1031" value="Geschwindigkeit" />
+        <Text lcid="1033" value="Velocity" />
+        <Text lcid="2070" value="Velocidade" />
+      </HmiText>
+      <HmiText name="VelocityShort">
+        <Text lcid="1029" value="Rychlost" />
+        <Text lcid="1031" value="Geschwind." />
+        <Text lcid="1033" value="Velocity" />
+        <Text lcid="2070" value="Rapidamente." />
+      </HmiText>
+      <HmiText name="Or">
+        <Text lcid="1029" value="nebo" />
+        <Text lcid="1031" value="oder" />
+        <Text lcid="1033" value="or" />
+        <Text lcid="2070" value="ou" />
+      </HmiText>
+      <HmiText name="Pause">
+        <Text lcid="1029" value="Pauza" />
+        <Text lcid="1031" value="Pause" />
+        <Text lcid="1033" value="Pause" />
+        <Text lcid="2070" value="Intervalo" />
+      </HmiText>
+      <HmiText name="AbortMovement">
+        <Text lcid="1029" value="Přerušit pohyb" />
+        <Text lcid="1031" value="Bewegungsabbruch" />
+        <Text lcid="1033" value="Abort movement" />
+        <Text lcid="2070" value="Cancelamento do movimento" />
+      </HmiText>
+      <HmiText name="Homing">
+        <Text lcid="1029" value="Výchozí poloha" />
+        <Text lcid="1031" value="Ausgangsstellung" />
+        <Text lcid="1033" value="Home Position" />
+        <Text lcid="2070" value="Posição inicial" />
+      </HmiText>
+      <HmiText name="LevelFlangeDown">
+        <Text lcid="1029" value="Zarovnat přírubu dolů" />
+        <Text lcid="1031" value="Richte Flange nach unten" />
+        <Text lcid="1033" value="Level flange down" />
+        <Text lcid="2070" value="Ponto Flange para baixo" />
+      </HmiText>
+      <HmiText name="CurrentRobotPointList">
+        <Text lcid="1029" value="Aktuální seznam" />
+        <Text lcid="1031" value="Aktuelle Liste" />
+        <Text lcid="1033" value="Current list" />
+        <Text lcid="2070" value="Lista atual" />
+      </HmiText>
+      <HmiText name="RobotPointListFolder">
+        <Text lcid="1029" value="Složka se seznamem bodů" />
+        <Text lcid="1031" value="Ordner Roboterpunktelisten" />
+        <Text lcid="1033" value="Folder robot point list" />
+        <Text lcid="2070" value="Pasta de listas de pontos do robô" />
+      </HmiText>
+      <HmiText name="FolderContent">
+        <Text lcid="1029" value="Obsah složky" />
+        <Text lcid="1031" value="Ordnerinhalt" />
+        <Text lcid="1033" value="Folder content" />
+        <Text lcid="2070" value="Conteúdo da pasta" />
+      </HmiText>
+      <HmiText name="DeleteSelectedRobotPointList">
+        <Text lcid="1029" value="Smazat" />
+        <Text lcid="1031" value="Löschen" />
+        <Text lcid="1033" value="Delete" />
+        <Text lcid="2070" value="Deletar" />
+      </HmiText>
+      <HmiText name="CreateRobotPointList">
+        <Text lcid="1029" value="Vytvořit" />
+        <Text lcid="1031" value="Erstellen" />
+        <Text lcid="1033" value="Create" />
+        <Text lcid="2070" value="Criar" />
+      </HmiText>
+      <HmiText name="NameOfNewRobotPointListFile">
+        <Text lcid="1029" value="Jméno nového seznamu bodů robota." />
+        <Text lcid="1031" value="Name der neuen Roboterpunkteliste" />
+        <Text lcid="1033" value="Name of new robot point list" />
+        <Text lcid="2070" value="Nome da nova lista de pontos do robô" />
+      </HmiText>
+      <HmiText name="NewNameForSelectedRobotPointList">
+        <Text lcid="1029" value="Nové jméno pro vybraný seznam bodů robota" />
+        <Text lcid="1031" value="Neuer Name für selektierte Roboterpunkteliste" />
+        <Text lcid="1033" value="New name for selected robot point list" />
+        <Text lcid="2070" value="Novo nome para a lista de pontos do robô selecionado" />
+      </HmiText>
+      <HmiText name="RenameRobotPointList">
+        <Text lcid="1029" value="Přejmenovat vybraný seznam bodů robota" />
+        <Text lcid="1031" value="Nenne ausgewählte Roboterpunkteliste um" />
+        <Text lcid="1033" value="Rename selected robot point list" />
+        <Text lcid="2070" value="Nomear a lista de pontos do robô selecionado para" />
+      </HmiText>
+      <HmiText name="CurrentReferenceCoordinateSystem">
+        <Text lcid="1029" value="Souřadný systém" />
+        <Text lcid="1031" value="Koordinatensystem" />
+        <Text lcid="1033" value="Coordinate system" />
+        <Text lcid="2070" value="Sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="CoordinateSystemPointListDescription">
+        <Text lcid="1029" value="Volba souřadného systému, ke kterému budou vztaženy následující body. Při vybrání jiného souřadného systému zůstanou již naučené body na stejné pozici v prostoru. Pokud bude vybraný souřadný systém upraven, budou všechny body posunuty relativně k nové pozici." />
+        <Text lcid="1031" value="Wähle ein Koordinatensystem, zu welchem die im Folgenden eingelernten Punkte relativ gespeichert werden. Wenn nachträglich ein anderes Koordinatensystem gewählt wird, bleiben die eingelernten Punkte trotzdem an derselben Stelle im Raum. Wird das gewählte Koordinatensystem jedoch über den Manager bearbeitet, ändern sich alle Punkte relativ dazu." />
+        <Text lcid="1033" value="Choose a coordinate system the following points will be saved relative to. If you select a different coordinate system afterwards, every teached point will be at the same position in space. If the selected coordinate system itself will be changed in its manager, all points will changed relative to it." />
+        <Text lcid="2070" value="Selecione um sistema de coordenadas no qual os pontos programados em baixo serão guardados em relação. Se, posteriormente, for selecionado um sistema de coordenadas diferente, os pontos programados permanecem na mesma posição na divisão. No entanto, se o sistema de coordenadas selecionado for editado através do Gestor, todos os pontos mudam em relação a ele." />
+      </HmiText>
+      <HmiText name="CoordinateSystemCoordinateSystemDescription">
+        <Text lcid="1029" value="Souřadné systémy mohou být vzájemně zanořovány do sebe. Vyberte souřadný systém, který bude použit jako základ pro nový souřadný systém." />
+        <Text lcid="1031" value="Koordinatensysteme können ineinander geschachtelt werden. Wähle ein Koordinatensystem, das die Basis für das aktuelle Koordinatensystem sein soll." />
+        <Text lcid="1033" value="Coordinate systems can be nested into each other. Choose a coordinate system which will be the base of the new coordinate system." />
+        <Text lcid="2070" value="Os sistemas de coordenadas podem ser aninhados uns dentro dos outros. Selecionar um sistema de coordenadas que será a base para o sistema de coordenadas atual." />
+      </HmiText>
+      <HmiText name="CoordinateSystemPalletDescription">
+        <Text lcid="1029" value="Vyberte souřadný systém, do kterého bude vložena naučená paletizace." />
+        <Text lcid="1031" value="Wähle ein Koordinatensystem, zu welchem die im Folgenden eingelernte Palette relativ gespeichert wird." />
+        <Text lcid="1033" value="Choose a coordinate system the following points will be saved relative to." />
+        <Text lcid="2070" value="Selecionar um sistema de coordenadas no qual a palete programada em baixo será guardada em relação." />
+      </HmiText>
+      <HmiText name="EditSelectedValues">
+        <Text lcid="1029" value="Editace hodnot:" />
+        <Text lcid="1031" value="Editiere Werte:" />
+        <Text lcid="1033" value="Edit selected values:" />
+        <Text lcid="2070" value="Editar valores:" />
+      </HmiText>
+      <HmiText name="EditSystem">
+        <Text lcid="1029" value="Editace systému:" />
+        <Text lcid="1031" value="System einlernen" />
+        <Text lcid="1033" value="Edit system" />
+        <Text lcid="2070" value="Programar sistema" />
+      </HmiText>
+      <HmiText name="CurrentPosition">
+        <Text lcid="1029" value="Aktuální pozice" />
+        <Text lcid="1031" value="Aktuelle Position" />
+        <Text lcid="1033" value="Current position" />
+        <Text lcid="2070" value="Posição atual" />
+      </HmiText>
+      <HmiText name="Blend">
+        <Text lcid="1029" value="Prolínání" />
+        <Text lcid="1031" value="Überschleifung" />
+        <Text lcid="1033" value="Blend" />
+        <Text lcid="2070" value="Retificação excessiva" />
+      </HmiText>
+      <HmiText name="BlendShort">
+        <Text lcid="1029" value="Prolínání" />
+        <Text lcid="1031" value="Überschl." />
+        <Text lcid="1033" value="Blend" />
+        <Text lcid="2070" value="Título da notícia." />
+      </HmiText>
+      <HmiText name="MoveMode">
+        <Text lcid="1029" value="Režim pohybu" />
+        <Text lcid="1031" value="Bewegung" />
+        <Text lcid="1033" value="Move mode" />
+        <Text lcid="2070" value="Movimento" />
+      </HmiText>
+      <HmiText name="ExecutePoint">
+        <Text lcid="1029" value="Jet do" />
+        <Text lcid="1031" value="Anfahren" />
+        <Text lcid="1033" value="Move to" />
+        <Text lcid="2070" value="Arranque" />
+      </HmiText>
+      <HmiText name="ExecuteCommands">
+        <Text lcid="1029" value="Spuštění povelů" />
+        <Text lcid="1031" value="Bewegungskommandos" />
+        <Text lcid="1033" value="Execute commands" />
+        <Text lcid="2070" value="Comandos de movimento" />
+      </HmiText>
+      <HmiText name="ExecutePreviousRobotPoint">
+        <Text lcid="1029" value="    Předchozí" />
+        <Text lcid="1031" value="    Davor" />
+        <Text lcid="1033" value="    Previous" />
+        <Text lcid="2070" value="    Antes disso" />
+      </HmiText>
+      <HmiText name="ExecuteSelectedRobotPoint">
+        <Text lcid="1029" value="Vybraný" />
+        <Text lcid="1031" value="Gewählter" />
+        <Text lcid="1033" value="Selected" />
+        <Text lcid="2070" value="Eleito" />
+      </HmiText>
+      <HmiText name="ExecuteNextRobotPoint">
+        <Text lcid="1029" value="        Další" />
+        <Text lcid="1031" value="        Danach" />
+        <Text lcid="1033" value="        Next" />
+        <Text lcid="2070" value="        Depois" />
+      </HmiText>
+      <HmiText name="ExecuteRobotPath">
+        <Text lcid="1029" value="Spustit cestu" />
+        <Text lcid="1031" value="Fahre Pfad ab" />
+        <Text lcid="1033" value="Execute path" />
+        <Text lcid="2070" value="Conduzir fora do caminho" />
+      </HmiText>
+      <HmiText name="RobotPointListManipulation">
+        <Text lcid="1029" value="Manipulace s listem bodů robota" />
+        <Text lcid="1031" value="Manipulation der Roboterpunkteliste" />
+        <Text lcid="1033" value="Manipulation of robot point list" />
+        <Text lcid="2070" value="Manipulação da lista de pontos do robô" />
+      </HmiText>
+      <HmiText name="DeleteSelectedRobotPoint">
+        <Text lcid="1029" value="Smazat" />
+        <Text lcid="1031" value="Löschen" />
+        <Text lcid="1033" value="Delete" />
+        <Text lcid="2070" value="Deletar" />
+      </HmiText>
+      <HmiText name="AddRobotPointBeforeSelected">
+        <Text lcid="1029" value="Bod před" />
+        <Text lcid="1031" value="Punkt davor " />
+        <Text lcid="1033" value="Point before" />
+        <Text lcid="2070" value="Ponto antes " />
+      </HmiText>
+      <HmiText name="ReplaceSelectedRobotPoint">
+        <Text lcid="1029" value="Nahradit" />
+        <Text lcid="1031" value="Ersetzen" />
+        <Text lcid="1033" value="Replace " />
+        <Text lcid="2070" value="Substituir" />
+      </HmiText>
+      <HmiText name="ReplaceSelectedRobotPointWithCurrentPosition">
+        <Text lcid="1029" value="Nahradit aktuální polohou" />
+        <Text lcid="1031" value="Ersetzen mit aktueller Position" />
+        <Text lcid="1033" value="Replace with current position" />
+        <Text lcid="2070" value="Substituir pela posição atual" />
+      </HmiText>
+      <HmiText name="AddRobotPointAfterSelected">
+        <Text lcid="1029" value="Bod za" />
+        <Text lcid="1031" value="Punkt danach" />
+        <Text lcid="1033" value="Point after " />
+        <Text lcid="2070" value="Ponto após" />
+      </HmiText>
+      <HmiText name="SaveRobotPointList">
+        <Text lcid="1029" value="Uložit seznam bodů robota" />
+        <Text lcid="1031" value="Speichere Roboterpunkteliste" />
+        <Text lcid="1033" value="Save robot point list" />
+        <Text lcid="2070" value="Guardar a lista de pontos do robô" />
+      </HmiText>
+      <HmiText name="LoadCoordinateSystem">
+        <Text lcid="1029" value="Nahrát souřadný systém" />
+        <Text lcid="1031" value="Lade Koordinatensystem" />
+        <Text lcid="1033" value="Load coordinate system" />
+        <Text lcid="2070" value="Sistema de coordenadas de carga" />
+      </HmiText>
+      <HmiText name="RobotConnected">
+        <Text lcid="1029" value="Robot připojen" />
+        <Text lcid="1031" value="Roboter verbunden" />
+        <Text lcid="1033" value="Robot connected" />
+        <Text lcid="2070" value="Robô ligado" />
+      </HmiText>
+      <HmiText name="RobotInitialized">
+        <Text lcid="1029" value="Robot inicializován" />
+        <Text lcid="1031" value="Roboter initialisiert" />
+        <Text lcid="1033" value="Robot initialized" />
+        <Text lcid="2070" value="Robô inicializado" />
+      </HmiText>
+      <HmiText name="RobotRunning">
+        <Text lcid="1029" value="Robot v provozu" />
+        <Text lcid="1031" value="Roboter in Arbeit" />
+        <Text lcid="1033" value="Robot running" />
+        <Text lcid="2070" value="Robôs em ação" />
+      </HmiText>
+      <HmiText name="Override">
+        <Text lcid="1029" value="Přepis" />
+        <Text lcid="1031" value="Vorschub" />
+        <Text lcid="1033" value="Override" />
+        <Text lcid="2070" value="Avanço" />
+      </HmiText>
+      <HmiText name="Linear">
+        <Text lcid="1029" value="Lineární" />
+        <Text lcid="1031" value="Linear" />
+        <Text lcid="1033" value="Linear" />
+        <Text lcid="2070" value="Linear" />
+      </HmiText>
+      <HmiText name="PTP">
+        <Text lcid="1029" value="PTP" />
+        <Text lcid="1031" value="PTP" />
+        <Text lcid="1033" value="PTP" />
+        <Text lcid="2070" value="PTP" />
+      </HmiText>
+      <HmiText name="MoveToOriginOfLoadedFrame">
+        <Text lcid="1029" value="Pohyb k okraji nahraného souřadného systému" />
+        <Text lcid="1031" value="Fahre auf Ursprungsposition des geladenen Bezugssystems" />
+        <Text lcid="1033" value="Move to origin of loaded frame" />
+        <Text lcid="2070" value="Deslocação para a posição original do sistema de referência carregado" />
+      </HmiText>
+      <HmiText name="CalcCoordinateSystem">
+        <Text lcid="1029" value="Výpočet nového souřadného systému" />
+        <Text lcid="1031" value="Berechne neues Koordinatensystem" />
+        <Text lcid="1033" value="Calculate new coordinate system" />
+        <Text lcid="2070" value="Calcular o novo sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="MoveToCoordinateOrigin">
+        <Text lcid="1029" value="Pohyb k okraji souřadnic" />
+        <Text lcid="1031" value="Fahre auf Koordinatenursprung" />
+        <Text lcid="1033" value="Move to coordinate origin" />
+        <Text lcid="2070" value="Mover para a origem da coordenada" />
+      </HmiText>
+      <HmiText name="SteppingMode">
+        <Text lcid="1029" value="Režim" />
+        <Text lcid="1031" value="Modus" />
+        <Text lcid="1033" value="Mode" />
+        <Text lcid="2070" value="Modo" />
+      </HmiText>
+      <HmiText name="Stepping">
+        <Text lcid="1029" value="Krok" />
+        <Text lcid="1031" value="Schritt" />
+        <Text lcid="1033" value="Step" />
+        <Text lcid="2070" value="Passo" />
+      </HmiText>
+      <HmiText name="ContinuousMode">
+        <Text lcid="1029" value="Souvislý režim" />
+        <Text lcid="1031" value="Kontinuierlich" />
+        <Text lcid="1033" value="Continuous" />
+        <Text lcid="2070" value="Contínuo" />
+      </HmiText>
+      <HmiText name="ContinuousModeShort">
+        <Text lcid="1029" value="Souvis." />
+        <Text lcid="1031" value="Kontin." />
+        <Text lcid="1033" value="Contin." />
+        <Text lcid="2070" value="Cont." />
+      </HmiText>
+      <HmiText name="Rough">
+        <Text lcid="1029" value="hrubě" />
+        <Text lcid="1031" value="grob" />
+        <Text lcid="1033" value="rough" />
+        <Text lcid="2070" value="grosseiro" />
+      </HmiText>
+      <HmiText name="Fine">
+        <Text lcid="1029" value="jemně" />
+        <Text lcid="1031" value="fein" />
+        <Text lcid="1033" value="fine" />
+        <Text lcid="2070" value="ótimo" />
+      </HmiText>
+      <HmiText name="SelectedPoint">
+        <Text lcid="1029" value="Vybraný bod" />
+        <Text lcid="1031" value="Gewählter Punkt" />
+        <Text lcid="1033" value="Selected point" />
+        <Text lcid="2070" value="Ponto selecionado" />
+      </HmiText>
+      <HmiText name="SelectedRobotPoint">
+        <Text lcid="1029" value="Editace" />
+        <Text lcid="1031" value="Bearbeiten" />
+        <Text lcid="1033" value="Edit" />
+        <Text lcid="2070" value="Editar" />
+      </HmiText>
+      <HmiText name="AddToCoordinateSystemList">
+        <Text lcid="1029" value="Přidat do seznamu souřadných systémů" />
+        <Text lcid="1031" value="Einfügen in Koordinatensystemliste" />
+        <Text lcid="1033" value="Add to coordinate system list" />
+        <Text lcid="2070" value="Inserir na lista do sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="CalculateNewCoordinateSystem">
+        <Text lcid="1029" value="Výpočet nového souřadného systému" />
+        <Text lcid="1031" value="Berechne neues Koordinatensystem" />
+        <Text lcid="1033" value="Calculate new coordinate system" />
+        <Text lcid="2070" value="Calcular o novo sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="MoveToReferenceOrigin">
+        <Text lcid="1029" value="Jízda k referenčnímu počátku" />
+        <Text lcid="1031" value="Fahre zum Referenzursprung" />
+        <Text lcid="1033" value="Move to reference origin" />
+        <Text lcid="2070" value="Conduzir até à origem de referência" />
+      </HmiText>
+      <HmiText name="MoveToXRefence">
+        <Text lcid="1029" value="Jízda k X-referenci" />
+        <Text lcid="1031" value="Fahre zur X-Referenz" />
+        <Text lcid="1033" value="Move to X-reference" />
+        <Text lcid="2070" value="Conduzir até à referência X" />
+      </HmiText>
+      <HmiText name="MoveToYRefence">
+        <Text lcid="1029" value="Jízda k Y-referenci" />
+        <Text lcid="1031" value="Fahre zur Y-Referenz" />
+        <Text lcid="1033" value="Move to Y-reference" />
+        <Text lcid="2070" value="Conduzir até à referência Y" />
+      </HmiText>
+      <HmiText name="SetReferenceOrigin">
+        <Text lcid="1029" value="Nastavit počátek reference" />
+        <Text lcid="1031" value="Setze Referenzursprung" />
+        <Text lcid="1033" value="Set reference origin" />
+        <Text lcid="2070" value="Definir origem de referência" />
+      </HmiText>
+      <HmiText name="SetXReference">
+        <Text lcid="1029" value="Nastavit X-referenci" />
+        <Text lcid="1031" value="Setze X-Referenz" />
+        <Text lcid="1033" value="Set X-reference" />
+        <Text lcid="2070" value="Definir referência X" />
+      </HmiText>
+      <HmiText name="SetYReference">
+        <Text lcid="1029" value="Nastavit Y-referenci" />
+        <Text lcid="1031" value="Setze Y-Referenz" />
+        <Text lcid="1033" value="Set Y-reference" />
+        <Text lcid="2070" value="Definir referência Y" />
+      </HmiText>
+      <HmiText name="NameOfNewCoordinateSystem">
+        <Text lcid="1029" value="Jméno souřadného systému:" />
+        <Text lcid="1031" value="Name für neues Koordinatensystem:" />
+        <Text lcid="1033" value="Name of new coordinate system:" />
+        <Text lcid="2070" value="Nome para o novo sistema de coordenadas:" />
+      </HmiText>
+      <HmiText name="PalletizingWithCoordSystem">
+        <Text lcid="1029" value="Paletizace se souřadným systémem" />
+        <Text lcid="1031" value="Palettierung mit Koordinatensystem" />
+        <Text lcid="1033" value="Palletizing with coordinate system" />
+        <Text lcid="2070" value="Paletização com sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="PalletizingWith3Points">
+        <Text lcid="1029" value="Paletizace se třemi body" />
+        <Text lcid="1031" value="Palettierung mit 3 Punkten" />
+        <Text lcid="1033" value="Palletizing with 3 points" />
+        <Text lcid="2070" value="Paletização com 3 pontos" />
+      </HmiText>
+      <HmiText name="DistanceBetweenXElements">
+        <Text lcid="1029" value="Vzdálenost mezi X-prvky" />
+        <Text lcid="1031" value="Abstand zwischen X-Elementen" />
+        <Text lcid="1033" value="Distance between X-elements" />
+        <Text lcid="2070" value="Distância entre elementos X" />
+      </HmiText>
+      <HmiText name="DistanceBetweenYElements">
+        <Text lcid="1029" value="Vzdálenost mezi Y-prvky" />
+        <Text lcid="1031" value="Abstand zwischen Y-Elementen" />
+        <Text lcid="1033" value="Distance between Y-elements" />
+        <Text lcid="2070" value="Distância entre elementos Y" />
+      </HmiText>
+      <HmiText name="NumberOfXElements">
+        <Text lcid="1029" value="Počet sloupců \n (ve směru X)" />
+        <Text lcid="1031" value="Anzahl der Spalten \n(X-Richtung)" />
+        <Text lcid="1033" value="Number of columns \n(X-Direction)" />
+        <Text lcid="2070" value="Número de colunas \n(direção X)" />
+      </HmiText>
+      <HmiText name="NumberOfYElements">
+        <Text lcid="1029" value="Počet řádků \n (ve směru Y)" />
+        <Text lcid="1031" value="Anzahl der Reihen \n(Y-Richtung)" />
+        <Text lcid="1033" value="Number of rows \n(Y-Direction)" />
+        <Text lcid="2070" value="Número de linhas \n(direção Y)" />
+      </HmiText>
+      <HmiText name="NumberOfZElements">
+        <Text lcid="1029" value="Výška skládání \n (ve směru Z)" />
+        <Text lcid="1031" value="Höhe des Stapels \n(Z-Richtung)" />
+        <Text lcid="1033" value="Height of the stack \n(Z-Direction)" />
+        <Text lcid="2070" value="Altura da pilha \n(direção Z)" />
+      </HmiText>
+      <HmiText name="MoveToPalletOrigin">
+        <Text lcid="1029" value="Posun k okraji palety" />
+        <Text lcid="1031" value="Fahre zum Palettenursprung" />
+        <Text lcid="1033" value="Move to pallet origin" />
+        <Text lcid="2070" value="Conduzir até à origem da palete" />
+      </HmiText>
+      <HmiText name="SetPalletOrigin">
+        <Text lcid="1029" value="Nastavit okraj palety" />
+        <Text lcid="1031" value="Setze Palletenursprung" />
+        <Text lcid="1033" value="Set pallet origin" />
+        <Text lcid="2070" value="Definir origem da palete" />
+      </HmiText>
+      <HmiText name="MoveToLastXElement">
+        <Text lcid="1029" value="Pohyb k poslednímu X-prvku" />
+        <Text lcid="1031" value="Fahre zum letzten X-Element" />
+        <Text lcid="1033" value="Move to last X-element" />
+        <Text lcid="2070" value="Conduzir até ao último elemento X" />
+      </HmiText>
+      <HmiText name="SetLastXElement">
+        <Text lcid="1029" value="Nastavení posledního X-prvku" />
+        <Text lcid="1031" value="Setze letztes X-Element" />
+        <Text lcid="1033" value="Set last X-Element" />
+        <Text lcid="2070" value="Definir o último elemento X" />
+      </HmiText>
+      <HmiText name="MoveToLastYElement">
+        <Text lcid="1029" value="Pohyb k poslednímu Y-prvku" />
+        <Text lcid="1031" value="Fahre zum letzten Y-Element" />
+        <Text lcid="1033" value="Move to last Y-element" />
+        <Text lcid="2070" value="Ir para o último elemento Y" />
+      </HmiText>
+      <HmiText name="SetLastYElement">
+        <Text lcid="1029" value="Nastavení posledního Y-prvku" />
+        <Text lcid="1031" value="Setze letztes Y-Element" />
+        <Text lcid="1033" value="Set last Y-Element" />
+        <Text lcid="2070" value="Definir o último elemento Y" />
+      </HmiText>
+      <HmiText name="AvailableCoordinateSystems">
+        <Text lcid="1029" value="Dostupné souřadné systémy" />
+        <Text lcid="1031" value="Verfügbare Koordinatensysteme" />
+        <Text lcid="1033" value="Available coordinate systems" />
+        <Text lcid="2070" value="Sistemas de coordenadas disponíveis" />
+      </HmiText>
+      <HmiText name="Coordinates">
+        <Text lcid="1029" value="Souřadnice" />
+        <Text lcid="1031" value="Koordinaten" />
+        <Text lcid="1033" value="Coordinates" />
+        <Text lcid="2070" value="Coordenadas" />
+      </HmiText>
+      <HmiText name="CalculatedResult">
+        <Text lcid="1029" value="Vypočítaný souřadný systém" />
+        <Text lcid="1031" value="Errechnetes Koordinatensystem" />
+        <Text lcid="1033" value="Calculated coordinate system" />
+        <Text lcid="2070" value="Sistema de coordenadas calculado" />
+      </HmiText>
+      <HmiText name="AxisOrientation">
+        <Text lcid="1029" value="Orientace bodů:" />
+        <Text lcid="1031" value="Orientierung der Punkte:" />
+        <Text lcid="1033" value="Orientation of the points:" />
+        <Text lcid="2070" value="Orientação dos pontos:" />
+      </HmiText>
+      <HmiText name="DescriptionRenameCoordinateSystem">
+        <Text lcid="1029" value="Chcete přejmenovat souřadný systém?" />
+        <Text lcid="1031" value="Wollen Sie das Koordinatensystem umbenennen?" />
+        <Text lcid="1033" value="Do you want to rename coordinate system?" />
+        <Text lcid="2070" value="Pretende mudar o nome do sistema de coordenadas?" />
+      </HmiText>
+      <HmiText name="NewNameForCoordinateSystem">
+        <Text lcid="1029" value="Nové jméno:" />
+        <Text lcid="1031" value="Neuer Name:" />
+        <Text lcid="1033" value="New name:" />
+        <Text lcid="2070" value="Novo nome:" />
+      </HmiText>
+      <HmiText name="Cancel">
+        <Text lcid="1029" value="Storno" />
+        <Text lcid="1031" value="Cancel" />
+        <Text lcid="1033" value="Abbruch" />
+        <Text lcid="2070" value="Cancelar" />
+      </HmiText>
+      <HmiText name="Yes">
+        <Text lcid="1029" value="Ano" />
+        <Text lcid="1033" value="Yes" />
+        <Text lcid="1031" value="Ja" />
+        <Text lcid="2070" value="Sim" />
+      </HmiText>
+      <HmiText name="ReferenceCoordinateSystemList">
+        <Text lcid="1029" value="Souřadný systém" />
+        <Text lcid="1031" value="Koordinatensysteme" />
+        <Text lcid="1033" value="Coordinate systems" />
+        <Text lcid="2070" value="Sistemas de coordenadas" />
+      </HmiText>
+      <HmiText name="DescriptionDeleteReferenceCoordinateSystem">
+        <Text lcid="1029" value="Opravdu chcete aktuální současný součadný systém?" />
+        <Text lcid="1031" value="Möchten Sie das aktuelle Koordinatensystem löschen?" />
+        <Text lcid="1033" value="Do you want to delete current coordinate system?" />
+        <Text lcid="2070" value="Deseja apagar o sistema de coordenadas atual?" />
+      </HmiText>
+      <HmiText name="Pallet2dWith3Points">
+        <Text lcid="1029" value="2D paleta ze 3 bodů" />
+        <Text lcid="1031" value="2d Palette aus 3 Punkten" />
+        <Text lcid="1033" value="2d pallet by 3 points" />
+        <Text lcid="2070" value="palete 2d de 3 pontos" />
+      </HmiText>
+      <HmiText name="Pallet2dWithReferenceCoordinateSystem">
+        <Text lcid="1029" value="2D paleta dle referenčního systému souřadnic" />
+        <Text lcid="1031" value="2d Palette aus Referenzkoordinatensystem" />
+        <Text lcid="1033" value="2d pallet by reference coordinate system" />
+        <Text lcid="2070" value="palete 2d a partir do sistema de coordenadas de referência" />
+      </HmiText>
+      <HmiText name="Comment">
+        <Text lcid="1029" value="Komentář" />
+        <Text lcid="1031" value="Kommentar" />
+        <Text lcid="1033" value="Comment" />
+        <Text lcid="2070" value="Comentário" />
+      </HmiText>
+      <HmiText name="RobotControl">
+        <Text lcid="1029" value="Ovládání" />
+        <Text lcid="1031" value="Steuerung" />
+        <Text lcid="1033" value="Control" />
+        <Text lcid="2070" value="Comando" />
+      </HmiText>
+      <HmiText name="TCP">
+        <Text lcid="1029" value="TCP založený" />
+        <Text lcid="1031" value="TCP-basiert" />
+        <Text lcid="1033" value="TCP based" />
+        <Text lcid="2070" value="Baseado em TCP" />
+      </HmiText>
+      <HmiText name="TCP-Name">
+        <Text lcid="1029" value="Středový bod nástroje (TCP)" />
+        <Text lcid="1031" value="Tool Center Point (TCP)" />
+        <Text lcid="1033" value="Tool Center Point (TCP)" />
+        <Text lcid="2070" value="Ponto central da ferramenta (TCP)" />
+      </HmiText>
+      <HmiText name="PalletParameterization">
+        <Text lcid="1029" value="Nastavení paletky" />
+        <Text lcid="1031" value="Palettenparametrierung" />
+        <Text lcid="1033" value="Pallet parameterization" />
+        <Text lcid="2070" value="Parametrização de paletes" />
+      </HmiText>
+      <HmiText name="TestCurrentParameterization">
+        <Text lcid="1029" value="Test aktuálních parametrů" />
+        <Text lcid="1031" value="Testen des aktuellen Parametersatzes" />
+        <Text lcid="1033" value="Test current parameterization" />
+        <Text lcid="2070" value="Testar o conjunto de parâmetros atual" />
+      </HmiText>
+      <HmiText name="PalletOrigin">
+        <Text lcid="1029" value="Okraj paletky (PO)" />
+        <Text lcid="1031" value="Palettenursprung (PO)" />
+        <Text lcid="1033" value="Pallet origin (PO)" />
+        <Text lcid="2070" value="Origem da palete (PO)" />
+      </HmiText>
+      <HmiText name="PalletXPoint">
+        <Text lcid="1029" value="Bod paletky (PX)" />
+        <Text lcid="1031" value="Palettenpunkt (PX)" />
+        <Text lcid="1033" value="Pallet point (PX)" />
+        <Text lcid="2070" value="Ponto de paletes (PX)" />
+      </HmiText>
+      <HmiText name="PalletYPoint">
+        <Text lcid="1029" value="Bod paletky (PY)" />
+        <Text lcid="1031" value="Palettenpunkt (PY)" />
+        <Text lcid="1033" value="Pallet point (PY)" />
+        <Text lcid="2070" value="Ponto de paletes (PY)" />
+      </HmiText>
+      <HmiText name="PalletZPoint">
+        <Text lcid="1029" value="Bod paletky (PZ)" />
+        <Text lcid="1031" value="Palettenpunkt (PZ)" />
+        <Text lcid="1033" value="Pallet point (PZ)" />
+        <Text lcid="2070" value="Ponto de paletes (PZ)" />
+      </HmiText>
+      <HmiText name="TakeCurrentPosition">
+        <Text lcid="1029" value="Převzít aktuální pozici" />
+        <Text lcid="1031" value="Nehme aktuelle Position" />
+        <Text lcid="1033" value="Take current position" />
+        <Text lcid="2070" value="Assumir a posição atual" />
+      </HmiText>
+      <HmiText name="RowsN">
+        <Text lcid="1029" value="Řádky n:" />
+        <Text lcid="1031" value="Zeilen n: " />
+        <Text lcid="1033" value="Rows n: " />
+        <Text lcid="2070" value="Linhas n: " />
+      </HmiText>
+      <HmiText name="ColumnsM">
+        <Text lcid="1029" value="Sloupce m:" />
+        <Text lcid="1031" value="Spalten m:" />
+        <Text lcid="1033" value="Columns m:" />
+        <Text lcid="2070" value="Colunas m:" />
+      </HmiText>
+      <HmiText name="ExecutionByLine">
+        <Text lcid="1029" value="Spouštění po řádcích" />
+        <Text lcid="1031" value="Zeilenweise Abarbeitung" />
+        <Text lcid="1033" value="Execution by line" />
+        <Text lcid="2070" value="Processamento linha a linha" />
+      </HmiText>
+      <HmiText name="ExecutionByRow">
+        <Text lcid="1029" value="Spouštění po sloupcích" />
+        <Text lcid="1031" value="Spaltenweise Abarbeitung" />
+        <Text lcid="1033" value="Execution by row" />
+        <Text lcid="2070" value="Processamento coluna a coluna" />
+      </HmiText>
+      <HmiText name="CurrentPalletPoint">
+        <Text lcid="1029" value="Aktuální bod paletky" />
+        <Text lcid="1031" value="Aktueller Palettenpunkt" />
+        <Text lcid="1033" value="Current pallet point" />
+        <Text lcid="2070" value="Ponto de palete atual" />
+      </HmiText>
+      <HmiText name="PalletTesting">
+        <Text lcid="1029" value="Testování paletky" />
+        <Text lcid="1031" value="Palettentest" />
+        <Text lcid="1033" value="Pallet testing" />
+        <Text lcid="2070" value="Ensaio de paletes" />
+      </HmiText>
+      <HmiText name="MoveToPalletPoint">
+        <Text lcid="1029" value="Najet na bod paletky" />
+        <Text lcid="1031" value="Fahre zum aktuellen Punkt" />
+        <Text lcid="1033" value="Move to pallet point" />
+        <Text lcid="2070" value="Conduzir até ao ponto atual" />
+      </HmiText>
+      <HmiText name="MoveToPalletPointWithZOffset">
+        <Text lcid="1029" value="Najet na bod paletky s z-posunem" />
+        <Text lcid="1031" value="Fahre zum aktuellen Punkt mit z-Offset" />
+        <Text lcid="1033" value="Move to pallet point with z-Offset" />
+        <Text lcid="2070" value="Mover para o ponto atual com desvio z" />
+      </HmiText>
+      <HmiText name="MoveToPalletPointWithZOffset">
+        <Text lcid="1029" value="Najet na bod paletky s z-posunem" />
+        <Text lcid="1031" value="Fahre zum aktuellen Punkt mit z-Offset" />
+        <Text lcid="1033" value="Move to pallet point with z-Offset" />
+        <Text lcid="2070" value="Mover para o ponto atual com desvio z" />
+      </HmiText>
+      <HmiText name="ZOffset">
+        <Text lcid="1029" value="Z-posun :" />
+        <Text lcid="1031" value="Z-Offset:" />
+        <Text lcid="1033" value="Z-offset:" />
+        <Text lcid="2070" value="Desvio Z:" />
+      </HmiText>
+      <!-- ........................................................................................................................................................  -->
+      <!-- Sorted alphabetic ........................................................................................................................................ -->
+      <HmiText name="Acceleration">
+        <Text lcid="1029" value="Zrychlení" />
+        <Text lcid="1031" value="Beschleunigung" />
+        <Text lcid="1033" value="Acceleration" />
+        <Text lcid="2070" value="Aceleração" />
+      </HmiText>
+      <HmiText name="AddRobotPoints">
+        <Text lcid="1029" value="Přidávání bodů" />
+        <Text lcid="1031" value="Punkte hinzufügen" />
+        <Text lcid="1033" value="Add points" />
+        <Text lcid="2070" value="Adicionar pontos" />
+      </HmiText>
+      <HmiText name="AdditionalAxes">
+        <Text lcid="1029" value="Další osy" />
+        <Text lcid="1031" value="Zusatzachsen" />
+        <Text lcid="1033" value="Additional Axes" />
+        <Text lcid="2070" value="Eixos adicionais" />
+      </HmiText>
+      <HmiText name="ApplicationList">
+        <Text lcid="1031" value="Applikationsliste" />
+        <Text lcid="1033" value="Application list" />
+      </HmiText>
+      <HmiText name="ApplicationTemplate">
+        <Text lcid="1029" value="Šablona aplikace" />
+        <Text lcid="1031" value="Applikationsvorlage" />
+        <Text lcid="1033" value="Application template" />
+        <Text lcid="2070" value="Modelo de aplicação" />
+      </HmiText>
+      <HmiText name="ApplyAndClose">
+        <Text lcid="1029" value="Převzít a zavřít." />
+        <Text lcid="1031" value="Übernehmen und Schließen" />
+        <Text lcid="1033" value="Apply and close" />
+        <Text lcid="2070" value="Aceitar e fechar" />
+      </HmiText>
+      <HmiText name="Area">
+        <Text lcid="1029" value="Oblast" />
+        <Text lcid="1031" value="Raum" />
+        <Text lcid="1033" value="Area" />
+        <Text lcid="2070" value="Divisão" />
+      </HmiText>
+      <HmiText name="AreaCheckType">
+        <Text lcid="1029" value="Typ" />
+        <Text lcid="1031" value="Typ" />
+        <Text lcid="1033" value="Type" />
+        <Text lcid="2070" value="Tipo" />
+      </HmiText>
+      <HmiText name="AreaCheckPriority">
+        <Text lcid="1029" value="Interval volání" />
+        <Text lcid="1031" value="Aufrufintervall" />
+        <Text lcid="1033" value="Interval call" />
+        <Text lcid="2070" value="Intervalo de chamada" />
+      </HmiText>
+      <HmiText name="AreaCheckTcp">
+        <Text lcid="1029" value="Kolem bodu s orientací dle bodu" />
+        <Text lcid="1031" value="Um Punkt mit Punktorientierung" />
+        <Text lcid="1033" value="Around point with point orientation" />
+        <Text lcid="2070" value="Em torno de um ponto com orientação de ponto" />
+      </HmiText>
+      <HmiText name="AreaCheckRefSystem">
+        <Text lcid="1029" value="Kolem bodu s orientací dle referenčního systému" />
+        <Text lcid="1031" value="Um Punkt mit Orientierung eines Referenzsystem" />
+        <Text lcid="1033" value="Around point with orientation of reference system" />
+        <Text lcid="2070" value="Apontar com a orientação de um sistema de referência" />
+      </HmiText>
+      <HmiText name="AreaCheckInPos">
+        <Text lcid="1029" value="Robot v pozici" />
+        <Text lcid="1031" value="Roboter in Position" />
+        <Text lcid="1033" value="Robot in position" />
+        <Text lcid="2070" value="Robô em posição" />
+      </HmiText>
+      <HmiText name="AreaCommonParametersDescription">
+        <Text lcid="1029" value="Výběr typu kontroly a parametrů spouštění detekce." />
+        <Text lcid="1031" value="Hier werden allgemeine Parameter zum Typ und zur Ausführung der Prüfung festgelegt." />
+        <Text lcid="1033" value="Set common type and execution parameters." />
+        <Text lcid="2070" value="Os parâmetros gerais para o tipo e a execução do controlo são definidos aqui." />
+      </HmiText>
+      <HmiText name="AreasDescription">
+        <Text lcid="1029" value="V robotu lze vytvořit virtuální oblasti. Poté se kontroluje, zda se robot nachází uvnitř některé z nich." />
+        <Text lcid="1031" value="Im Roboter können virtuelle Räume erstellt werden in welchen geprüft wird, ob sich der Roboter innerhalb befindet." />
+        <Text lcid="1033" value="Areas can be created inside robot. It can be checked if robot is inside such an area." />
+        <Text lcid="2070" value="Podem ser criadas divisões virtuais no robô, nas quais é verificado se o robô está no interior." />
+      </HmiText>
+      <HmiText name="AreaEditCheck">
+        <Text lcid="1029" value="Úprava nastavení" />
+        <Text lcid="1031" value="Editiere Prüfung" />
+        <Text lcid="1033" value="Edit check" />
+        <Text lcid="2070" value="Editar exame" />
+      </HmiText>
+      <HmiText name="Areas">
+        <Text lcid="1029" value="Oblasti" />
+        <Text lcid="1031" value="Räume" />
+        <Text lcid="1033" value="Areas" />
+        <Text lcid="2070" value="Divisões" />
+      </HmiText>
+      <HmiText name="ArmPower">
+        <Text lcid="1029" value="Nap. ramene" />
+        <Text lcid="1031" value="Armleistung" />
+        <Text lcid="1033" value="Arm power" />
+        <Text lcid="2070" value="Potência do braço" />
+      </HmiText>
+      <HmiText name="BaseReferenceCoordinateSystem">
+        <Text lcid="1029" value="Výchozí souřadný systém" />
+        <Text lcid="1031" value="Basiskoordinatensystem" />
+        <Text lcid="1033" value="Base coordinate system" />
+        <Text lcid="2070" value="Sistema de coordenadas de base" />
+      </HmiText>
+      <HmiText name="Bottom">
+        <Text lcid="1029" value="Dole" />
+        <Text lcid="1031" value="Unten" />
+        <Text lcid="1033" value="Bottom" />
+        <Text lcid="2070" value="Em baixo" />
+      </HmiText>
+      <HmiText name="CalculatePalletRobotPointsInOwnRefSystem">
+        <Text lcid="1029" value="Přepočítat body paletky ve vlastním referenčním souřadném systému" />
+        <Text lcid="1031" value="Punkte in eigenem Palettenkoordinatensystem berechnen" />
+        <Text lcid="1033" value="Calculate points in own pallet reference coordinate system" />
+        <Text lcid="2070" value="Calcular pontos no seu próprio sistema de coordenadas de paletes" />
+      </HmiText>
+      <HmiText name="CalculateSystem">
+        <Text lcid="1029" value="Přepočítat systém" />
+        <Text lcid="1031" value="Berechne System" />
+        <Text lcid="1033" value="Calculate system" />
+        <Text lcid="2070" value="Calcular o sistema" />
+      </HmiText>
+      <HmiText name="Cartesian">
+        <Text lcid="1029" value="Kartézsky" />
+        <Text lcid="1031" value="Kartesisch" />
+        <Text lcid="1033" value="Cartesian" />
+        <Text lcid="2070" value="Cartesiano" />
+      </HmiText>
+      <HmiText name="CenterOfMass">
+        <Text lcid="1029" value="Těžiště" />
+        <Text lcid="1031" value="Massenschwerpunkt" />
+        <Text lcid="1033" value="Center of mass" />
+        <Text lcid="2070" value="Centro de massa" />
+      </HmiText>
+      <HmiText name="Check">
+        <Text lcid="1029" value="Kontrola" />
+        <Text lcid="1031" value="Prüfe" />
+        <Text lcid="1033" value="Check" />
+        <Text lcid="2070" value="Verificar" />
+      </HmiText>
+      <HmiText name="CheckAdditionallyRotation">
+        <Text lcid="1029" value="Dodatečná kontrola rotace" />
+        <Text lcid="1031" value="Prüfe zusätzlich Rotation" />
+        <Text lcid="1033" value="Check additionally rotation" />
+        <Text lcid="2070" value="Verificar também a rotação" />
+      </HmiText>
+      <HmiText name="CheckNotWholeConfiguration">
+        <Text lcid="1029" value="Kontrola konfigurací robota \nNezapnuto = kontrola celé konfigurace" />
+        <Text lcid="1031" value="Prüfe Roboterkonfigurationen \nNicht gesetzt = prüfe gesamte Konfiguration" />
+        <Text lcid="1033" value="Check robot configurations \nNot set = check entire configuration" />
+        <Text lcid="2070" value="Verificar as configurações do robô \nNão definido = verificar toda a configuração" />
+      </HmiText>
+      <HmiText name="ChooseCheckPoint">
+        <Text lcid="1029" value="Vybrat kontrolní bod" />
+        <Text lcid="1031" value="Wähle Prüfpunkt" />
+        <Text lcid="1033" value="Choose check point" />
+        <Text lcid="2070" value="Selecionar o ponto de teste" />
+      </HmiText>
+      <HmiText name="ChooseCheckPointDescription">
+        <Text lcid="1029" value="Vybraný bod ze seznamu představuje střed/pozici oblasti." />
+        <Text lcid="1031" value="Der ausgewählte Listenpunkt stellt das Zentrum/Position des zu prüfenden Raumes dar." />
+        <Text lcid="1033" value="Chosen list point represents center/position of area." />
+        <Text lcid="2070" value="O item da lista selecionado representa o centro/posição da divisão a ser verificada." />
+      </HmiText>
+      <HmiText name="Configuration">
+        <Text lcid="1029" value="Konfigurace" />
+        <Text lcid="1031" value="Konfiguration" />
+        <Text lcid="1033" value="Configuration" />
+        <Text lcid="2070" value="Configuração" />
+      </HmiText>
+      <HmiText name="ConfigurationParametersToCheck">
+        <Text lcid="1029" value="Konfigurační parametr" />
+        <Text lcid="1031" value="Konfigurationsparameter" />
+        <Text lcid="1033" value="Configuration parameter" />
+        <Text lcid="2070" value="Parâmetros de configuração" />
+      </HmiText>
+      <HmiText name="ConfigurePallet">
+        <Text lcid="1029" value="Konfigurace paletky" />
+        <Text lcid="1031" value="Palette einrichten" />
+        <Text lcid="1033" value="Configure pallet" />
+        <Text lcid="2070" value="Preparar a palete" />
+      </HmiText>
+      <HmiText name="Confirm">
+        <Text lcid="1029" value="Potvrdit" />
+        <Text lcid="1031" value="Bestätige" />
+        <Text lcid="1033" value="Confirm" />
+        <Text lcid="2070" value="Confirmar" />
+      </HmiText>
+      <HmiText name="Contains">
+        <Text lcid="1029" value="obsahuje" />
+        <Text lcid="1031" value="besitzt" />
+        <Text lcid="1033" value="contains" />
+        <Text lcid="2070" value="possui" />
+      </HmiText>
+      <HmiText name="CommonParameters">
+        <Text lcid="1029" value="Obecné parametry" />
+        <Text lcid="1031" value="Allgemeine Parameter" />
+        <Text lcid="1033" value="Common parameters" />
+        <Text lcid="2070" value="Parâmetros gerais" />
+      </HmiText>
+      <HmiText name="CreatePallet">
+        <Text lcid="1029" value="Vytvořit" />
+        <Text lcid="1031" value="Erstellen" />
+        <Text lcid="1033" value="Create" />
+        <Text lcid="2070" value="Criar" />
+      </HmiText>
+      <HmiText name="CreateReferenceCoordinateSystem">
+        <Text lcid="1029" value="Vytvořit" />
+        <Text lcid="1031" value="Erstellen" />
+        <Text lcid="1033" value="Create" />
+        <Text lcid="2070" value="Criar" />
+      </HmiText>
+      <HmiText name="CreateReferenceCoordinateSystemWith3Points">
+        <Text lcid="1029" value="Vytvořit systém se 3 body" />
+        <Text lcid="1031" value="Erstelle System aus 3 Punkten" />
+        <Text lcid="1033" value="Create system by 3 points" />
+        <Text lcid="2070" value="Criar um sistema a partir de 3 pontos" />
+      </HmiText>
+      <HmiText name="CloseWindow">
+        <Text lcid="1029" value="Zavřít okno" />
+        <Text lcid="1031" value="Schließe Fenster" />
+        <Text lcid="1033" value="Close window" />
+        <Text lcid="2070" value="Fechar a janela" />
+      </HmiText>
+      <HmiText name="ControllerValues">
+        <Text lcid="1029" value="Hodnoty v řízení" />
+        <Text lcid="1031" value="Werte im Controller" />
+        <Text lcid="1033" value="Controller values" />
+        <Text lcid="2070" value="Valores no controlador" />
+      </HmiText>
+      <HmiText name="CuboidDimensions">
+        <Text lcid="1029" value="Rozměry kvádru" />
+        <Text lcid="1031" value="Dimension Raumquader" />
+        <Text lcid="1033" value="Dimension cuboid" />
+        <Text lcid="2070" value="Dimensão do cuboide" />
+      </HmiText>
+      <HmiText name="CurrentArea">
+        <Text lcid="1029" value="Aktuální oblast" />
+        <Text lcid="1031" value="Aktueller Raum" />
+        <Text lcid="1033" value="Current area" />
+        <Text lcid="2070" value="Divisão atual" />
+      </HmiText>
+      <HmiText name="CurrentJointAngles">
+        <Text lcid="1029" value="Aktuální úhly kloubů" />
+        <Text lcid="1031" value="Aktuelle Achswinkel" />
+        <Text lcid="1033" value="Current joint angles" />
+        <Text lcid="2070" value="Ângulos de eixo atuais" />
+      </HmiText>
+      <HmiText name="CurrentPosition">
+        <Text lcid="1029" value="Aktuální pozice" />
+        <Text lcid="1031" value="Aktuelle Position" />
+        <Text lcid="1033" value="Current position" />
+        <Text lcid="2070" value="Posição atual" />
+      </HmiText>
+      <HmiText name="CurrentSystemValid">
+        <Text lcid="1029" value="Aktuální platnost systému" />
+        <Text lcid="1031" value="Aktuelles System gültig" />
+        <Text lcid="1033" value="Current system valid" />
+        <Text lcid="2070" value="Sistema atual válido" />
+      </HmiText>
+      <HmiText name="CurrentSystemNotValid">
+        <Text lcid="1029" value="Současný systém není platný" />
+        <Text lcid="1031" value="Aktuelles System nicht gültig" />
+        <Text lcid="1033" value="Current system not valid" />
+        <Text lcid="2070" value="Sistema atual não é válido" />
+      </HmiText>
+      <HmiText name="CurrentUsedReferenceCoordinateSystemValues">
+        <Text lcid="1029" value="Aktuální reference na hodnoty souřadného systému" />
+        <Text lcid="1031" value="Aktuell verwendete Referenzkoordinatensystemwerte" />
+        <Text lcid="1033" value="Current used reference coordinate system values" />
+        <Text lcid="2070" value="Valores do sistema de coordenadas de referência atualmente utilizados" />
+      </HmiText>
+      <HmiText name="Cyclic">
+        <Text lcid="1029" value="Cyklicky" />
+        <Text lcid="1031" value="Zyklisch" />
+        <Text lcid="1033" value="Cyclic" />
+        <Text lcid="2070" value="Cíclico" />
+      </HmiText>
+      <HmiText name="Deceleration">
+        <Text lcid="1029" value="Zpomalení" />
+        <Text lcid="1031" value="Abbremsung" />
+        <Text lcid="1033" value="Deceleration" />
+        <Text lcid="2070" value="Desaceleração" />
+      </HmiText>
+      <HmiText name="DeletePallet">
+        <Text lcid="1029" value="Smazat" />
+        <Text lcid="1031" value="Löschen" />
+        <Text lcid="1033" value="Delete" />
+        <Text lcid="2070" value="Deletar" />
+      </HmiText>
+      <HmiText name="DeleteReferenceCoordinateSystem">
+        <Text lcid="1029" value="Smazat" />
+        <Text lcid="1031" value="Löschen" />
+        <Text lcid="1033" value="Delete" />
+        <Text lcid="2070" value="Deletar" />
+      </HmiText>
+      <HmiText name="Details">
+        <Text lcid="1029" value="Detaily" />
+        <Text lcid="1031" value="Details" />
+        <Text lcid="1033" value="Details" />
+        <Text lcid="2070" value="Pormenores" />
+      </HmiText>
+      <HmiText name="DescriptionAreaChooseVariantPointRelation">
+        <Text lcid="1029" value="Vyberte, zda má být oblast vázána na index seznamu bodů nebo na jedinečné ID bodu. Index seznamu se může změnit při úpravě seznamu bodů robota." />
+        <Text lcid="1031" value="Wählen Sie, ob der Raum an den Listenindex des Punktes gebunden werden soll, oder an die eindeutige Id des Punktes. Der Listenindex kann sich beim Editieren der Roboterpunkteliste ändern." />
+        <Text lcid="1033" value="Select whether the area should be bound to the list index of the point or to the unique ID of the point. The list index can change when editing the robot point list." />
+        <Text lcid="2070" value="Selecione se a divisão deve ser ligada ao índice de lista do ponto ou ao ID único do ponto. O índice da lista pode mudar ao editar a lista de pontos do robô." />
+      </HmiText>
+      <HmiText name="DescriptionAreaChoose">
+        <Text lcid="1029" value="Orientace kvádtu odpovídá zde vybranému souřadnému systému" />
+        <Text lcid="1031" value="Die Orientierung des einzulernenden Raumquaders entspricht dem hier ausgewählten Koordinatensystem." />
+        <Text lcid="1033" value="The orientation of the quboid is matched to the coordinate system selected here." />
+        <Text lcid="2070" value="A orientação do cuboide espacial a ser programado corresponde ao sistema de coordenadas aqui selecionado." />
+      </HmiText>
+      <HmiText name="DescriptionAreaCheckAroundRefSystem">
+        <Text lcid="1029" value="Orientace kvádtu odpovídá zde vybranému souřadnému systému" />
+        <Text lcid="1031" value="Die Orientierung des einzulernenden Raumquaders entspricht dem hier ausgewählten Koordinatensystem." />
+        <Text lcid="1033" value="The orientation of the quboid is matched to the coordinate system selected here." />
+        <Text lcid="2070" value="A orientação do cuboide espacial a ser programado corresponde ao sistema de coordenadas aqui selecionado." />
+      </HmiText>
+      <HmiText name="DescriptionChooseTool">
+        <Text lcid="1029" value="Zvolte nástroj, se kterým chcete provádět pohyb. Všechny body budou zpracovány s tímto nástrojem." />
+        <Text lcid="1031" value="Wählen Sie ein Tool, in welchem Sie den Roboter verfahren wollen. Alle nachfolgenden Punkte werden in dem eingestellten Tool Center Point des Tools angefahren. " />
+        <Text lcid="1033" value="Choose tool for robot movement. All points are executed with set tool." />
+        <Text lcid="2070" value="Selecione uma ferramenta na qual pretende deslocar o robô. Todos os pontos seguintes são aproximados no conjunto de pontos centrais da ferramenta. " />
+      </HmiText>
+      <HmiText name="DescriptionApplicationList">
+        <Text lcid="1031" value="Inhalt der Liste:" />
+        <Text lcid="1033" value="Content of list:" />
+      </HmiText>
+      <HmiText name="DescriptionApplicationTemplate">
+        <Text lcid="1029" value="Zde můžete najíždět do bodů v šabloně." />
+        <Text lcid="1031" value="Hier können Punkte einer Vorlage angefahren werden." />
+        <Text lcid="1033" value="Points of a template can be approached." />
+        <Text lcid="2070" value="Os pontos de um modelo podem ser abordados aqui." />
+      </HmiText>
+      <HmiText name="DescriptionCyclic">
+        <Text lcid="1029" value="Cyklicky: Oblast je kontrolována v každém PLC cyklu. Zvyšuje zatížení CPU." />
+        <Text lcid="1031" value="Zyklisch: Der Raum wird jeden SPS-Zyklus geprüft. Erhöhte CPU-Belastung." />
+        <Text lcid="1033" value="Cyclic: The area is checked every PLC cycle. Increased CPU load." />
+        <Text lcid="2070" value="Cíclico: A divisão é inspecionada a cada ciclo PLC. Aumento da carga da CPU." />
+      </HmiText>
+      <HmiText name="DescriptionDeleteArea">
+        <Text lcid="1029" value="Opravdu chcete smazat aktuální oblast?" />
+        <Text lcid="1031" value="Möchten Sie den aktuellen Raum löschen?" />
+        <Text lcid="1033" value="Do you want to delete current area?" />
+        <Text lcid="2070" value="Deseja apagar a divisão atual?" />
+      </HmiText>
+      <HmiText name="DescriptionDeletePallet">
+        <Text lcid="1029" value="Opravdu chcete smazat aktuální paletku?" />
+        <Text lcid="1031" value="Möchten Sie die aktuelle Palette löschen?" />
+        <Text lcid="1033" value="Do you want to delete current pallet?" />
+        <Text lcid="2070" value="Deseja apagar a paleta atual?" />
+      </HmiText>
+      <HmiText name="DescriptionDeleteRobotPointList">
+        <Text lcid="1029" value="Opravdu chcete smazat seznam bodů robota?" />
+        <Text lcid="1031" value="Möchten Sie die aktuelle Roboterpunkteliste löschen?" />
+        <Text lcid="1033" value="Do you want to delete current robot point list?" />
+        <Text lcid="2070" value="Pretende eliminar a lista de pontos do robô atual?" />
+      </HmiText>
+      <HmiText name="DescriptionGeneratePallet">
+        <Text lcid="1029" value="Stiskněte ''Generovat paletku' pro vytvoření seznamu bodů robota pro paletku." />
+        <Text lcid="1031" value="Drücke ,,Palette generieren'', um eine Roboterpunkteliste für deine Palette zu erstellen." />
+        <Text lcid="1033" value="Press ''Generate pallet'' to create a robot point list for the pallet." />
+        <Text lcid="2070" value="&quot;Prima &quot;&quot;Gerar palete&quot;&quot; para criar uma lista de pontos do robô para a sua palete.&quot;" />
+      </HmiText>
+      <HmiText name="DescriptionOffsetFunction">
+        <Text lcid="1029" value="Nastavte ofset pro posunutí vašich bodů při aktivované ofset funkci." />
+        <Text lcid="1031" value="Lege den Offset fest, mit dem deine Punkte angefahren werden sollen, \n solange die Option Offset-Funktion aktiv ist." />
+        <Text lcid="1033" value="Set the offset to approach your points while the Offset \n function is active." />
+        <Text lcid="2070" value="Defina o desvio com que os seus pontos devem ser aproximados, \n enquanto a opção da função Desvio estiver ativa." />
+      </HmiText>
+      <HmiText name="DescriptionPalletDimension">
+        <Text lcid="1029" value="Nastavení počtu prvků, přes které se paleta rozprostírá ve směrech X, Y a Z." />
+        <Text lcid="1031" value="Lege fest, über wie viele Elemente sich die Palette in X-, Y- und Z-Richtung ausdehnt." />
+        <Text lcid="1033" value="Please choose on how many elements in x, y and z the pallet will be spanned." />
+        <Text lcid="2070" value="Especifique o número de elementos que a paleta abrange nas direções X, Y e Z." />
+      </HmiText>
+      <HmiText name="DescriptionPalletManager">
+        <Text lcid="1029" value="Správce paletek umožňuje vytvářet, mazat a editovat nové paletky." />
+        <Text lcid="1031" value="Im Palettenmanager können neue Paletten angelegt, gelöscht und editiert werden." />
+        <Text lcid="1033" value="The pallet manager allows to create, delete and edit new pallets." />
+        <Text lcid="2070" value="Podem ser criadas, eliminadas e editadas novas paletes no gestor de paletes." />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemChoice">
+        <Text lcid="1029" value="Body robota, které mohou být naučeny v následujících krocích, jsou relativní vůči referenčnímu systému souřadnic, jenž zde vyberete." />
+        <Text lcid="1031" value="Hier können Sie ein Referenzkoordinatensystem wählen, zu welchem die im Folgenden eingelernten Roboterpunkte relativ sind." />
+        <Text lcid="1033" value="The robot points, which can be teached in the following steps, are relative to the reference coordinate system you can choose here. " />
+        <Text lcid="2070" value="Aqui é possível selecionar um sistema de coordenadas de referência em relação ao qual os pontos do robô indicados em baixo são relativos." />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemBase">
+        <Text lcid="1029" value="Referenční souřadné systémy mohou být vzájemně zanořovány. Prosím vyberte základ pro referenční systém souřadnic. " />
+        <Text lcid="1031" value="Referenzkoordinatensysteme können ineinander geschachtelt werden. Wählen Sie das Referenzkoordinatensystem, welches die Basis für das aktuelle bilden soll." />
+        <Text lcid="1033" value="Reference coordinate systems can be cascaded. Please select the base reference coordinate system." />
+        <Text lcid="2070" value="Os sistemas de coordenadas de referência podem ser aninhados uns dentro dos outros. Selecionar o sistema de coordenadas de referência que servirá de base ao sistema atual." />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemEditOptions">
+        <Text lcid="1029" value="Vyberte způsob, jakým se provede naučení nového souřadného systému." />
+        <Text lcid="1031" value="Wähle eine Methode, mit der das aktuelle Koordinatensystem eingelernt werden soll." />
+        <Text lcid="1033" value="Choose a method to edit the new coordinate system." />
+        <Text lcid="2070" value="Selecionar um método com o qual o sistema de coordenadas atual deve ser programado." />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemEditOption3PointsMethod">
+        <Text lcid="1029" value="Najeďte na tři body reprezentující základnu nového systému a převezměte jejich hodnoty. Prosím vezměte na vědomí, že směr osy Z vychází z pravotočivého systému." />
+        <Text lcid="1031" value="Fahren und übernehmen Sie die Werte der drei Punkte, welche die Basis für das neue System bilden. Bitte beachten Sie die Richtung der Z-Achse des eingelernten Rechtssystems!" />
+        <Text lcid="1033" value="Move to the three points, which represents base of the new system and take their values. Please note the z direction of the teached right handed system!" />
+        <Text lcid="2070" value="Deslocar e aceitar os valores dos três pontos que constituem a base do novo sistema. Reparem na direção do eixo Z do sistema jurídico programado!" />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemEditOptionCurrentPosition">
+        <Text lcid="1029" value="Spusťte pohyb do pozice, která představuje počátek nového systému." />
+        <Text lcid="1031" value="Fahren Sie auf die Position, welche den Ursprung des neuen Systems darstellen soll." />
+        <Text lcid="1033" value="Execute movement to position, which represents the origing of the new system." />
+        <Text lcid="2070" value="Deslocar-se para a posição que representa a origem do novo sistema." />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemEditOptionManualInput">
+        <Text lcid="1029" value="Editujte hodnoty pro nový referenční systém souřadnic." />
+        <Text lcid="1031" value="Tragen Sie die Werte für das neue Referenzkoordinatensystem ein." />
+        <Text lcid="1033" value="Edit values of new reference coordinate system." />
+        <Text lcid="2070" value="Introduzir os valores para o novo sistema de coordenadas de referência." />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemManager">
+        <Text lcid="1029" value="Správce referenčních souřadných systémů umožňuje vytvářet, mazat a editovat referenční souřadné systémy robota. Pokud je nastaven nějaký specifický systém během pohybu robota, všechny body jsou vztaženy k tomuto systému." />
+        <Text lcid="1031" value="Im Referenzkoordinatenmanager können Korrdinatenbezugssysteme für den Roboter erstellt, gelöscht und bearbeitet werden. Wird bei einer Roboterbewegung ein bestimmtes Referenzkoordinatensystem gesetzt, so werden die abzufahrenden Roboterpunkte relativ zu diesem angefahren." />
+        <Text lcid="1033" value="The reference coordinate system manager allows to create, delete and edit robot reference coordinate systems. Is a specific system set during a robot movement, all robot points are relative to this system." />
+        <Text lcid="2070" value="Os sistemas de referência de coordenadas para o robô podem ser criados, eliminados e editados no Reference Coordinate Manager. Se for definido um sistema de coordenadas de referência específico para um movimento do robô, os pontos do robô a serem percorridos são abordados em relação a este sistema." />
+      </HmiText>
+      <HmiText name="DescriptionReferenceCoordinateSystemTest">
+        <Text lcid="1029" value="Otestování vytvoředného souřadného systému pomocí relativního pohybu robota vůči systému." />
+        <Text lcid="1031" value="Teste das neu erstellte Koordinatensystem durch Bewegung des Roboters relativ zum System." />
+        <Text lcid="1033" value="Test the created coordinate system by moving the robot relative to the system." />
+        <Text lcid="2070" value="Teste o sistema de coordenadas recém-criado movendo o robô em relação ao sistema." />
+      </HmiText>
+      <HmiText name="DescriptionRemainingPoints">
+        <Text lcid="1029" value="Z poslední části zbývají body. Pokud nejsou body vyřazeny, provedou se při spuštění příkazu k pohybu." />
+        <Text lcid="1031" value="Es gibt verbliebene Punkte von der letzten Bewegung. Werden die Punkte nicht verworfen, werden beim Auslösen des Bewegungsbefehls diese ausgeführt." />
+        <Text lcid="1033" value="There are points remaining from the last movement. If the points are not discarded, they are executed when the movement command is triggered." />
+        <Text lcid="2070" value="Existem pontos remanescentes do último movimento. Se os pontos não forem eliminados, são executados quando o comando de movimento é acionado." />
+      </HmiText>
+      <HmiText name="DescriptionRobotControlWizardIsRunning">
+        <Text lcid="1029" value="Nějaká položka je již editována v jiné obrazovce. Ukončete její aditaci,\n aby bylo možné provést změny v souřadném systému a nástroji v této obrazovce." />
+        <Text lcid="1031" value="In einer anderen Ansicht wird aktuell ein Element editiert. Schließen Sie diesen Vorgang ab, \num ein Koordinatensystem und Tool in dieser Ansicht wechseln zu können." />
+        <Text lcid="1033" value="An element is configured in an other view. Finish editing to change coordinate system and tool \nin this view. " />
+        <Text lcid="2070" value="Um elemento está atualmente a ser editado noutra vista. Conclua este processo, \npara poder alterar um sistema de coordenadas e uma ferramenta nesta vista." />
+      </HmiText>
+      <HmiText name="DescriptionPointListManager">
+        <Text lcid="1029" value="Správce seznamu bodů robota slouží k vytváření, mazání a editaci jednotlivých bodů. Každý seznam může být spuštěn sekvenčně nebo libovolném pořadí." />
+        <Text lcid="1031" value="Im Roboterpunktelistenmanager können Roboterpunktelisten erstellt, gelöscht und bearbeitet werden. Der Roboter kann jede einzelne dieser Listen sequentiell oder in beliebiger Reihenfolge abfahren." />
+        <Text lcid="1033" value="Thr robot point list manager allows to create, delete and edit robot point lists. Every list can be executed sequentially or in arbitrary order." />
+        <Text lcid="2070" value="As listas de pontos do robô podem ser criadas, eliminadas e editadas no gestor de listas de pontos do robô. O robô pode percorrer cada uma destas listas sequencialmente ou por qualquer ordem." />
+      </HmiText>
+      <HmiText name="DescriptionSequential">
+        <Text lcid="1029" value="Postupně: V každém PLC cyklu je kontrolována pouze jedna oblast. Redukuje zatížení CPU." />
+        <Text lcid="1031" value="Sequentiell: In jedem SPS-Zyklus wird abwechselnd nur ein Raum geprüft. Reduziert die CPU-Belastung." />
+        <Text lcid="1033" value="Sequential: In each PLC cycle, only one area is checked alternately. Reduces the CPU load." />
+        <Text lcid="2070" value="Sequencial: Apenas uma divisão é controlada alternadamente em cada ciclo PLC. Reduz a carga da CPU." />
+      </HmiText>
+      <HmiText name="DescriptionTestArea">
+        <Text lcid="1029" value="Můžete pohybovat robotem a zkontrolovat, zda je střed nástroje uvnitř definované oblasti." />
+        <Text lcid="1031" value="Sie können nun den Roboter verfahren und dabei prüfen, ob sich der TCP innerhalb des definierten Raums befindet." />
+        <Text lcid="1033" value="You can now move the robot and check whether the TCP is within the defined area." />
+        <Text lcid="2070" value="Agora é possível deslocar o robô e verificar se o TCP está dentro da divisão definida." />
+      </HmiText>
+      <HmiText name="DescriptionTeachTool">
+        <Text lcid="1029" value="Zadejte souřadnice středu nástroje relativně k souřadnému systému příruby robota." />
+        <Text lcid="1031" value="Geben Sie die Koordinaten des Tool Center Points abhängig vom Koordinatensystem im Flange ein." />
+        <Text lcid="1033" value="Enter coordinates of the tool center point relative to flange coordinate system." />
+        <Text lcid="2070" value="Introduzir as coordenadas do ponto central da ferramenta segundo o sistema de coordenadas do flange." />
+      </HmiText>
+      <HmiText name="DescriptionTeachToolPayload">
+        <Text lcid="1029" value="Zadejte parametry zatížení nástroje." />
+        <Text lcid="1031" value="Geben Sie die Lastparameter des Tools ein." />
+        <Text lcid="1033" value="Enter the payload parameters of the tool." />
+        <Text lcid="2070" value="Introduzir os parâmetros de carga da ferramenta." />
+      </HmiText>
+      <HmiText name="DescriptionTestPallet">
+        <Text lcid="1029" value="Najetí do hnízd paletky s posunem. Slouží k přezkoušení paletky." />
+        <Text lcid="1031" value="Fahre Palettennester mit Offset an, um die Palette zu prüfen." />
+        <Text lcid="1033" value="Move to pallet nests with offset, to check pallet." />
+        <Text lcid="2070" value="Deslocar-se para os nichos de paletes com offset para verificar a palete." />
+      </HmiText>
+      <HmiText name="DescriptionToolManager">
+        <Text lcid="1029" value="Body jsou zpracovány relativně vůči aktuálně zvolenému nástroji. Počet dostupných nástrojů v seznamu závisí na typu robota." />
+        <Text lcid="1031" value="Punkte werden relativ zu einem Tool angefahren. Die Anzahl der möglichen Tools in dieser Liste hängt vom Roboter ab. " />
+        <Text lcid="1033" value="Points are executed relative to the tool which is set. The number of available tools in list depends on robot. " />
+        <Text lcid="2070" value="Os pontos são aproximados relativamente a uma ferramenta. O número de ferramentas possíveis nesta lista depende do robô. " />
+      </HmiText>
+      <HmiText name="DescriptionToolConflict">
+        <Text lcid="1029" value="Hodnoty v řízení robota byly změněny mimo software. Které hodnoty chcete použít?" />
+        <Text lcid="1031" value="Die Werte im Controller wurden außerhalb der Software geändert. Welche Werte sollen verwendet werden?" />
+        <Text lcid="1033" value="Values in robot controller were changed outside software. With which values you want to proceed?" />
+        <Text lcid="2070" value="Os valores no controlador foram alterados fora do software. Que valores devem ser utilizados?" />
+      </HmiText>
+      <HmiText name="DescriptionUseRobotPose">
+        <Text lcid="1029" value="Zavezte robota na pozici, ve které se nachází počátek souřadného systému." />
+        <Text lcid="1031" value="Fahre auf die Position, die als Ursprung für das Koordinatensystem fungieren soll." />
+        <Text lcid="1033" value="Move the robot to position which will be taken as origin of the coordinate system." />
+        <Text lcid="2070" value="Deslocar-se para a posição que deve atuar como a origem do sistema de coordenadas." />
+      </HmiText>
+      <HmiText name="DescriptionUse3PointsMethod">
+        <Text lcid="1029" value="Zavezte robota na tři body představující souřadný systém. Vezměte na vědomí orientaci osy z." />
+        <Text lcid="1031" value="Fahre drei Punkte an, welche das Koordinatensystem aufspannen. Beachte dabei die Richtung der Z-Achse. " />
+        <Text lcid="1033" value="Move the robot to three poses which span the coordinate system. Keep attention to the direction of the z axis." />
+        <Text lcid="2070" value="Deslocar-se para três pontos que abrangem o sistema de coordenadas. Observar a direção do eixo Z. " />
+      </HmiText>
+      <HmiText name="DescriptionUseManualInput">
+        <Text lcid="1029" value="Ruční editace hodnot počátku souřadného systému." />
+        <Text lcid="1031" value="Trage manuell die Werte des Ursprungs des Koordinatensystems ein." />
+        <Text lcid="1033" value="Edit the values of the origin of the coordinate system manually." />
+        <Text lcid="2070" value="Introduzir manualmente os valores da origem do sistema de coordenadas." />
+      </HmiText>
+      <HmiText name="DiscardRemainingPoints">
+        <Text lcid="1029" value="Vyřazení zbývajících bodů" />
+        <Text lcid="1031" value="Verwerfe verbliebene Punkte" />
+        <Text lcid="1033" value="Discard remaining points" />
+        <Text lcid="2070" value="Descartar os pontos restantes" />
+      </HmiText>
+      <HmiText name="Dimensions">
+        <Text lcid="1029" value="Rozměry" />
+        <Text lcid="1031" value="Dimensionen" />
+        <Text lcid="1033" value="Dimensions" />
+        <Text lcid="2070" value="Dimensões" />
+      </HmiText>
+      <HmiText name="DirectionX">
+        <Text lcid="1029" value="Směr X" />
+        <Text lcid="1031" value="Richtung X" />
+        <Text lcid="1033" value="Direction X" />
+        <Text lcid="2070" value="Direção X" />
+      </HmiText>
+      <HmiText name="DirectionY">
+        <Text lcid="1029" value="Směr Y" />
+        <Text lcid="1031" value="Richtung Y" />
+        <Text lcid="1033" value="Direction Y" />
+        <Text lcid="2070" value="Direção Y" />
+      </HmiText>
+      <HmiText name="DuplicatePallet">
+        <Text lcid="1029" value="   Duplikovat" />
+        <Text lcid="1031" value="   Duplizieren" />
+        <Text lcid="1033" value="   Duplicate" />
+        <Text lcid="2070" value="   Duplicado" />
+      </HmiText>
+      <HmiText name="DuplicateReferenceCoordinateSystem">
+        <Text lcid="1029" value="   Duplikovat" />
+        <Text lcid="1031" value="   Duplizieren" />
+        <Text lcid="1033" value="   Duplicate" />
+        <Text lcid="2070" value="   Duplicado" />
+      </HmiText>
+      <HmiText name="DuplicateRobotPointList">
+        <Text lcid="1029" value="   Duplikovat" />
+        <Text lcid="1031" value="   Duplizieren" />
+        <Text lcid="1033" value="   Duplicate" />
+        <Text lcid="2070" value="   Duplicado" />
+      </HmiText>
+      <HmiText name="DuplicateArea">
+        <Text lcid="1029" value="   Duplikovat" />
+        <Text lcid="1031" value="   Duplizieren" />
+        <Text lcid="1033" value="   Duplicate" />
+        <Text lcid="2070" value="   Duplicado" />
+      </HmiText>
+      <HmiText name="EditPallet">
+        <Text lcid="1029" value="Editovat" />
+        <Text lcid="1031" value="Editieren" />
+        <Text lcid="1033" value="Edit" />
+        <Text lcid="2070" value="Editar" />
+      </HmiText>
+      <HmiText name="EditPalletPointList">
+        <Text lcid="1029" value="Editovat list bodů existující paletky" />
+        <Text lcid="1031" value="Editiere Palettenpunkteliste" />
+        <Text lcid="1033" value="Edit existing pallet point list" />
+        <Text lcid="2070" value="Editar lista de pontos de paletes" />
+      </HmiText>
+      <HmiText name="EditReferenceCoordinateSystem">
+        <Text lcid="1029" value="Editovat" />
+        <Text lcid="1031" value="Editieren" />
+        <Text lcid="1033" value="Edit" />
+        <Text lcid="2070" value="Editar" />
+      </HmiText>
+      <HmiText name="EditRobotPoint">
+        <Text lcid="1029" value="Editovat bod robota" />
+        <Text lcid="1031" value="Editiere Roboterpunkt" />
+        <Text lcid="1033" value="Edit robot point" />
+        <Text lcid="2070" value="Editar ponto do robô" />
+      </HmiText>
+      <HmiText name="EditRobotPointDirectly">
+        <Text lcid="1029" value="Přímá editace bodů" />
+        <Text lcid="1031" value="Direkt Punkte editieren" />
+        <Text lcid="1033" value="Edit points directly" />
+        <Text lcid="2070" value="Editar pontos diretamente" />
+      </HmiText>
+      <HmiText name="EditRobotPointList">
+        <Text lcid="1029" value="Editovat" />
+        <Text lcid="1031" value="Editieren" />
+        <Text lcid="1033" value="Edit" />
+        <Text lcid="2070" value="Editar" />
+      </HmiText>
+      <HmiText name="EditSelectedRobotPoint">
+        <Text lcid="1029" value="Editovat bod robota" />
+        <Text lcid="1031" value="Editiere Roboterpunkt" />
+        <Text lcid="1033" value="Edit robot point" />
+        <Text lcid="2070" value="Editar ponto do robô" />
+      </HmiText>
+      <HmiText name="ErrorDiagnosis">
+        <Text lcid="1029" value="Chyba robota" />
+        <Text lcid="1031" value="Fehler Roboter" />
+        <Text lcid="1033" value="Error robot" />
+        <Text lcid="2070" value="Erro do robô" />
+      </HmiText>
+      <HmiText name="ExecuteTranslationToReferenceOrigin">
+        <Text lcid="1029" value="Posunout k počátku" />
+        <Text lcid="1031" value="Ursprung anfahren" />
+        <Text lcid="1033" value="Move to origin" />
+        <Text lcid="2070" value="Origem da abordagem" />
+      </HmiText>
+      <HmiText name="Filepath">
+        <Text lcid="1029" value="Cesta k souboru" />
+        <Text lcid="1031" value="Dateipfad" />
+        <Text lcid="1033" value="File path" />
+        <Text lcid="2070" value="Caminho do ficheiro" />
+      </HmiText>
+      <HmiText name="FirstDirection">
+        <Text lcid="1029" value="První směr" />
+        <Text lcid="1031" value="Erste Richtung" />
+        <Text lcid="1033" value="First direction" />
+        <Text lcid="2070" value="Primeira direção" />
+      </HmiText>
+      <HmiText name="FirstElement">
+        <Text lcid="1029" value="Počátek paletky (O)" />
+        <Text lcid="1031" value="Palettenursprung (O)" />
+        <Text lcid="1033" value="Pallet origin (O)" />
+        <Text lcid="2070" value="Origem da palete (O)" />
+      </HmiText>
+      <HmiText name="FirstLevel">
+        <Text lcid="1029" value="První úroveň" />
+        <Text lcid="1031" value="Erste Ebene" />
+        <Text lcid="1033" value="First level" />
+        <Text lcid="2070" value="Primeiro nível" />
+      </HmiText>
+      <HmiText name="InvertRowsPrimeDirection">
+        <Text lcid="1031" value="Invertiere Reihen der Hauptrichtung" />
+        <Text lcid="1033" value="Invert rows in prime direction" />
+      </HmiText>
+      <HmiText name="FurtherOptions">
+        <Text lcid="1029" value="Další volby" />
+        <Text lcid="1031" value="Weitere Optionen" />
+        <Text lcid="1033" value="Further options" />
+        <Text lcid="2070" value="Outras opções" />
+      </HmiText>
+      <HmiText name="Generate">
+        <Text lcid="1029" value="Generovat" />
+        <Text lcid="1031" value="Generieren" />
+        <Text lcid="1033" value="Generate" />
+        <Text lcid="2070" value="Gerar" />
+      </HmiText>
+      <HmiText name="GeneratePallet">
+        <Text lcid="1029" value="Generovat paletku" />
+        <Text lcid="1031" value="Palette generieren" />
+        <Text lcid="1033" value="Generate pallet" />
+        <Text lcid="2070" value="Gerar palete" />
+      </HmiText>
+      <HmiText name="Helppoint">
+        <Text lcid="1029" value="Pomocný bod" />
+        <Text lcid="1031" value="Hilfspunkt" />
+        <Text lcid="1033" value="Help point" />
+        <Text lcid="2070" value="Ponto auxiliar" />
+      </HmiText>
+      <HmiText name="HighestLevel">
+        <Text lcid="1029" value="nejvyšší úroveň" />
+        <Text lcid="1031" value="oberste Ebene" />
+        <Text lcid="1033" value="highest level" />
+        <Text lcid="2070" value="nível superior" />
+      </HmiText>
+      <HmiText name="HoldTcpPosition">
+        <Text lcid="1029" value="Držet TCP pozici" />
+        <Text lcid="1031" value="Behalte TCP-Position" />
+        <Text lcid="1033" value="Hold TCP position" />
+        <Text lcid="2070" value="Manter a posição TCP" />
+      </HmiText>
+      <HmiText name="IdSelectedItem">
+        <Text lcid="1029" value="Id vybrané položky         " />
+        <Text lcid="1031" value="Id des ausgewälten Elements" />
+        <Text lcid="1033" value="Id of selected item        " />
+        <Text lcid="2070" value="Id do elemento selecionado " />
+      </HmiText>
+      <HmiText name="IgnoreConfiguration">
+        <Text lcid="1029" value="Ignorovat konfiguraci" />
+        <Text lcid="1031" value="Ignoriere Konfiguration" />
+        <Text lcid="1033" value="Ignore configuration" />
+        <Text lcid="2070" value="Ignorar configuração" />
+      </HmiText>
+      <HmiText name="IgnoreNestConfiguration">
+        <Text lcid="1029" value="Ignorovat konfiguraci hnizda" />
+        <Text lcid="1031" value="Ignoriere Nestkonfiguration" />
+        <Text lcid="1033" value="Ignore nest configuration" />
+        <Text lcid="2070" value="Ignorar a configuração do nicho" />
+      </HmiText>
+      <HmiText name="IndexPalletNest">
+        <Text lcid="1029" value="Index hnízda paletky" />
+        <Text lcid="1031" value="Index Palettennest" />
+        <Text lcid="1033" value="Index pallet nest" />
+        <Text lcid="2070" value="Nicho de paletes de índice" />
+      </HmiText>
+      <HmiText name="Information">
+        <Text lcid="1029" value="Obecné informace" />
+        <Text lcid="1031" value="Allgemeine Infos" />
+        <Text lcid="1033" value="General Information" />
+        <Text lcid="2070" value="Informações gerais" />
+      </HmiText>
+      <HmiText name="InformationDescription">
+        <Text lcid="1029" value="Vyplňte základní vlastnosti tohoto prvku." />
+        <Text lcid="1031" value="Lege hier grundlegende Eigenschaften des Elements fest." />
+        <Text lcid="1033" value="Choose some basic properties for this element here." />
+        <Text lcid="2070" value="Defina aqui as propriedades básicas do elemento." />
+      </HmiText>
+      <HmiText name="IntervalCall">
+        <Text lcid="1029" value="Interval volání" />
+        <Text lcid="1031" value="Aufrufintervall" />
+        <Text lcid="1033" value="Interval call" />
+        <Text lcid="2070" value="Intervalo de chamada" />
+      </HmiText>
+      <HmiText name="Conflict">
+        <Text lcid="1029" value="Konflikt" />
+        <Text lcid="1031" value="Konflikt" />
+        <Text lcid="1033" value="Conflict" />
+        <Text lcid="2070" value="Conflito" />
+      </HmiText>
+      <HmiText name="LastElement">
+        <Text lcid="1029" value="Paletka bod (X)" />
+        <Text lcid="1031" value="Palettenpunkt (X)" />
+        <Text lcid="1033" value="Pallet point (X)" />
+        <Text lcid="2070" value="Ponto de paletes (X)" />
+      </HmiText>
+      <HmiText name="Level">
+        <Text lcid="1029" value="Úroveň" />
+        <Text lcid="1031" value="Ebene" />
+        <Text lcid="1033" value="Level" />
+        <Text lcid="2070" value="Nível" />
+      </HmiText>
+      <HmiText name="ListIndex">
+        <Text lcid="1029" value="Index seznamu" />
+        <Text lcid="1031" value="Listenindex" />
+        <Text lcid="1033" value="List index" />
+        <Text lcid="2070" value="Índice da lista" />
+      </HmiText>
+      <HmiText name="LoadReferenceCoordinateSystem">
+        <Text lcid="1029" value="Nahrát referenční souřadný systém" />
+        <Text lcid="1031" value="Lade Referenzkoordinatensystem" />
+        <Text lcid="1033" value="Load reference coordinate system" />
+        <Text lcid="2070" value="Carrega sistema de coordenadas de referência" />
+      </HmiText>
+      <HmiText name="Logger">
+        <Text lcid="1029" value="Logger" />
+        <Text lcid="1031" value="Logger" />
+        <Text lcid="1033" value="Logger" />
+        <Text lcid="2070" value="Registador" />
+      </HmiText>
+      <HmiText name="LoggerActive">
+        <Text lcid="1029" value="Logování aktivní" />
+        <Text lcid="1031" value="Logger aktiv" />
+        <Text lcid="1033" value="Logger active" />
+        <Text lcid="2070" value="Registador ativo" />
+      </HmiText>
+      <HmiText name="LoggerHelper">
+        <Text lcid="1029" value="Logovat pom. metody" />
+        <Text lcid="1031" value="Hilfsmethoden loggen" />
+        <Text lcid="1033" value="Log helper methods" />
+        <Text lcid="2070" value="Registar métodos auxiliares" />
+      </HmiText>
+      <HmiText name="LoggerLevel">
+        <Text lcid="1029" value="Úroveň logování" />
+        <Text lcid="1031" value="Logger Level" />
+        <Text lcid="1033" value="Logging level" />
+        <Text lcid="2070" value="Nível do registador" />
+      </HmiText>
+      <HmiText name="LoggerSettings">
+        <Text lcid="1029" value="Nastevení loggeru" />
+        <Text lcid="1031" value="Einstellungen Logger" />
+        <Text lcid="1033" value="Logger settings" />
+        <Text lcid="2070" value="Definições do registador" />
+      </HmiText>
+      <HmiText name="LowestLayerFirst">
+        <Text lcid="1029" value="Nejnižší úroveň zpracovat jako první" />
+        <Text lcid="1031" value="Unterste Ebene zuerst abarbeiten" />
+        <Text lcid="1033" value="Lowest layer first" />
+        <Text lcid="2070" value="Trabalhar primeiro no nível mais baixo" />
+      </HmiText>
+      <HmiText name="LowestLevel">
+        <Text lcid="1029" value="nejnižší úroveň" />
+        <Text lcid="1031" value="unterste Ebene" />
+        <Text lcid="1033" value="lowest level" />
+        <Text lcid="2070" value="nível mais baixo" />
+      </HmiText>
+      <HmiText name="MomentOfInertia">
+        <Text lcid="1029" value="Moment hybnosti" />
+        <Text lcid="1031" value="Trägheitsmoment" />
+        <Text lcid="1033" value="Moment of inertia" />
+        <Text lcid="2070" value="Momento de inércia" />
+      </HmiText>
+      <HmiText name="MoveTo">
+        <Text lcid="1029" value="Jet do" />
+        <Text lcid="1031" value="Anfahren" />
+        <Text lcid="1033" value="Move to" />
+        <Text lcid="2070" value="Arranque" />
+      </HmiText>
+      <HmiText name="MoveToHeight">
+        <Text lcid="1029" value="Jet do" />
+        <Text lcid="1031" value="Anfahren auf" />
+        <Text lcid="1033" value="Move to" />
+        <Text lcid="2070" value="Abordagem de" />
+      </HmiText>
+      <HmiText name="MoveToText">
+        <Text lcid="1029" value="Pohyb do" />
+        <Text lcid="1031" value="Fahre zu" />
+        <Text lcid="1033" value="Move to " />
+        <Text lcid="2070" value="ir para " />
+      </HmiText>
+      <HmiText name="MoveToSafeHeight">
+        <Text lcid="1029" value="Pohyb do bezpečné výšky" />
+        <Text lcid="1031" value="Auf sichere Höhe zurückfahren" />
+        <Text lcid="1033" value="Move to safe height" />
+        <Text lcid="2070" value="Regressar a uma altura segura" />
+      </HmiText>
+      <HmiText name="MoveToSelectedPoint">
+        <Text lcid="1029" value="Pohyb do vybraného bodu" />
+        <Text lcid="1031" value="Gewählten Punkt anfahren" />
+        <Text lcid="1033" value="Move to selected point" />
+        <Text lcid="2070" value="Mover para o ponto selecionado" />
+      </HmiText>
+      <HmiText name="Name">
+        <Text lcid="1029" value="Jméno" />
+        <Text lcid="1031" value="Name" />
+        <Text lcid="1033" value="Name" />
+        <Text lcid="2070" value="Nome" />
+      </HmiText>
+      <HmiText name="Nest">
+        <Text lcid="1029" value="Hnízdo" />
+        <Text lcid="1031" value="Nest" />
+        <Text lcid="1033" value="Nest" />
+        <Text lcid="2070" value="Nicho" />
+      </HmiText>
+      <HmiText name="NewNameForPallet">
+        <Text lcid="1029" value="Nové jméno:" />
+        <Text lcid="1031" value="Neuer Name:" />
+        <Text lcid="1033" value="New name:" />
+        <Text lcid="2070" value="Novo nome:" />
+      </HmiText>
+      <HmiText name="No">
+        <Text lcid="1029" value="Ne" />
+        <Text lcid="1031" value="Nein" />
+        <Text lcid="1033" value="No" />
+        <Text lcid="2070" value="Não" />
+      </HmiText>
+      <HmiText name="NoTool">
+        <Text lcid="1029" value="Bez nástroje \n(Příruba)" />
+        <Text lcid="1031" value="Kein Tool \n(Flange)" />
+        <Text lcid="1033" value="No tool \n(Flange)" />
+        <Text lcid="2070" value="Sem ferramenta \n(Flange)" />
+      </HmiText>
+      <HmiText name="NoCheck">
+        <Text lcid="1029" value="Nekontrolovat" />
+        <Text lcid="1031" value="Prüfe nicht" />
+        <Text lcid="1033" value="No check" />
+        <Text lcid="2070" value="Não verificar" />
+      </HmiText>
+      <HmiText name="Offset">
+        <Text lcid="1029" value="Posun" />
+        <Text lcid="1031" value="Offset" />
+        <Text lcid="1033" value="Offset" />
+        <Text lcid="2070" value="Compensar" />
+      </HmiText>
+      <HmiText name="OffsetFunction">
+        <Text lcid="1031" value="Offset-Funktion" />
+        <Text lcid="1033" value="Offset function" />
+        <Text lcid="1029" value="Offset funkce" />
+        <Text lcid="2070" value="Função de desvio" />
+      </HmiText>
+      <HmiText name="OffsetHeight">
+        <Text lcid="1029" value="Bezp. výška" />
+        <Text lcid="1031" value="Offset Höhe" />
+        <Text lcid="1033" value="Offset height" />
+        <Text lcid="2070" value="Altura do desvio" />
+      </HmiText>
+      <HmiText name="OffsetHeightAndNest">
+        <Text lcid="1029" value="Bezp. výška\n a hnízdo" />
+        <Text lcid="1031" value="Offset Höhe\n und Nest" />
+        <Text lcid="1033" value="Offset height\n and nest" />
+        <Text lcid="2070" value="Altura do desvio\n e nicho" />
+      </HmiText>
+      <HmiText name="OffsetHeightNestAndBack">
+        <Text lcid="1029" value="Bezp. výška, hnízdo a zpět" />
+        <Text lcid="1031" value="Offset Höhe, Nest und zurück" />
+        <Text lcid="1033" value="Offset height, nest and back" />
+        <Text lcid="2070" value="Altura do desvio, nicho e costas" />
+      </HmiText>
+      <HmiText name="OpenRobotControl">
+        <Text lcid="1029" value="Otevřené řízení robota" />
+        <Text lcid="1031" value="Öffne Robotersteuerung" />
+        <Text lcid="1033" value="Open robot control" />
+        <Text lcid="2070" value="Controlador de robô aberto" />
+      </HmiText>
+      <HmiText name="Options">
+        <Text lcid="1029" value="  Detaily bodu" />
+        <Text lcid="1031" value="  Punktdetails" />
+        <Text lcid="1033" value="  Point details" />
+        <Text lcid="2070" value="  Detalhes do ponto" />
+      </HmiText>
+      <HmiText name="OperatingStateError">
+        <Text lcid="1029" value="Robot je v poruchovém stavu." />
+        <Text lcid="1031" value="Der Roboter ist im Fehlerzustand." />
+        <Text lcid="1033" value="Robot in error state." />
+        <Text lcid="2070" value="O robô está em estado de erro." />
+      </HmiText>
+      <HmiText name="OperatingStateInformation">
+        <Text lcid="1029" value="Robot čeká na zásah uživatele." />
+        <Text lcid="1031" value="Der Roboter wartet auf eine Nutzerinteraktion." />
+        <Text lcid="1033" value="Robot is waiting for user interaction." />
+        <Text lcid="2070" value="O robô aguarda a interação do utilizador." />
+      </HmiText>
+      <HmiText name="OperatingStateNotReady">
+        <Text lcid="1029" value="Robot se inicializuje." />
+        <Text lcid="1031" value="Der Roboter befindet sich in der Initialisierung." />
+        <Text lcid="1033" value="The robot is in initialization." />
+        <Text lcid="2070" value="O robô está na fase de inicialização." />
+      </HmiText>
+      <HmiText name="OperatingStateReady">
+        <Text lcid="1029" value="Robot pracuje správně." />
+        <Text lcid="1031" value="Der Roboter läuft einwandfrei." />
+        <Text lcid="1033" value="Robot is working correctly." />
+        <Text lcid="2070" value="O robô funciona perfeitamente." />
+      </HmiText>
+      <HmiText name="OperatingStateWarning">
+        <Text lcid="1029" value="Robot hlásí varování." />
+        <Text lcid="1031" value="Der Roboter gibt eine Warnung aus." />
+        <Text lcid="1033" value="Robot has a warning." />
+        <Text lcid="2070" value="O robô emite um aviso." />
+      </HmiText>
+      <HmiText name="OrientationDeviation">
+        <Text lcid="1029" value="Odchylka v orientaci" />
+        <Text lcid="1031" value="Abweichung Orientierung" />
+        <Text lcid="1033" value="Orientation Deviation" />
+        <Text lcid="2070" value="Orientação para o desvio" />
+      </HmiText>
+      <HmiText name="Overwrite">
+        <Text lcid="1029" value="Převzít" />
+        <Text lcid="1031" value="Übernehmen" />
+        <Text lcid="1033" value="Apply" />
+        <Text lcid="2070" value="Aplicar" />
+      </HmiText>
+      <HmiText name="OverwritePoint">
+        <Text lcid="1029" value="Přepsat bod" />
+        <Text lcid="1031" value="Überschreibe Punkt" />
+        <Text lcid="1033" value="Overwrite point" />
+        <Text lcid="2070" value="Ponto de substituição" />
+      </HmiText>
+      <HmiText name="Overview">
+        <Text lcid="1029" value="Přehled" />
+        <Text lcid="1031" value="Übersicht" />
+        <Text lcid="1033" value="Overview" />
+        <Text lcid="2070" value="Vista geral" />
+      </HmiText>
+      <HmiText name="PalletList">
+        <Text lcid="1029" value="Seznam paletek" />
+        <Text lcid="1031" value="Palettenliste" />
+        <Text lcid="1033" value="Pallet list" />
+        <Text lcid="2070" value="Lista de paletes" />
+      </HmiText>
+      <HmiText name="Pallet">
+        <Text lcid="1029" value="Paletka" />
+        <Text lcid="1031" value="Palette" />
+        <Text lcid="1033" value="Pallet" />
+        <Text lcid="2070" value="Palete" />
+      </HmiText>
+      <HmiText name="Pallets">
+        <Text lcid="1029" value="Paletky" />
+        <Text lcid="1031" value="Paletten" />
+        <Text lcid="1033" value="Pallets" />
+        <Text lcid="2070" value="Paletes" />
+      </HmiText>
+      <HmiText name="PalletDescription">
+        <Text lcid="1029" value="Paletky jsou vypočítané seznamy bodů, vzájemně orientovaných v mřížce." />
+        <Text lcid="1031" value="Paletten sind berechnete Punktelisten, deren Punkte in einem Raster angeordnet sind." />
+        <Text lcid="1033" value="Pallets are calculated Robot point lists which points are arranged in a specific grid." />
+        <Text lcid="2070" value="As paletas são listas de pontos calculados cujos pontos estão dispostos numa grelha." />
+      </HmiText>
+      <HmiText name="PalletOptions">
+        <Text lcid="1029" value="Detail paletky" />
+        <Text lcid="1031" value="Palettendetails" />
+        <Text lcid="1033" value="Pallet details" />
+        <Text lcid="2070" value="Detalhes da palete" />
+      </HmiText>
+      <HmiText name="PalletPointOrigin">
+        <Text lcid="1029" value="Počátek paletky" />
+        <Text lcid="1031" value="Palettenursprung" />
+        <Text lcid="1033" value="Pallet origin" />
+        <Text lcid="2070" value="Origem da palete" />
+      </HmiText>
+      <HmiText name="PalletPointX">
+        <Text lcid="1029" value="Paletka bod X" />
+        <Text lcid="1031" value="Palletenpunkt X" />
+        <Text lcid="1033" value="Pallet point X" />
+        <Text lcid="2070" value="Ponto de paletes X" />
+      </HmiText>
+      <HmiText name="PalletPointY">
+        <Text lcid="1029" value="Paletka bod Y" />
+        <Text lcid="1031" value="Palletenpunkt Y" />
+        <Text lcid="1033" value="Pallet point Y" />
+        <Text lcid="2070" value="Ponto de paletes Y" />
+      </HmiText>
+      <HmiText name="PalletPointZ">
+        <Text lcid="1029" value="Paletka bod Z" />
+        <Text lcid="1031" value="Palletenpunkt Z" />
+        <Text lcid="1033" value="Pallet point Z" />
+        <Text lcid="2070" value="Ponto de paletes Z" />
+      </HmiText>
+      <HmiText name="Path">
+        <Text lcid="1029" value="Cesta" />
+        <Text lcid="1031" value="Pfad" />
+        <Text lcid="1033" value="Path" />
+        <Text lcid="2070" value="Caminho" />
+      </HmiText>
+      <HmiText name="PathToPosition">
+        <Text lcid="1029" value="Cesta do pozice" />
+        <Text lcid="1031" value="Pfad zu Position" />
+        <Text lcid="1033" value="Path to position" />
+        <Text lcid="2070" value="Caminho para a posição" />
+      </HmiText>
+      <HmiText name="Point">
+        <Text lcid="1029" value="Bod" />
+        <Text lcid="1031" value="Punkt" />
+        <Text lcid="1033" value="Point" />
+        <Text lcid="2070" value="Ponto" />
+      </HmiText>
+      <HmiText name="Pointlist">
+        <Text lcid="1029" value="Seznam bodů" />
+        <Text lcid="1031" value="Punkteliste" />
+        <Text lcid="1033" value="Point list" />
+        <Text lcid="2070" value="Lista de pontos" />
+      </HmiText>
+      <HmiText name="Points">
+        <Text lcid="1029" value="Bodů" />
+        <Text lcid="1031" value="Punkte" />
+        <Text lcid="1033" value="Points" />
+        <Text lcid="2070" value="Pontos" />
+      </HmiText>
+      <HmiText name="PointDetails">
+        <Text lcid="1029" value="Detail bodu" />
+        <Text lcid="1031" value="Punktdetails" />
+        <Text lcid="1033" value="Point details" />
+        <Text lcid="2070" value="Detalhes do ponto" />
+      </HmiText>
+      <HmiText name="PointId">
+        <Text lcid="1029" value="Bod Id" />
+        <Text lcid="1031" value="Punkt Id" />
+        <Text lcid="1033" value="Point Id" />
+        <Text lcid="2070" value="Ponto Id" />
+      </HmiText>
+      <HmiText name="Positions">
+        <Text lcid="1029" value="Pozice" />
+        <Text lcid="1031" value="Positionen" />
+        <Text lcid="1033" value="Positions" />
+        <Text lcid="2070" value="Posições" />
+      </HmiText>
+      <HmiText name="PostBlending">
+        <Text lcid="1029" value="Násl. prolínání" />
+        <Text lcid="1031" value="Post- Überschleifung" />
+        <Text lcid="1033" value="Post Blend" />
+        <Text lcid="2070" value="Retificação postal excessiva" />
+      </HmiText>
+      <HmiText name="Payload">
+        <Text lcid="1029" value="Zatížení" />
+        <Text lcid="1031" value="Gewicht" />
+        <Text lcid="1033" value="Payload" />
+        <Text lcid="2070" value="Peso" />
+      </HmiText>
+      <HmiText name="ReferenceCoordinateSystems">
+        <Text lcid="1029" value="Souřadné systémy" />
+        <Text lcid="1031" value="Koordinatensysteme" />
+        <Text lcid="1033" value="Coordinate systems" />
+        <Text lcid="2070" value="Sistemas de coordenadas" />
+      </HmiText>
+      <HmiText name="ReferenceCoordinateSystem">
+        <Text lcid="1029" value="Souřadný systém" />
+        <Text lcid="1031" value="Koordinatensystem" />
+        <Text lcid="1033" value="Coordinate system" />
+        <Text lcid="2070" value="Sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="ReferenceCoordinateSystemDescription">
+        <Text lcid="1029" value="Pokud byl pro určitý pohyb zvolen souřadný systém, budou všechny body robota zpracovány relativně k tomuto systému." />
+        <Text lcid="1031" value="Wird bei einer Bewegung ein Koordinatensystem gesetzt, so werden Punkte relativ dazu angefahren." />
+        <Text lcid="1033" value="If a coordinate system has been chosen for a specific movement, all robot points will be executed relative to it." />
+        <Text lcid="2070" value="Se for definido um sistema de coordenadas para um movimento, os pontos são deslocados em relação a esse sistema." />
+      </HmiText>
+      <HmiText name="ReferenceCoordinateSystemEditOptions">
+        <Text lcid="1029" value="Editace voleb" />
+        <Text lcid="1031" value="Einlern-Optionen" />
+        <Text lcid="1033" value="Edit options" />
+        <Text lcid="2070" value="Opções de programação" />
+      </HmiText>
+      <HmiText name="ReferenceOriginPoint">
+        <Text lcid="1029" value="Počátek" />
+        <Text lcid="1031" value="Ursprung" />
+        <Text lcid="1033" value="Origin" />
+        <Text lcid="2070" value="Origem" />
+      </HmiText>
+      <HmiText name="ReferenceXPoint">
+        <Text lcid="1029" value="Bod ve směru X" />
+        <Text lcid="1031" value="Punkt Richtung X" />
+        <Text lcid="1033" value="Point direction X" />
+        <Text lcid="2070" value="Direção do ponto X" />
+      </HmiText>
+      <HmiText name="ReferenceYPoint">
+        <Text lcid="1029" value="Bod ve směru Y" />
+        <Text lcid="1031" value="Punkt Richtung Y" />
+        <Text lcid="1033" value="Point direction Y" />
+        <Text lcid="2070" value="Direção do ponto Y" />
+      </HmiText>
+      <HmiText name="RenamePallet">
+        <Text lcid="1029" value="Přejmenovat vybranou paletku" />
+        <Text lcid="1031" value="Nenne ausgewählte Palette um" />
+        <Text lcid="1033" value="Rename selected pallet" />
+        <Text lcid="2070" value="Nomear a paleta selecionada" />
+      </HmiText>
+      <HmiText name="RenameReferenceCoordinateSystem">
+        <Text lcid="1029" value="Přejmenovat vybraný souřadný systém" />
+        <Text lcid="1031" value="Nenne ausgewähltes Koordinatensystem um" />
+        <Text lcid="1033" value="Rename selected coordinate system" />
+        <Text lcid="2070" value="Nome do sistema de coordenadas selecionado" />
+      </HmiText>
+      <HmiText name="ReuseReferenceCoordinateSystem">
+        <Text lcid="1029" value="Uživatelsky definovaný souřadný systém" />
+        <Text lcid="1031" value="Benutzerdefiniertes Koordinatensystem" />
+        <Text lcid="1033" value="User coordinate system" />
+        <Text lcid="2070" value="Sistema de coordenadas definido pelo utilizador" />
+      </HmiText>
+      <HmiText name="RobotControllerOperationMode">
+        <Text lcid="1029" value="Provozní režim kontroléru" />
+        <Text lcid="1031" value="Betriebsart im Controller" />
+        <Text lcid="1033" value="Operation mode controller" />
+        <Text lcid="2070" value="Modo de funcionamento no controlador" />
+      </HmiText>
+      <HmiText name="RobotPointList">
+        <Text lcid="1029" value="Seznam bodů robota" />
+        <Text lcid="1031" value="Roboterpunkteliste" />
+        <Text lcid="1033" value="Robot point list" />
+        <Text lcid="2070" value="Lista de pontos do robô" />
+      </HmiText>
+      <HmiText name="RobotPointLists">
+        <Text lcid="1029" value="Seznamy bodů robota" />
+        <Text lcid="1031" value="Roboterpunktelisten" />
+        <Text lcid="1033" value="Robot point lists" />
+        <Text lcid="2070" value="Listas de pontos do robô" />
+      </HmiText>
+      <HmiText name="RobotPointListsDescription">
+        <Text lcid="1029" value="Robot může tyto seznamy procházet postupně nebo v libovolném pořadí." />
+        <Text lcid="1031" value="Der Roboter kann diese Listen sequentiell oder in beliebiger Reihenfolge abfahren." />
+        <Text lcid="1033" value="The robot can execute point lists sequentially or in arbitrary order." />
+        <Text lcid="2070" value="O robô pode percorrer estas listas sequencialmente ou por qualquer ordem." />
+      </HmiText>
+      <HmiText name="RobotModel">
+        <Text lcid="1029" value="Model robota" />
+        <Text lcid="1031" value="Robotermodell" />
+        <Text lcid="1033" value="Robot model" />
+        <Text lcid="2070" value="Modelo de robô" />
+      </HmiText>
+      <HmiText name="RobotProgramVersion">
+        <Text lcid="1029" value="Verze programu robota" />
+        <Text lcid="1031" value="Roboterprogramm" />
+        <Text lcid="1033" value="Version robot program" />
+        <Text lcid="2070" value="Programa do robô" />
+      </HmiText>
+      <HmiText name="RobotVendor">
+        <Text lcid="1029" value="Výrobce robota" />
+        <Text lcid="1031" value="Roboterhersteller" />
+        <Text lcid="1033" value="Robot vendor" />
+        <Text lcid="2070" value="Fabricante de robôs" />
+      </HmiText>
+      <HmiText name="RotationRX">
+        <Text lcid="1029" value="Rotace RX" />
+        <Text lcid="1031" value="Rotation RX" />
+        <Text lcid="1033" value="Rotation RX" />
+        <Text lcid="2070" value="Rotação RX" />
+      </HmiText>
+      <HmiText name="RotationRY">
+        <Text lcid="1029" value="Rotace RY" />
+        <Text lcid="1031" value="Rotation RY" />
+        <Text lcid="1033" value="Rotation RY" />
+        <Text lcid="2070" value="Rotação RY" />
+      </HmiText>
+      <HmiText name="RotationRZ">
+        <Text lcid="1029" value="Rotace RZ" />
+        <Text lcid="1031" value="Rotation RZ" />
+        <Text lcid="1033" value="Rotation RZ" />
+        <Text lcid="2070" value="Rotação RZ" />
+      </HmiText>
+      <HmiText name="SavedValues">
+        <Text lcid="1029" value="Uložené hodnoty" />
+        <Text lcid="1031" value="Gespeicherte Werte" />
+        <Text lcid="1033" value="Saved values" />
+        <Text lcid="2070" value="Valores guardados" />
+      </HmiText>
+      <HmiText name="SelectedArea">
+        <Text lcid="1029" value="Zvolená oblast" />
+        <Text lcid="1031" value="Selektierter Raum" />
+        <Text lcid="1033" value="Selected area" />
+        <Text lcid="2070" value="Divisão selecionada" />
+      </HmiText>
+      <HmiText name="SelectedPallet">
+        <Text lcid="1029" value="Zvolená paletka" />
+        <Text lcid="1031" value="Selektierte Palette" />
+        <Text lcid="1033" value="Selected pallet" />
+        <Text lcid="2070" value="Paleta selecionada" />
+      </HmiText>
+      <HmiText name="SelectedReferenceCoordinateSystem">
+        <Text lcid="1029" value="Zvolený souřadný systém" />
+        <Text lcid="1031" value="Selektiertes Koordinatensystem" />
+        <Text lcid="1033" value="Selected coordinate system" />
+        <Text lcid="2070" value="Sistema de coordenadas selecionado" />
+      </HmiText>
+      <HmiText name="SelectedRobotPointList">
+        <Text lcid="1029" value="Zvolený seznam bodů robota" />
+        <Text lcid="1031" value="Selektierte Roboterpunkteliste" />
+        <Text lcid="1033" value="Selected robot point list" />
+        <Text lcid="2070" value="Lista de pontos do robô selecionado" />
+      </HmiText>
+      <HmiText name="SelectedTool">
+        <Text lcid="1029" value="Zvolený nástroj" />
+        <Text lcid="1031" value="Selektiertes Tool" />
+        <Text lcid="1033" value="Selected tool" />
+        <Text lcid="2070" value="Ferramenta selecionada" />
+      </HmiText>
+      <HmiText name="Sequential">
+        <Text lcid="1029" value="Postupně" />
+        <Text lcid="1031" value="Sequentiell" />
+        <Text lcid="1033" value="Sequential" />
+        <Text lcid="2070" value="Sequencial" />
+      </HmiText>
+      <HmiText name="SetAreaCheckActive">
+        <Text lcid="1029" value="Aktivovat kontrolu" />
+        <Text lcid="1031" value="Aktiviere Prüfung" />
+        <Text lcid="1033" value="Activate check" />
+        <Text lcid="2070" value="Ativar o controlo" />
+      </HmiText>
+      <HmiText name="SetSelectedReferenceCoordinateSystem">
+        <Text lcid="1029" value="Nastavit zvolený systém" />
+        <Text lcid="1031" value="Setze das aktuell selektierte System" />
+        <Text lcid="1033" value="Set selected system" />
+        <Text lcid="2070" value="Definir o sistema atualmente selecionado" />
+      </HmiText>
+      <HmiText name="Service">
+        <Text lcid="1029" value="Servis" />
+        <Text lcid="1031" value="Service" />
+        <Text lcid="1033" value="Service" />
+        <Text lcid="2070" value="Serviço" />
+        </HmiText>
+      <HmiText name="Simulation">
+        <Text lcid="1029" value="Simulace" />
+        <Text lcid="1031" value="Simulation" />
+        <Text lcid="1033" value="Simulation" />
+        <Text lcid="2070" value="Simulação" />
+      </HmiText>
+      <HmiText name="StateRobot">
+        <Text lcid="1029" value="Stav kinematiky robota:" />
+        <Text lcid="1031" value="Status Roboterkinematik:" />
+        <Text lcid="1033" value="State robot kinematic:" />
+        <Text lcid="2070" value="Cinemática do robô de estado:" />
+      </HmiText>
+      <HmiText name="StepWidth">
+        <Text lcid="1029" value="Délka kroku" />
+        <Text lcid="1031" value="Schrittweite" />
+        <Text lcid="1033" value="Step width  " />
+        <Text lcid="2070" value="Tamanho do passo" />
+      </HmiText>
+      <HmiText name="StepWidthMetric">
+        <Text lcid="1029" value="Posun" />
+        <Text lcid="1031" value="Translation" />
+        <Text lcid="1033" value="Translation" />
+        <Text lcid="2070" value="Tradução" />
+      </HmiText>
+      <HmiText name="StepWidthAngular">
+        <Text lcid="1029" value="Rotace" />
+        <Text lcid="1031" value="Rotation" />
+        <Text lcid="1033" value="Rotation" />
+        <Text lcid="2070" value="rotação" />
+      </HmiText>
+      <HmiText name="TakeCurrentPosition">
+        <Text lcid="1029" value="Převzít současnou pozici" />
+        <Text lcid="1031" value="Verwende aktuelle Position" />
+        <Text lcid="1033" value="Take current position    " />
+        <Text lcid="2070" value="Utilizar a posição atual" />
+      </HmiText>
+      <HmiText name="TakeSystemFromList">
+        <Text lcid="1029" value="Převzít systém ze seznamu" />
+        <Text lcid="1031" value="Wähle System aus Liste" />
+        <Text lcid="1033" value="Take system from list" />
+        <Text lcid="2070" value="Selecionar o sistema da lista" />
+      </HmiText>
+      <HmiText name="TcpInArea">
+        <Text lcid="1029" value="TCP v oblasti" />
+        <Text lcid="1031" value="TCP im Raum" />
+        <Text lcid="1033" value="TCP in area" />
+        <Text lcid="2070" value="TCP na divisão" />
+      </HmiText>
+      <HmiText name="TcpNotInArea">
+        <Text lcid="1029" value="TCP mimo oblast" />
+        <Text lcid="1031" value="TCP nicht im Raum" />
+        <Text lcid="1033" value="TCP not in area" />
+        <Text lcid="2070" value="TCP não está na divisão" />
+      </HmiText>
+      <HmiText name="Teach">
+        <Text lcid="1029" value="Naučit" />
+        <Text lcid="1031" value="Einlernen" />
+        <Text lcid="1033" value="Teach" />
+        <Text lcid="2070" value="Programar" />
+      </HmiText>
+      <HmiText name="TeachPallet">
+        <Text lcid="1029" value="Naučit paletku" />
+        <Text lcid="1031" value="Palette einlernen" />
+        <Text lcid="1033" value="Teach pallet" />
+        <Text lcid="2070" value="Programar palete" />
+      </HmiText>
+      <HmiText name="TeachParameters">
+        <Text lcid="1029" value="Naučit parametry" />
+        <Text lcid="1031" value="Teach-Parameter" />
+        <Text lcid="1033" value="Teach parameters" />
+        <Text lcid="2070" value="Parâmetros de programação" />
+      </HmiText>
+      <HmiText name="TeachTool">
+        <Text lcid="1029" value="Naučit nástroj" />
+        <Text lcid="1031" value="Tool einlernen" />
+        <Text lcid="1033" value="Teach tool" />
+        <Text lcid="2070" value="Programar ferramenta" />
+      </HmiText>
+      <HmiText name="TeachToolPayload">
+        <Text lcid="1029" value="Naučit zatížení nástroje" />
+        <Text lcid="1031" value="Tool-Last einlernen" />
+        <Text lcid="1033" value="Teach tool payload" />
+        <Text lcid="2070" value="Programar carga da ferramenta" />
+      </HmiText>
+      <HmiText name="Test">
+        <Text lcid="1029" value="Test" />
+        <Text lcid="1031" value="Testen" />
+        <Text lcid="1033" value="Test" />
+        <Text lcid="2070" value="Testar" />
+      </HmiText>
+      <HmiText name="TestPallet">
+        <Text lcid="1029" value="Test paletky" />
+        <Text lcid="1031" value="Palette testen" />
+        <Text lcid="1033" value="Test pallet" />
+        <Text lcid="2070" value="Testar palete" />
+      </HmiText>
+      <HmiText name="Tool">
+        <Text lcid="1029" value="Nástroj" />
+        <Text lcid="1031" value="Tool" />
+        <Text lcid="1033" value="Tool" />
+        <Text lcid="2070" value="Ferramenta" />
+      </HmiText>
+      <HmiText name="Tools">
+        <Text lcid="1029" value="Nástroje" />
+        <Text lcid="1031" value="Tools" />
+        <Text lcid="1033" value="Tools" />
+        <Text lcid="2070" value="Ferramentas" />
+      </HmiText>
+      <HmiText name="Top">
+        <Text lcid="1029" value="Nahoře" />
+        <Text lcid="1031" value="Oben" />
+        <Text lcid="1033" value="Top" />
+        <Text lcid="2070" value="Em cima" />
+      </HmiText>
+      <HmiText name="TotalPerformance">
+        <Text lcid="1029" value="Celkové zatížení" />
+        <Text lcid="1031" value="Totale Systemauslastung" />
+        <Text lcid="1033" value="Total performance" />
+        <Text lcid="2070" value="Utilização total do sistema" />
+      </HmiText>
+      <HmiText name="TranslationX">
+        <Text lcid="1029" value="Posuv X" />
+        <Text lcid="1031" value="Translation X" />
+        <Text lcid="1033" value="Translation X" />
+        <Text lcid="2070" value="Tradução X" />
+      </HmiText>
+      <HmiText name="TranslationY">
+        <Text lcid="1029" value="Posuv Y" />
+        <Text lcid="1031" value="Translation Y" />
+        <Text lcid="1033" value="Translation Y" />
+        <Text lcid="2070" value="Tradução Y" />
+      </HmiText>
+      <HmiText name="TranslationZ">
+        <Text lcid="1029" value="Posuv Z" />
+        <Text lcid="1031" value="Translation Z" />
+        <Text lcid="1033" value="Translation Z" />
+        <Text lcid="2070" value="Tradução Z" />
+      </HmiText>
+      <HmiText name="TranslationZ">
+        <Text lcid="1029" value="Posuv Z" />
+        <Text lcid="1031" value="Translation Z" />
+        <Text lcid="1033" value="Translation Z" />
+        <Text lcid="2070" value="Tradução Z" />
+      </HmiText>
+      <HmiText name="TranslationZ">
+        <Text lcid="1029" value="Posuv Z" />
+        <Text lcid="1031" value="Translation Z" />
+        <Text lcid="1033" value="Translation Z" />
+        <Text lcid="2070" value="Tradução Z" />
+      </HmiText>
+      <HmiText name="TypeAreaCheck">
+        <Text lcid="1029" value="Typ kontroly oblasti" />
+        <Text lcid="1031" value="Typ der Raumprüfung" />
+        <Text lcid="1033" value="Type of area check" />
+        <Text lcid="2070" value="Tipo de ensaio de divisão" />
+      </HmiText>
+      <HmiText name="Undefined">
+        <Text lcid="1029" value="Nedefinovaný" />
+        <Text lcid="1031" value="Undefiniert" />
+        <Text lcid="1033" value="Undefined" />
+        <Text lcid="2070" value="Indefinido" />
+      </HmiText>
+      <HmiText name="UseRobotPose">
+        <Text lcid="1029" value="Použít pozici" />
+        <Text lcid="1031" value="Verwende Position" />
+        <Text lcid="1033" value="Use position" />
+        <Text lcid="2070" value="Posição de utilização" />
+      </HmiText>
+      <HmiText name="Use3PointsMethod">
+        <Text lcid="1029" value="Použít tříbodovou metodu" />
+        <Text lcid="1031" value="Verwende 3-Punkte-Methode" />
+        <Text lcid="1033" value="Use 3 points method" />
+        <Text lcid="2070" value="Utilizar o método dos 3 pontos" />
+      </HmiText>
+      <HmiText name="UseTool">
+        <Text lcid="1029" value="Použít nástroj" />
+        <Text lcid="1031" value="Tool verwenden" />
+        <Text lcid="1033" value="Use tool" />
+        <Text lcid="2070" value="Utilizar a ferramenta" />
+      </HmiText>
+      <HmiText name="UseManualInput">
+        <Text lcid="1029" value="Použít ruční zadání" />
+        <Text lcid="1031" value="Trage Werte manuell ein" />
+        <Text lcid="1033" value="Use manual input" />
+        <Text lcid="2070" value="Introduzir valores manualmente" />
+      </HmiText>
+      <HmiText name="WaitDialogHeaderSaveRobotPointList">
+        <Text lcid="1029" value="Uložit seznam bodů robota" />
+        <Text lcid="1031" value="Speichere Roboterpunkteliste" />
+        <Text lcid="1033" value="Save robot point list" />
+        <Text lcid="2070" value="Guardar a lista de pontos do robô" />
+      </HmiText>
+      <HmiText name="WaitDialogHeaderSaveReferenceCoordinateSystem">
+        <Text lcid="1029" value="Uložit souřadný systém" />
+        <Text lcid="1031" value="Speichere Koordinatensystem" />
+        <Text lcid="1033" value="Save coordinate system" />
+        <Text lcid="2070" value="Guardar sistema de coordenadas" />
+      </HmiText>
+      <HmiText name="WaitDialogHeaderSavePallet">
+        <Text lcid="1029" value="Uložit paletku" />
+        <Text lcid="1031" value="Speichere Palette" />
+        <Text lcid="1033" value="Save pallet" />
+        <Text lcid="2070" value="Guardar palete" />
+      </HmiText>
+      <HmiText name="WaitDialogHeaderSaveTool">
+        <Text lcid="1029" value="Uložit nástroj" />
+        <Text lcid="1031" value="Speichere Tool" />
+        <Text lcid="1033" value="Save tool" />
+        <Text lcid="2070" value="Guarda ferramenta" />
+      </HmiText>
+      <HmiText name="WaitDialogHeaderGeneratePallet">
+        <Text lcid="1029" value="Přepočítat hnízda paletky" />
+        <Text lcid="1031" value="Berechne Palettennester" />
+        <Text lcid="1033" value="Calculate pallet nests" />
+        <Text lcid="2070" value="Calcular os nichos de paletes" />
+      </HmiText>
+      <HmiText name="WaitDialogHeaderToolChange">
+        <Text lcid="1029" value="Změna nástroje" />
+        <Text lcid="1031" value="Toolwechsel" />
+        <Text lcid="1033" value="Tool change" />
+        <Text lcid="2070" value="Troca de ferramentas" />
+      </HmiText>
+      <HmiText name="WaitDialogValidateRobotPoints">
+        <Text lcid="1029" value="Validace bodů robota" />
+        <Text lcid="1031" value="Validiere Roboterpunkte" />
+        <Text lcid="1033" value="Validate robot points" />
+        <Text lcid="2070" value="Validar pontos do robô" />
+      </HmiText>
+      <HmiText name="WaitDialogRecalculateRobotPoints">
+        <Text lcid="1029" value="Přepočítání bodů robota" />
+        <Text lcid="1031" value="Berechne Roboterpunkte neu" />
+        <Text lcid="1033" value="Recalculate robot points" />
+        <Text lcid="2070" value="Recalcular os pontos do robô" />
+      </HmiText>
+      <HmiText name="WaitDialogRecalculateDependRobotPointLists">
+        <Text lcid="1029" value="Seznam bodů robota se závislostí na souředném systému." />
+        <Text lcid="1031" value="Roboterpunktelisten, welche vom Koordinatensystem abhängen werden neu berechnet." />
+        <Text lcid="1033" value="Robot point lists with dependency to coordinate system " />
+        <Text lcid="2070" value="As listas de pontos do robô que dependem do sistema de coordenadas são recalculadas." />
+      </HmiText>
+      <HmiText name="WizardIsLocked">
+        <Text lcid="1029" value="Průvodce je zamčený! V případě potřeby ukončete ovládání nad nadřazenou instancí." /><Text lcid="1031" value="Wizard ist gesperrt! Beenden Sie ggf. die Kontrolle über eine übergeordnete Instanz." />
+        <Text lcid="1033" value="Wizard is locked! If necessary, end the control over a parent instance." />
+        <Text lcid="2070" value="O Feiticeiro está bloqueado! Se necessário, terminar o controlo através de uma instância de nível superior." />
+      </HmiText>
+      <HmiText name="WizardStillActive">
+        <Text lcid="1029" value="Momentálně je editována jiná položka na další obrazovce. Prosím ukončete nejdříve tuto editaci." />
+        <Text lcid="1031" value="Es wird aktuell ein Element in einer anderen Ansicht editiert. Bitte beende zunächst diese Editierung" />
+        <Text lcid="1033" value="Currently, another element is been edited in another view. Please finish this editing beforehand." />
+        <Text lcid="2070" value="Um elemento está atualmente a ser editado noutra vista. Termine esta edição primeiro" />
+      </HmiText>
+      <!--Tab navigation inside wizard-->
+      <HmiText name="Next">
+        <Text lcid="1029" value="Další" />
+        <Text lcid="1031" value="Weiter" />
+        <Text lcid="1033" value="Next" />
+        <Text lcid="2070" value="Seguinte" />
+      </HmiText>
+      <HmiText name="Back">
+        <Text lcid="1029" value="Zpět" />
+        <Text lcid="1031" value="Zurück" />
+        <Text lcid="1033" value="Back" />
+        <Text lcid="2070" value="Voltar" />
+      </HmiText>
+      <HmiText name="SaveChangesAndQuitAction">
+        <Text lcid="1029" value="Uložit &amp; zavřít" />
+        <Text lcid="1031" value="Speichern &amp; Schließen" />
+        <Text lcid="1033" value="Save &amp; quit" />
+        <Text lcid="2070" value="Guardar &amp; Fechar" />
+      </HmiText>
+      <HmiText name="DiscardChangesAndQuitAction">
+        <Text lcid="1029" value="Storno" />
+        <Text lcid="1031" value="Abbrechen" />
+        <Text lcid="1033" value="Cancel" />
+        <Text lcid="2070" value="Cancelar" />
+      </HmiText>
+      <!--Tab navigation inside wizard-->
+      <HmiText name="WizardElementInfoRobotPointList_ListNotValid">
+        <Text lcid="1031" value="Mindestens ein Punkt in Roboterpunkteliste ist nicht gültig!" />
+        <Text lcid="1033" value="At least one point in the robot points list is not valid!" />
+      </HmiText>
+      <HmiText name="WizardElementInfoRobotPointList_RefSystemNotValid">
+        <Text lcid="1031" value="Das zugehörige Koordinatensystem ist nicht gültig!" />
+        <Text lcid="1033" value="The corresponding coordinate system is not valid!" />
+      </HmiText>
+      
+      <HmiText name="WizardElementInfoRefCoordSystem_BaseSystemNotValid">
+        <Text lcid="1031" value="Basissystem des Koordinatensystems ist nicht gültig!" />
+        <Text lcid="1033" value="Base system of the coordinate system is not valid!" />
+      </HmiText>
+      
+      <HmiText name="WizardElementInfoPallet_BaseListPointsNotValid">
+        <Text lcid="1031" value="Mindestens ein Palettenteachpunkt ist nicht gültig!" />
+        <Text lcid="1033" value="At least one pallet teach point is not valid!" />
+      </HmiText>
+      <HmiText name="WizardElementInfoPallet_NestListPointsNotValid">
+        <Text lcid="1031" value="Mindestens ein Nestpunkt ist nicht gültig!" />
+        <Text lcid="1033" value="At least one nest point is not valid!" />
+      </HmiText>
+      <HmiText name="WizardElementInfoPallet_RefSystemNotValid">
+        <Text lcid="1031" value="Das Koordinatensystem der Palette ist nicht gültig!" />
+        <Text lcid="1033" value="The coordinate system of the pallet is not valid!" />
+      </HmiText>
+      
+      <HmiText name="WizardElementInfoArea_CuboidRefSystemIdentifierNotValid">
+        <Text lcid="1031" value="Koordinatensystem des Prüfquaders ist nicht gültig!" />
+        <Text lcid="1033" value="Coordinate system of the test cuboid is not valid!" />
+      </HmiText>
+      <HmiText name="WizardElementInfoArea_FirstCheckFailed">
+        <Text lcid="1031" value="Initale Prüfung des Raumes gescheitert!" />
+        <Text lcid="1033" value="Initial check of the area failed!" />
+      </HmiText>
+      <HmiText name="WizardElementInfoArea_ListWithBasePointNotFound">
+        <Text lcid="1031" value="Punkteliste mit Basispunkt für die Raumprüfung nicht gefunden!" />
+        <Text lcid="1033" value="Point list with base point for area check not found!" />
+      </HmiText>
+
+      <HmiText name="WizardElementInfoTool_CoordinatesInPlcAndControllerDifferent">
+        <Text lcid="1031" value="Toolkoordinaten in SPS und Roboter-Controller unterschiedlich!" />
+        <Text lcid="1033" value="Tool coordinates in PLC and robot controller are different!" />
+      </HmiText>
+      <HmiText name="WizardElementInfoTool_PayloadInPlcAndControllerDifferent">
+        <Text lcid="1031" value="Payload in SPS und Roboter-Controller unterschiedlich!" />
+        <Text lcid="1033" value="Payload in PLC and robot controller different!" />
+      </HmiText>
+    </HmiTextGroup>
+  </HmiTextsDef>
+</OpconStdDefinition>

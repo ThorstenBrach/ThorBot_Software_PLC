@@ -1,0 +1,102 @@
+﻿<%para 4C6C7E5F-3CA8-43C5-8D43-6FACEA3D1D97; PlcTargetType %>
+<%using Bosch.OpCon.Engineering.Variables %>
+<%using Bosch.OpCon.Engineering.Types %>
+<%using Bosch.OpCon.Engineering.ControlSystems %>
+////<OES_CODE MergeId="Declaration">{{{
+<% bool btc = @configurationRoot.PlcType == Bosch.OpCon.Engineering.ControlSystems.Interfaces.PlcType.BTC; %>
+<% //--- IN -------------------------------------------------------------------------------------------%>
+<% var inParams = @this.InputParameters;
+if (inParams.Count > 0) {%>
+VAR_INPUT
+<% foreach (var variable in inParams){%>
+<%=GetVariableDecoration(variable, btc, false)%>  <%=variable.Name%> <% *luTypeInput* %>: <%=variable.Type%><% if (!string.IsNullOrEmpty(variable.ValueString)) {%> := <%=variable.ValueString%>;
+<% }else{%>;
+<% }%>
+<% }%>
+END_VAR
+<% }%>
+<% //--- OUT-------------------------------------------------------------------------------------------%>
+<% var outParams = @this.OutputParameters;
+if (outParams.Count > 0) {%>
+VAR_OUTPUT
+<% foreach (var variable in outParams){%>
+<%=GetVariableDecoration(variable, btc, false)%>  <%=variable.Name%> <% *luTypeOutput* %>: <%=variable.Type%><% if (!string.IsNullOrEmpty(variable.ValueString)) {%> := <%=variable.ValueString%>;
+<% }else{%>;
+<% }%>
+<% }%>
+END_VAR
+<% }%>
+<% //--- CONST OUT-------------------------------------------------------------------------------------%>
+<% var constOutParams = @this.ConstOutputParameters;
+if (constOutParams.Count > 0) {%>
+VAR_OUTPUT CONSTANT
+<% foreach (var variable in constOutParams){%>
+<%=GetVariableDecoration(variable, btc, false)%>  <%=variable.Name%> <% *luTypeConstOut* %>: <%=variable.Type%><% if (!string.IsNullOrEmpty(variable.ValueString)) {%> := <%=variable.ValueString%>;
+<% }else{%>;
+<% }%>
+<% }%>
+END_VAR
+<% }%>
+<% //--- IN OUT----------------------------------------------------------------------------------------%>
+<% var inoutParams = @this.InOutParameters;
+if (inoutParams.Count > 0) {%>
+VAR_IN_OUT
+<% foreach (var variable in inoutParams){%>
+<%=GetVariableDecoration(variable, btc, false)%>  <%=variable.Name%> <% *luTypeInOut* %>: <%=variable.Type%><% if (!string.IsNullOrEmpty(variable.ValueString)) {%> := <%=variable.ValueString%>;
+<% }else{%>;
+<% }%>
+<% }%>
+END_VAR
+<% }%>
+<% //--- LOCAL ----------------------------------------------------------------------------------------%>
+<% var locals = @this.LocalParameters;
+if (locals.Count > 0 || PlcTargetType.Value == 1) {%>
+VAR
+<% foreach (var variable in @this.LocalParameters){%>
+<%=GetVariableDecoration(variable, btc, @this.Instance != null && @this.Instance.OpcUaVisible == true)%>  <%=variable.Name%> <% *luTypeLocal* %>: <%=variable.Type%><% if (!string.IsNullOrEmpty(variable.ValueString)) {%> := <%=variable.ValueString%>;
+<% }else{%>;
+<% }%>
+<% }%>
+<% if (PlcTargetType.Value == 1) { %>
+  /// 1 second UPS FB instance
+  _sups : FB_S_UPS_CX51x0;
+<% }%>
+END_VAR
+<% }%>
+<% //--- CONST LOCAL ----------------------------------------------------------------------------------%>
+<% var constLocals = @this.ConstLocalParameters;
+if (constLocals.Count > 0) {%>
+VAR CONSTANT
+<% foreach (var variable in constLocals){%>
+<%=GetVariableDecoration(variable, btc, @this.Instance != null && @this.Instance.OpcUaVisible == true)%>  <%=variable.Name%> <% *luTypeConst* %>: <%=variable.Type%><% if (!string.IsNullOrEmpty(variable.ValueString)) {%> := <%=variable.ValueString%>;
+<% }else{%>;
+<% }%>
+<% }%>
+END_VAR
+<% }%>
+////<END_OES_CODE>}}}<%CodeMemberStart  // must be in the same line to prevent empty lines in export code
+
+string GetVariableDecoration(VariableDrop item, bool btc, bool hideFromOpcUa)
+{
+  string retVal = string.Empty;
+  if (!string.IsNullOrEmpty(item.Comment))
+    retVal += "  /// " + item.Comment + Environment.NewLine;
+  if (btc)
+  {
+    if (item.OpcUaVisible != null)
+    {
+      retVal += "  {attribute 'OPC.UA.DA' := '" + (item.OpcUaVisible.Value ? 1 : 0) + "'}" + Environment.NewLine;
+      hideFromOpcUa = false;
+    }
+    if (item.OpcUaAccess != null)
+    {
+      retVal += "  {attribute 'OPC.UA.DA.Access' := '" + (int)item.OpcUaAccess.Value + "'}" + Environment.NewLine;
+      hideFromOpcUa = false;
+    }
+    if (hideFromOpcUa)
+      retVal += "  {attribute 'OPC.UA.DA' := '0'}" + Environment.NewLine;
+  }
+  return retVal;
+}
+
+CodeMemberEnd%>

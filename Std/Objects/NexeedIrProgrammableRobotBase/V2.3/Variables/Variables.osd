@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition>
+  <VariablesDef>
+    <VariablesList name="ProgrammableRobotBaseConstants">
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_JOINT_ANGLES" varType="UDINT" initialValue="6">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_OF_ADDITIONAL_AXES" varType="UDINT" initialValue="3">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_NUM_ROBOT_CONFIGURATION_PARAMETERS" varType="UDINT" initialValue="10">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+    </VariablesList>
+
+    <VariablesList name="ProgrammableRobotBaseVariableList">
+      <Variable name="PROGRAMMABLE_ROBOT_MAX_POINTS_IN_ROBOT_POINT_LIST" varType="UDINT" initialValue="200">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+    </VariablesList>
+  </VariablesDef>
+</OpconStdDefinition>
+
+

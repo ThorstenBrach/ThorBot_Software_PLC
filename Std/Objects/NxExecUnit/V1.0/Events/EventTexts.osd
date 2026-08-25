@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB04-013E-11E1-8619-000423132FC8">
+      <EventText id="150">
+        <Text lcid="1031" value="Es wurde ein Kommando gestartet während die Unit nicht READY war." />
+        <Text lcid="1033" value="A command was started while the unit was not READY" />
+        <Text lcid="3082" value="Comando comenzado mientras la unidad no estaba preparada." />
+        <Text lcid="1029" value="Byl odstartován povel během nepřipravenosti jednotky." />
+        <Text lcid="1036" value="Une commande a été démarrée pendant que l'unité n'était pas READY (PRÊTE)." />
+        <Text lcid="1038" value="Egy parancs lett indítva mialatt a unit nem volt READY állapotban." />
+        <Text lcid="2074" value="Pokrenuta je komanda dok jedinica nije imala status READY." />
+        <Text lcid="2052" value="在Unit没有READY时一个命令被启动" />
+        <Text lcid="2070" value="Foi iniciado um comando enquanto a Unit não estava READY." />
+      </EventText>
+      <EventText id="151">
+        <Text lcid="1031" value="Interner Fehler in ExecFSM. OpCon Entwicklung kontaktieren. " />
+        <Text lcid="1033" value="Internal error in ExecFSM. Contact OpCon development." />
+        <Text lcid="3082" value="Error interno en ExecFSM. Contacte con el soporte de OpCon." />
+        <Text lcid="1029" value="Interní chyba v ExecFSM. Kontaktujte OpCon vývojáře." />
+        <Text lcid="1036" value="Erreur interne dans ExecFSM Contacter le développeur OpCon. " />
+        <Text lcid="1038" value="Belső hiba az ExecFSM - ben. Lépjen kapcsolatba az OpCon fejlesztéssel." />
+        <Text lcid="2074" value="Interna greška ExecFSM. Stupite u kontakt sa OpCon timom za razvoj. " />
+        <Text lcid="2052" value="ExecFSM内部错误，联系Nexeed开发团队" />
+        <Text lcid="2070" value="Erro interno no ExecFSM. Contactar o desenvolvimento OpCon. " />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="944, 624" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="DrivesSpeedOn" Location="150, 439" Size="168, 56" TabIndex="164" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="DrivesOff" Location="150, 375" Size="168, 56" TabIndex="163" />
+      <Mod_VarIn wfml:ID="Mod_VarIn3" ShowSeparator="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="4, 130" Size="314, 56" TabIndex="162">
+        <property.VWItem Name="Ch1.L1.Agv.Extension.Dec" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Text Text="Dec" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" ShowSeparator="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="4, 66" Size="314, 56" TabIndex="161">
+        <property.VWItem Name="Ch1.L1.Agv.Extension.Speed" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Text Text="Speed" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" ShowSeparator="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="4, 4" Size="314, 56" TabIndex="160">
+        <property.VWItem Name="Ch1.L1.Agv.Extension.Acc" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Text Text="Acc" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label3" TextAlign="MiddleCenter" Location="375, 90" Size="112, 32" TabIndex="159">
+        <property.LocalizedText Text="Left" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" TextAlign="MiddleCenter" Location="800, 90" Size="112, 32" TabIndex="158">
+        <property.LocalizedText Text="Right" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" TextAlign="MiddleCenter" Location="583, 90" Size="112, 32" TabIndex="157">
+        <property.LocalizedText Text="Main" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_ExtendedSlider wfml:ID="Mod_ExtendedSlider1" UnitDisabled="False" SliderSize="50" Location="594, 130" Size="128, 482" TabIndex="156">
+        <property.VWItem Name="Ch1.L1.Agv.Extension.MainSlider" />
+        <property.Border Style="None" />
+        <property.Label SizeRatio="0.2" ForeColor="Black">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Scale Font="Bosch Sans Regular, 12pt">
+          <property.Unit SizeRatio="0.2">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.AutoAlignment Enabled="True" />
+        </property.Scale>
+        <property.MaxValue Value="100" />
+      </Mod_ExtendedSlider>
+      <Mod_ExtendedSlider wfml:ID="Mod_ExtendedSlider3" UnitDisabled="False" SliderSize="50" Location="800, 130" Size="128, 482" TabIndex="155">
+        <property.VWItem Name="Ch1.L1.Drive_R.Extension.HmiIn.Override" />
+        <property.Border Style="None" />
+        <property.Label SizeRatio="0.2" ForeColor="Black">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Scale Font="Bosch Sans Regular, 12pt">
+          <property.Unit SizeRatio="0.2">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.AutoAlignment Enabled="True" />
+        </property.Scale>
+        <property.MaxValue Value="100" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.EnableOverride" PropertyName="Enabled" />
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_R.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.5&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_ExtendedSlider>
+      <Mod_ExtendedSlider wfml:ID="Mod_ExtendedSlider2" UnitDisabled="False" SliderSize="50" Location="375, 130" Size="128, 482" TabIndex="154">
+        <property.VWItem Name="Ch1.L1.Drive_L.Extension.HmiIn.Override" />
+        <property.Border Style="None" />
+        <property.Label SizeRatio="0.2" ForeColor="Black">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Scale Font="Bosch Sans Regular, 12pt">
+          <property.Unit SizeRatio="0.2">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.AutoAlignment Enabled="True" />
+        </property.Scale>
+        <property.MaxValue Value="100" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_L.Extension.HmiOut.HmiCtrl.EnableOverride" PropertyName="Enabled" />
+          <VWDigitalItemBinding VWItem="Ch1.L1.Drive_L.Extension.HmiOut.HmiCtrl.HmiHideFlags&lt;.5&gt;" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_ExtendedSlider>
+      <Mod_Button wfml:ID="Mod_Button2" UseTokenHandling="True" Location="150, 278" Size="168, 56" TabIndex="1">
+        <property.VWItem Name="Ch1.L1.Agv.Extension.ButtonStop" />
+        <property.LocalizedText Text="Stop" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button1" UseTokenHandling="True" Location="150, 214" Size="168, 56" TabIndex="0">
+        <property.VWItem Name="Ch1.L1.Agv.Extension.ButtonApply" />
+        <property.LocalizedText Text="Apply" />
+      </Mod_Button>
+    </property.Controls>
+  </SmartControl>
+</wfml>

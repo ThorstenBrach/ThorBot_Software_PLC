@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Tc3 Module (TwinCAT 3.1.4024)" refId="A467FBD8-013E-11E1-8619-000423132FC8" version="1.0.40246000.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\..\OpconOodObjectSchema.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation" />
+    <Type name="_Basic" />
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com" />
+    <Vendor name="Beckhoff" />
+    <Visibility value="Never" />
+    <Interface name="None" />
+    <Description textEn="TwinCAT Standard system library" textDe="TwinCAT Standard Systembibliothek" />
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes" exactVersion="3.1.4024"/>
+      <PlcType name="RIL" supported="No"/>
+      <PlcType name="CXA" supported="No"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="Standard" refLink="A467FBCC-013E-11E1-8619-000423132FC8" version="1.0" />
+      <BaseRefId name="Tc2_System" refLink="A467FBD4-013E-11E1-8619-000423132FC8" version="1.0" />
+      <BaseRefId name="Tc3_Interfaces" refLink="A467FBD7-013E-11E1-8619-000423132FC8" version="1.0" />
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="A1C57BA9-3A78-4B2D-B266-C5058B1F75BF" />
+    </PlcContent>
+  </Content>
+</Object>

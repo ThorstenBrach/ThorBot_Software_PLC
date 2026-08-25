@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.10.0" date="2022-12-08">
+    <ChangeItem category="Translation" text="Add Portuguese translation" textDe="Füge portugisische Übersetzung hinzu"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.9.0" date="2022-10-12">
+    <ChangeItem category="NewFeature" text="Plc type ctrlX set to supported" textDe="Plc-Typ ctrlX auf unterstützt gesetzt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.8.0" date="2021-11-23">
+    <ChangeItem category="Translations" text="Add Chinese translation" textDe="Chinesische Übersetzung hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.7.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.6.0" date="2019-02-13">
+    <ChangeItem category="OOD" text="Set Rexroth IndraLogic from NotTested to Supported"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.5.0" date="2018-04-16">
+    <ChangeItem category="" text="changed image"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.4.0" date="2017-05-10">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.3.0" date="2017-04-21">
+    <ChangeItem category="Translations" text="added Hungarian"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.2.0" date="2017-03-07">
+    <ChangeItem category="Translations" text="added French"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2015-09-08">
+    <ChangeItem category="Translations" text="added Spanish"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2014-03-28">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

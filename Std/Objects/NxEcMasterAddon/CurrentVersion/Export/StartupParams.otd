@@ -1,0 +1,12 @@
+﻿<%para 4CDFB787-393B-4CFE-A5B8-2870A006E816; EcMasterChannel %>
+<%para B94538EC-5D7C-496F-9A05-37099E049D2A; IssueErrorAsSoftError %>
+
+<% if (EcMasterChannel != null) { %>
+    // <%=@this.Name%> (<%=@this.Text%>)
+<% if(EcMasterChannel.PlcName == null) { %>
+    <%=@this.UnitInstance.FullName%>.ParCfg.iOpconEcMaster := <%=EcMasterChannel.ParentInstanceName%>;
+<% } else { %>
+    <%=@this.UnitInstance.FullName%>.ParCfg.iOpconEcMaster := <%=EcMasterChannel.ParentInstanceName%>.<%=EcMasterChannel.PlcName%>;
+<% } %>
+<% } %>
+    <%=@this.UnitInstance.FullName%>.ParCfg.IssueErrorAsSoftError <% *luAssign* %>:= <%=IssueErrorAsSoftError.ValueAsString%>;

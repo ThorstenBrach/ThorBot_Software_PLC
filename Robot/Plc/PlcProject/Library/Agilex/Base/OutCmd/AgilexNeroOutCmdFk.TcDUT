@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdFk" Id="{5df7aa9c-9aea-430a-ae8f-8bc482f7060e}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdFk :
+STRUCT
+  /// X Position
+  X : LREAL;
+  /// Y Position
+  Y : LREAL;
+  /// Z Position
+  Z : LREAL;
+  /// Rx angle
+  Rx : LREAL;
+  /// Ry angle
+  Ry : LREAL;
+  /// Rz angle
+  Rz : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

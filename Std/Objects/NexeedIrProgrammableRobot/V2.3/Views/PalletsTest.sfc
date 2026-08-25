@@ -1,0 +1,151 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Bold, 12pt" Location="4, 244" Size="112, 32" TabIndex="3035">
+        <property.LocalizedText TextPrefix="MoveToHeight" TextGroup="ProgrammableRobot" Text="MoveToHeight" TextOn="MoveToHeight" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTest.OpenAndSetOffsetFunction" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_PalletLevelPicture" Location="605, 16" Size="260, 280" TabIndex="3034" />
+      <Mod_Label wfml:ID="Mod_Label8" ForeColor="192, 0, 192" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="681, 472" Size="156, 32" TabIndex="3026">
+        <property.LocalizedText TextPrefix="Nest" TextGroup="ProgrammableRobot" Text="Nest" TextOn="Nest" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Switch wfml:ID="Mod_Switch1" TextAlign="MiddleLeft" Location="4, 187" Size="218, 32" TabIndex="3041">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.OpenAndSetOffsetFunction" />
+        <property.LocalizedText TextPrefix="OffsetFunction" TextGroup="ProgrammableRobot" Text="OffsetFunction" TextOn="OffsetFunction" />
+      </Mod_Switch>
+      <Mod_Label wfml:ID="Mod_Label6" ForeColor="192, 0, 192" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="681, 413" Size="156, 32" TabIndex="3024">
+        <property.LocalizedText TextPrefix="OffsetHeight" TextGroup="ProgrammableRobot" Text="OffsetHeight" TextOn="OffsetHeight" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="623, 304" Size="50, 200" TabIndex="3023">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_Button wfml:ID="Mod_Button4" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="312, 278" Size="156, 56" TabIndex="3022">
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepTest.MoveToSafeHeightAndNestAndBackSet" />
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepTest.OpenAndSetOffsetFunction" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.MoveToSafeHeightAndNestAndBackTrig" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="OffsetHeightNestAndBack" TextGroup="ProgrammableRobot" Text="OffsetHeightNestAndBack" TextOn="OffsetHeightNestAndBack" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button3" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="158, 278" Size="156, 56" TabIndex="3021">
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepTest.MoveToSafeHeightAndNestSet" />
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepTest.OpenAndSetOffsetFunction" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.MoveToSafeHeightAndNestTrig" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="OffsetHeightAndNest" TextGroup="ProgrammableRobot" Text="OffsetHeightAndNest" TextOn="OffsetHeightAndNest" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button6" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="4, 278" Size="156, 56" TabIndex="3020">
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepTest.MoveToSafeHeightSet" />
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepTest.OpenAndSetOffsetFunction" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.MoveToSafeHeightTrig" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="OffsetHeight" TextGroup="ProgrammableRobot" Text="OffsetHeight" TextOn="OffsetHeight" />
+      </Mod_Button>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="ExecuteRobotPathByRobotPointList" TextMode="Custom" ImageAndTextAligned="True" ImageBorderPadding="20" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_ManualFunctionKey2.Image" TextAlign="MiddleLeft" Location="4, 355" Size="228, 56" TabIndex="3006">
+        <property.CustomText Text="MoveToSelectedPoint" TextGroup="ProgrammableRobot" />
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotPointListEditor.ExecuteSpecificRobotPointInRobotPointList" Value="4" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" Font="Bosch Sans Regular, 12pt" TextAlign="Left" RegionLayout="LabelLeft" Location="446, 115" Size="133, 32">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.SelectedPalletRobotPointValues.Comment" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Regular, 12pt">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" Font="Bosch Sans Regular, 12pt" TextAlign="Left" RegionLayout="LabelLeft" Location="359, 115" Size="79, 32">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.SelectedPalletIndex" />
+        <property.Unit SizeRatio="0.1" TextAlign="Left">
+          <property.Text Text="|" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left" Font="Bosch Sans Regular, 12pt">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Regular, 12pt" Location="359, 91" Size="171, 32" TabIndex="2456">
+        <property.LocalizedText TextPrefix="SelectedPoint" TextGroup="ProgrammableRobot" Text="SelectedPoint" TextOn="SelectedPoint" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button2" Font="Bosch Sans Bold, 16pt" Location="280, 94" Size="56, 56" TabIndex="2451">
+        <property.LocalizedText Text="+" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <Increment Name="<%=WizardPallet.HmiFullName%>._stepTest.SelectedPalletIndex" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button1" Font="Bosch Sans Bold, 16pt" Location="224, 94" Size="56, 56" TabIndex="2450">
+        <property.LocalizedText Text="-" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <Decrement Name="<%=WizardPallet.HmiFullName%>._stepTest.SelectedPalletIndex" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" RegionLayout="LabelLeft" Location="0, 94" Size="224, 56" TabIndex="2449">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.SelectedPalletIndex" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.7" TextAlign="Left">
+          <property.Text Text="IndexPalletNest" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="DataBackColor">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.IsSelectedRobotPointIndexValid" />
+            <property.Colors>
+              <Color wfml:argument="226, 0, 21" />
+              <Color wfml:argument="246, 246, 246" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="ForeColor">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTest.IsSelectedRobotPointIndexValid" />
+            <property.Colors>
+              <Color wfml:argument="White" />
+              <Color wfml:argument="82, 95, 107" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="0, 56" Size="569, 32" TabIndex="2448">
+        <property.LocalizedText TextPrefix="DescriptionTestPallet" TextGroup="ProgrammableRobot" Text="DescriptionTestPallet" TextOn="DescriptionTestPallet" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Regular, 16pt" BackColor="Transparent" Location="0, 16" Size="232, 48" TabIndex="2447">
+        <property.LocalizedText TextPrefix="Test" TextGroup="ProgrammableRobot" Text="Test" TextOn="Test" />
+        <property.Border Style="None" />
+      </Mod_Label>
+    </property.Controls>
+  </SmartControl>
+</wfml>

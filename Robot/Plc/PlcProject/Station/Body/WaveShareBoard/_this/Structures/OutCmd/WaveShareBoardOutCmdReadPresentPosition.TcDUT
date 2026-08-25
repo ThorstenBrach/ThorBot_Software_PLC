@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="WaveShareBoardOutCmdReadPresentPosition" Id="{be9dabd6-961f-478c-b1db-0d573b734f17}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE WaveShareBoardOutCmdReadPresentPosition :
+STRUCT
+  /// ServoID
+  ServoID  : INT;
+  /// Result
+  Result   : WaveShareBoardCmdResult;
+  /// Position
+  Position : INT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

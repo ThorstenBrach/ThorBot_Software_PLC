@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="Body" Id="{9c7b98b5-f6b5-4663-9e43-2bb14dd4d912}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  Unit           : BodyUnit;
+  Extension      : BodyExtension;
+  SqC_Test       : SqC_Body_Test;
+  FileHandlerL   : TxtFileHandlerAddon;
+  FileHandlerR   : TxtFileHandlerAddon;
+  SqC_Pick       : SqC_Body_Pick;
+  SqC_Place      : SqC_Body_Place;
+  SqC_PickAfter  : SqC_Body_PickAfter;
+  SqC_Home       : SqC_Body_Home;
+  SqC_PlaceAfter : SqC_Body_PlaceAfter;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

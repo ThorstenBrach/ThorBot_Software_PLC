@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcISHVParCfg" Id="{8ff3a528-91d1-4fd1-a65c-fdb2aee7f4af}">
+    <Declaration><![CDATA[TYPE EcJmcISHVParCfg EXTENDS AtmoDriveBaseConfig :
+STRUCT
+  /// Peripheral Name (BMK)
+  PeripheralBMK  : STRING(80);
+  /// Displayed time unit in the HMI : 0 = sec-based | 1 = min-based
+  TimeUnit       : EcJmcIHSVChannelTimeUnit;
+  /// Scaling Factor
+  ScalingFactor  : LREAL;
+  /// Disable shortest way
+	NoTurnOptimize : BOOL;
+  /// Offset for reference switch                       
+  RefOffset      : REAL;
+  /// Ref switch index in case of relative encoder
+  RefSwitchIdx   : UDINT;               
+  /// Ref switch in case of relative encoder
+	iBinIo         : IOpconBinaryIo;             
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

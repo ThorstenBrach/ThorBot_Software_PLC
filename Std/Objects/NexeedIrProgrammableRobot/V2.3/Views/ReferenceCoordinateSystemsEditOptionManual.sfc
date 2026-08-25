@@ -1,0 +1,125 @@
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label7" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="280, 32" TabIndex="2462">
+        <property.LocalizedText TextPrefix="Teach" TextGroup="ProgrammableRobot" Text="Teach" TextOn="Teach" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label8" Font="Bosch Sans Regular, 12pt" Location="0, 58" Size="822, 48" TabIndex="2420">
+        <property.LocalizedText TextPrefix="DescriptionUseManualInput" TextGroup="ProgrammableRobot" Text="DescriptionUseManualInput" TextOn="DescriptionUseManualInput" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarIn wfml:ID="Mod_VarIn5" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="119, 437" Size="150, 56" TabIndex="2142">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditManual.ReferenceCoordinateSystemManualInput.RZ" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn4" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="119, 375" Size="150, 56" TabIndex="2141">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditManual.ReferenceCoordinateSystemManualInput.RY" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn3" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="119, 313" Size="150, 56" TabIndex="2140">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditManual.ReferenceCoordinateSystemManualInput.RX" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="119, 251" Size="150, 56" TabIndex="2139">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditManual.ReferenceCoordinateSystemManualInput.Z" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="119, 189" Size="150, 56" TabIndex="2138">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditManual.ReferenceCoordinateSystemManualInput.Y" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Bold, 12pt" Location="64, 437" Size="40, 56" TabIndex="2271">
+        <property.LocalizedText TextPrefix="EditSelectedValues" Text="RZ" TextOn="EditSelectedValues" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Bold, 12pt" Location="64, 375" Size="40, 56" TabIndex="2272">
+        <property.LocalizedText TextPrefix="EditSelectedValues" Text="RY" TextOn="EditSelectedValues" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Bold, 12pt" Location="64, 313" Size="40, 56" TabIndex="2273">
+        <property.LocalizedText TextPrefix="EditSelectedValues" Text="RX" TextOn="EditSelectedValues" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Bold, 12pt" Location="64, 251" Size="40, 56" TabIndex="2274">
+        <property.LocalizedText TextPrefix="EditSelectedValues" Text="Z" TextOn="EditSelectedValues" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Bold, 12pt" Location="64, 189" Size="40, 56" TabIndex="2275">
+        <property.LocalizedText TextPrefix="EditSelectedValues" Text="Y" TextOn="EditSelectedValues" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label6" Font="Bosch Sans Bold, 12pt" Location="64, 127" Size="40, 56" TabIndex="2276">
+        <property.LocalizedText TextPrefix="EditSelectedValues" Text="X" TextOn="EditSelectedValues" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_VarIn wfml:ID="Mod_VarIn6" NumericFormat="{0:F2}" TextAlign="Left" RegionLayout="LabelLeft" Location="119, 127" Size="150, 56" TabIndex="2131">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEditManual.ReferenceCoordinateSystemManualInput.X" />
+        <property.LimitMin Value="10" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="White" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarIn>
+    </property.Controls>
+  </SmartControl>
+</wfml>

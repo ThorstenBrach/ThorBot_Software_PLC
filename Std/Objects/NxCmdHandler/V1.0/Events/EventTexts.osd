@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A467FB06-013E-11E1-8619-000423132FC8">
+      <EventText id="400">
+        <Text lcid="1031" value="Maximale Anzahl an Kommandos pro CmdHandler überschritten." />
+        <Text lcid="1033" value="Maximum count of commands per CmdHandler exceeded." />
+        <Text lcid="1029" value="Maximální počet povelů pro CmdHandler překročen." />
+        <Text lcid="1036" value="Nombre maximal de commandes par CmdHandler dépassé" />
+        <Text lcid="1038" value="Az egy CmdHandler - hez rendelhető maximális parancsok száma elérve." />
+        <Text lcid="2074" value="Prekoračen je maksimalni broj komandi po CmdHandler." />
+        <Text lcid="2052" value="CmdHandler的命令数量超过了最大值" />
+        <Text lcid="2070" value="Número máximo de comandos por CmdHandler excedido." />
+      </EventText>
+      <EventText id="401">
+        <Text lcid="1031" value="Ungültige Command ID beim Anlegen eines Kommandos über die Methode AddCommand()" />
+        <Text lcid="1033" value="Invalid Command ID while adding a new command with method AddCommand()" />
+        <Text lcid="1029" value="Neplatné ID povelu během přidávání nového povelu pomocí metody AddCommand()." />
+        <Text lcid="1036" value="ID commande non valide à l'établissement d'une commande via la routine AddCommand()" />
+        <Text lcid="1038" value="Érvénytelen parancs azonostó a parancs hozzáadása során az AddCommand() methódusban." />
+        <Text lcid="2074" value="Nevažeći Command ID pri kreiranju komande primenom metode AddCommand()" />
+        <Text lcid="2052" value="使用AddCommand()添加新命令时命令ID无效" />
+        <Text lcid="2070" value="ID de comando inválida ao criar um comando com o método AddCommand()" />
+      </EventText>
+      <EventText id="402">
+        <Text lcid="1031" value="Beim Zufügen eines Kommandos über AddCommand() wurde keine gültige Kommandokette übergeben (XNULL)." />
+        <Text lcid="1033" value="When adding a command via AddCommand() the parameter for the command chain is invalid (XNULL)" />
+        <Text lcid="1029" value="Během přidávání povelu pomocí AddCommand() je parametr pro řetězec Command neplatný (XNULL)." />
+        <Text lcid="1036" value="Aucune chaîne de commande valide n'a été transmise lors de l'ajout d'une commande à AddCommand() (XNULL)." />
+        <Text lcid="1038" value="Az AddCommand() methódussal történő parancs hozzáadásnál érvénytelen a parancs-lépéslánchoz tarozó paraméter (XNULL)" />
+        <Text lcid="2074" value="Prilikom dodavanja komande primenom metode AddCommand() nije prenesen važeći komandni lanac (XNULL)." />
+        <Text lcid="2052" value="使用AddCommand()添加新命令时命令步进链的参数无效 (XNULL)" />
+        <Text lcid="2070" value="Ao adicionar um comando com AddCommand() não foi emitida cadeia sequência de comandos válida (XNULL)." />
+      </EventText>
+      <EventText id="403">
+        <Text lcid="1031" value="Das Kommand kann nicht ausgeführt werden da es keine Ablaufkette besitzt." />
+        <Text lcid="1033" value="A command could not be executed since it has no sequence chain." />
+        <Text lcid="1029" value="Povel nemůže být spuštěn dokud neexistuje sekvenční řetězec." />
+        <Text lcid="1036" value="La commande ne peut pas être exécutée, car elle ne possède pas de chaînes d'opérations." />
+        <Text lcid="1038" value="A parancs nem hajtható végre, mert nem tartozik hozzá lépéslánc." />
+        <Text lcid="2074" value="Komanda se ne može izvršiti jer ne poseduje lanac odvijanja." />
+        <Text lcid="2052" value="因步进链不存在一个命令无法被执行" />
+        <Text lcid="2070" value="Não é possível executar o comando porque não tem uma cadeia de sequências." />
+      </EventText>
+      <EventText id="404">
+        <Text lcid="1031" value="Die aktuelle Command ID ist ungültig. Ein Kommando mit dieser ID wurde nicht zugefügt." />
+        <Text lcid="1033" value="The current command ID is not valid. A command with this ID was never added." />
+        <Text lcid="1029" value="Aktuální ID povelu není platné. Povel s tímto ID nebyl nikdy přidán." />
+        <Text lcid="1036" value="L'ID de commande actuelle est non valide. Une commande avec cette ID n'a pas été ajoutée." />
+        <Text lcid="1038" value="Az aktuális parancs azonosító érvénytelen. Parancs ezzel az azonosítóval nem lett még létrehozva." />
+        <Text lcid="2074" value="Trenutni Command ID nije važeći. Komanda s ovim ID-om nije dodata." />
+        <Text lcid="2052" value="当前命令ID无效，此ID的命令尚未被添加" />
+        <Text lcid="2070" value="A ID de comando atual é inválida. Não foi adicionado um comando com esta ID." />
+      </EventText>
+      <EventText id="405">
+        <Text lcid="1031" value="Die Cancel-Kette ist nicht READY. Ein Start eines Kommandos ist daher nicht möglich." />
+        <Text lcid="1033" value="The Cancel chain is not READY. A command can not be started." />
+        <Text lcid="1029" value="Řetězec Cancel není připraven. Povel nemůže být odstartován." />
+        <Text lcid="1036" value="La chaîne d'annulation n'est pas prête (READY). Il est par conséquent impossible de démarrer une commande." />
+        <Text lcid="1038" value="A Cancel lánc nincs READY állapotban. Parancs nem hajtható végre." />
+        <Text lcid="2074" value="Lanac otkazivanja nema status READY. Pokretanje komande stoga nije moguće." />
+        <Text lcid="2052" value="Cancel步进链没有READY，无法执行一个命令" />
+        <Text lcid="2070" value="A cadeia Cancel não está READY. Não é possível iniciar este comando." />
+      </EventText>
+      <EventText id="406">
+        <Text lcid="1031" value="Die aktuell aktive Befehlskette wurde mit einem Fehler beendet." />
+        <Text lcid="1033" value="The currently active command chain returned with an error" />
+        <Text lcid="1029" value="Aktuálně aktivní řetězec Command vrací chybu." />
+        <Text lcid="1036" value="La chaîne de commande active actuelle a été interrompue par une erreur." />
+        <Text lcid="1038" value="A jelenleg futó parancs lépéslánc hibával tért vissza." />
+        <Text lcid="2074" value="Trenutno aktivan lanac naredbi završen je greškom." />
+        <Text lcid="2052" value="当前执行的的命令步进链返回了一个错误" />
+        <Text lcid="2070" value="A cadeia de instruções atualmente ativa foi terminada com um erro." />
+      </EventText>
+      <EventText id="407">
+        <Text lcid="1031" value="Die zugefügte Unit ist nicht kommandobasiert. Modebasierte Units können einem CmdHandler nicht zugefügt werden." />
+        <Text lcid="1033" value="The added unit is not a command based unit. Mode based units can not be added to command handlers." />
+        <Text lcid="1029" value="Přidaná jednotka není jednotka založená na Commands. Mode jednotky nemohou být přidány ke Command handlers." />
+        <Text lcid="1036" value="L'unité ajoutée n'est pas basée sur la commande. Les unités basées sur le mode ne peuvent pas être ajoutées à un CmdHandler." />
+        <Text lcid="1038" value="A hozzáadott unit nem parancs alapú unit. Működési mód alapú unit nem adható hozzá parancs kezelőkhöz." />
+        <Text lcid="2074" value="Pridružena jedinica nije zasnovana na komandama. Jedinice zasnovane na režimima ne mogu se pridruživati rukovaocu CmdHandler." />
+        <Text lcid="2052" value="添加的Unit不是基于命令的Unit，基于模式的Unit不能添加到CommandHandler" />
+        <Text lcid="2070" value="A Unit adicionada não se baseia em comandos. As Units não baseadas em comandos não podem ser adicionadas a um CmdHandler." />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="EcJmcIHSVParameter" Id="{79507906-0bc4-4751-b5a4-e8a39bfd9545}">
+    <Declaration><![CDATA[// drive parameter structure
+{attribute 'pack_mode' := '1'}
+TYPE EcJmcIHSVParameter :
+STRUCT
+  /// Real-time automatic tuning mode 
+  /// Range 0..2 
+  /// Default = 2 
+  P_0102 : DWORD;
+  /// Adjustment ofrigidity settings automaticin realtime
+  /// Range 0..31 
+  /// Default = 13
+  P_0103 : DWORD;
+  /// Position controlgain 1
+  /// Range 0..3000.0 
+  /// Default = 80.0  
+  P_0200 : REAL;
+  /// Position controlgain 2
+  /// Range 0..3000.0 
+  /// Default = 80.0  
+  P_0201 : REAL;
+  /// Speed feedforward gain
+  /// Range 0..100.0 
+  /// Default = 30.0  
+  P_0203 : REAL;
+  /// Speed feedforward smoothing constant
+  /// Range 0..64.0 
+  /// Default = 0.0  
+  P_0204 : REAL;
+  /// Speed proportiona lgain
+  /// Range 1..2000.0 
+  /// Default = 40.0  
+  P_0210 : REAL;
+  /// Speed integral constant
+  /// Range 0.1..100.0 
+  /// Default = 10.0  
+  P_0211 : REAL;
+  /// Pseudo-differential feedforward control coefficient
+  /// Range 0..100.0 
+  /// Default = 100.0  
+  P_0212 : REAL;
+  /// Speed proportiona gain2
+  /// Range 1..2000.0 
+  /// Default = 45.0  
+  P_0213 : REAL;
+  /// Speed integral constant
+  /// Range 0.1..1000.0 
+  /// Default = 1000.0  
+  P_0214 : REAL;
+  /// Pseudo-differential feedforward control coefficient
+  /// Range 0.1..100.0 
+  /// Default = 100.0  
+  P_0215 : REAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

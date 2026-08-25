@@ -1,0 +1,307 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">
+    <Enum name="ProgrammableRobotCmd" varType="BYTE">
+      <EnumItem name="UNDEFINED" index="0" />
+      <EnumItem name="INITIALIZE" index="1" />
+      <EnumItem name="SHUTDOWN" index="2" />
+      <EnumItem name="SET_ROBOT_CONTROLLER_OPERATION_MODE" index="3" />
+      <EnumItem name="SET_ARM_POWER" index="4" />
+      <EnumItem name="GET_POSITION" index="10" />
+      <EnumItem name="GET_JOINT_ANGLES" index="11" />
+      <EnumItem name="GET_FORWARD_KINEMATICS" index="12" />
+      <EnumItem name="GET_INVERSE_KINEMATICS" index="13" />
+      <EnumItem name="GET_TCP_POSITION" index="14" />
+      <EnumItem name="EXECUTE_ROBOT_POINT" index="20" />
+      <EnumItem name="EXECUTE_ROBOT_PATH" index="21" />
+      <EnumItem name="EXECUTE_ROBOT_PATH_BY_IDENTIFIER" index="22" />
+      <EnumItem name="EXECUTE_ROBOT_PATH_BY_ROBOT_POINT_LIST" index="23" />
+      <EnumItem name="EXECUTE_CONTINUOUS_CARTESIAN" index="30" />
+      <EnumItem name="EXECUTE_CONTINUOUS_JOINTS" index="31" />
+      <EnumItem name="EXECUTE_TCP" index="32" />
+      <EnumItem name="RUN_ROBOT_PROGRAM" index="33" />
+      <EnumItem name="EXECUTE_BRAKE_TEST" index="34" />
+      <EnumItem name="EXECUTE_SAFE_REF" index="35" />
+      <EnumItem name="EXECUTE_TEMPLATE_POS_TO_POS" index="36" />
+      <EnumItem name="EXECUTE_TEMPLATE_AREA_TO_POS" index="37" />
+      <EnumItem name="EXECUTE_CONTINUOUS_ADDITIONAL_AXES" index="38" />
+      <EnumItem name="LOAD_ROBOT_POINT_LIST" index="40" />
+      <EnumItem name="SAVE_ROBOT_POINT_LIST" index="41" />
+      <EnumItem name="LOAD_REFERENCE_COORDINATE_SYSTEM" index="50" />
+      <EnumItem name="SAVE_REFERENCE_COORDINATE_SYSTEM" index="51" />
+      <EnumItem name="SET_REFERENCE_COORDINATE_SYSTEM" index="52" />
+      <EnumItem name="LOAD_PALLET" index="60" />
+      <EnumItem name="SAVE_PALLET" index="61" />
+      <EnumItem name="SAVE_TOOL" index="70" />
+      <EnumItem name="SET_TOOL_PAYLOAD" index="71" />
+      <EnumItem name="SET_FAST_INPUT" index="100" />
+    </Enum>
+    <Enum name="ProgrammableRobotErrorCodes" varType="DINT" />
+    <Enum name="ProgrammableRobotStepLabelEnum" varType="INT">
+      <EnumItem name="UNDEFINED" index="0">
+        <Comment>
+          <Text lcid="1029" value=" " />
+          <Text lcid="1031" value=" " />
+          <Text lcid="1033" value=" " />
+          <Text lcid="2070" value=" " />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="NAME" index="1">
+        <Comment>
+          <Text lcid="1029" value="Obecné informace" />
+          <Text lcid="1031" value="Allgemeine Infos" />
+          <Text lcid="1033" value="General Information" />
+          <Text lcid="2070" value="Informações gerais" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="ROBOT_POINT_LIST_EDITOR" index="2">
+        <Comment>
+          <Text lcid="1029" value="Učení bodů" />
+          <Text lcid="1031" value="Punkte einlernen" />
+          <Text lcid="1033" value="Teach points" />
+          <Text lcid="2070" value="Programar pontos" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="REFERENCE_COORDINATE_SYSTEM" index="3">
+        <Comment>
+          <Text lcid="1029" value="Souřadný systém" />
+          <Text lcid="1031" value="Koordinatensystem" />
+          <Text lcid="1033" value="Coordinate System" />
+          <Text lcid="2070" value="Sistema de coordenadas" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="EDIT_OPTION" index="4">
+        <Comment>
+          <Text lcid="1029" value="Editace voleb" />
+          <Text lcid="1031" value="Einlern-Optionen" />
+          <Text lcid="1033" value="Edit options" />
+          <Text lcid="2070" value="Opções de programação" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="EDIT_MANUAL" index="5">
+        <Comment>
+          <Text lcid="1029" value="Naučit" />
+          <Text lcid="1031" value="Einlernen" />
+          <Text lcid="1033" value="Teach" />
+          <Text lcid="2070" value="Programar" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="EDIT_CURRENT_POSITION" index="6">
+        <Comment>
+          <Text lcid="1029" value="Naučit" />
+          <Text lcid="1031" value="Einlernen" />
+          <Text lcid="1033" value="Teach" />
+          <Text lcid="2070" value="Programar" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="EDIT_3_POINTS" index="7">
+        <Comment>
+          <Text lcid="1029" value="Naučit" />
+          <Text lcid="1031" value="Einlernen" />
+          <Text lcid="1033" value="Teach" />
+          <Text lcid="2070" value="Programar" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="TEST" index="8">
+        <Comment>
+          <Text lcid="1029" value="Test" />
+          <Text lcid="1031" value="Testen" />
+          <Text lcid="1033" value="Test" />
+          <Text lcid="2070" value="Testar" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="SPECIFY_DIMENSIONS" index="9">
+        <Comment>
+          <Text lcid="1029" value="Rozměry" />
+          <Text lcid="1031" value="Dimensionen" />
+          <Text lcid="1033" value="Dimensions" />
+          <Text lcid="2070" value="Dimensões" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="TEACH_1_DIM" index="10">
+        <Comment>
+          <Text lcid="1029" value="Naučit 1D" />
+          <Text lcid="1031" value="Einlernen 1D" />
+          <Text lcid="1033" value="Teach 1D" />
+          <Text lcid="2070" value="Programar 1D" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="TEACH_2_DIM" index="11">
+        <Comment>
+          <Text lcid="1029" value="Naučit 2D" />
+          <Text lcid="1031" value="Einlernen 2D" />
+          <Text lcid="1033" value="Teach 2D" />
+          <Text lcid="2070" value="Programar 2D" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="TEACH_3_DIM" index="12">
+        <Comment>
+          <Text lcid="1029" value="Naučit 3D" />
+          <Text lcid="1031" value="Einlernen 3D" />
+          <Text lcid="1033" value="Teach 3D" />
+          <Text lcid="2070" value="Programar 3D" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="CHOOSE_TOOL" index="13">
+        <Comment>
+          <Text lcid="1029" value="Nástroj" />
+          <Text lcid="1031" value="Tool" />
+          <Text lcid="1033" value="Tool" />
+          <Text lcid="2070" value="Ferramenta" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="EDIT_COORDINATES_TOOL" index="14">
+        <Comment>
+          <Text lcid="1029" value="Naučit souřadnice" />
+          <Text lcid="1031" value="Koordinaten einlernen" />
+          <Text lcid="1033" value="Teach coordinates" />
+          <Text lcid="2070" value="Programar coordenadas" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="GENERATE" index="15">
+        <Comment>
+          <Text lcid="1029" value="Generovat" />
+          <Text lcid="1031" value="Generieren" />
+          <Text lcid="1033" value="Generate" />
+          <Text lcid="2070" value="Gerar" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="CONFIGURE_PALLET" index="16">
+        <Comment>
+          <Text lcid="1029" value="Konfigurace paletky" />
+          <Text lcid="1031" value="Palette einrichten" />
+          <Text lcid="1033" value="Configure pallet" />
+          <Text lcid="2070" value="Preparar a palete" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="CHOOSE_POINT" index="17">
+        <Comment>
+          <Text lcid="1029" value="Volba bodu" />
+          <Text lcid="1031" value="Wähle Punkt" />
+          <Text lcid="1033" value="Choose point" />
+          <Text lcid="2070" value="Selecionar ponto" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="EDIT_COMMON_PARAMETERS" index="18">
+        <Comment>
+          <Text lcid="1029" value="Obecné parametry" />
+          <Text lcid="1031" value="Allgemeine Parameters" />
+          <Text lcid="1033" value="Common parameters" />
+          <Text lcid="2070" value="Parâmetros gerais" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="EDIT_PAYLOAD_TOOL" index="19">
+        <Comment>
+          <Text lcid="1029" value="Naučit zatížení" />
+          <Text lcid="1031" value="Traglast einlernen" />
+          <Text lcid="1033" value="Teach payload" />
+          <Text lcid="2070" value="Programar capacidade de carga" />
+        </Comment>
+      </EnumItem>
+    </Enum>
+    <Enum name="ProgrammableRobotRobotControlControlType" varType="INT">
+      <EnumItem name="CARTESIAN" index="0">
+        <Comment>
+          <Text lcid="1029" value="Kartézské řízení" />
+          <Text lcid="1031" value="Kartesische Steuerung" />
+          <Text lcid="1033" value="Cartesian control" />
+          <Text lcid="2070" value="Controlo cartesiano" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="JOINTS" index="1">
+        <Comment>
+          <Text lcid="1029" value="Úhlové řízení" />
+          <Text lcid="1031" value="Achswinkelsteuerung" />
+          <Text lcid="1033" value="Joint control" />
+          <Text lcid="2070" value="Controlo do ângulo do eixo" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="TCP" index="2">
+        <Comment>
+          <Text lcid="1029" value="TCP-řízení" />
+          <Text lcid="1031" value="TCP-Steuerung" />
+          <Text lcid="1033" value="TCP control" />
+          <Text lcid="2070" value="Controlo TCP" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="POSES" index="3">
+        <Comment>
+          <Text lcid="1029" value="Pozice" />
+          <Text lcid="1031" value="Positionen" />
+          <Text lcid="1033" value="Positions" />
+          <Text lcid="2070" value="Posições" />
+        </Comment>
+      </EnumItem>
+    </Enum>
+    <Enum name="ProgrammableRobotAreaCheckPriority" varType="INT">
+      <EnumItem name="UNDEFINED" index="0">
+        <Comment>
+          <Text lcid="1029" value="Nedefinovaný" />
+          <Text lcid="1031" value="Nicht definiert" />
+          <Text lcid="1033" value="Undefined" />
+          <Text lcid="2070" value="Não definido" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="CYCLIC" index="1">
+        <Comment>
+          <Text lcid="1029" value="Cyklicky" />
+          <Text lcid="1031" value="Zyklisch" />
+          <Text lcid="1033" value="Cyclic" />
+          <Text lcid="2070" value="Cíclico" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="SEQUENTIAL" index="2">
+        <Comment>
+          <Text lcid="1029" value="Postupně" />
+          <Text lcid="1031" value="Sequentiell" />
+          <Text lcid="1033" value="Sequential" />
+          <Text lcid="2070" value="Sequencial" />
+        </Comment>
+      </EnumItem>
+    </Enum>
+    <Enum name="ProgrammableRobotAreaCheckType" varType="INT">
+      <EnumItem name="UNDEFINED" index="0">
+      </EnumItem>
+      <EnumItem name="IN_AREA_TCP" index="1">
+        <Comment>
+          <Text lcid="1029" value="Oblast kolem bodu s orientací dle bodu" />
+          <Text lcid="1031" value="Raumprüfung um Punkt mit Punkt-Orientierung" />
+          <Text lcid="1033" value="Area check around point with point orientation" />
+          <Text lcid="2070" value="Controlo espacial em torno do ponto com orientação do ponto" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="IN_AREA_REF_COORD_SYSTEM" index="2">
+        <Comment>
+          <Text lcid="1029" value="Oblast kolem bodu s orientací kolem středu nástroje (TCP)" />
+          <Text lcid="1031" value="Raumprüfung um Punkt mit Orientierung um Referenzsystem" />
+          <Text lcid="1033" value="Area check around point with orientation around TCP" />
+          <Text lcid="2070" value="Controlo espacial em torno de um ponto com orientação em torno do sistema de referência" />
+        </Comment>
+      </EnumItem>
+      <EnumItem name="IN_POS_TCP" index="3">
+        <Comment>
+          <Text lcid="1029" value="Kontrola robota v pozici" />
+          <Text lcid="1031" value="Prüfe ob Roboter in Position" />
+          <Text lcid="1033" value="Check robot in position" />
+          <Text lcid="2070" value="Verificar se o robô está em posição" />
+        </Comment>
+      </EnumItem>
+    </Enum>
+    <Enum name="ProgrammableRobotTemplateEnumType" varType="INT">
+      <EnumItem name="HELP_POS_ENUM" index="0">
+      </EnumItem>
+      <EnumItem name="NEST_POS_ENUM_GRIPPER_1" index="1">
+      </EnumItem>
+      <EnumItem name="NEST_POS_ENUM_GRIPPER_2" index="2">
+      </EnumItem>
+      <EnumItem name="NEST_POS_ENUM_GRIPPER_3" index="3">
+      </EnumItem>
+    </Enum>
+    <Enum name="ProgrammableRobotAreaVariantPointRelation" varType="INT">
+      <EnumItem name="LIST_INDEX" index="0">
+      </EnumItem>
+      <EnumItem name="POINT_ID" index="1">
+      </EnumItem>
+    </Enum>
+  </TypesDef>
+</OpconStdDefinition>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Object objectName="Base Common Def" refId="A467FB0F-013E-11E1-8619-000423132FC8" version="1.0.9.0" formatVersion="1" toolVersions="4.0" hierarchyNodeType="None" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_6.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Never"/>
+    <Interface name="None"/>
+    <Description textEn="Base definitions" textDe="Basisdefinitionen"/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId name="Standard" refLink="A467FBCC-013E-11E1-8619-000423132FC8" version="1.0"/>
+    </BaseRefIds>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="The code entities of the library" link="Types\CodeEntities.osd" refId="1684B247-C7BD-4760-AA82-8AFE683A1DFA"/>
+      <Enum name="The enums from the library" link="Types\Enumerations.osd" refId="40337FE2-E78A-481D-8A09-5E6D3C7075AE"/>
+    </Types>
+    <Variables>
+      <Variable name="Variables" link="Variables\Variables.osd" refId="D567EAC8-11CC-445D-A76D-8B8CB73A593C" />
+    </Variables>
+    <PlcContent>
+      <Library name="Library" link="Library\Library.osd" refId="91D9B055-E55B-43AD-B865-E7F15C2E3485"/>
+    </PlcContent>
+  </Content>
+</Object>

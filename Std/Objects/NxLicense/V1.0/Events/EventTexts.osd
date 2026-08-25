@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+	<EventTextsDef def="1.0">
+		<TypeDef refId="A46802D8-013E-11E1-8619-000423132FC8">
+			<EventText id="1">
+				<Text lcid="1029" value="Z licenčního serveru nebyla přijata žádná data &gt; Licenční server neběží nebo má nesprávnou/starou verzi."/>
+				<Text lcid="1031" value="Keine Daten vom Lizenzserver empfangen -&gt; Lizenzserver läuft nicht oder hat eine falsche/alte Version."/>
+				<Text lcid="1033" value="No data received from the license server -&gt; license server not running or has a wrong/old version."/>
+			</EventText>
+			<EventText id="2">
+				<Text lcid="1029" value="Neplatná data přijatá z licenčního serveru"/>
+				<Text lcid="1031" value="Ungültige Empfangsdaten vom Lizenzserver"/>
+				<Text lcid="1033" value="Invalid receive data from license server"/>
+			</EventText>
+			<EventText id="3">
+				<Text lcid="1029" value="Neplatné číslo povelu z licenčního serveru"/>
+				<Text lcid="1031" value="Ungültige Befehlsnummer vom Lizenzserver"/>
+				<Text lcid="1033" value="Invalid command number from license server"/>
+			</EventText>
+			<EventText id="4">
+				<Text lcid="1029" value="Licenční server hlásí chybu -&gt; Restartujte server."/>
+				<Text lcid="1031" value="Lizenzserver meldet Fehler -&gt; Server neu starten"/>
+				<Text lcid="1033" value="License server reports error -&gt; restart server"/>
+			</EventText>
+			<EventText id="5">
+				<Text lcid="1029" value="Překročení času na přístup k proxy -&gt; Přetížení -&gt; Navyšte počet proxy instancí."/>
+				<Text lcid="1031" value="Timeout beim Zugriff auf Proxy -&gt; Überlastung -&gt; Proxy-Instanzen erhöhen"/>
+				<Text lcid="1033" value="Timeout when accessing proxy -&gt; overload -&gt; increase proxy instances"/>
+			</EventText>
+			<EventText id="6">
+				<Text lcid="1029" value="Interní chyba: Index Tasku překročen"/>
+				<Text lcid="1031" value="Interner Fehler Task-Index überschritten"/>
+				<Text lcid="1033" value="Internal error Task index exceeded"/>
+			</EventText>
+			<EventText id="7">
+				<Text lcid="1029" value="Chyba integrity dat"/>
+				<Text lcid="1031" value="Fehler Datenintegrität"/>
+				<Text lcid="1033" value="Error data integrity"/>
+			</EventText>
+			<EventText id="20">
+				<Text lcid="1029" value="Varování: Chybějící licence '{0}'"/>
+				<Text lcid="1031" value="Warnung: Lizenz fehlt . '{0}'"/>
+				<Text lcid="1033" value="Warning: License missing. '{0}'"/>
+			</EventText>
+		</TypeDef>
+	</EventTextsDef>
+</OpconStdDefinition>

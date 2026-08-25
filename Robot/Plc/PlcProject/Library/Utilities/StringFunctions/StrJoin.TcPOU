@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrJoin" Id="{d3e1e8e9-dbfb-4b64-aab3-bc0b2dc75cd6}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the values of an given arrray as a string, sepatated by the given substring.
+FUNCTION StrJoin : STRING(255)
+VAR_INPUT
+  /// String array
+  StrArray : REFERENCE TO ARRAY [1..255] OF STRING(255);
+  /// sub string with the split character(s)
+  SubStr   : STRING(255);
+END_VAR
+VAR
+   /// current array index 
+  _idx : INT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[FOR _idx := 1 TO 255
+DO
+  IF (StrArray[_idx] <> '')
+  THEN
+    StrJoin := CONCAT(StrJoin,StrArray[_idx]);
+    StrJoin := CONCAT(StrJoin,SubStr);
+	END_IF
+END_FOR
+
+// Remove last separator
+IF (StrEndsWith(StrJoin,SubStr))
+THEN
+  StrJoin := LEFT(StrJoin, LEN(StrJoin) - LEN(SubStr));
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

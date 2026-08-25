@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="Drive_ZExtension" Id="{f92f11e5-50d3-43c9-b175-bcb54981798a}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for Drive_Z
+FUNCTION_BLOCK Drive_ZExtension EXTENDS AxisExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  {attribute 'OPC.UA.DA' := '0'}
+  /// Rising edge of any manual function of this unit
+  _manStartTrigR : R_TRIG;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="OnManRelease" Id="{cdceceea-130b-40bc-8192-1c9840b1a7dc}">
+      <Declaration><![CDATA[/// Release conditions for manual functions of Drive_Z
+METHOD PROTECTED OnManRelease
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+// Release condition for manual function "Activate"
+ReleaseActivate :=               (     CommonManRelease                       ) AND // manual functions generally allowed
+                                 ( NOT HmiOut.HmiCtrl.VeloOrTorqModeIsRunning ) AND // velocity or torque mode is not running
+                                 TRUE;                                             // add your conditions here
+
+// Release condition for manual function "Homing"
+ReleaseHoming :=                 (     CommonManRelease                       ) AND // manual functions generally allowed
+                                 ( NOT HmiOut.HmiCtrl.VeloOrTorqModeIsRunning ) AND // velocity or torque mode is not running
+                                 TRUE;                                             // add your conditions here
+
+// Release condition for manual function "AbsolutePositioning"
+ReleaseAbsolutePositioning :=    (     CommonManRelease                       ) AND // manual functions generally allowed
+                                 ( NOT HmiOut.HmiCtrl.VeloOrTorqModeIsRunning ) AND // velocity or torque mode is not running
+                                 TRUE;                                             // add your conditions here
+
+// Release condition for manual function "RelativePositioningNeg"
+ReleaseRelativePositioningNeg := (     CommonManRelease                       ) AND // manual functions generally allowed
+                                 ( NOT HmiOut.HmiCtrl.VeloOrTorqModeIsRunning ) AND // velocity or torque mode is not running
+                                 TRUE;                                             // add your conditions here
+
+// Release condition for manual function "RelativePositioningPos"
+ReleaseRelativePositioningPos := (     CommonManRelease                       ) AND // manual functions generally allowed
+                                 ( NOT HmiOut.HmiCtrl.VeloOrTorqModeIsRunning ) AND // velocity or torque mode is not running
+                                 TRUE;                                             // add your conditions here
+
+
+// Release condition for manual function "RelativePositioningPos"
+ReleaseSetVelo                := (     CommonManRelease                       ) AND // manual functions generally allowed
+                                 ( NOT HmiOut.HmiCtrl.VeloOrTorqModeIsRunning ) AND // velocity or torque mode is not running
+                                 TRUE;                                             // add your conditions here
+
+ReleaseExitMode               := 
+                                 TRUE;   ]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

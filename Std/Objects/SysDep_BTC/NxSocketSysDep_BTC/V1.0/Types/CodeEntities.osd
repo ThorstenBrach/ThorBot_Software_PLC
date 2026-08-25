@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!--POUs-->
+		<CodeEntity name="OpconTcpClientIpV4">
+		</CodeEntity>
+		<CodeEntity name="OpconTcpServerIpV4">
+		</CodeEntity>
+		<CodeEntity name="OpconUdpClientIpV4">
+		</CodeEntity>
+		<CodeEntity name="OpconUdpServerIpV4">
+		</CodeEntity>
+	</TypesDef>
+</OpconStdDefinition>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <GVL Name="Gripper_L" Id="{05de335b-636c-439b-b23f-2b84715e68c5}">
+    <Declaration><![CDATA[////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Object instances">{{{
+VAR_GLOBAL
+  Unit          : Gripper_LUnit;
+  Extension     : Gripper_LExtension;
+  SqC_PowerOn   : SqC_Gripper_L_PowerOn;
+  SqC_PowerOff  : SqC_Gripper_L_PowerOff;
+  SqC_Open      : SqC_Gripper_L_Open;
+  SqC_Close     : SqC_Gripper_L_Close;
+  SqC_MoveToPos : SqC_Gripper_L_MoveToPos;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

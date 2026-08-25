@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="AgilexNeroTeachingState" Id="{f1d64a9b-2e8b-4f7c-9ac2-6017cf1b155f}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroTeachingState :
+(
+  DISABLED            := 0,
+  START_RECORDING     := 1,
+  STOP_RECORDING      := 2,
+  EXECUTE_TRAJECTORY  := 3,
+  PAUSE_EXECUTION     := 4,
+  RESUME_EXECUTION    := 5,
+  TERMINATE_EXECUTION := 6,
+  MOVE_TO_START       := 7,
+  UNKNOWN             := 255
+) INT;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

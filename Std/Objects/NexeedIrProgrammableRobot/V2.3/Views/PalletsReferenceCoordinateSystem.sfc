@@ -1,0 +1,54 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Button wfml:ID="Mod_Button4" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" ImageAndTextAligned="True" SetMode="BitOn" ImageOn="@SFCRes:Mod_Button4.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button4.Image" TextAlign="MiddleLeft" Location="0, 128" Size="242, 56" TabIndex="2458">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.UseRcs" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.UseRcs" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.NameRobotReferenceCoordinateSystem" PropertyName="LocalizedText.Text" />
+          </property.PropertyBindings>
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+      </Mod_Button>
+      <Mod_Label wfml:ID="Mod_Label3" TextAlign="TopLeft" Font="Bosch Sans Regular, 12pt" Location="0, 48" Size="872, 32" TabIndex="2451">
+        <property.LocalizedText TextPrefix="CoordinateSystemPalletDescription" TextGroup="ProgrammableRobot" Text="CoordinateSystemPalletDescription" TextOn="CoordinateSystemPalletDescription" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="872, 32" TabIndex="2450">
+        <property.LocalizedText TextPrefix="CurrentReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="CurrentReferenceCoordinateSystem" TextOn="CurrentReferenceCoordinateSystem" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_SelectValidRefSystem" Location="0, 192" Size="280, 312" TabIndex="2447">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.UseNotRcs" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Button wfml:ID="Mod_Button2" BoschStyleBackColor="DarkGray" SecondaryBtn="True" ImageAndTextAligned="True" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button2.Image" ImageDown="@SFCRes:Mod_Button2.ImageDown" TextAlign="MiddleLeft" Enabled="False" Location="240, 128" Size="242, 56" TabIndex="2459">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.EnableReuseRefSystemButton" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.LocalizedText TextPrefix="ReuseReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="ReuseReferenceCoordinateSystem" TextOn="ReuseReferenceCoordinateSystem" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button3" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" ImageAndTextAligned="True" SetMode="BitOff" ImageOn="@SFCRes:Mod_Button3.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button3.Image" TextAlign="MiddleLeft" Location="240, 128" Size="242, 56" TabIndex="2457">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemEnabled Name="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.EnableReuseRefSystemButton" />
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.EnableReuseRefSystemButton" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.UseNotRcs" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.UseRcs" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="ReuseReferenceCoordinateSystem" TextGroup="ProgrammableRobot" Text="ReuseReferenceCoordinateSystem" TextOn="ReuseReferenceCoordinateSystem" />
+      </Mod_Button>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="339, 264" Size="274, 165" TabIndex="2460">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepRefCoordSystem.UseNotRcs" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_PictureBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

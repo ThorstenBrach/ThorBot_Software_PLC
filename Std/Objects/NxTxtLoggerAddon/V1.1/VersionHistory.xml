@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.1.1.0" date="2025-05-20">
+    <ChangeItem category="Maintenance" text="Optimization of the logger to avoid cycle peaks." textDe="Optimierung des Loggers zum Vermeiden von Leistungsspitzen."/>
+    <ChangeItem category="Bugfix" text="Corrected indentation of generated PLC code" textDe="Einrückungen im generierten SPS-Code korrigiert"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.14.0" date="2024-04-26">
+    <ChangeItem category="Maintenance" text="Folder path of the logging file is created if it does not exist." textDe="Ordnerpfad der Logging-Datei wird angelegt, wenn er nicht vorhanden ist."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.13.0" date="2024-02-21">
+    <ChangeItem category="Translation" text="Czech translations added" textDe="Tschechische Übersetzungen hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.12.0" date="2023-12-01">
+    <ChangeItem category="Maintenance" text="Small adjustments in .ood, library folder and export" textDe="Kleine Anpassungen in .ood, Bibliothek und Export"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.11.0" date="2023-07-25">
+    <ChangeItem category="NewFeature" text="Support ctrlX" textDe="Unterstützung ctrlX"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.10.0" date="2021-11-23">
+  	<ChangeItem category="Translations" text="Add Chinese translation"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.9.0" date="2020-05-13">
+    <ChangeItem category="OSD" text="Corrected name of libary in OSD"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.8.0" date="2019-12-05">
+    <ChangeItem category="Library" text="Handle overflow in messages."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.7.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+	<ObjectVersion version="1.0.6.0" date="2019-07-03">
+		<ChangeItem category="Translations" text="Added Hungarian"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.5.0" date="2019-04-16">
+		<ChangeItem category="Library" text="Tested in IndraWorks"/>
+		<ChangeItem category="Library" text="Resolve dependency to TwinCAT3"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.4.0" date="2018-07-16">
+		<ChangeItem category="" text="Fix in event text ref id"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.3.0" date="2018-07-05">
+		<ChangeItem category="" text="Add documentation DE/EN"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.2.0" date="2018-06-12">
+		<ChangeItem category="" text="Add header and further informations in file"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.1.0" date="2018-03-19">
+		<ChangeItem category="" text="Change name AddOn to Addon"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.0.0" date="2015-12-01">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

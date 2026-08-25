@@ -1,0 +1,54 @@
+<OpconStdDefinition def="1.0">
+  <HmiTextsDef def="1.0">
+    <HmiTextGroup name="EtherCatDiag">
+      <HmiText name="NoCrcStatistic">
+        <Text lcid="1029" value="Žádné Slave s chybou CRC" />
+        <Text lcid="1031" value="Keine Slaves mit CRC Fehler" />
+        <Text lcid="1033" value="No slave with CRC error" />
+        <Text lcid="1038" value="Nincs slave CRC hiba" />
+        <Text lcid="2052" value="没有从站有CRC错误!" />
+        <Text lcid="2070" value="Nenhum slave com erro CRC" />
+      </HmiText>
+      <HmiText name="CrcStatisticTitle">
+        <Text lcid="1029" value="Top CRC Slaves" />
+        <Text lcid="1031" value="Top CRC Slaves" />
+        <Text lcid="1033" value="Top CRC Slaves" />
+        <Text lcid="1038" value="Top CRC Slaves" />
+        <Text lcid="2052" value="顶层CRC从站!" />
+        <Text lcid="2070" value="Top CRC Slaves" />
+      </HmiText>
+      <HmiText name="NoLinkLostStatistic">
+        <Text lcid="1029" value="Žádné Slave s Link Lost" />
+        <Text lcid="1031" value="Keine Slaves mit Link Lost" />
+        <Text lcid="1033" value="No slave with Link Lost" />
+        <Text lcid="1038" value="Nincs slave Link vesztéssel" />
+        <Text lcid="2052" value="没有从站缺少链接!" />
+        <Text lcid="2070" value="Nenhum slave com Link Lost" />
+      </HmiText>
+      <HmiText name="LinkLostStatisticTitle">
+        <Text lcid="1029" value="Top Link ztracené Slave" />
+        <Text lcid="1031" value="Top Link Lost Slaves" />
+        <Text lcid="1033" value="Top Link Lost Slaves" />
+        <Text lcid="1038" value="Top Link Lost Slaves" />
+        <Text lcid="2052" value="顶层链接缺少从站!" />
+        <Text lcid="2070" value="Top Link Lost Slaves" />
+      </HmiText>
+      <HmiText name="TopologyNotOk">
+        <Text lcid="1029" value="Topologie není OK" />
+        <Text lcid="1031" value="Topology nicht OK" />
+        <Text lcid="1033" value="Topology not OK" />
+        <Text lcid="1038" value="Topológia nem OK" />
+        <Text lcid="2052" value="拓扑不正确" />
+        <Text lcid="2070" value="Topologia não OK" />
+      </HmiText>
+      <HmiText name="SlavesNotInMasterState">
+        <Text lcid="1029" value="Slave nejsou ve stavu Master" />
+        <Text lcid="1031" value="Slaves nicht in Master Status" />
+        <Text lcid="1033" value="Slaves not in master state" />
+        <Text lcid="1038" value="Slave-ek nincsenek Master állapotban" />
+        <Text lcid="2052" value="从站不在主站的状态中" />
+        <Text lcid="2070" value="Slaves não no estado Master" />
+      </HmiText>
+    </HmiTextGroup>
+  </HmiTextsDef>
+</OpconStdDefinition>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="TxtFileHandlerAddonOutCmdReadFile" Id="{4987bf76-e001-44e2-98c9-82a4a26eaca5}">
+    <Declaration><![CDATA[TYPE TxtFileHandlerAddonOutCmdReadFile :
+STRUCT
+  /// Text to add to the file
+  Text       : STRING(TxtFileHandlerParameters.TEXT_LENGTH);
+  /// Length of the text
+  TextLength : UDINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.40246000.0" date="2024-10-23">
+    <ChangeItem category="Maintenance" text="Updated library to new version used in TwinCAT 3.1.4024.60 (don't use this version with TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x)" textDe="Bibliothek aktualisiert auf neue Version von TwinCAT 3.1.4024.60 (diese Version nicht mit TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x verwenden)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40245500.0" date="2024-03-15">
+    <ChangeItem category="Maintenance" text="Updated version without change of library to be consistent with other Tc objects (don't use this version with TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x)" textDe="Aktualisierte Version ohne Änderung der Bibliothek, um konsistent mit anderen Tc Objekten zu sein (diese Version nicht mit TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x verwenden)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40244700.0" date="2023-12-12">
+		<ChangeItem category="Maintenance" text="Updated library to new version used in TwinCAT 3.1.4024.47 (don't use this version with TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x)" textDe="Bibliothek aktualisiert auf neue Version von TwinCAT 3.1.4024.47 (diese Version nicht mit TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x verwenden)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40242500.0" date="2022-03-01">
+		<ChangeItem category="Library" text="Updated version without change of library to be consistent with other Tc objects (don't use this version with TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40241000.0" date="2020-07-13">
+		<ChangeItem category="Library" text="Updated library to new version used in TwinCAT 3.1.4024.10 (don't use this version with TwinCAT 3.1.4016.x/3.1.4020.x/3.1.4022.x)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40222703.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40222702.0" date="2019-02-25">
+		<ChangeItem category="OOD" text="Added TwinCAT 3.1.4022 metadata so that Object Browser and OES can select the right version (exactVersion)"/>
+  </ObjectVersion>  
+  <ObjectVersion version="1.0.40222701.0" date="2018-12-06">
+		<ChangeItem category="Library" text="Updated library to new version used in TwinCAT 3.1.4022.27 (don't use this version with TwinCAT 3.1.4016.x/3.1.4020.x)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40202801.0" date="2017-04-24">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.40202800.0" date="2016-11-24">
+		<ChangeItem category="Library" text="Updated library to new version used in TwinCAT 3.1.4020.28"/>
+		<ChangeItem category="OOD" text="Added TwinCAT version"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.2.0" date="2015-12-04">
+		<ChangeItem category="OOD" text="Added references to other TwinCAT libraries"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.1.0" date="2015-07-03">
+		<ChangeItem category="Library" text="object contains correct library now"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.0.0" date="2014-03-28">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

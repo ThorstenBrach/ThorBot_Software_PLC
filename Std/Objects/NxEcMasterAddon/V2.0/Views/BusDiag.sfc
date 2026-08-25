@@ -1,0 +1,10 @@
+<%para 4CDFB787-393B-4CFE-A5B8-2870A006E816; BusMaster %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.StdWindows;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" KeepAlive="True" Size="1024, 618" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <BusDiag wfml:ID="BusDiag1" Dock="Fill" Location="0, 0" Size="1024, 618" TabIndex="0" Text="BusDiag1" BusMasterName="<%=BusMaster.Parent.Name%>" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

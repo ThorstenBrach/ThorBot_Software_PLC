@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrContains" Id="{c3f69e84-291d-4115-9999-68874aa3f83e}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns true if a given substring is contained in the string
+FUNCTION StrContains : BOOL
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+  /// sub string
+  SubStr   : STRING(255);
+END_VAR
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrContains := ( FIND(Str,SubStr) > 0);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

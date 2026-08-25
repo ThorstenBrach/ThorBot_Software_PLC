@@ -1,0 +1,19 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms.GraphicLayer;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1152, 656" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Components>
+      <LineShape wfml:ID="LineShape1" StartPoint="15, 528" EndPoint="896, 528" />
+    </property.Components>
+    <property.Controls>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" BackColor="239, 239, 240" Location="0, 0" Size="56, 56" TabIndex="11">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_WizardFrameV2" Location="0, 0" Size="1152, 656" TabIndex="9" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

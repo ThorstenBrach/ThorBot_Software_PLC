@@ -1,0 +1,249 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" BackColor="223, 223, 224" Size="290, 450" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Panel wfml:ID="Mod_Panel1" Location="0, 360" Size="290, 56" TabIndex="2306">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label1" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="RZ" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="ExecuteTcp" HardwareKeyId="12" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="32, 0" Size="56, 56" TabIndex="2143">
+            <property.CustomText Text="-" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordMinusButtonsEnabled[6]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="12" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="ExecuteTcp" HardwareKeyId="11" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="230, 0" Size="56, 56" TabIndex="2149">
+            <property.CustomText Text="+" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordPlusButtonsEnabled[6]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="11" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel2" Location="0, 288" Size="290, 56" TabIndex="2304">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label2" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="RY" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey3" ManualFunctionName="ExecuteTcp" HardwareKeyId="10" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="32, 0" Size="56, 56" TabIndex="2142">
+            <property.CustomText Text="-" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordMinusButtonsEnabled[5]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="10" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey4" ManualFunctionName="ExecuteTcp" HardwareKeyId="9" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="230, 0" Size="56, 56" TabIndex="2148">
+            <property.CustomText Text="+" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordPlusButtonsEnabled[5]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="9" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel3" Location="0, 218" Size="290, 56" TabIndex="2308">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label3" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="29, 56" TabIndex="0">
+            <property.LocalizedText Text="RX" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey5" ManualFunctionName="ExecuteTcp" HardwareKeyId="8" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="32, 0" Size="56, 56" TabIndex="2141">
+            <property.CustomText Text="-" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordMinusButtonsEnabled[4]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="8" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey6" ManualFunctionName="ExecuteTcp" HardwareKeyId="7" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="230, 0" Size="56, 56" TabIndex="2147">
+            <property.CustomText Text="+" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordPlusButtonsEnabled[4]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="7" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel4" Location="0, 144" Size="290, 56" TabIndex="2307">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label4" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="Z" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey7" ManualFunctionName="ExecuteTcp" HardwareKeyId="6" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="32, 0" Size="56, 56" TabIndex="2140">
+            <property.CustomText Text="-" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordMinusButtonsEnabled[3]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="6" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey8" ManualFunctionName="ExecuteTcp" HardwareKeyId="5" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="230, 0" Size="56, 56" TabIndex="2146">
+            <property.CustomText Text="+" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordPlusButtonsEnabled[3]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="5" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel5" Location="0, 72" Size="290, 56" TabIndex="2305">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label5" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="Y" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey9" ManualFunctionName="ExecuteTcp" HardwareKeyId="4" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="32, 0" Size="56, 56" TabIndex="2139">
+            <property.CustomText Text="-" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordMinusButtonsEnabled[2]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="4" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey10" ManualFunctionName="ExecuteTcp" HardwareKeyId="3" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="230, 0" Size="56, 56" TabIndex="2145">
+            <property.CustomText Text="+" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordPlusButtonsEnabled[2]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="3" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+      <Mod_Panel wfml:ID="Mod_Panel6" Location="0, 0" Size="290, 56" TabIndex="2303">
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label6" TextAlign="MiddleRight" Font="Bosch Sans Bold, 12pt" Location="1, 0" Size="28, 56" TabIndex="0">
+            <property.LocalizedText Text="X" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey11" ManualFunctionName="ExecuteTcp" HardwareKeyId="2" TextMode="Custom" TransparentColor="White" Font="Bosch Sans Regular, 16pt" Location="32, 0" Size="56, 56" TabIndex="2138">
+            <property.CustomText Text="-" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordMinusButtonsEnabled[1]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="2" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+          <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey12" ManualFunctionName="ExecuteTcp" HardwareKeyId="1" TextMode="Custom" Font="Bosch Sans Regular, 16pt" Location="230, 0" Size="56, 56" TabIndex="2144">
+            <property.CustomText Text="+" />
+            <property.VWItemEnabled Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.CartCoordPlusButtonsEnabled[1]" />
+            <property.Events>
+              <InputControlEventAgent Event="MouseDown">
+                <property.Commands>
+                  <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+              <InputControlEventAgent Event="MouseUp">
+                <property.Commands>
+                  <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+                </property.Commands>
+              </InputControlEventAgent>
+            </property.Events>
+          </Mod_ManualFunctionKey>
+        </property.Controls>
+      </Mod_Panel>
+    </property.Controls>
+  </SmartControl>
+</wfml>

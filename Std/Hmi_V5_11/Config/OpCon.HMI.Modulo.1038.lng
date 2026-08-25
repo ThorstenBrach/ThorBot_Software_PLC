@@ -1,0 +1,463 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="PLC-adatok megjelenítése" />
+                  <Text Name="BackButton" Text="Vissza" />
+                  <Text Name="SaveButton" Text="Mentés" />
+                  <Text Name="SaveAsButton" Text="Mentés másként..." />
+                  <Text Name="FileLoadHeader" Text="Fájl betöltése" />
+                  <Text Name="FileMismatch" Text="A fájl nem illeszkedik a konfigurációhoz!" />
+                  <Text Name="FileSaveAsHeader" Text="Fájl mentése másként" />
+                  <Text Name="OpcMismatch" Text="Az PLC-fájl nem illeszkedik a konfigurációhoz!" />
+                  <Text Name="OverwriteQuestion" Text="Ez a fájl már létezik. Felülírás?" />
+                  <Text Name="YesButton" Text="Igen" />
+                  <Text Name="NoButton" Text="Nem" />
+                  <Text Name="SaveChangesQuestion" Text="Fájl módosítás megtörtént. Mentés?" />
+                  <Text Name="Cancel" Text="Megszakítás" />
+                  <Text Name="CancelButton" Text="Megszakítás" />
+                  <Text Name="DataEditor" Text="Adatszerkesztő" />
+                  <Text Name="OkButton" Text="OK" />
+                  <Text Name="ManualMenuHeading" Text="Kézi működtetés menü" />
+                  <Text Name="BasPosHeading" Text="Alaphelyzet" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Mezőbusz diagnosztika" />
+                  <Text Name="FieldbusReady" Text="Mezőbusz kész" />
+                  <Text Name="MasterReady" Text="Busmaster kész" />
+                  <Text Name="AllSlavesOk" Text="Minden Slave OK" />
+                  <Text Name="CloseButton" Text="Zárás" />
+                  <Text Name="Running" Text="fut" />
+                  <Text Name="Fault" Text="Hiba" />
+                  <Text Name="Disabled" Text="letiltva" />
+                  <Text Name="StartCondition" Text="Indítási feltételek" />
+                  <Text Name="NoConfig" Text="Konfiguráció nem található!" />
+                  <Text Name="ReleaseCondition" Text="Kioldási feltételek" />
+                  <Text Name="Expand" Text="Teljes\nnézet" />
+                  <Text Name="SmartExpansion" Text="Gyors\nválasztás" />
+                  <Text Name="Activate" Text="Aktiválás" />
+                  <Text Name="IoDiagnostics" Text="IO-diagnosztika" />
+                  <Text Name="FindButton" Text="Keresés..." />
+                  <Text Name="ShowButton" Text="Megjelenítés" />
+                  <Text Name="ClearButton" Text="Bevitel\ntörlése" />
+                  <Text Name="NotFound" Text="Nem található" />
+                  <Text Name="Diag" Text="Diagnosztika" />
+                  <Text Name="ConfigFlt" Text="Konfigurációs hiba" />
+                  <Text Name="Error" Text="Hiba" />
+                  <Text Name="FltNo" Text="Szám" />
+                  <Text Name="CleanScreenMessage" Text="Képernyő tisztítás" />
+                  <Text Name="RemainingTime" Text="Hátralévő idő:" />
+                  <Text Name="Seconds" Text="mp." />
+                  <Text Name="UserManagement_NewPassword" Text="Új jelszó" />
+                  <Text Name="UserManagement_OldPassword" Text="Régi jelszó" />
+                  <Text Name="UserManagement_LogOn" Text="Bejelentkezés" />
+                  <Text Name="UserManagement_LogOff" Text="Kijelentkezés" />
+                  <Text Name="UserManagement_Password" Text="Jelszó" />
+                  <Text Name="UserManagement" Text="Felhasználókezelés" />
+                  <Text Name="UserManagement_ChangePassword" Text="Jelszó módosítása" />
+                  <Text Name="UserManagement_User" Text="Felhasználó" />
+                  <Text Name="UserManagement_UserName" Text="Felhasználónév" />
+                  <Text Name="UserManagement_Twice" Text="(2-szer)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Valóban törölni szeretné ezt a felhasználót?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Felhasználó létrehozása" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Felhasználó szerkesztése" />
+                  <Text Name="UserManagement_Rights" Text="Jogosultságok" />
+                  <Text Name="UserManagement_DataAccess" Text="Adatszerkesztő-hozzáférés" />
+                  <Text Name="Shift" Text="Műszak" />
+                  <Text Name="Count" Text="Darab" />
+                  <Text Name="Percent" Text="Százalék" />
+                  <Text Name="Begin" Text="Kezdet" />
+                  <Text Name="End" Text="Befejezés" />
+                  <Text Name="Target" Text="Cél" />
+                  <Text Name="Sum" Text="Összeg" />
+                  <Text Name="Io" Text="OK" />
+                  <Text Name="Nio" Text="Nem OK összesen" />
+                  <Text Name="TypesButton" Text="Utoljára\nfelszerelt\ntípusok" />
+                  <Text Name="TypeNo" Text="Típusszám" />
+                  <Text Name="TimeSpan" Text="Időtartam" />
+                  <Text Name="ActivateButton" Text="Aktiválás" />
+                  <Text Name="PanelInactive" Text="Kezelőpanel inaktív!" />
+                  <Text Name="PanelLocked" Text="Kezelőpanel lezárva!" />
+                  <Text Name="ActivePanel" Text="Aktív panel:" />
+                  <Text Name="RecentTypes" Text="Utoljára felszerelt típusok" />
+                  <Text Name="ShiftCounter" Text="Műszakszámláló" />
+                  <Text Name="DisplayText" Text="Szöveg" />
+                  <Text Name="Device" Text="Készülék" />
+                  <Text Name="Source" Text="Forrás:" />
+                  <Text Name="WaitForOMC" Text="Kapcsolódás az OMC-szerverhez..." />
+                  <Text Name="IgnoreButton" Text="Figyelmen kívül hagyás" />
+                  <Text Name="RetryButton" Text="Ismétlés" />
+                  <Text Name="AlarmDetails" Text="Riasztás részletei" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Lépéslánc-diagnosztika" />
+                  <Text Name="EventHistoryWinHeading" Text="Hibanapló" />
+                  <Text Name="FilterButton" Text="Szűrő" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Az automatikus kijelentkezésig hátralévő idő (0 = soha)" />
+                  <Text Name="Messages" Text="Üzenetek" />
+                  <Text Name="HideSubUnitMessages" Text="Az alárendelt objektumok üzeneteinek elrejtése" />
+                  <Text Name="ShowSubUnitMessages" Text="Az alárendelt objektumok üzeneteinek megjelenítése" />
+                  <Text Name="InstanceId" Text="Példány ID" />
+                  <Text Name="Texts" Text="Szövegek" />
+                  <Text Name="General" Text="Általános:" />
+                  <Text Name="InstanceSpecific" Text="Példányspecifikus:" />
+                  <Text Name="Enhanced" Text="Bővített üzenet:" />
+                  <Text Name="SituationSpecific" Text="Szituációspecifikus (pl. lánc vagy lépés):" />
+                  <Text Name="MessageDetails" Text="Üzenet részletek" />
+                  <Text Name="ChainInfo" Text="Lépéslánc információk" />
+                  <Text Name="ChainOwner" Text="Lánc tulajdonos:" />
+                  <Text Name="ChainNo" Text="Lánc:" />
+                  <Text Name="StepNo" Text="Lépészszám:" />
+                  <Text Name="TimeStamp" Text="Időbélyeg:" />
+                  <Text Name="ObjectType" Text="Objektum típus:" />
+                  <Text Name="EventNo" Text="Eseményszám:" />
+                  <Text Name="TechInfo" Text="Technikai információ" />
+                  <Text Name="AdditionalText" Text="Kiegészítő szöveg:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Rendszergazdai jog szükséges. Írja be a jelszót:" />
+                  <Text Name="UserManagement_Users" Text="Felhasználók" />
+                  <Text Name="UserManagement_DeleteUser" Text="Felhasználó törlése" />
+                  <Text Name="MachineOperation" Text="Gépkezelés" />
+                  <Text Name="VersionInfo" Text="Verzióinformáció" />
+                  <Text Name="FileInUse" Text="A file nem nyitható meg, mert azt másik HMI szerkeszti!" />
+                  <Text Name="FileListError" Text="Hiba a file lista beolvasásnál!" />
+                  <Text Name="CreateArchiveError" Text="Hiba az archív mappába másoláskor!" />
+                  <Text Name="Online" Text="Online" />
+                  <Text Name="FileFormatError" Text="Érvénytelen formátum!" />
+                  <Text Name="FileAccessError" Text="Hiba a file megnyitásakor!" />
+                  <Text Name="NextError" Text="Köbetkező hiba" />
+                  <Text Name="SearchIO" Text="I/O keresés" />
+                  <Text Name="SearchPeripheral" Text="Periféria keresés" />
+                  <Text Name="PeripheralState" Text="Periféria állapot" />
+                  <Text Name="IOState" Text="I/O állapot" />
+                  <Text Name="NoComm" Text="Nincs kommunikáció" />
+                  <Text Name="MissingLink" Text="Hiányzó link a porton" />
+                  <Text Name="LinkWithoutComm" Text="Link komm. Nélkül a porton" />
+                  <Text Name="UnknownLink" Text="Ismeretlen link a porton" />
+                  <Text Name="StateCheckActive" Text="Állapotfelügyelet aktív" />
+                  <Text Name="Type" Text="Típus:" />
+                  <Text Name="Name" Text="Név:" />
+                  <Text Name="Address" Text="Cím:" />
+                  <Text Name="BusMasterOk" Text="Busmaster OK" />
+                  <Text Name="BusReady" Text="Bus üzemkész" />
+                  <Text Name="SlavesOk" Text="slave-k OK" />
+                  <Text Name="ConfSlaves" Text="Konfigurált slave-ek:" />
+                  <Text Name="NbrSlaves" Text="Felismert slave-k" />
+                  <Text Name="Counter" Text="Számláló" />
+                  <Text Name="NoStateCheck" Text="Állapotfelügyelet nem támogatott!" />
+                  <Text Name="Cursors" Text="Mérés" />
+                  <Text Name="Print" Text="Nyomtatás…" />
+                  <Text Name="Export" Text="Exportálás…" />
+                  <Text Name="Reload" Text="Újratöltés" />
+                  <Text Name="Localization" Text="Lokalizálás:" />
+                  <Text Name="OperationReleaseDenied" Text="Kérés ennél elutasítva" />
+                  <Text Name="OperationRequest" Text="Ennél várom a kezelési jogosultságot" />
+                  <Text Name="OpReleaseReq" Text="Ehhez kezelési jogosultság szükséges" />
+                  <Text Name="Permit" Text="Elfogadás" />
+                  <Text Name="Deny" Text="Elvetés" />
+                  <Text Name="CurrentUser" Text="Aktuális felhasználó" />
+                  <Text Name="Language" Text="Nyelv" />
+                  <Text Name="DurationManualFunct" Text="Kézi műveletek időtartamának kijelzése" />
+                  <Text Name="PrintScreen" Text="Képernyőkép kinyomtatása" />
+                  <Text Name="SaveScreen" Text="Képernyőkép mentése" />
+                  <Text Name="LockScreen" Text="Képernyő zár" />
+                  <Text Name="EndHmi" Text="HMI befejezése" />
+                  <Text Name="Settings" Text="Beállítások" />
+                  <Text Name="SystemFunctions" Text="Rendszerműveletek" />
+                  <Text Name="OpenApps" Text="Betöltött App-ok kijelzése" />
+                  <Text Name="ScreenshotSaved" Text="Képernyőkép mentve." />
+                  <Text Name="LicenseInfos" Text="Licenc tudnivalók" />
+                  <Text Name="Application" Text="Alkalmazás" />
+                  <Text Name="Objects" Text="Objektumok" />
+                  <Text Name="GeneralInfo" Text="Általános tudnivaló" />
+                  <Text Name="Version" Text="Verzió" />
+                  <Text Name="CloseAll" Text="Mindet bezár" />
+                  <Text Name="LoadedApps" Text="Betöltött App-ok" />
+                  <Text Name="NoLoadedApps" Text="Nincsenek betöltve App-ok" />
+                  <Text Name="ShowUserRight" Text="Felhasználói jogosultságok kijelzése" />
+                  <Text Name="ScreenLocked" Text="Képernyő zárolva." />
+                  <Text Name="ScreenUnlockedIn" Text="Zárolás feloldása ebben" />
+                  <Text Name="DeleteUser" Text="Biztos törli a &quot;{0}&quot;-t?" />
+                  <Text Name="Actions" Text="Műveletek" />
+                  <Text Name="RepeatPassword" Text="Jelszó megismétlése" />
+                  <Text Name="ShowUser" Text="Felh. kijelzése" />
+                  <Text Name="NewUser" Text="Új felhasználó létrehozása" />
+                  <Text Name="PwChanged" Text="Jelszó módosítva." />
+                  <Text Name="UserAdded" Text="&quot;{0}&quot; sikeresen létrehozva." />
+                  <Text Name="NewUserHeader" Text="Új felhasználó" />
+                  <Text Name="UserRights" Text="Felhasználói jogosultságok" />
+                  <Text Name="AppStopsResponding" Text="Az App nem válaszol." />
+                  <Text Name="NoLanguageSelected" Text="Nem választott nyelvet" />
+                  <Text Name="SetStartView" Text="Aktív nézet mentése kezdőnézetként" />
+                  <Text Name="NoStartViewSet" Text="Jelenleg nincs választva kezdőnézet" />
+                  <Text Name="StartView" Text="Kezdőnézet" />
+                  <Text Name="plcRuntimeInStop" Text="A PLC runtime-ok leállítva!" />
+                  <Text Name="plcRuntimesInStop" Text="A következő PLC runtime-ok leálltak:" />
+                  <Text Name="plcRuntimeDisonnected" Text="Nem csatlakozik PLC runtime-hoz!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Nem csatlakozik a következő PLC runtime-okhoz:" />
+                  <Text Name="omcRuntimeDisonnected" Text="Nem csatlakozik OMC-szerverhez!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Nem csatlakozik a következő OMC-szerverekhez:" />
+                  <Text Name="Hints" Text="Útmutatók és tippek" />
+                  <Text Name="Hint" Text="Útmutató" />
+                  <Text Name="HintsToSolution" Text="Útmutatók az üzenetekhez" />
+                  <Text Name="HintTitle" Text="Cím" />
+                  <Text Name="HintComment" Text="Kommentár" />
+                  <Text Name="NoHintsFound" Text="Nem található útmutató!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Nem sikerült csatlakozni a tudásbázishoz!" />
+                  <Text Name="SaveHintsOk" Text="Az útmutató sikeresen elmentve!" />
+                  <Text Name="SaveHintsHeader" Text="Tudásbázis" />
+                  <Text Name="SaveHintsFailed" Text="Az útmutató mentése sikertelen!" />
+                  <Text Name="SaveHintChanges" Text="Elmenti a változtatásokat?" />
+                  <Text Name="HintTranslation" Text="Szeretné lefordítani az útmutatót az aktuális nyelvre?" />
+                  <Text Name="Translation" Text="Fordítás" />
+                  <Text Name="ActiveStep" Text="Futó lépés" />
+                  <Text Name="SubChain" Text="Részsorozat" />
+                  <Text Name="Mode" Text="Üzemmód" />
+                  <Text Name="Command" Text="Parancs" />
+                  <Text Name="LastActiveSequence" Text="Utolsó futó\nlépéssorozat" />
+                  <Text Name="FileIsReadonly" Text="Mentés hiba. A fájl csak olvasható!\n" />
+                  <Text Name="ExitHmi" Text="Kilépés a HMI-ből?" />
+                  <Text Name="QuestionExitHmi" Text="Valóban be szeretné zárni a kezelőfelületet?\n" />
+                  <Text Name="ScreenshotTool" Text="Képernyőkép eszköz" />
+                  <Text Name="Create" Text="Létrehozás" />
+                  <Text Name="FrequentlyUsed" Text="Gyakran használt" />
+                  <Text Name="Operation" Text="Működés" />
+                  <Text Name="Misc" Text="Egyéb" />
+                  <Text Name="System" Text="Rendszer" />
+                  <Text Name="Apps" Text="Alkalmazások" />
+                  <Text Name="Devices" Text="Eszközök" />
+                  <Text Name="NoLicense" Text="Nem található licenc a Control plushoz. Ellenőrizze a licencadatokat. " />
+                  <Text Name="More" Text="Továbbiak" />
+                  <Text Name="Functions" Text="Funkciók" />
+                  <Text Name="Machine" Text="Gép" />
+                  <Text Name="Status" Text="Állapot" />
+                  <Text Name="CloseAppDialog_Header" Text="Bezárja az alkalmazást?" />
+                  <Text Name="CloseAppDialog" Text="Biztosan kilép az alkalmazásból? Az alkalmazás már nem fog a háttérben működni a készülékén, amíg újra meg nem nyitja." />
+                  <Text Name="Administration" Text="Adminisztráció" />
+                  <Text Name="Station" Text="Állomás" />
+                  <Text Name="Module" Text="Modul neve" />
+                  <Text Name="PerformanceClass" Text="Teljesítményosztály:" />
+                  <Text Name="HardwareId" Text="Hardverazonosító:" />
+                  <Text Name="FeatureName" Text="Funkciónév" />
+                  <Text Name="ExpirationDate" Text="Lejárati dátum" />
+                  <Text Name="LicServerUnavailable" Text="Nincs elérhető licencszerver!" />
+                  <Text Name="PartsInComparision" Text="Eltérés" />
+                  <Text Name="Good" Text="Jó" />
+                  <Text Name="Bad" Text="Rossz" />
+                  <Text Name="CommLost" Text="Nincs kapcsolat a szolgáltatással" />
+                  <Text Name="WaitForData" Text="Várakozás az adatokra" />
+                  <Text Name="CurrentTarget" Text="az aktuális célhoz" />
+                  <Text Name="Average" Text="Átlagos" />
+                  <Text Name="TargetCycle" Text="Cél" />
+                  <Text Name="CurrentCycle" Text="Aktuális ciklus" />
+                  <Text Name="Minutes" Text="percek" />
+                  <Text Name="TheLast" Text="az utolsó" />
+                  <Text Name="CycleTimeOverrunIn" Text="Túllépés ennyi idő múlva:" />
+                  <Text Name="CycleTime" Text="Ciklusidő" />
+                  <Text Name="PartCounter" Text="Részszámláló" />
+                  <Text Name="CurrentlyNoMessages" Text="Nincs aktív üzenet" />
+                  <Text Name="Simulation" Text="Szimuláció" />
+                  <Text Name="SimStateMismatch" Text="A HMI-konfiguráció szimulációállapota nem egyezik meg a futó PLC-programmal" />
+                  <Text Name="SimConfigError" Text="A HMI-konfiguráció szimuláció módban van, de a PLC szimulációállapota nem határozható meg" />
+                  <Text Name="SelectFolder" Text="Mappa kiválasztása" />
+                  <Text Name="FallbackOnStatus" Text="Inaktivitás esetén visszatérés az állapot oldalra" />
+                  <Text Name="NoLicenseText" Text="Nincs licenc" />
+                  <Text Name="NoShiftMode" Text="Nincs sebességváltó-modell meghatározva!" />
+                  <Text Name="ResetFreqUserData" Text="Előzmények visszaállítása" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Biztosan visszaállítja az előzményeket?" />
+                  <Text Name="Search" Text="Keresés" />
+                  <Text Name="SearchInAllCategories" Text="Keresés az összes kategóriában" />
+                  <Text Name="SearchResult" Text="Keresési eredmények" />
+                  <Text Name="SelectAll" Text="Összes kiválasztása" />
+                  <Text Name="Close3DNav" Text="3D navigáció bezárása" />
+                  <Text Name="DeviceTypes" Text="Eszköztípusok" />
+                  <Text Name="PerfClassError" Text="A vezérlő és licenc teljesítményosztálya nem elégséges az észlelt hardver számára!" />
+                  <Text Name="NoCpLicFound" Text="Nem található vezérlő és licenc!" />
+                  <Text Name="LogFile" Text="Naplófájl" />
+                  <Text Name="Designator" Text="Jelölő:" />
+                  <Text Name="Discard" Text="Eldobni" />
+                  <Text Name="ProjectVersion" Text="Projekt verzió:" />
+                  <Text Name="VersionMismatch" Text="A HMI-konfiguráció és a PLC-program verziójának eltérése" />
+                  <Text Name="ShowEventHistory" Text="Üzenetelőzmények megjelenítése" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="48" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="192" />
+                      <Text Name="cmd0_11" Text="191" />
+                      <Text Name="cmd0_12" Text="187" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="90" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="219" />
+                      <Text Name="cmd1_11" Text="221" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="186" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="220" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="89" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="188" />
+                      <Text Name="cmd3_09" Text="190" />
+                      <Text Name="cmd3_10" Text="189" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="§\n0" />
+                  <Text Name="cmd0_01" Text="'\n1   ~" />
+                  <Text Name="cmd0_02" Text="&quot;\n2   ˇ" />
+                  <Text Name="cmd0_03" Text="+\n3   ^" />
+                  <Text Name="cmd0_04" Text="!\n4   ˘" />
+                  <Text Name="cmd0_05" Text="%\n5   °" />
+                  <Text Name="cmd0_06" Text="/\n6   ˛" />
+                  <Text Name="cmd0_07" Text="\n7   `" />
+                  <Text Name="cmd0_08" Text="(\n8   ˙" />
+                  <Text Name="cmd0_09" Text=")\n9   ´" />
+                  <Text Name="cmd0_10" Text="Ö\n     ˝" />
+                  <Text Name="cmd0_11" Text="Ü\n     ¨" />
+                  <Text Name="cmd0_12" Text="Ó\n     ¸" />
+                  <Text Name="cmd1_00" Text="Q\n     \" />
+                  <Text Name="cmd1_01" Text="W\n     |" />
+                  <Text Name="cmd1_02" Text="E\n     Ä" />
+                  <Text Name="cmd1_03" Text="R" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Z" />
+                  <Text Name="cmd1_06" Text="U\n     €" />
+                  <Text Name="cmd1_07" Text="I\n     Í" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="Ő\n     ÷" />
+                  <Text Name="cmd1_11" Text="Ú\n     ×" />
+                  <Text Name="cmd2_00" Text="A\n     ä" />
+                  <Text Name="cmd2_01" Text="S\n     đ" />
+                  <Text Name="cmd2_02" Text="D\n     Đ" />
+                  <Text Name="cmd2_03" Text="F\n     [" />
+                  <Text Name="cmd2_04" Text="G\n     ]" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J\n     í" />
+                  <Text Name="cmd2_07" Text="K\n     ł" />
+                  <Text Name="cmd2_08" Text="L\n     Ł" />
+                  <Text Name="cmd2_09" Text="É\n     $" />
+                  <Text Name="cmd2_10" Text="Á\n     ß" />
+                  <Text Name="cmd2_11" Text="Ű\n     ¤" />
+                  <Text Name="cmd3_00" Text="Í\n     &lt;" />
+                  <Text Name="cmd3_01" Text="Y\n     &gt;" />
+                  <Text Name="cmd3_02" Text="X\n     #" />
+                  <Text Name="cmd3_03" Text="C\n     &amp;" />
+                  <Text Name="cmd3_04" Text="V\n    @" />
+                  <Text Name="cmd3_05" Text="B\n     {" />
+                  <Text Name="cmd3_06" Text="N\n     }" />
+                  <Text Name="cmd3_07" Text="M\n     &lt;" />
+                  <Text Name="cmd3_08" Text="?\n,   ;" />
+                  <Text Name="cmd3_09" Text=":\n.   &gt;" />
+                  <Text Name="cmd3_10" Text="_\n-   *" />
+                  <Text Name="cmdEnter" Text="Visszatérés" />
+                  <Text Name="cmdSpace" Text="Tér" />
+                  <Text Name="tabDecInput" Text="Numerikus" />
+                  <Text Name="tabDirectInput" Text="Járulékos" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Texts>
+              <Text Name="FirstDayOfWeek" Text="2" />
+              <Text Name="FirstWeekOfYear" Text="2" />
+            </Texts>
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="yy.MM.dd." />
+                  <Text Name="LongDate" Text="yyyy.MM.dd." />
+                  <Text Name="NamedShortDate" Text="ddd, d. MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d. MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

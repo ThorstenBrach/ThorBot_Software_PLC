@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdGetFlangePose" Id="{5d026d89-e731-4aa8-9629-53c8e9fa53e0}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGetFlangePose :
+STRUCT
+  /// X Position
+  X     : LREAL;
+  /// Y Position
+  Y     : LREAL;
+  /// Z Position
+  Z     : LREAL;
+  /// Rx angle
+  Rx    : LREAL;
+  /// Ry angle
+  Ry    : LREAL;
+  /// Rz angle
+  Rz    : LREAL;
+  /// Feedback rate in hertz
+  Hz    : LREAL;
+  /// Message timestamp
+  MsgTs : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

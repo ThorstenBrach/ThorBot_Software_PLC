@@ -1,0 +1,319 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="944, 624" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_VarIn wfml:ID="Mod_VarIn2" NumericFormat="{0:F2}" ShowSeparator="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="579, 516" Size="83, 56" TabIndex="74">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.Override" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Text Text="%" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_ExtendedSlider wfml:ID="Mod_ExtendedSlider1" UseTokenHandling="True" UnitDisabled="False" SliderSize="40" Direction="Horizontal" Location="356, 516" Size="202, 56" TabIndex="73">
+        <property.Border Style="None" />
+        <property.Label SizeRatio="0.2">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Scale>
+          <property.Unit SizeRatio="0.2">
+            <property.Border Style="None" />
+          </property.Unit>
+          <property.AutoAlignment Enabled="True" />
+        </property.Scale>
+        <property.MaxValue Value="100" />
+      </Mod_ExtendedSlider>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="Disable" Location="4, 516" Size="168, 56" TabIndex="66">
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ParCmd.Disable.JointIndex" Value="255" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="Enable" Location="180, 516" Size="168, 56" TabIndex="65">
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ParCmd.Enable.JointIndex" Value="255" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_VarOut wfml:ID="Mod_VarOut6" NumericFormat="{0:F3}" TextAlign="Center" RegionLayout="LabelLeft" Location="107, 324" Size="150, 56">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.CartesianPos.Rz" />
+        <property.Unit SizeRatio="0.4" TextAlign="Left">
+          <property.Text Text="°" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut5" NumericFormat="{0:F3}" TextAlign="Center" RegionLayout="LabelLeft" Location="107, 260" Size="150, 56">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.CartesianPos.Ry" />
+        <property.Unit SizeRatio="0.4" TextAlign="Left">
+          <property.Text Text="°" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut4" NumericFormat="{0:F3}" TextAlign="Center" RegionLayout="LabelLeft" Location="107, 196" Size="150, 56">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.CartesianPos.Rx" />
+        <property.Unit SizeRatio="0.4" TextAlign="Left">
+          <property.Text Text="°" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" NumericFormat="{0:F3}" TextAlign="Center" RegionLayout="LabelLeft" Location="107, 132" Size="150, 56">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.CartesianPos.Z" />
+        <property.Unit SizeRatio="0.4" TextAlign="Left">
+          <property.Text Text="mm" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" NumericFormat="{0:F3}" TextAlign="Center" RegionLayout="LabelLeft" Location="107, 68" Size="150, 56">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.CartesianPos.Y" />
+        <property.Unit SizeRatio="0.4" TextAlign="Left">
+          <property.Text Text="mm" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" NumericFormat="{0:F3}" TextAlign="Center" RegionLayout="LabelLeft" Location="107, 4" Size="150, 56">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.OutImm.CartesianPos.X" />
+        <property.Unit SizeRatio="0.4" TextAlign="Left">
+          <property.Text Text="mm" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label ForeColor="Black" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarOut>
+      <Mod_VarIn wfml:ID="Mod_VarIn1" ShowSeparator="True" UseItemText="True" UseTokenHandling="True" UnitDisabled="False" RegionLayout="LabelLeft" Location="4, 452" Size="356, 56" TabIndex="12">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.StepLinear" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Text Text="mm" />
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+      </Mod_VarIn>
+      <Mod_Button wfml:ID="Mod_Button12" UseTokenHandling="True" UseItemText="True" Location="265, 324" Size="95, 56" TabIndex="11">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Rz_Plus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button11" UseTokenHandling="True" UseItemText="True" Location="4, 324" Size="95, 56" TabIndex="10">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Rz_Minus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button10" UseTokenHandling="True" UseItemText="True" Location="265, 260" Size="95, 56" TabIndex="9">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Ry_Plus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button9" UseTokenHandling="True" UseItemText="True" Location="4, 260" Size="95, 56" TabIndex="8">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Ry_Minus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button8" UseTokenHandling="True" UseItemText="True" Location="265, 196" Size="95, 56" TabIndex="7">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Rx_Plus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button7" UseTokenHandling="True" UseItemText="True" Location="4, 196" Size="95, 56" TabIndex="6">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Rx_Minus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button6" UseTokenHandling="True" UseItemText="True" Location="265, 132" Size="95, 56" TabIndex="5">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Z_Plus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button5" UseTokenHandling="True" UseItemText="True" Location="4, 132" Size="95, 56" TabIndex="4">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Z_Minus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button4" UseTokenHandling="True" UseItemText="True" Location="265, 68" Size="95, 56" TabIndex="3">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Y_Plus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button3" UseTokenHandling="True" UseItemText="True" Location="4, 68" Size="95, 56" TabIndex="2">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.Y_Minus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button2" UseTokenHandling="True" UseItemText="True" Location="265, 4" Size="95, 56" TabIndex="1">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.X_Plus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button1" UseTokenHandling="True" UseItemText="True" Location="4, 4" Size="95, 56" TabIndex="0">
+        <property.VWItem Name="Ch1.L1.Arm_L.Extension.JogCtrl.X_Minus" />
+        <property.LocalizedText Text="Mod_Button1" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.ExecJog" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="Ch1.L1.Arm_L.Extension.JogCtrl.Stop" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+    </property.Controls>
+  </SmartControl>
+</wfml>

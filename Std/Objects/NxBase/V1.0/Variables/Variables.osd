@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition>
+  <VariablesDef>
+    <VariablesList name="OpconBaseConfig" isParameterList="True">
+      <Variable name="OPCON_UNIT_ERROR_STORAGE_ENTRIES" varType="UDINT" initialValue="2">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+      <Variable name="OPCON_UNIT_WARNING_STORAGE_ENTRIES" varType="UDINT" initialValue="2">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+      <Variable name="OPCON_UNIT_INFO_STORAGE_ENTRIES" varType="UDINT" initialValue="2">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_UNIT_ATD_STORAGE_ENTRIES" varType="UDINT" initialValue="2">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_ADDON_ATD_STORAGE_ENTRIES" varType="UDINT" initialValue="2">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_UNIT_TRANSFER_ERROR_STORAGE_ENTRIES" varType="UDINT" initialValue="32">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_UNIT_TRANSFER_WARNING_STORAGE_ENTRIES" varType="UDINT" initialValue="32">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_UNIT_TRANSFER_INFO_STORAGE_ENTRIES" varType="UDINT" initialValue="32">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_UNIT_TRANSFER_ATD_STORAGE_ENTRIES" varType="UDINT" initialValue="32">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	 
+	  
+      <Variable name="OPCON_HANDLER_CHILDS_PER_HANDLER" varType="UDINT" initialValue="32">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_HANDLER_CMDS_PER_CMDHANDLER" varType="UDINT" initialValue="25">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_HANDLER_MODES_PER_MODEHANDLER" varType="UDINT" initialValue="15">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_HANDLER_SUBCHAINS_PER_HANDLER" varType="UDINT" initialValue="10">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_HANDLER_ECONSUMER_PER_HANDLER" varType="UDINT" initialValue="3">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_HANDLER_ADDONS_PER_HANDLER" varType="UDINT" initialValue="64">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	  
+      <Variable name="OPCON_EXTENSION_MAX_CALL_DIVISOR" varType="UDINT" initialValue="1">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+	 
+      <Variable name="OPCON_ROOT_MAX_TASK_INSTANCE" varType="UDINT" initialValue="4">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+	  
+      <Variable name="OPCON_EXTENSION_ADAPTERS_PER_EXT" varType="UDINT" initialValue="2">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+	  
+      <Variable name="OPCON_PERIPHERALS_PER_PERIPHERALS_ROOT" varType="UDINT" initialValue="100">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+	  
+      <Variable name="OPCON_CHAIN_MAX_UNIT_REPEATS" varType="UDINT" initialValue="4294967295">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+      <Variable name="OPCON_CHAIN_WAIT_CALL_IDX_MAX" varType="UDINT" initialValue="9">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+      <Variable name="OPCON_CHAIN_WAIT_AUTO_CLEAR_TIME" varType="TIME" initialValue="200">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 
+	  
+      <Variable name="OPCON_REMOTE_CALL_ALIVE_TIMEOUT" varType="TIME" initialValue="1000">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable> 	
+	  
+	  <Variable name="OPCON_REMOTE_CALL_ALIVE_TIMEOUT_DEBUG_MODE" varType="TIME" initialValue="300000">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+	  
+	  <Variable name="OPCON_EXTENSION_MANSTATE_TIMEOUT" varType="TIME" initialValue="1000">
+        <Properties>
+          <Property name="Constant" value="True" />
+        </Properties>
+      </Variable>
+	  
+    </VariablesList>
+  </VariablesDef>
+</OpconStdDefinition>

@@ -1,0 +1,59 @@
+﻿<%using Bosch.OpCon.Engineering.ControlSystems %>
+<%using Bosch.OpCon.Engineering.Variables %>
+<* FunctionBlock name="<%= @this.Name %>" extends="<%= @this.BaseType %>" path="<%= @this.Path %>" *>
+<%T= ?system?_Common\CodeEntityDeclaration.otd %>
+<* DeclarationEnd *>
+<% // ------------------------------------------------------------------------------------------------------------ %>
+<* method name="OnGetDesignator" type="STRING(OPCON_PUBLIC_EVENTLIST_SOURCELENGTH)" accessSpecifier="PUBLIC" comment="Get the item designator for an instance ID" overwrite="True" *>
+VAR_INPUT
+  InstanceId : DWORD;
+END_VAR
+<* DeclarationEnd *>
+CASE InstanceId OF
+<% GetDesignators(sb, @configurationRoot.RootUnit); %>
+END_CASE
+<%CodeMemberStart
+
+private void GetDesignators(StringBuilder sb, ConfigUnitDrop configUnit)
+{
+  string designator = configUnit.PeripheralDesignator;
+  if (!string.IsNullOrEmpty(designator))
+  {
+    long instanceId = configUnit.InstanceId;
+	if (Drop.CurrentSubTreeIndex != null)
+	  instanceId += (Drop.CurrentSubTreeIndex.Index - 1) * 10000;
+    sb.Append("  ");
+    sb.Append(instanceId);
+    sb.AppendLine(":");
+	sb.Append("    OnGetDesignator := '");
+	sb.Append(designator);
+	sb.AppendLine("';");
+  }
+  
+  foreach (Drop child in configUnit.ChildUnitsAndSubTreeReferences)
+  {
+    if (child is ConfigUnitDrop)
+	  GetDesignators(sb, (ConfigUnitDrop)child);
+	else
+	{
+	  SubTreeReferenceDrop subTreeRef = child as SubTreeReferenceDrop;
+	  if (subTreeRef != null && subTreeRef.SubTreeDefinition != null && subTreeRef.SubTreeInstanceIndex != null)
+	  {
+	    VariableDrop previousSubTreeIndex = Drop.CurrentSubTreeIndex;
+	    try
+		{
+		  Drop.CurrentSubTreeIndex = subTreeRef.SubTreeInstanceIndex;
+		  GetDesignators(sb, subTreeRef.SubTreeDefinition);
+		}
+		finally
+		{
+		  Drop.CurrentSubTreeIndex = previousSubTreeIndex;
+		}
+	  }
+	}
+  }
+  foreach (ConfigUnitDrop addon in configUnit.AddOns)
+    GetDesignators(sb, addon);
+}
+
+CodeMemberEnd%>

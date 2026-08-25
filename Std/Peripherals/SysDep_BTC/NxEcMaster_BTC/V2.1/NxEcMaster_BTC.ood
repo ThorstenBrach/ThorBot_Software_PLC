@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Peripheral objectName="EtherCAT Master (BTC)" refId="A467FC02-013E-11E1-8619-000423132FC8" version="2.1.65.0" formatVersion="1" toolVersions="4.7" type="Master" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\OpconOodPeripheralSchema_V4_7.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation" />
+    <Type name="Master" />
+    <Picture path="Common\Picture.png" />
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com" />
+    <Vendor name="Beckhoff" />
+    <Visibility value="Always" />
+    <Interface name="EtherCAT" />
+    <Description textEn="EtherCAT master (Beckhoff TwinCAT)" textDe="EtherCAT-Master (Beckhoff TwinCAT)" />
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes" />
+      <PlcType name="RIL" supported="No" />
+      <PlcType name="CXA" supported="No"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId refLink="A467FB8E-013E-11E1-8619-000423132FC8" version="2.0.60" name="NxFbpEcBase" />
+      <Dependency refLink="A467FB1F-013E-11E1-8619-000423132FC8" version="2.0" versions="2.0|2.1" name="NxPeripheralRoot" />
+    </BaseRefIds>
+    <UseAs>
+      <Peripheral refLink="3A94FF3E-1C93-4549-96E2-5853C8AA7BFE" />
+      <SlaveCount refLink="F6970531-BED8-4F7D-B789-1CD649AC4711" />
+    </UseAs>
+    <DeviceTypes>
+      <DeviceType name="EtherCAT Master" id="111" />
+    </DeviceTypes>
+    <Documentation link="Documentation\Fieldbus_TechnicalManual_EN.chm" linkDe="Documentation\Fieldbus_TechnicalManual_DE.chm" />
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="EcMaster" baseType="OpconEcMasterBase" codeTemplate="Export\PeripheralFb.otd" refId="19D36CE8-6ECC-409E-97F3-D1F83E9A6391">
+        <Item varType="WORD" name="SlaveAddress" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+        <Item varType="STRING" length="31" name="SlaveItemDesignator" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+          </Properties>
+        </Item>
+        <Item varType="BYTE" name="SlaveLinkState" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+        <Item varType="BYTE" name="SlaveDeviceState" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+        <Item varType="USINT" name="SlaveStateCheck" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+        <Item varType="BOOL" name="SlaveWcState" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+        <Item varType="UDINT" name="SlaveWcStateErrorCnt" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+        <Item name="SlaveLinkLostCnt" structRef="OpconEcSlavePortCounter" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+        <Item name="SlaveCrcCnt" structRef="OpconEcSlavePortCounter" minLim_Dim1="1" maxLim_Dim1="F6970531-BED8-4F7D-B789-1CD649AC4711" limSrc_Dim1="ConstByRefId">
+          <Properties>
+            <Property name="ParameterDirection" value="Output" />
+            <Property name="UseInHmi" value="True" />
+          </Properties>
+        </Item>
+      </CodeEntity>
+    </Types>
+    <Variables>
+      <Variable name="SLAVE_COUNT" refId="F6970531-BED8-4F7D-B789-1CD649AC4711" varType="INT" initialValue="1">
+        <Properties>
+          <Property name="Constant" value="TRUE" />
+        </Properties>
+      </Variable>
+      <Variable name="" refLink="19D36CE8-6ECC-409E-97F3-D1F83E9A6391" refId="3A94FF3E-1C93-4549-96E2-5853C8AA7BFE" />
+    </Variables>
+  </Content>
+  <Channels>
+    <Channel name="EtherCAT master channel" plcName="">
+      <Types>
+        <Type name="IOpconEcMaster" />
+      </Types>
+    </Channel>
+  </Channels>
+  <IoLinks>
+    <IoLink plcName="_masterMapping.ChangeCount" tcIoName="InfoData^{0}" />
+    <IoLink plcName="_masterMapping.DevId" tcIoName="InfoData^{1}" />
+    <IoLink plcName="_masterMapping.AmsNetId" tcIoName="InfoData^{2}" />
+    <IoLink plcName="_masterMapping.CfgSlaveCount" tcIoName="InfoData^{3}" />
+    <IoLink plcName="_masterMapping.SlaveCount" tcIoName="Inputs^SlaveCount" />
+    <IoLink plcName="_masterMapping.DevState" tcIoName="Inputs^DevState" />
+    <IoLink plcName="_masterMapping.SlaveCount2" tcIoName="Inputs^SlaveCount2" optional="True" />
+  </IoLinks>
+</Peripheral>

@@ -1,0 +1,5451 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="AgilexNeroExtension" Id="{d64df81b-f663-4f36-88b7-48af4610724f}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for ObjectWizard1Unit
+FUNCTION_BLOCK AgilexNeroExtension EXTENDS OpconExecUnitExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  ParCmd                 : AgilexNeroParCmd;
+  ParImm                 : AgilexNeroParImm;
+END_VAR	
+VAR_OUTPUT
+  OutCmd                 : AgilexNeroOutCmd;
+  OutImm                 : AgilexNeroOutImm;
+END_VAR
+
+VAR_INPUT
+  /// GetVersion
+  ExecGetVersion                : BOOL;
+  /// InitCom
+  ExecInitCom                   : BOOL;
+  /// GetConfig
+  ExecGetConfig                 : BOOL;
+  /// Connect
+  ExecConnect                   : BOOL;
+  /// Disconnect
+  ExecDisconnect                : BOOL;
+  /// Enable
+  ExecEnable                    : BOOL;
+  /// Disable
+  ExecDisable                   : BOOL;
+  /// EStop
+  ExecEStop                     : BOOL;
+  /// Reset
+  ExecReset                     : BOOL;
+  /// SetSpeedPercent
+  ExecSetSpeedPercent           : BOOL;
+  /// SetMotionMode
+  ExecSetMotionMode             : BOOL;
+  /// MoveJ
+  ExecMoveJ                     : BOOL;
+  /// MoveJs
+  ExecMoveJs                    : BOOL;
+  /// MoveP
+  ExecMoveP                     : BOOL;
+  /// MoveL
+  ExecMoveL                     : BOOL;
+  /// MoveC
+  ExecMoveC                     : BOOL;
+  /// WaitMotionDone
+  ExecWaitMotionDone            : BOOL;
+  /// GetCommandState
+  ExecGetCommandState           : BOOL;
+  /// GetArmStatus
+  ExecGetArmStatus              : BOOL;
+  /// GetJointAngles
+  ExecGetJointAngles            : BOOL;
+  /// GetFlangePose
+  ExecGetFlangePose             : BOOL;
+  /// SetTcpOffset
+  ExecSetTcpOffset              : BOOL;
+  /// GetTcpPose
+  ExecGetTcpPose                : BOOL;
+  /// GetFirmware
+  ExecGetFirmware               : BOOL;
+  /// GetJointEnableStatus
+  ExecGetJointEnableStatus      : BOOL;
+  /// GetJointsEnableStatusList
+  ExecGetJointsEnableStatusList : BOOL;
+  /// GetFps
+  ExecGetFps                    : BOOL;
+  /// IsOk                     
+  ExecIsOk                      : BOOL;
+  /// GetDriverStates          
+  ExecGetDriverStates           : BOOL;
+  /// GetMotorStates           
+  ExecGetMotorStates            : BOOL;
+  /// GetLeaderJointAngles     
+  ExecGetLeaderJointAngles      : BOOL;
+  /// GetFlange2tcpPose        
+  ExecGetFlange2tcpPose         : BOOL;
+  /// GetTcp2flangePose        
+  ExecGetTcp2flangePose         : BOOL;
+  /// Fk                       
+  ExecFk                        : BOOL;
+  /// MoveMit                  
+  ExecMoveMit                   : BOOL;
+  /// SetAutoMotionMode        
+  ExecSetAutoMotionMode         : BOOL;
+  /// SetJointLimitsEnabled    
+  ExecSetJointLimitsEnabled     : BOOL;
+  /// SetNormalMode            
+  ExecSetNormalMode             : BOOL;
+  /// SetLeaderMode            
+  ExecSetLeaderMode             : BOOL;
+  /// SetFollowerMode          
+  ExecSetFollowerMode           : BOOL;
+  /// InitEffector             
+  ExecInitEffector              : BOOL;
+  /// GripperDisable           
+  ExecGripperDisable            : BOOL;
+  /// GripperCalibrate         
+  ExecGripperCalibrate          : BOOL;
+  /// GripperMoveM             
+  ExecGripperMoveM              : BOOL;
+  /// GripperMoveDeg           
+  ExecGripperMoveDeg            : BOOL;
+  /// GripperGetStatus         
+  ExecGripperGetStatus          : BOOL;
+  /// GripperGetCtrlStates     
+  ExecGripperGetCtrlStates      : BOOL;
+  /// GripperSetTeachingParam  
+  ExecGripperSetTeachingParam   : BOOL;
+  /// GripperGetTeachingParam  
+  ExecGripperGetTeachingParam   : BOOL;
+  /// Revo2PositionCtrl        
+  ExecRevo2PositionCtrl         : BOOL;
+  /// Revo2PositionTimeCtrl    
+  ExecRevo2PositionTimeCtrl     : BOOL;
+  /// Revo2GetHandStatus       
+  ExecRevo2GetHandStatus        : BOOL;
+  /// Revo2GetFingerPos         
+  ExecRevo2GetFingerPos         : BOOL;
+  /// Revo2GetFingerCurrent     
+  ExecRevo2GetFingerCurrent     : BOOL;
+  /// Revo2GetFingerSpd         
+  ExecRevo2GetFingerSpd         : BOOL;
+  /// MoveCpvPos                
+  ExecMoveCpvPos                : BOOL;
+  /// MoveCpvVel                
+  ExecMoveCpvVel                : BOOL;
+  /// GetCpvPos                 
+  ExecGetCpvPos                 : BOOL;
+  /// GetCpvVel                 
+  ExecGetCpvVel                 : BOOL;
+  /// GetCpvAcc                 
+  ExecGetCpvAcc                 : BOOL;
+  /// GetCpvDcc                 
+  ExecGetCpvDcc                 : BOOL;
+  /// GetCpvCv                  
+  ExecGetCpvCv                  : BOOL;
+  /// GetCpvPp                  
+  ExecGetCpvPp                  : BOOL;
+  /// GetCpvKp                  
+  ExecGetCpvKp                  : BOOL;
+  /// GetCpvKi                  
+  ExecGetCpvKi                  : BOOL;
+  /// SetCpvAcc                 
+  ExecSetCpvAcc                 : BOOL;
+  /// SetCpvDcc                 
+  ExecSetCpvDcc                 : BOOL;
+  /// SetCpvCv                  
+  ExecSetCpvCv                  : BOOL;
+  /// SetCpvPp                  
+  ExecSetCpvPp                  : BOOL;
+  /// SetCpvKp                  
+  ExecSetCpvKp                  : BOOL;
+  /// SetCpvKi                  
+  ExecSetCpvKi                  : BOOL;
+  /// GetJointAngleVelLimits    
+  ExecGetJointAngleVelLimits    : BOOL;
+  /// GetJointAccLimits         
+  ExecGetJointAccLimits         : BOOL;
+  /// GetFlangeVelAccLimits     
+  ExecGetFlangeVelAccLimits     : BOOL;
+  /// GetCrashProtectionRating
+  ExecGetCrashProtectionRating  : BOOL;
+  /// CalibrateJoint
+  ExecCalibrateJoint            : BOOL;
+  /// ClearJointError
+  ExecClearJointError           : BOOL;
+  /// SetJointAngleVelLimits
+  ExecSetJointAngleVelLimits    : BOOL;
+  /// SetJointAccLimits
+  ExecSetJointAccLimits         : BOOL;
+  /// SetFlangeVelAccLimits
+  ExecSetFlangeVelAccLimits     : BOOL;
+  /// SetCrashProtectionRating
+  ExecSetCrashProtectionRating  : BOOL;
+  /// Jog
+  ExecJog                       : BOOL;
+  /// Jog control
+  JogCtrl                       : AgilexNeroJogCtrl;
+END_VAR
+
+VAR_OUTPUT
+  /// GetVersion {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetVersion           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetVersion           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetVersion          : TIME;
+  /// }}}
+  /// InitCom {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseInitCom              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningInitCom              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeInitCom             : TIME;
+  /// }}}
+  /// GetConfig {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetConfig            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetConfig            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetConfig           : TIME;
+  /// }}}
+  /// Connect {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseConnect              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningConnect              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeConnect             : TIME;
+  /// }}}
+  /// Disconnect {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseDisconnect           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningDisconnect           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeDisconnect          : TIME;
+  /// }}}
+  /// Enable {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseEnable               : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningEnable               : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeEnable              : TIME;
+  /// }}}
+  /// Disable {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseDisable              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningDisable              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeDisable             : TIME;
+  /// }}}
+  /// EStop {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseEStop                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningEStop                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeEStop               : TIME;
+  /// }}}
+  /// Reset {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseReset                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningReset                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeReset               : TIME;
+  /// }}}
+  /// SetSpeedPercent {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetSpeedPercent      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetSpeedPercent      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetSpeedPercent     : TIME;
+  /// }}}
+  /// SetMotionMode {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetMotionMode        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetMotionMode        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetMotionMode       : TIME;
+  /// }}}
+  /// MoveJ {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveJ                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveJ                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveJ               : TIME;
+  /// }}}
+  /// MoveJs {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveJs               : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveJs               : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveJs              : TIME;
+  /// }}}
+  /// MoveP {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveP                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveP                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveP               : TIME;
+  /// }}}
+  /// MoveL {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveL                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveL                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveL               : TIME;
+  /// }}}
+  /// MoveC {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveC                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveC                : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveC               : TIME;
+  /// }}}
+  /// WaitMotionDone {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseWaitMotionDone       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningWaitMotionDone       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeWaitMotionDone      : TIME;
+  /// }}}
+  /// GetCommandState {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCommandState      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCommandState      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCommandState     : TIME;
+  /// }}}
+  /// GetArmStatus {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetArmStatus         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetArmStatus         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetArmStatus        : TIME;
+  /// }}}
+  /// GetJointAngles {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetJointAngles       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetJointAngles       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetJointAngles      : TIME;
+  /// }}}
+  /// GetFlangePose {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetFlangePose        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetFlangePose        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetFlangePose       : TIME;
+  /// }}}
+  /// SetTcpOffset {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetTcpOffset         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetTcpOffset         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetTcpOffset        : TIME;
+  /// }}}
+  /// GetTcpPose {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetTcpPose           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetTcpPose           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetTcpPose          : TIME;
+  /// }}}
+  /// GetFirmware {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetFirmware          : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetFirmware          : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetFirmware         : TIME;
+  /// }}}
+  /// GetJointEnableStatus {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetJointEnableStatus : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetJointEnableStatus : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetJointEnableStatus : TIME;
+  /// }}}
+  /// GetJointsEnableStatusList {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetJointsEnableStatusList : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetJointsEnableStatusList : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetJointsEnableStatusList : TIME;
+  /// }}}
+  /// GetFps {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetFps               : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetFps               : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetFps              : TIME;
+  /// }}}
+  /// IsOk {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseIsOk                 : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningIsOk                 : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeIsOk                : TIME;
+  /// }}}
+  /// GetDriverStates {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetDriverStates      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetDriverStates      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetDriverStates     : TIME;
+  /// }}}
+  /// GetMotorStates {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetMotorStates       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetMotorStates       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetMotorStates      : TIME;
+  /// }}}
+  /// GetLeaderJointAngles {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetLeaderJointAngles : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetLeaderJointAngles : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetLeaderJointAngles : TIME;
+  /// }}}
+  /// GetFlange2tcpPose {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetFlange2tcpPose    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetFlange2tcpPose    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetFlange2tcpPose   : TIME;
+  /// }}}
+  /// GetTcp2flangePose {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetTcp2flangePose    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetTcp2flangePose    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetTcp2flangePose   : TIME;
+  /// }}}
+  /// Fk {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseFk                   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningFk                   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeFk                  : TIME;
+  /// }}}
+  /// MoveMit {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveMit              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveMit              : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveMit             : TIME;
+  /// }}}
+  /// SetAutoMotionMode {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetAutoMotionMode    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetAutoMotionMode    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetAutoMotionMode   : TIME;
+  /// }}}
+  /// SetJointLimitsEnabled {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetJointLimitsEnabled : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetJointLimitsEnabled : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetJointLimitsEnabled : TIME;
+  /// }}}
+  /// SetNormalMode {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetNormalMode        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetNormalMode        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetNormalMode       : TIME;
+  /// }}}
+  /// SetLeaderMode {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetLeaderMode        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetLeaderMode        : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetLeaderMode       : TIME;
+  /// }}}
+  /// SetFollowerMode {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetFollowerMode      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetFollowerMode      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetFollowerMode     : TIME;
+  /// }}}
+  /// InitEffector {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseInitEffector         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningInitEffector         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeInitEffector        : TIME;
+  /// }}}
+  /// GripperDisable {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperDisable       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperDisable       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperDisable      : TIME;
+  /// }}}
+  /// GripperCalibrate {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperCalibrate     : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperCalibrate     : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperCalibrate    : TIME;
+  /// }}}
+  /// GripperMoveM {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperMoveM         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperMoveM         : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperMoveM        : TIME;
+  /// }}}
+  /// GripperMoveDeg {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperMoveDeg       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperMoveDeg       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperMoveDeg      : TIME;
+  /// }}}
+  /// GripperGetStatus {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperGetStatus     : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperGetStatus     : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperGetStatus    : TIME;
+  /// }}}
+  /// GripperGetCtrlStates {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperGetCtrlStates : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperGetCtrlStates : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperGetCtrlStates : TIME;
+  /// }}}
+  /// GripperSetTeachingParam {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperSetTeachingParam : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperSetTeachingParam : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperSetTeachingParam : TIME;
+  /// }}}
+  /// GripperGetTeachingParam {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGripperGetTeachingParam : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGripperGetTeachingParam : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGripperGetTeachingParam : TIME;
+  /// }}}
+  /// Revo2PositionCtrl {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseRevo2PositionCtrl    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningRevo2PositionCtrl    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeRevo2PositionCtrl   : TIME;
+  /// }}}
+  /// Revo2PositionTimeCtrl {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseRevo2PositionTimeCtrl : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningRevo2PositionTimeCtrl : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeRevo2PositionTimeCtrl : TIME;
+  /// }}}
+  /// Revo2GetHandStatus {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseRevo2GetHandStatus   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningRevo2GetHandStatus   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeRevo2GetHandStatus  : TIME;
+  /// }}}
+  /// Revo2GetFingerPos {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseRevo2GetFingerPos    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningRevo2GetFingerPos    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeRevo2GetFingerPos   : TIME;
+  /// }}}
+  /// Revo2GetFingerCurrent {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseRevo2GetFingerCurrent : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningRevo2GetFingerCurrent : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeRevo2GetFingerCurrent : TIME;
+  /// }}}
+  /// Revo2GetFingerSpd {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseRevo2GetFingerSpd    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningRevo2GetFingerSpd    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeRevo2GetFingerSpd   : TIME;
+  /// }}}
+  /// MoveCpvPos {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveCpvPos           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveCpvPos           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveCpvPos          : TIME;
+  /// }}}
+  /// MoveCpvVel {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseMoveCpvVel           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningMoveCpvVel           : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeMoveCpvVel          : TIME;
+  /// }}}
+  /// GetCpvPos {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvPos            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvPos            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvPos           : TIME;
+  /// }}}
+  /// GetCpvVel {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvVel            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvVel            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvVel           : TIME;
+  /// }}}
+  /// GetCpvAcc {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvAcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvAcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvAcc           : TIME;
+  /// }}}
+  /// GetCpvDcc {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvDcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvDcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvDcc           : TIME;
+  /// }}}
+  /// GetCpvCv {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvCv             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvCv             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvCv            : TIME;
+  /// }}}
+  /// GetCpvPp {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvPp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvPp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvPp            : TIME;
+  /// }}}
+  /// GetCpvKp {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvKp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvKp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvKp            : TIME;
+  /// }}}
+  /// GetCpvKi {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCpvKi             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCpvKi             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCpvKi            : TIME;
+  /// }}}
+  /// SetCpvAcc {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetCpvAcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetCpvAcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetCpvAcc           : TIME;
+  /// }}}
+  /// SetCpvDcc {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetCpvDcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetCpvDcc            : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetCpvDcc           : TIME;
+  /// }}}
+  /// SetCpvCv {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetCpvCv             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetCpvCv             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetCpvCv            : TIME;
+  /// }}}
+  /// SetCpvPp {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetCpvPp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetCpvPp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetCpvPp            : TIME;
+  /// }}}
+  /// SetCpvKp {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetCpvKp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetCpvKp             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetCpvKp            : TIME;
+  /// }}}
+  /// SetCpvKi {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetCpvKi             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetCpvKi             : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetCpvKi            : TIME;
+  /// }}}
+  /// GetJointAngleVelLimits {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetJointAngleVelLimits : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetJointAngleVelLimits : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetJointAngleVelLimits : TIME;
+  /// }}}
+  /// GetJointAccLimits {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetJointAccLimits    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetJointAccLimits    : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetJointAccLimits   : TIME;
+  /// }}}
+  /// GetFlangeVelAccLimits {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetFlangeVelAccLimits : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetFlangeVelAccLimits : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetFlangeVelAccLimits : TIME;
+  /// }}}
+  /// GetCrashProtectionRating {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseGetCrashProtectionRating : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningGetCrashProtectionRating : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeGetCrashProtectionRating : TIME;
+  /// }}}
+  /// CalibrateJoint {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseCalibrateJoint       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningCalibrateJoint       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeCalibrateJoint      : TIME;
+  /// }}}
+  /// ClearJointError {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseClearJointError      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningClearJointError      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeClearJointError     : TIME;
+  /// }}}
+  /// SetJointAngleVelLimits {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetJointAngleVelLimits  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetJointAngleVelLimits  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetJointAngleVelLimits : TIME;
+  /// }}}
+  /// SetJointAccLimits {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetJointAccLimits       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetJointAccLimits       : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetJointAccLimits      : TIME;
+  /// }}}
+  /// SetFlangeVelAccLimits {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetFlangeVelAccLimits   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetFlangeVelAccLimits   : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetFlangeVelAccLimits  : TIME;
+  /// }}}
+  /// SetCrashProtectionRating {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSetCrashProtectionRating : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSetCrashProtectionRating : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSetCrashProtectionRating : TIME;
+  /// }}}
+  /// Jog {{{
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseJog  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningJog  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeJog : TIME;
+  /// }}}
+END_VAR
+
+
+  
+  
+////<END_OES_CODE>}}}
+
+
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// rising edge of any manual function of this unit
+  _manStartR : R_TRIG;
+  /// reference to unit of this extension
+  _rUnit     : REFERENCE TO AgilexNeroUnit;
+  /// stepping variable for case chain of manual functions
+  _step      : DWORD;        
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+]]></ST>
+    </Implementation>
+    <Method Name="ManCalibrateJoint" Id="{f96153bd-843e-4b8f-a508-d89369532493}">
+      <Declaration><![CDATA[/// Start manual function CalibrateJoint
+METHOD PROTECTED ManCalibrateJoint : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManCalibrateJoint := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.CalibrateJoint := ParCmd.CalibrateJoint;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.CALIBRATE_JOINT;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeCalibrateJoint := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute     := FALSE;
+     _step              := 0;
+      ManCalibrateJoint := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManClearJointError" Id="{65276194-1401-496a-b18f-56dea6cbb9df}">
+      <Declaration><![CDATA[/// Start manual function ClearJointError
+METHOD PROTECTED ManClearJointError : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManClearJointError := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.ClearJointError := ParCmd.ClearJointError;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.CLEAR_JOINT_ERROR;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeClearJointError := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute      := FALSE;
+     _step               := 0;
+      ManClearJointError := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManConnect" Id="{edc58ae6-a07d-4498-8897-f2c129680cb6}">
+      <Declaration><![CDATA[/// Start manual function Connect
+METHOD PROTECTED ManConnect : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManConnect := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.ConnectArm := ParCmd.ConnectArm;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.CONNECT;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeConnect := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManConnect    := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManDisable" Id="{88e85e56-b97f-4a73-982a-5dbe81a2f538}">
+      <Declaration><![CDATA[/// Start manual function Disable
+METHOD PROTECTED ManDisable : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManDisable := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Disable := ParCmd.Disable;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.DISABLE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeDisable := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManDisable    := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManDisconnect" Id="{46c0899b-b179-4f94-aba9-9ba9d2945dff}">
+      <Declaration><![CDATA[/// Start manual function Disconnect
+METHOD PROTECTED ManDisconnect : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManDisconnect := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.DisconnectArm := ParCmd.DisconnectArm;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.DISCONNECT;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeDisconnect := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManDisconnect := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManEnable" Id="{58edf7bb-1a78-403f-8baa-4c0f16e215dd}">
+      <Declaration><![CDATA[/// Start manual function Enable
+METHOD PROTECTED ManEnable : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManEnable := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Enable := ParCmd.Enable;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.ENABLE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeEnable := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManEnable     := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManEStop" Id="{004314e3-77f0-4751-8e71-37072c881e89}">
+      <Declaration><![CDATA[/// Start manual function EStop
+METHOD PROTECTED ManEStop : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManEStop := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.EStop := ParCmd.EStop;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.E_STOP;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeEStop := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManEStop      := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManFk" Id="{ce4ccc6f-7d95-4c2b-943f-0eb12c3d6197}">
+      <Declaration><![CDATA[/// Start manual function Fk
+METHOD PROTECTED ManFk : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManFk := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Fk := ParCmd.Fk;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.FK;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeFk := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManFk         := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetArmStatus" Id="{e764ec9e-2380-431f-9bfc-e82b69722c1c}">
+      <Declaration><![CDATA[/// Start manual function GetArmStatus
+METHOD PROTECTED ManGetArmStatus : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetArmStatus := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetArmStatus := ParCmd.GetArmStatus;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_ARM_STATUS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetArmStatus := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute   := FALSE;
+     _step            := 0;
+      ManGetArmStatus := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCommandState" Id="{7b2d5a56-57bb-4bac-bbc8-355b744743c7}">
+      <Declaration><![CDATA[/// Start manual function GetCommandState
+METHOD PROTECTED ManGetCommandState : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCommandState := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCommandState := ParCmd.GetCommandState;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_COMMAND_STATE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCommandState := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute      := FALSE;
+     _step               := 0;
+      ManGetCommandState := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetConfig" Id="{ed0d5773-d4ab-44f0-ae5e-b1da617e55aa}">
+      <Declaration><![CDATA[/// Start manual function GetConfig
+METHOD PROTECTED ManGetConfig : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetConfig := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetConfig := ParCmd.GetConfig;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CONFIG;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetConfig := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetConfig  := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvAcc" Id="{facee8bd-7d2b-4635-ad62-bf1486c0f8e9}">
+      <Declaration><![CDATA[/// Start manual function GetCpvAcc
+METHOD PROTECTED ManGetCpvAcc : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvAcc := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvAcc := ParCmd.GetCpvAcc;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_ACC;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvAcc := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvAcc  := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvCv" Id="{a2649c6a-2c3b-49dd-8535-e53a1f337d8f}">
+      <Declaration><![CDATA[/// Start manual function GetCpvCv
+METHOD PROTECTED ManGetCpvCv : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvCv := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvCv := ParCmd.GetCpvCv;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_CV;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvCv := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvCv   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvDcc" Id="{6868b0b8-9aa6-40f0-9215-2fb2ff56ed11}">
+      <Declaration><![CDATA[/// Start manual function GetCpvDcc
+METHOD PROTECTED ManGetCpvDcc : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvDcc := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvDcc := ParCmd.GetCpvDcc;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_DCC;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvDcc := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvDcc  := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvKi" Id="{09502b30-0ad4-4e60-9a71-193b9b16234d}">
+      <Declaration><![CDATA[/// Start manual function GetCpvKi
+METHOD PROTECTED ManGetCpvKi : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvKi := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvKi := ParCmd.GetCpvKi;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_KI;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvKi := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvKi   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvKp" Id="{bcb382bc-bf1d-4152-9b1c-14414c4255d3}">
+      <Declaration><![CDATA[/// Start manual function GetCpvKp
+METHOD PROTECTED ManGetCpvKp : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvKp := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvKp := ParCmd.GetCpvKp;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_KP;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvKp := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvKp   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvPos" Id="{8ebb8d3c-1ba0-47cf-b428-ccdc5c866535}">
+      <Declaration><![CDATA[/// Start manual function GetCpvPos
+METHOD PROTECTED ManGetCpvPos : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvPos := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvPos := ParCmd.GetCpvPos;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_POS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvPos := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvPos  := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvPp" Id="{579e80a8-64c6-43f7-8163-c2924d115b85}">
+      <Declaration><![CDATA[/// Start manual function GetCpvPp
+METHOD PROTECTED ManGetCpvPp : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvPp := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvPp := ParCmd.GetCpvPp;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_PP;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvPp := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvPp   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCpvVel" Id="{955c27a2-93d7-48dd-89bb-206d37b0257e}">
+      <Declaration><![CDATA[/// Start manual function GetCpvVel
+METHOD PROTECTED ManGetCpvVel : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCpvVel := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCpvVel := ParCmd.GetCpvVel;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CPV_VEL;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCpvVel := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetCpvVel  := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetCrashProtectionRating" Id="{d4c7ca91-54b8-402d-b370-5c41371433a7}">
+      <Declaration><![CDATA[/// Start manual function GetCrashProtectionRating
+METHOD PROTECTED ManGetCrashProtectionRating : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetCrashProtectionRating := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetCrashProtectionRating := ParCmd.GetCrashProtectionRating;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_CRASH_PROTECTION_RATING;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetCrashProtectionRating := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute               := FALSE;
+     _step                        := 0;
+      ManGetCrashProtectionRating := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetDriverStates" Id="{7be44707-5b21-4b45-90c3-408a1b5f514f}">
+      <Declaration><![CDATA[/// Start manual function GetDriverStates
+METHOD PROTECTED ManGetDriverStates : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetDriverStates := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetDriverStates := ParCmd.GetDriverStates;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_DRIVER_STATES;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetDriverStates := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute      := FALSE;
+     _step               := 0;
+      ManGetDriverStates := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetFirmware" Id="{94a20ef0-bcab-4b04-89d5-476542901e9a}">
+      <Declaration><![CDATA[/// Start manual function GetFirmware
+METHOD PROTECTED ManGetFirmware : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetFirmware := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetFirmware := ParCmd.GetFirmware;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_FIRMWARE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetFirmware := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute  := FALSE;
+     _step           := 0;
+      ManGetFirmware := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetFlange2tcpPose" Id="{54c58d55-c846-48d8-8d9d-6de85294640b}">
+      <Declaration><![CDATA[/// Start manual function GetFlange2tcpPose
+METHOD PROTECTED ManGetFlange2tcpPose : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetFlange2tcpPose := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetFlange2tcpPose := ParCmd.GetFlange2tcpPose;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_FLANGE2TCP_POSE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetFlange2tcpPose := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManGetFlange2tcpPose := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetFlangePose" Id="{9bcff9cd-2cfd-40d9-8e38-6e799d8e263b}">
+      <Declaration><![CDATA[/// Start manual function GetFlangePose
+METHOD PROTECTED ManGetFlangePose : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetFlangePose := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetFlangePose := ParCmd.GetFlangePose;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_FLANGE_POSE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetFlangePose := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute    := FALSE;
+     _step             := 0;
+      ManGetFlangePose := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetFlangeVelAccLimits" Id="{66bd031e-1afe-4745-84a9-2b3d52b19049}">
+      <Declaration><![CDATA[/// Start manual function GetFlangeVelAccLimits
+METHOD PROTECTED ManGetFlangeVelAccLimits : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetFlangeVelAccLimits := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetFlangeVelAccLimits := ParCmd.GetFlangeVelAccLimits;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_FLANGE_VEL_ACC_LIMITS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetFlangeVelAccLimits := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute            := FALSE;
+     _step                     := 0;
+      ManGetFlangeVelAccLimits := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetFps" Id="{51a50b3b-9f2f-4940-b758-51c933e45321}">
+      <Declaration><![CDATA[/// Start manual function GetFps
+METHOD PROTECTED ManGetFps : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetFps := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetFps := ParCmd.GetFps;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_FPS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetFps := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetFps     := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetJointAccLimits" Id="{b4f2a45e-2c43-4fdb-aa56-e4dd91b90e68}">
+      <Declaration><![CDATA[/// Start manual function GetJointAccLimits
+METHOD PROTECTED ManGetJointAccLimits : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetJointAccLimits := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetJointAccLimits := ParCmd.GetJointAccLimits;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_JOINT_ACC_LIMITS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetJointAccLimits := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManGetJointAccLimits := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetJointAngles" Id="{11ecbaf6-d9e8-49c2-8e1a-a7a73d6448ba}">
+      <Declaration><![CDATA[/// Start manual function GetJointAngles
+METHOD PROTECTED ManGetJointAngles : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetJointAngles := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetJointAngles := ParCmd.GetJointAngles;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_JOINT_ANGLES;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetJointAngles := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute     := FALSE;
+     _step              := 0;
+      ManGetJointAngles := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetJointAngleVelLimits" Id="{009746d0-c14a-4c07-ac2d-cfefa1ff5fa7}">
+      <Declaration><![CDATA[/// Start manual function GetJointAngleVelLimits
+METHOD PROTECTED ManGetJointAngleVelLimits : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetJointAngleVelLimits := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetJointAngleVelLimits := ParCmd.GetJointAngleVelLimits;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_JOINT_ANGLE_VEL_LIMITS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetJointAngleVelLimits := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute             := FALSE;
+     _step                      := 0;
+      ManGetJointAngleVelLimits := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetJointEnableStatus" Id="{ba1022a5-cdd6-4470-8e9b-49b69185641d}">
+      <Declaration><![CDATA[/// Start manual function GetJointEnableStatus
+METHOD PROTECTED ManGetJointEnableStatus : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetJointEnableStatus := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetJointEnableStatus := ParCmd.GetJointEnableStatus;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_JOINT_ENABLE_STATUS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetJointEnableStatus := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute           := FALSE;
+     _step                    := 0;
+      ManGetJointEnableStatus := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetJointsEnableStatusList" Id="{94961af5-d818-4aab-9712-1e3b528608cb}">
+      <Declaration><![CDATA[/// Start manual function GetJointsEnableStatusList
+METHOD PROTECTED ManGetJointsEnableStatusList : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetJointsEnableStatusList := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetJointsEnableStatusList := ParCmd.GetJointsEnableStatusList;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_JOINTS_ENABLE_STATUS_LIST;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetJointsEnableStatusList := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute                := FALSE;
+     _step                         := 0;
+      ManGetJointsEnableStatusList := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetLeaderJointAngles" Id="{ef81fb3a-7257-45aa-944b-3e35e4e78d62}">
+      <Declaration><![CDATA[/// Start manual function GetLeaderJointAngles
+METHOD PROTECTED ManGetLeaderJointAngles : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetLeaderJointAngles := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetLeaderJointAngles := ParCmd.GetLeaderJointAngles;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_LEADER_JOINT_ANGLES;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetLeaderJointAngles := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute           := FALSE;
+     _step                    := 0;
+      ManGetLeaderJointAngles := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetMotorStates" Id="{ca0dd870-13f7-4ce9-99e5-6b9d463fe236}">
+      <Declaration><![CDATA[/// Start manual function GetMotorStates
+METHOD PROTECTED ManGetMotorStates : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetMotorStates := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetMotorStates := ParCmd.GetMotorStates;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_MOTOR_STATES;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetMotorStates := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute     := FALSE;
+     _step              := 0;
+      ManGetMotorStates := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetTcp2flangePose" Id="{5a675bbd-1c10-4cdc-89ec-5ce1f757bd9a}">
+      <Declaration><![CDATA[/// Start manual function GetTcp2flangePose
+METHOD PROTECTED ManGetTcp2flangePose : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetTcp2flangePose := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetTcp2flangePose := ParCmd.GetTcp2flangePose;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_TCP2FLANGE_POSE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetTcp2flangePose := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManGetTcp2flangePose := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetTcpPose" Id="{30e7f502-5c9c-48d2-84fa-7f0571c72ce4}">
+      <Declaration><![CDATA[/// Start manual function GetTcpPose
+METHOD PROTECTED ManGetTcpPose : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetTcpPose := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetTcpPose := ParCmd.GetTcpPose;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_TCP_POSE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetTcpPose := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetTcpPose := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGetVersion" Id="{dcf4ad9e-6df2-4d98-aa53-712407a5fbfd}">
+      <Declaration><![CDATA[/// Start manual function GetVersion
+METHOD PROTECTED ManGetVersion : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGetVersion := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GetVersion := ParCmd.GetVersion;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GET_VERSION;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGetVersion := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManGetVersion := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperCalibrate" Id="{73a6c7c7-d47b-4f90-b893-05ebb4bd47a6}">
+      <Declaration><![CDATA[/// Start manual function GripperCalibrate
+METHOD PROTECTED ManGripperCalibrate : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperCalibrate := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperCalibrate := ParCmd.GripperCalibrate;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_CALIBRATE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperCalibrate := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute       := FALSE;
+     _step                := 0;
+      ManGripperCalibrate := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperDisable" Id="{266c923a-ff88-4725-8bac-0b73ac1bc392}">
+      <Declaration><![CDATA[/// Start manual function GripperDisable
+METHOD PROTECTED ManGripperDisable : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperDisable := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperDisable := ParCmd.GripperDisable;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_DISABLE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperDisable := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute     := FALSE;
+     _step              := 0;
+      ManGripperDisable := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperGetCtrlStates" Id="{d36e266c-68a5-4264-905d-9a942a136ed7}">
+      <Declaration><![CDATA[/// Start manual function GripperGetCtrlStates
+METHOD PROTECTED ManGripperGetCtrlStates : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperGetCtrlStates := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperGetCtrlStates := ParCmd.GripperGetCtrlStates;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_GET_CTRL_STATES;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperGetCtrlStates := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute           := FALSE;
+     _step                    := 0;
+      ManGripperGetCtrlStates := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperGetStatus" Id="{36e3f699-754b-40ce-832c-1db843f66c98}">
+      <Declaration><![CDATA[/// Start manual function GripperGetStatus
+METHOD PROTECTED ManGripperGetStatus : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperGetStatus := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperGetStatus := ParCmd.GripperGetStatus;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_GET_STATUS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperGetStatus := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute       := FALSE;
+     _step                := 0;
+      ManGripperGetStatus := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperGetTeachingParam" Id="{e7cee7dd-9831-4356-8fd3-31f5129cda40}">
+      <Declaration><![CDATA[/// Start manual function GripperGetTeachingParam
+METHOD PROTECTED ManGripperGetTeachingParam : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperGetTeachingParam := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperGetTeachingParam := ParCmd.GripperGetTeachingParam;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_GET_TEACHING_PARAM;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperGetTeachingParam := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute              := FALSE;
+     _step                       := 0;
+      ManGripperGetTeachingParam := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperMoveDeg" Id="{6285d3a8-a342-436c-9a7a-37afda9e7853}">
+      <Declaration><![CDATA[/// Start manual function GripperMoveDeg
+METHOD PROTECTED ManGripperMoveDeg : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperMoveDeg := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperMoveDeg := ParCmd.GripperMoveDeg;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_MOVE_DEG;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperMoveDeg := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute     := FALSE;
+     _step              := 0;
+      ManGripperMoveDeg := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperMoveM" Id="{4c3eb0e4-71fe-47dd-ad5c-2df443d83161}">
+      <Declaration><![CDATA[/// Start manual function GripperMoveM
+METHOD PROTECTED ManGripperMoveM : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperMoveM := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperMoveM := ParCmd.GripperMoveM;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_MOVE_M;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperMoveM := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute   := FALSE;
+     _step            := 0;
+      ManGripperMoveM := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManGripperSetTeachingParam" Id="{86000f7e-0690-4a41-ae71-92fe8d7e3d25}">
+      <Declaration><![CDATA[/// Start manual function GripperSetTeachingParam
+METHOD PROTECTED ManGripperSetTeachingParam : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManGripperSetTeachingParam := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.GripperSetTeachingParam := ParCmd.GripperSetTeachingParam;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.GRIPPER_SET_TEACHING_PARAM;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeGripperSetTeachingParam := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute              := FALSE;
+     _step                       := 0;
+      ManGripperSetTeachingParam := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManInitCom" Id="{1e9a2cda-3ee9-4054-8f29-84654f3fd34e}">
+      <Declaration><![CDATA[/// Start manual function InitCom
+METHOD PROTECTED ManInitCom : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManInitCom := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.InitCom := ParCmd.InitCom;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.INIT_COM;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeInitCom := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManInitCom    := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManInitEffector" Id="{f05f9670-20ea-44f2-ad19-4450344d23f6}">
+      <Declaration><![CDATA[/// Start manual function InitEffector
+METHOD PROTECTED ManInitEffector : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManInitEffector := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.InitEffector := ParCmd.InitEffector;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.INIT_EFFECTOR;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeInitEffector := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute   := FALSE;
+     _step            := 0;
+      ManInitEffector := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManIsOk" Id="{b2465b0f-7fd4-4c6b-8ba2-773724c8dc51}">
+      <Declaration><![CDATA[/// Start manual function IsOk
+METHOD PROTECTED ManIsOk : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManIsOk := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.IsOk := ParCmd.IsOk;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.IS_OK;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeIsOk := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManIsOk       := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManJog" Id="{73c414e0-2a2a-4541-bc21-c7a558bdc3e5}">
+      <Declaration><![CDATA[/// Start manual function Fk
+METHOD PROTECTED ManJog : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManJog := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0:
+     JogCtrl.Stop  := FALSE;
+     ExecJog := FALSE;
+     
+     // Apply parameter
+    _rUnit.ParCmd.MoveL.X  := OutImm.CartesianPos.X;
+    _rUnit.ParCmd.MoveL.Y  := OutImm.CartesianPos.Y;
+    _rUnit.ParCmd.MoveL.Z  := OutImm.CartesianPos.Z;
+    _rUnit.ParCmd.MoveL.Rx := OutImm.CartesianPos.Rx;
+    _rUnit.ParCmd.MoveL.Ry := OutImm.CartesianPos.Ry;
+    _rUnit.ParCmd.MoveL.Rz := OutImm.CartesianPos.Rz;
+  
+    IF ( JogCtrl.X_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.X_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.X := OutImm.CartesianPos.X + JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.X_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.X_Minus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.X := OutImm.CartesianPos.X - JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.Y_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Y_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Y := OutImm.CartesianPos.Y + JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.Y_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Y_Minus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Y := OutImm.CartesianPos.Y - JogCtrl.StepLinear;
+    END_IF
+    
+    IF ( JogCtrl.Z_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Z_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Z := OutImm.CartesianPos.Z + JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.Z_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Z_Minus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Z := OutImm.CartesianPos.Z - JogCtrl.StepLinear;
+    END_IF
+    
+    IF ( JogCtrl.Rx_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Rx_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Rx := OutImm.CartesianPos.Rx + JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.Rx_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Rx_Minus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Rx := OutImm.CartesianPos.Rx - JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.Ry_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Ry_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Ry := OutImm.CartesianPos.Ry + JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.Ry_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Ry_Minus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Ry := OutImm.CartesianPos.Ry - JogCtrl.StepLinear;
+    END_IF
+    
+    IF ( JogCtrl.Rz_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Rz_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Rz := OutImm.CartesianPos.Rz + JogCtrl.StepLinear;
+    END_IF
+
+    IF ( JogCtrl.Rz_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.Rz_Minus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_L;
+      // apply target position
+     _rUnit.ParCmd.MoveL.Rz := OutImm.CartesianPos.Rz - JogCtrl.StepLinear;
+    END_IF
+
+    
+    
+    _rUnit.ParCmd.MoveJ.j1  := OutImm.JointPosition.J1;
+    _rUnit.ParCmd.MoveJ.j2  := OutImm.JointPosition.J2;
+    _rUnit.ParCmd.MoveJ.j3  := OutImm.JointPosition.J3;
+    _rUnit.ParCmd.MoveJ.j4  := OutImm.JointPosition.J4;
+    _rUnit.ParCmd.MoveJ.j5  := OutImm.JointPosition.J5;
+    _rUnit.ParCmd.MoveJ.j6  := OutImm.JointPosition.J6;
+    _rUnit.ParCmd.MoveJ.j7  := OutImm.JointPosition.J7;
+
+    IF ( JogCtrl.J1_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J1_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j1 := OutImm.JointPosition.J1 + JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J1_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J1_Minus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j1 := OutImm.JointPosition.J1 - JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J2_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J2_Plus := FALSE;        
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j2 := OutImm.JointPosition.J2 + JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J2_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J2_Minus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j2 := OutImm.JointPosition.J2 - JogCtrl.StepJoint;
+    END_IF
+    
+    IF ( JogCtrl.J3_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J3_Plus := FALSE;
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j3 := OutImm.JointPosition.J3 + JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J3_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J3_Minus := FALSE;        
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j3 := OutImm.JointPosition.J3 - JogCtrl.StepJoint;
+    END_IF
+    
+    IF ( JogCtrl.J4_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J4_Plus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j4 := OutImm.JointPosition.J4 + JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J4_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J4_Minus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j4 := OutImm.JointPosition.J4 - JogCtrl.StepJoint;
+    END_IF
+    
+    IF ( JogCtrl.J5_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J5_Plus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j5 := OutImm.JointPosition.J5 + JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J5_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J5_Minus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j5 := OutImm.JointPosition.J5 - JogCtrl.StepJoint;
+    END_IF
+    
+    IF ( JogCtrl.J6_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J6_Plus := FALSE;        
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j6 := OutImm.JointPosition.J6 + JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J6_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J6_Minus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j6 := OutImm.JointPosition.J6 - JogCtrl.StepJoint;
+    END_IF
+    
+    IF ( JogCtrl.J7_Plus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J7_Plus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j7 := OutImm.JointPosition.J7 + JogCtrl.StepJoint;
+    END_IF
+
+    IF ( JogCtrl.J7_Minus) 
+    THEN
+      // Reset jog flag
+      JogCtrl.J7_Minus := FALSE;    
+      // apply move mode
+     _rUnit.Command := AgilexNeroCmd.MOVE_J;
+      // apply target position
+     _rUnit.ParCmd.MoveJ.j7 := OutImm.JointPosition.J7 - JogCtrl.StepJoint;
+    END_IF
+    
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: IF ( _rUnit.ExecState = OpconExecState.READY )
+     THEN
+      // Start command
+      _rUnit.Execute := TRUE;
+      _manStartTime  := TIME();
+      _step          := _step + 1;
+     END_IF
+
+  2: // Wait until finished
+    ExecTimeJog := TIME() - _manStartTime;
+    
+    IF ( _rUnit.ExecState <> OpConExecState.RUNNING ) 
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManJog         := OK;
+    END_IF
+END_CASE
+
+// Stop Jogging
+IF ( Cancel ) // OR ( JogCtrl.Stop )
+THEN
+  JogCtrl.Stop  := FALSE;
+ _rUnit.Execute := FALSE;
+ _step          := 0;
+  ManJog        := OK;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveC" Id="{b71ccf8b-bdd0-47c0-a79d-845f8af4174d}">
+      <Declaration><![CDATA[/// Start manual function MoveC
+METHOD PROTECTED ManMoveC : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveC := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveC := ParCmd.MoveC;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_C;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveC := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveC      := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveCpvPos" Id="{c86c55f1-0940-41a0-a591-14493b06bc0d}">
+      <Declaration><![CDATA[/// Start manual function MoveCpvPos
+METHOD PROTECTED ManMoveCpvPos : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveCpvPos := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveCpvPos := ParCmd.MoveCpvPos;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_CPV_POS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveCpvPos := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveCpvPos := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveCpvVel" Id="{fc9bb59a-4fff-4027-9305-b973b0723748}">
+      <Declaration><![CDATA[/// Start manual function MoveCpvVel
+METHOD PROTECTED ManMoveCpvVel : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveCpvVel := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveCpvVel := ParCmd.MoveCpvVel;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_CPV_VEL;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveCpvVel := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveCpvVel := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveJ" Id="{6eeebfcf-e862-4814-aec4-3212ebfd1fb3}">
+      <Declaration><![CDATA[/// Start manual function MoveJ
+METHOD PROTECTED ManMoveJ : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveJ := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveJ := ParCmd.MoveJ;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_J;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveJ := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveJ      := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveJs" Id="{f943a55b-8a6c-4b12-afd4-a050234a7876}">
+      <Declaration><![CDATA[/// Start manual function MoveJs
+METHOD PROTECTED ManMoveJs : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveJs := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveJs := ParCmd.MoveJs;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_JS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveJs := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveJs     := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveL" Id="{65de1fed-dc76-4676-83b4-dd813a5b514e}">
+      <Declaration><![CDATA[/// Start manual function MoveL
+METHOD PROTECTED ManMoveL : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveL := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveL := ParCmd.MoveL;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_L;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveL := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveL      := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveMit" Id="{47789565-99d4-49b4-bda1-5b58cd0d614e}">
+      <Declaration><![CDATA[/// Start manual function MoveMit
+METHOD PROTECTED ManMoveMit : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveMit := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveMit := ParCmd.MoveMit;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_MIT;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveMit := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveMit    := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManMoveP" Id="{aaae65ba-2c7d-4879-bec4-52b1ccfc99af}">
+      <Declaration><![CDATA[/// Start manual function MoveP
+METHOD PROTECTED ManMoveP : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManMoveP := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.MoveP := ParCmd.MoveP;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.MOVE_P;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeMoveP := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManMoveP      := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManReset" Id="{23149c44-54b4-481a-adae-8db10db60206}">
+      <Declaration><![CDATA[/// Start manual function Reset
+METHOD PROTECTED ManReset : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManReset := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.ResetRobot := ParCmd.ResetRobot;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.RESET_ROBOT;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeReset := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManReset      := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManRevo2GetFingerCurrent" Id="{9e4ac780-cf37-4cc2-98e2-c3189797cfc6}">
+      <Declaration><![CDATA[/// Start manual function Revo2GetFingerCurrent
+METHOD PROTECTED ManRevo2GetFingerCurrent : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManRevo2GetFingerCurrent := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Revo2GetFingerCurrent := ParCmd.Revo2GetFingerCurrent;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.REVO2_GET_FINGER_CURRENT;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeRevo2GetFingerCurrent := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute            := FALSE;
+     _step                     := 0;
+      ManRevo2GetFingerCurrent := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManRevo2GetFingerPos" Id="{ff21fe22-e7cf-4f60-9bdc-3ef8de2138b9}">
+      <Declaration><![CDATA[/// Start manual function Revo2GetFingerPos
+METHOD PROTECTED ManRevo2GetFingerPos : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManRevo2GetFingerPos := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Revo2GetFingerPos := ParCmd.Revo2GetFingerPos;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.REVO2_GET_FINGER_POS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeRevo2GetFingerPos := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManRevo2GetFingerPos := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManRevo2GetFingerSpd" Id="{279ef7fa-1e2e-4a23-909f-2c6a9e9897b0}">
+      <Declaration><![CDATA[/// Start manual function Revo2GetFingerSpd
+METHOD PROTECTED ManRevo2GetFingerSpd : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManRevo2GetFingerSpd := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Revo2GetFingerSpd := ParCmd.Revo2GetFingerSpd;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.REVO2_GET_FINGER_SPD;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeRevo2GetFingerSpd := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManRevo2GetFingerSpd := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManRevo2GetHandStatus" Id="{19d3e270-cc3a-4791-9782-779a7c30321e}">
+      <Declaration><![CDATA[/// Start manual function Revo2GetHandStatus
+METHOD PROTECTED ManRevo2GetHandStatus : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManRevo2GetHandStatus := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Revo2GetHandStatus := ParCmd.Revo2GetHandStatus;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.REVO2_GET_HAND_STATUS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeRevo2GetHandStatus := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute         := FALSE;
+     _step                  := 0;
+      ManRevo2GetHandStatus := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManRevo2PositionCtrl" Id="{9174aa41-b5f4-4912-a7b7-51c0143af371}">
+      <Declaration><![CDATA[/// Start manual function Revo2PositionCtrl
+METHOD PROTECTED ManRevo2PositionCtrl : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManRevo2PositionCtrl := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Revo2PositionCtrl := ParCmd.Revo2PositionCtrl;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.REVO2_POSITION_CTRL;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeRevo2PositionCtrl := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManRevo2PositionCtrl := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManRevo2PositionTimeCtrl" Id="{ad50cbd5-d842-4d58-bc13-541c7563612d}">
+      <Declaration><![CDATA[/// Start manual function Revo2PositionTimeCtrl
+METHOD PROTECTED ManRevo2PositionTimeCtrl : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManRevo2PositionTimeCtrl := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.Revo2PositionTimeCtrl := ParCmd.Revo2PositionTimeCtrl;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.REVO2_POSITION_TIME_CTRL;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeRevo2PositionTimeCtrl := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute            := FALSE;
+     _step                     := 0;
+      ManRevo2PositionTimeCtrl := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetAutoMotionMode" Id="{3a64f38b-2a89-4ed1-ad95-c1e840c62b80}">
+      <Declaration><![CDATA[/// Start manual function SetAutoMotionMode
+METHOD PROTECTED ManSetAutoMotionMode : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetAutoMotionMode := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetAutoMotionMode := ParCmd.SetAutoMotionMode;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_AUTO_MOTION_MODE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetAutoMotionMode := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManSetAutoMotionMode := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetCpvAcc" Id="{4926bd94-0051-4a66-9529-0c8ae0da0a14}">
+      <Declaration><![CDATA[/// Start manual function SetCpvAcc
+METHOD PROTECTED ManSetCpvAcc : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetCpvAcc := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetCpvAcc := ParCmd.SetCpvAcc;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_CPV_ACC;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetCpvAcc := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManSetCpvAcc  := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetCpvCv" Id="{1db7966e-738f-4825-a550-5ce93d9cb39f}">
+      <Declaration><![CDATA[/// Start manual function SetCpvCv
+METHOD PROTECTED ManSetCpvCv : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetCpvCv := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetCpvCv := ParCmd.SetCpvCv;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_CPV_CV;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetCpvCv := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManSetCpvCv   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetCpvDcc" Id="{322290e2-3b79-4c43-9200-18136ed567de}">
+      <Declaration><![CDATA[/// Start manual function SetCpvDcc
+METHOD PROTECTED ManSetCpvDcc : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetCpvDcc := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetCpvDcc := ParCmd.SetCpvDcc;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_CPV_DCC;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetCpvDcc := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManSetCpvDcc  := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetCpvKi" Id="{8d86bf86-174b-436d-8c87-68a108d8c6b6}">
+      <Declaration><![CDATA[/// Start manual function SetCpvKi
+METHOD PROTECTED ManSetCpvKi : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetCpvKi := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetCpvKi := ParCmd.SetCpvKi;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_CPV_KI;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetCpvKi := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManSetCpvKi   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetCpvKp" Id="{a0afc4c0-4fe5-4cbd-b6de-7bd731405e89}">
+      <Declaration><![CDATA[/// Start manual function SetCpvKp
+METHOD PROTECTED ManSetCpvKp : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetCpvKp := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetCpvKp := ParCmd.SetCpvKp;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_CPV_KP;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetCpvKp := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManSetCpvKp   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetCpvPp" Id="{6cd47553-fce6-4d72-b3ed-709d4635f86e}">
+      <Declaration><![CDATA[/// Start manual function SetCpvPp
+METHOD PROTECTED ManSetCpvPp : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetCpvPp := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetCpvPp := ParCmd.SetCpvPp;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_CPV_PP;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetCpvPp := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute := FALSE;
+     _step          := 0;
+      ManSetCpvPp   := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetCrashProtectionRating" Id="{636f2a9b-6312-43f8-9852-b4b90ed5d028}">
+      <Declaration><![CDATA[/// Start manual function SetCrashProtectionRating
+METHOD PROTECTED ManSetCrashProtectionRating : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetCrashProtectionRating := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetCrashProtectionRating := ParCmd.SetCrashProtectionRating;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_CRASH_PROTECTION_RATING;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetCrashProtectionRating := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute               := FALSE;
+     _step                        := 0;
+      ManSetCrashProtectionRating := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetFlangeVelAccLimits" Id="{e832db5c-89c3-474e-8ade-afcc8871bfb3}">
+      <Declaration><![CDATA[/// Start manual function SetFlangeVelAccLimits
+METHOD PROTECTED ManSetFlangeVelAccLimits : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetFlangeVelAccLimits := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetFlangeVelAccLimits := ParCmd.SetFlangeVelAccLimits;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_FLANGE_VEL_ACC_LIMITS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetFlangeVelAccLimits := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute            := FALSE;
+     _step                     := 0;
+      ManSetFlangeVelAccLimits := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetFollowerMode" Id="{b6319668-1247-4375-89ff-cc9dbc2e4086}">
+      <Declaration><![CDATA[/// Start manual function SetFollowerMode
+METHOD PROTECTED ManSetFollowerMode : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetFollowerMode := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetFollowerMode := ParCmd.SetFollowerMode;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_FOLLOWER_MODE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetFollowerMode := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute      := FALSE;
+     _step               := 0;
+      ManSetFollowerMode := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetJointAccLimits" Id="{d58b5063-5a41-4225-ad91-181bcc1e3a94}">
+      <Declaration><![CDATA[/// Start manual function SetJointAccLimits
+METHOD PROTECTED ManSetJointAccLimits : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetJointAccLimits := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetJointAccLimits := ParCmd.SetJointAccLimits;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_JOINT_ACC_LIMITS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetJointAccLimits := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute        := FALSE;
+     _step                 := 0;
+      ManSetJointAccLimits := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetJointAngleVelLimits" Id="{16270b14-31f7-4275-8235-e3fc550f0a25}">
+      <Declaration><![CDATA[/// Start manual function SetJointAngleVelLimits
+METHOD PROTECTED ManSetJointAngleVelLimits : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetJointAngleVelLimits := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetJointAngleVelLimits := ParCmd.SetJointAngleVelLimits;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_JOINT_ANGLE_VEL_LIMITS;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetJointAngleVelLimits := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute             := FALSE;
+     _step                      := 0;
+      ManSetJointAngleVelLimits := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetJointLimitsEnabled" Id="{b83e5a12-b9e4-4095-8b11-fa1c33b7614b}">
+      <Declaration><![CDATA[/// Start manual function SetJointLimitsEnabled
+METHOD PROTECTED ManSetJointLimitsEnabled : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetJointLimitsEnabled := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetJointLimitsEnabled := ParCmd.SetJointLimitsEnabled;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_JOINT_LIMITS_ENABLED;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetJointLimitsEnabled := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute            := FALSE;
+     _step                     := 0;
+      ManSetJointLimitsEnabled := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetLeaderMode" Id="{b9adf99a-f575-475c-abf0-f61c610a492b}">
+      <Declaration><![CDATA[/// Start manual function SetLeaderMode
+METHOD PROTECTED ManSetLeaderMode : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetLeaderMode := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetLeaderMode := ParCmd.SetLeaderMode;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_LEADER_MODE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetLeaderMode := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute    := FALSE;
+     _step             := 0;
+      ManSetLeaderMode := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetMotionMode" Id="{810b0be3-a05f-48e2-ae94-1b1ddbb9a3b1}">
+      <Declaration><![CDATA[/// Start manual function SetMotionMode
+METHOD PROTECTED ManSetMotionMode : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetMotionMode := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetMotionMode := ParCmd.SetMotionMode;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_MOTION_MODE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetMotionMode := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute    := FALSE;
+     _step             := 0;
+      ManSetMotionMode := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetNormalMode" Id="{9d830099-91cf-4606-93e8-49a1120c02b4}">
+      <Declaration><![CDATA[/// Start manual function SetNormalMode
+METHOD PROTECTED ManSetNormalMode : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetNormalMode := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetNormalMode := ParCmd.SetNormalMode;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_NORMAL_MODE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetNormalMode := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute    := FALSE;
+     _step             := 0;
+      ManSetNormalMode := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetSpeedPercent" Id="{75d2c584-c01a-4e0c-8f6f-2e7649a21543}">
+      <Declaration><![CDATA[/// Start manual function SetSpeedPercent
+METHOD PROTECTED ManSetSpeedPercent : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetSpeedPercent := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetSpeedPercent := ParCmd.SetSpeedPercent;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_SPEED_PERCENT;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetSpeedPercent := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute      := FALSE;
+     _step               := 0;
+      ManSetSpeedPercent := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSetTcpOffset" Id="{b16578b9-1bb8-44ff-821c-95a85fe6ff83}">
+      <Declaration><![CDATA[/// Start manual function SetTcpOffset
+METHOD PROTECTED ManSetTcpOffset : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSetTcpOffset := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.SetTcpOffset := ParCmd.SetTcpOffset;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.SET_TCP_OFFSET;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeSetTcpOffset := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute   := FALSE;
+     _step            := 0;
+      ManSetTcpOffset := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManWaitMotionDone" Id="{87767989-5a88-46a3-a777-af428bf4f297}">
+      <Declaration><![CDATA[/// Start manual function WaitMotionDone
+METHOD PROTECTED ManWaitMotionDone : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManWaitMotionDone := RUNNING;
+
+// Sequence for the manual function
+
+CASE _step OF
+  
+  0: // Apply parameter
+    _rUnit.ParCmd.WaitMotionDone := ParCmd.WaitMotionDone;
+    // Start command
+    _rUnit.Command := AgilexNeroCmd.WAIT_MOTION_DONE;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: // Wait until finished
+    ExecTimeWaitMotionDone := TIME() - _manStartTime;
+    
+    IF( _rUnit.ExecState <> OpConExecState.RUNNING ) OR ( Cancel )
+    THEN
+     _rUnit.Execute     := FALSE;
+     _step              := 0;
+      ManWaitMotionDone := OK;
+    END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{a4037d32-9276-4e18-ade9-fae5141062d7}">
+      <Declaration><![CDATA[/// Cyclic actions
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO AgilexNeroUnit;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit,CommonManRelease,ActiveToken,OnlineChange);
+////<END_OES_CODE>}}}
+
+
+// Place any application code here that shall be executed with every cycle of this extension
+// (note: the extension may not be called every PLC cycle!)
+OutImm := _rUnit.OutImm;
+OutCmd := _rUnit.OutCmd;
+
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManFinish" Id="{2ba0f13b-c328-4939-bc9a-8f8dd901a51e}">
+      <Declaration><![CDATA[/// Finish manual functions
+METHOD PROTECTED OnManFinish
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="ResetFlags">{{{
+// Reset active flags
+
+RunningGetVersion := FALSE;
+RunningInitCom := FALSE;
+RunningGetConfig := FALSE;
+RunningConnect := FALSE;
+RunningDisconnect := FALSE;
+RunningEnable := FALSE;
+RunningDisable := FALSE;
+RunningEStop := FALSE;
+RunningReset := FALSE;
+RunningSetSpeedPercent := FALSE;
+RunningSetMotionMode := FALSE;
+RunningMoveJ := FALSE;
+RunningMoveJs := FALSE;
+RunningMoveP := FALSE;
+RunningMoveL := FALSE;
+RunningMoveC := FALSE;
+RunningWaitMotionDone := FALSE;
+RunningGetCommandState := FALSE;
+RunningGetArmStatus := FALSE;
+RunningGetJointAngles := FALSE;
+RunningGetFlangePose := FALSE;
+RunningSetTcpOffset := FALSE;
+RunningGetTcpPose := FALSE;
+RunningGetFirmware := FALSE;
+RunningGetJointEnableStatus := FALSE;
+RunningGetJointsEnableStatusList := FALSE;
+RunningGetFps := FALSE;
+RunningIsOk := FALSE;
+RunningGetDriverStates := FALSE;
+RunningGetMotorStates := FALSE;
+RunningGetLeaderJointAngles := FALSE;
+RunningGetFlange2tcpPose := FALSE;
+RunningGetTcp2flangePose := FALSE;
+RunningFk := FALSE;
+RunningMoveMit := FALSE;
+RunningSetAutoMotionMode := FALSE;
+RunningSetJointLimitsEnabled := FALSE;
+RunningSetNormalMode := FALSE;
+RunningSetLeaderMode := FALSE;
+RunningSetFollowerMode := FALSE;
+RunningInitEffector := FALSE;
+RunningGripperDisable := FALSE;
+RunningGripperCalibrate := FALSE;
+RunningGripperMoveM := FALSE;
+RunningGripperMoveDeg := FALSE;
+RunningGripperGetStatus := FALSE;
+RunningGripperGetCtrlStates := FALSE;
+RunningGripperSetTeachingParam := FALSE;
+RunningGripperGetTeachingParam := FALSE;
+RunningRevo2PositionCtrl := FALSE;
+RunningRevo2PositionTimeCtrl := FALSE;
+RunningRevo2GetHandStatus := FALSE;
+RunningRevo2GetFingerPos := FALSE;
+RunningRevo2GetFingerCurrent := FALSE;
+RunningRevo2GetFingerSpd := FALSE;
+RunningMoveCpvPos := FALSE;
+RunningMoveCpvVel := FALSE;
+RunningGetCpvPos := FALSE;
+RunningGetCpvVel := FALSE;
+RunningGetCpvAcc := FALSE;
+RunningGetCpvDcc := FALSE;
+RunningGetCpvCv := FALSE;
+RunningGetCpvPp := FALSE;
+RunningGetCpvKp := FALSE;
+RunningGetCpvKi := FALSE;
+RunningSetCpvAcc := FALSE;
+RunningSetCpvDcc := FALSE;
+RunningSetCpvCv := FALSE;
+RunningSetCpvPp := FALSE;
+RunningSetCpvKp := FALSE;
+RunningSetCpvKi := FALSE;
+RunningGetJointAngleVelLimits := FALSE;
+RunningGetJointAccLimits := FALSE;
+RunningGetFlangeVelAccLimits := FALSE;
+RunningGetCrashProtectionRating := FALSE;
+RunningCalibrateJoint := FALSE;
+RunningClearJointError := FALSE;
+RunningSetJointAngleVelLimits := FALSE;
+RunningSetJointAccLimits := FALSE;
+RunningSetFlangeVelAccLimits := FALSE;
+RunningSetCrashProtectionRating := FALSE;
+RunningJog := FALSE;
+JogCtrl.Stop := FALSE;
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRun" Id="{12aff0f1-3272-406a-9acd-f15693832909}">
+      <Declaration><![CDATA[/// Run manual functions
+METHOD PROTECTED OnManRun : DINT
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnManRun := RUNNING;
+
+// Call manual function "GetVersion"
+IF ( RunningGetVersion )
+THEN
+   OnManRun := ManGetVersion(Cancel);
+END_IF
+
+// Call manual function "InitCom"
+IF ( RunningInitCom )
+THEN
+   OnManRun := ManInitCom(Cancel);
+END_IF
+
+// Call manual function "GetConfig"
+IF ( RunningGetConfig )
+THEN
+   OnManRun := ManGetConfig(Cancel);
+END_IF
+
+// Call manual function "Connect"
+IF ( RunningConnect )
+THEN
+   OnManRun := ManConnect(Cancel);
+END_IF
+
+// Call manual function "Disconnect"
+IF ( RunningDisconnect )
+THEN
+   OnManRun := ManDisconnect(Cancel);
+END_IF
+
+// Call manual function "Enable"
+IF ( RunningEnable )
+THEN
+   OnManRun := ManEnable(Cancel);
+END_IF
+
+// Call manual function "Disable"
+IF ( RunningDisable )
+THEN
+   OnManRun := ManDisable(Cancel);
+END_IF
+
+// Call manual function "EStop"
+IF ( RunningEStop )
+THEN
+   OnManRun := ManEStop(Cancel);
+END_IF
+
+// Call manual function "Reset"
+IF ( RunningReset )
+THEN
+   OnManRun := ManReset(Cancel);
+END_IF
+
+// Call manual function "SetSpeedPercent"
+IF ( RunningSetSpeedPercent )
+THEN
+   OnManRun := ManSetSpeedPercent(Cancel);
+END_IF
+
+// Call manual function "SetMotionMode"
+IF ( RunningSetMotionMode )
+THEN
+   OnManRun := ManSetMotionMode(Cancel);
+END_IF
+
+// Call manual function "MoveJ"
+IF ( RunningMoveJ )
+THEN
+   OnManRun := ManMoveJ(Cancel);
+END_IF
+
+// Call manual function "MoveJs"
+IF ( RunningMoveJs )
+THEN
+   OnManRun := ManMoveJs(Cancel);
+END_IF
+
+// Call manual function "MoveP"
+IF ( RunningMoveP )
+THEN
+   OnManRun := ManMoveP(Cancel);
+END_IF
+
+// Call manual function "MoveL"
+IF ( RunningMoveL )
+THEN
+   OnManRun := ManMoveL(Cancel);
+END_IF
+
+// Call manual function "MoveC"
+IF ( RunningMoveC )
+THEN
+   OnManRun := ManMoveC(Cancel);
+END_IF
+
+// Call manual function "WaitMotionDone"
+IF ( RunningWaitMotionDone )
+THEN
+   OnManRun := ManWaitMotionDone(Cancel);
+END_IF
+
+// Call manual function "GetCommandState"
+IF ( RunningGetCommandState )
+THEN
+   OnManRun := ManGetCommandState(Cancel);
+END_IF
+
+// Call manual function "GetArmStatus"
+IF ( RunningGetArmStatus )
+THEN
+   OnManRun := ManGetArmStatus(Cancel);
+END_IF
+
+// Call manual function "GetJointAngles"
+IF ( RunningGetJointAngles )
+THEN
+   OnManRun := ManGetJointAngles(Cancel);
+END_IF
+
+// Call manual function "GetFlangePose"
+IF ( RunningGetFlangePose )
+THEN
+   OnManRun := ManGetFlangePose(Cancel);
+END_IF
+
+// Call manual function "SetTcpOffset"
+IF ( RunningSetTcpOffset )
+THEN
+   OnManRun := ManSetTcpOffset(Cancel);
+END_IF
+
+// Call manual function "GetTcpPose"
+IF ( RunningGetTcpPose )
+THEN
+   OnManRun := ManGetTcpPose(Cancel);
+END_IF
+
+// Call manual function "GetFirmware"
+IF ( RunningGetFirmware )
+THEN
+   OnManRun := ManGetFirmware(Cancel);
+END_IF
+
+// Call manual function "GetJointEnableStatus"
+IF ( RunningGetJointEnableStatus )
+THEN
+   OnManRun := ManGetJointEnableStatus(Cancel);
+END_IF
+
+// Call manual function "GetJointsEnableStatusList"
+IF ( RunningGetJointsEnableStatusList )
+THEN
+   OnManRun := ManGetJointsEnableStatusList(Cancel);
+END_IF
+
+// Call manual function "GetFps"
+IF ( RunningGetFps )
+THEN
+   OnManRun := ManGetFps(Cancel);
+END_IF
+
+// Call manual function "IsOk"
+IF ( RunningIsOk )
+THEN
+   OnManRun := ManIsOk(Cancel);
+END_IF
+
+// Call manual function "GetDriverStates"
+IF ( RunningGetDriverStates )
+THEN
+   OnManRun := ManGetDriverStates(Cancel);
+END_IF
+
+// Call manual function "GetMotorStates"
+IF ( RunningGetMotorStates )
+THEN
+   OnManRun := ManGetMotorStates(Cancel);
+END_IF
+
+// Call manual function "GetLeaderJointAngles"
+IF ( RunningGetLeaderJointAngles )
+THEN
+   OnManRun := ManGetLeaderJointAngles(Cancel);
+END_IF
+
+// Call manual function "GetFlange2tcpPose"
+IF ( RunningGetFlange2tcpPose )
+THEN
+   OnManRun := ManGetFlange2tcpPose(Cancel);
+END_IF
+
+// Call manual function "GetTcp2flangePose"
+IF ( RunningGetTcp2flangePose )
+THEN
+   OnManRun := ManGetTcp2flangePose(Cancel);
+END_IF
+
+// Call manual function "Fk"
+IF ( RunningFk )
+THEN
+   OnManRun := ManFk(Cancel);
+END_IF
+
+// Call manual function "MoveMit"
+IF ( RunningMoveMit )
+THEN
+   OnManRun := ManMoveMit(Cancel);
+END_IF
+
+// Call manual function "SetAutoMotionMode"
+IF ( RunningSetAutoMotionMode )
+THEN
+   OnManRun := ManSetAutoMotionMode(Cancel);
+END_IF
+
+// Call manual function "SetJointLimitsEnabled"
+IF ( RunningSetJointLimitsEnabled )
+THEN
+   OnManRun := ManSetJointLimitsEnabled(Cancel);
+END_IF
+
+// Call manual function "SetNormalMode"
+IF ( RunningSetNormalMode )
+THEN
+   OnManRun := ManSetNormalMode(Cancel);
+END_IF
+
+// Call manual function "SetLeaderMode"
+IF ( RunningSetLeaderMode )
+THEN
+   OnManRun := ManSetLeaderMode(Cancel);
+END_IF
+
+// Call manual function "SetFollowerMode"
+IF ( RunningSetFollowerMode )
+THEN
+   OnManRun := ManSetFollowerMode(Cancel);
+END_IF
+
+// Call manual function "InitEffector"
+IF ( RunningInitEffector )
+THEN
+   OnManRun := ManInitEffector(Cancel);
+END_IF
+
+// Call manual function "GripperDisable"
+IF ( RunningGripperDisable )
+THEN
+   OnManRun := ManGripperDisable(Cancel);
+END_IF
+
+// Call manual function "GripperCalibrate"
+IF ( RunningGripperCalibrate )
+THEN
+   OnManRun := ManGripperCalibrate(Cancel);
+END_IF
+
+// Call manual function "GripperMoveM"
+IF ( RunningGripperMoveM )
+THEN
+   OnManRun := ManGripperMoveM(Cancel);
+END_IF
+
+// Call manual function "GripperMoveDeg"
+IF ( RunningGripperMoveDeg )
+THEN
+   OnManRun := ManGripperMoveDeg(Cancel);
+END_IF
+
+// Call manual function "GripperGetStatus"
+IF ( RunningGripperGetStatus )
+THEN
+   OnManRun := ManGripperGetStatus(Cancel);
+END_IF
+
+// Call manual function "GripperGetCtrlStates"
+IF ( RunningGripperGetCtrlStates )
+THEN
+   OnManRun := ManGripperGetCtrlStates(Cancel);
+END_IF
+
+// Call manual function "GripperSetTeachingParam"
+IF ( RunningGripperSetTeachingParam )
+THEN
+   OnManRun := ManGripperSetTeachingParam(Cancel);
+END_IF
+
+// Call manual function "GripperGetTeachingParam"
+IF ( RunningGripperGetTeachingParam )
+THEN
+   OnManRun := ManGripperGetTeachingParam(Cancel);
+END_IF
+
+// Call manual function "Revo2PositionCtrl"
+IF ( RunningRevo2PositionCtrl )
+THEN
+   OnManRun := ManRevo2PositionCtrl(Cancel);
+END_IF
+
+// Call manual function "Revo2PositionTimeCtrl"
+IF ( RunningRevo2PositionTimeCtrl )
+THEN
+   OnManRun := ManRevo2PositionTimeCtrl(Cancel);
+END_IF
+
+// Call manual function "Revo2GetHandStatus"
+IF ( RunningRevo2GetHandStatus )
+THEN
+   OnManRun := ManRevo2GetHandStatus(Cancel);
+END_IF
+
+// Call manual function "Revo2GetFingerPos"
+IF ( RunningRevo2GetFingerPos )
+THEN
+   OnManRun := ManRevo2GetFingerPos(Cancel);
+END_IF
+
+// Call manual function "Revo2GetFingerCurrent"
+IF ( RunningRevo2GetFingerCurrent )
+THEN
+   OnManRun := ManRevo2GetFingerCurrent(Cancel);
+END_IF
+
+// Call manual function "Revo2GetFingerSpd"
+IF ( RunningRevo2GetFingerSpd )
+THEN
+   OnManRun := ManRevo2GetFingerSpd(Cancel);
+END_IF
+
+// Call manual function "MoveCpvPos"
+IF ( RunningMoveCpvPos )
+THEN
+   OnManRun := ManMoveCpvPos(Cancel);
+END_IF
+
+// Call manual function "MoveCpvVel"
+IF ( RunningMoveCpvVel )
+THEN
+   OnManRun := ManMoveCpvVel(Cancel);
+END_IF
+
+// Call manual function "GetCpvPos"
+IF ( RunningGetCpvPos )
+THEN
+   OnManRun := ManGetCpvPos(Cancel);
+END_IF
+
+// Call manual function "GetCpvVel"
+IF ( RunningGetCpvVel )
+THEN
+   OnManRun := ManGetCpvVel(Cancel);
+END_IF
+
+// Call manual function "GetCpvAcc"
+IF ( RunningGetCpvAcc )
+THEN
+   OnManRun := ManGetCpvAcc(Cancel);
+END_IF
+
+// Call manual function "GetCpvDcc"
+IF ( RunningGetCpvDcc )
+THEN
+   OnManRun := ManGetCpvDcc(Cancel);
+END_IF
+
+// Call manual function "GetCpvCv"
+IF ( RunningGetCpvCv )
+THEN
+   OnManRun := ManGetCpvCv(Cancel);
+END_IF
+
+// Call manual function "GetCpvPp"
+IF ( RunningGetCpvPp )
+THEN
+   OnManRun := ManGetCpvPp(Cancel);
+END_IF
+
+// Call manual function "GetCpvKp"
+IF ( RunningGetCpvKp )
+THEN
+   OnManRun := ManGetCpvKp(Cancel);
+END_IF
+
+// Call manual function "GetCpvKi"
+IF ( RunningGetCpvKi )
+THEN
+   OnManRun := ManGetCpvKi(Cancel);
+END_IF
+
+// Call manual function "SetCpvAcc"
+IF ( RunningSetCpvAcc )
+THEN
+   OnManRun := ManSetCpvAcc(Cancel);
+END_IF
+
+// Call manual function "SetCpvDcc"
+IF ( RunningSetCpvDcc )
+THEN
+   OnManRun := ManSetCpvDcc(Cancel);
+END_IF
+
+// Call manual function "SetCpvCv"
+IF ( RunningSetCpvCv )
+THEN
+   OnManRun := ManSetCpvCv(Cancel);
+END_IF
+
+// Call manual function "SetCpvPp"
+IF ( RunningSetCpvPp )
+THEN
+   OnManRun := ManSetCpvPp(Cancel);
+END_IF
+
+// Call manual function "SetCpvKp"
+IF ( RunningSetCpvKp )
+THEN
+   OnManRun := ManSetCpvKp(Cancel);
+END_IF
+
+// Call manual function "SetCpvKi"
+IF ( RunningSetCpvKi )
+THEN
+   OnManRun := ManSetCpvKi(Cancel);
+END_IF
+
+// Call manual function "GetJointAngleVelLimits"
+IF ( RunningGetJointAngleVelLimits )
+THEN
+   OnManRun := ManGetJointAngleVelLimits(Cancel);
+END_IF
+
+// Call manual function "GetJointAccLimits"
+IF ( RunningGetJointAccLimits )
+THEN
+   OnManRun := ManGetJointAccLimits(Cancel);
+END_IF
+
+// Call manual function "GetFlangeVelAccLimits"
+IF ( RunningGetFlangeVelAccLimits )
+THEN
+   OnManRun := ManGetFlangeVelAccLimits(Cancel);
+END_IF
+
+// Call manual function "GetCrashProtectionRating"
+IF ( RunningGetCrashProtectionRating )
+THEN
+   OnManRun := ManGetCrashProtectionRating(Cancel);
+END_IF
+
+// Call manual function "CalibrateJoint"
+IF ( RunningCalibrateJoint )
+THEN
+   OnManRun := ManCalibrateJoint(Cancel);
+END_IF
+
+// Call manual function "ClearJointError"
+IF ( RunningClearJointError )
+THEN
+   OnManRun := ManClearJointError(Cancel);
+END_IF
+
+// Call manual function "SetJointAngleVelLimits"
+IF ( RunningSetJointAngleVelLimits )
+THEN
+   OnManRun := ManSetJointAngleVelLimits(Cancel);
+END_IF
+
+// Call manual function "SetJointAccLimits"
+IF ( RunningSetJointAccLimits )
+THEN
+   OnManRun := ManSetJointAccLimits(Cancel);
+END_IF
+
+// Call manual function "SetFlangeVelAccLimits"
+IF ( RunningSetFlangeVelAccLimits )
+THEN
+   OnManRun := ManSetFlangeVelAccLimits(Cancel);
+END_IF
+
+// Call manual function "SetCrashProtectionRating"
+IF ( RunningSetCrashProtectionRating )
+THEN
+   OnManRun := ManSetCrashProtectionRating(Cancel);
+END_IF
+
+// Call manual function "Jog"
+IF ( RunningJog )
+THEN           
+   OnManRun := ManJog(Cancel);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManStart" Id="{fd613527-3c94-43bc-aa5e-956acad3df1c}">
+      <Declaration><![CDATA[/// Start manual functions
+METHOD PROTECTED OnManStart : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="Start manual functions">{{{
+OnManStart := RUNNING;
+
+_manStartR(CLK := ExecGetVersion               OR ExecInitCom                   OR ExecGetConfig                OR ExecConnect                 OR 
+                  ExecDisconnect               OR ExecEnable                    OR ExecDisable                  OR ExecEStop                   OR 
+                  ExecReset                    OR ExecSetSpeedPercent           OR ExecSetMotionMode            OR ExecMoveJ                   OR 
+                  ExecMoveJs                   OR ExecMoveP                     OR ExecMoveL                    OR ExecMoveC                   OR 
+                  ExecWaitMotionDone           OR ExecGetCommandState           OR ExecGetArmStatus             OR ExecGetJointAngles          OR
+                  ExecGetFlangePose            OR ExecSetTcpOffset              OR ExecGetTcpPose               OR ExecGetFirmware             OR 
+                  ExecGetJointEnableStatus     OR ExecGetJointsEnableStatusList OR ExecGetFps                   OR ExecIsOk                    OR 
+                  ExecGetDriverStates          OR ExecGetMotorStates            OR ExecGetLeaderJointAngles     OR ExecGetFlange2tcpPose       OR 
+                  ExecGetTcp2flangePose        OR ExecFk                        OR ExecMoveMit                  OR ExecSetAutoMotionMode       OR 
+                  ExecSetJointLimitsEnabled    OR ExecSetNormalMode             OR ExecSetLeaderMode            OR ExecSetFollowerMode         OR 
+                  ExecInitEffector             OR ExecGripperDisable            OR ExecGripperCalibrate         OR ExecGripperMoveM            OR 
+                  ExecGripperMoveDeg           OR ExecGripperGetStatus          OR ExecGripperGetCtrlStates     OR ExecGripperSetTeachingParam OR 
+                  ExecGripperGetTeachingParam  OR ExecRevo2PositionCtrl         OR ExecRevo2PositionTimeCtrl    OR ExecRevo2GetHandStatus      OR 
+                  ExecRevo2GetFingerPos        OR ExecRevo2GetFingerCurrent     OR ExecRevo2GetFingerSpd        OR ExecMoveCpvPos              OR 
+                  ExecMoveCpvVel               OR ExecGetCpvPos                 OR ExecGetCpvVel                OR ExecGetCpvAcc               OR 
+                  ExecGetCpvDcc                OR ExecGetCpvCv                  OR ExecGetCpvPp                 OR ExecGetCpvKp                OR 
+                  ExecGetCpvKi                 OR ExecSetCpvAcc                 OR ExecSetCpvDcc                OR ExecSetCpvCv                OR 
+                  ExecSetCpvPp                 OR ExecSetCpvKp                  OR ExecSetCpvKi                 OR ExecGetJointAngleVelLimits  OR 
+                  ExecGetJointAccLimits        OR ExecGetFlangeVelAccLimits     OR ExecGetCrashProtectionRating OR ExecCalibrateJoint          OR 
+                  ExecClearJointError          OR ExecSetJointAngleVelLimits    OR ExecSetJointAccLimits        OR ExecSetFlangeVelAccLimits   OR 
+                  ExecSetCrashProtectionRating OR ExecJog);
+
+// Only start manual functions at positive edge
+IF ( _manStartR.Q )
+THEN
+
+  // Start manual function "GetVersion"
+  IF (( ExecGetVersion    ) AND
+      ( ReleaseGetVersion ))
+  THEN
+    RunningGetVersion := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "InitCom"
+  IF (( ExecInitCom    ) AND
+      ( ReleaseInitCom ))
+  THEN
+    RunningInitCom := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetConfig"
+  IF (( ExecGetConfig    ) AND
+      ( ReleaseGetConfig ))
+  THEN
+    RunningGetConfig := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Connect"
+  IF (( ExecConnect    ) AND
+      ( ReleaseConnect ))
+  THEN
+    RunningConnect := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Disconnect"
+  IF (( ExecDisconnect    ) AND
+      ( ReleaseDisconnect ))
+  THEN
+    RunningDisconnect := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Enable"
+  IF (( ExecEnable    ) AND
+      ( ReleaseEnable ))
+  THEN
+    RunningEnable := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Disable"
+  IF (( ExecDisable    ) AND
+      ( ReleaseDisable ))
+  THEN
+    RunningDisable := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "EStop"
+  IF (( ExecEStop    ) AND
+      ( ReleaseEStop ))
+  THEN
+    RunningEStop := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Reset"
+  IF (( ExecReset    ) AND
+      ( ReleaseReset ))
+  THEN
+    RunningReset := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetSpeedPercent"
+  IF (( ExecSetSpeedPercent    ) AND
+      ( ReleaseSetSpeedPercent ))
+  THEN
+    RunningSetSpeedPercent := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetMotionMode"
+  IF (( ExecSetMotionMode    ) AND
+      ( ReleaseSetMotionMode ))
+  THEN
+    RunningSetMotionMode := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveJ"
+  IF (( ExecMoveJ    ) AND
+      ( ReleaseMoveJ ))
+  THEN
+    RunningMoveJ := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveJs"
+  IF (( ExecMoveJs    ) AND
+      ( ReleaseMoveJs ))
+  THEN
+    RunningMoveJs := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveP"
+  IF (( ExecMoveP    ) AND
+      ( ReleaseMoveP ))
+  THEN
+    RunningMoveP := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveL"
+  IF (( ExecMoveL    ) AND
+      ( ReleaseMoveL ))
+  THEN
+    RunningMoveL := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveC"
+  IF (( ExecMoveC    ) AND
+      ( ReleaseMoveC ))
+  THEN
+    RunningMoveC := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "WaitMotionDone"
+  IF (( ExecWaitMotionDone    ) AND
+      ( ReleaseWaitMotionDone ))
+  THEN
+    RunningWaitMotionDone := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCommandState"
+  IF (( ExecGetCommandState    ) AND
+      ( ReleaseGetCommandState ))
+  THEN
+    RunningGetCommandState := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetArmStatus"
+  IF (( ExecGetArmStatus    ) AND
+      ( ReleaseGetArmStatus ))
+  THEN
+    RunningGetArmStatus := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetJointAngles"
+  IF (( ExecGetJointAngles    ) AND
+      ( ReleaseGetJointAngles ))
+  THEN
+    RunningGetJointAngles := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetFlangePose"
+  IF (( ExecGetFlangePose    ) AND
+      ( ReleaseGetFlangePose ))
+  THEN
+    RunningGetFlangePose := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetTcpOffset"
+  IF (( ExecSetTcpOffset    ) AND
+      ( ReleaseSetTcpOffset ))
+  THEN
+    RunningSetTcpOffset := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetTcpPose"
+  IF (( ExecGetTcpPose    ) AND
+      ( ReleaseGetTcpPose ))
+  THEN
+    RunningGetTcpPose := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetFirmware"
+  IF (( ExecGetFirmware    ) AND
+      ( ReleaseGetFirmware ))
+  THEN
+    RunningGetFirmware := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetJointEnableStatus"
+  IF (( ExecGetJointEnableStatus    ) AND
+      ( ReleaseGetJointEnableStatus ))
+  THEN
+    RunningGetJointEnableStatus := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetJointsEnableStatusList"
+  IF (( ExecGetJointsEnableStatusList    ) AND
+      ( ReleaseGetJointsEnableStatusList ))
+  THEN
+    RunningGetJointsEnableStatusList := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetFps"
+  IF (( ExecGetFps    ) AND
+      ( ReleaseGetFps ))
+  THEN
+    RunningGetFps := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "IsOk"
+  IF (( ExecIsOk    ) AND
+      ( ReleaseIsOk ))
+  THEN
+    RunningIsOk := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetDriverStates"
+  IF (( ExecGetDriverStates    ) AND
+      ( ReleaseGetDriverStates ))
+  THEN
+    RunningGetDriverStates := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetMotorStates"
+  IF (( ExecGetMotorStates    ) AND
+      ( ReleaseGetMotorStates ))
+  THEN
+    RunningGetMotorStates := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetLeaderJointAngles"
+  IF (( ExecGetLeaderJointAngles    ) AND
+      ( ReleaseGetLeaderJointAngles ))
+  THEN
+    RunningGetLeaderJointAngles := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetFlange2tcpPose"
+  IF (( ExecGetFlange2tcpPose    ) AND
+      ( ReleaseGetFlange2tcpPose ))
+  THEN
+    RunningGetFlange2tcpPose := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetTcp2flangePose"
+  IF (( ExecGetTcp2flangePose    ) AND
+      ( ReleaseGetTcp2flangePose ))
+  THEN
+    RunningGetTcp2flangePose := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Fk"
+  IF (( ExecFk    ) AND
+      ( ReleaseFk ))
+  THEN
+    RunningFk := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveMit"
+  IF (( ExecMoveMit    ) AND
+      ( ReleaseMoveMit ))
+  THEN
+    RunningMoveMit := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetAutoMotionMode"
+  IF (( ExecSetAutoMotionMode    ) AND
+      ( ReleaseSetAutoMotionMode ))
+  THEN
+    RunningSetAutoMotionMode := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetJointLimitsEnabled"
+  IF (( ExecSetJointLimitsEnabled    ) AND
+      ( ReleaseSetJointLimitsEnabled ))
+  THEN
+    RunningSetJointLimitsEnabled := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetNormalMode"
+  IF (( ExecSetNormalMode    ) AND
+      ( ReleaseSetNormalMode ))
+  THEN
+    RunningSetNormalMode := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetLeaderMode"
+  IF (( ExecSetLeaderMode    ) AND
+      ( ReleaseSetLeaderMode ))
+  THEN
+    RunningSetLeaderMode := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetFollowerMode"
+  IF (( ExecSetFollowerMode    ) AND
+      ( ReleaseSetFollowerMode ))
+  THEN
+    RunningSetFollowerMode := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "InitEffector"
+  IF (( ExecInitEffector    ) AND
+      ( ReleaseInitEffector ))
+  THEN
+    RunningInitEffector := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperDisable"
+  IF (( ExecGripperDisable    ) AND
+      ( ReleaseGripperDisable ))
+  THEN
+    RunningGripperDisable := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperCalibrate"
+  IF (( ExecGripperCalibrate    ) AND
+      ( ReleaseGripperCalibrate ))
+  THEN
+    RunningGripperCalibrate := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperMoveM"
+  IF (( ExecGripperMoveM    ) AND
+      ( ReleaseGripperMoveM ))
+  THEN
+    RunningGripperMoveM := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperMoveDeg"
+  IF (( ExecGripperMoveDeg    ) AND
+      ( ReleaseGripperMoveDeg ))
+  THEN
+    RunningGripperMoveDeg := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperGetStatus"
+  IF (( ExecGripperGetStatus    ) AND
+      ( ReleaseGripperGetStatus ))
+  THEN
+    RunningGripperGetStatus := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperGetCtrlStates"
+  IF (( ExecGripperGetCtrlStates    ) AND
+      ( ReleaseGripperGetCtrlStates ))
+  THEN
+    RunningGripperGetCtrlStates := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperSetTeachingParam"
+  IF (( ExecGripperSetTeachingParam    ) AND
+      ( ReleaseGripperSetTeachingParam ))
+  THEN
+    RunningGripperSetTeachingParam := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GripperGetTeachingParam"
+  IF (( ExecGripperGetTeachingParam    ) AND
+      ( ReleaseGripperGetTeachingParam ))
+  THEN
+    RunningGripperGetTeachingParam := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Revo2PositionCtrl"
+  IF (( ExecRevo2PositionCtrl    ) AND
+      ( ReleaseRevo2PositionCtrl ))
+  THEN
+    RunningRevo2PositionCtrl := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Revo2PositionTimeCtrl"
+  IF (( ExecRevo2PositionTimeCtrl    ) AND
+      ( ReleaseRevo2PositionTimeCtrl ))
+  THEN
+    RunningRevo2PositionTimeCtrl := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Revo2GetHandStatus"
+  IF (( ExecRevo2GetHandStatus    ) AND
+      ( ReleaseRevo2GetHandStatus ))
+  THEN
+    RunningRevo2GetHandStatus := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Revo2GetFingerPos"
+  IF (( ExecRevo2GetFingerPos    ) AND
+      ( ReleaseRevo2GetFingerPos ))
+  THEN
+    RunningRevo2GetFingerPos := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Revo2GetFingerCurrent"
+  IF (( ExecRevo2GetFingerCurrent    ) AND
+      ( ReleaseRevo2GetFingerCurrent ))
+  THEN
+    RunningRevo2GetFingerCurrent := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Revo2GetFingerSpd"
+  IF (( ExecRevo2GetFingerSpd    ) AND
+      ( ReleaseRevo2GetFingerSpd ))
+  THEN
+    RunningRevo2GetFingerSpd := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveCpvPos"
+  IF (( ExecMoveCpvPos    ) AND
+      ( ReleaseMoveCpvPos ))
+  THEN
+    RunningMoveCpvPos := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "MoveCpvVel"
+  IF (( ExecMoveCpvVel    ) AND
+      ( ReleaseMoveCpvVel ))
+  THEN
+    RunningMoveCpvVel := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvPos"
+  IF (( ExecGetCpvPos    ) AND
+      ( ReleaseGetCpvPos ))
+  THEN
+    RunningGetCpvPos := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvVel"
+  IF (( ExecGetCpvVel    ) AND
+      ( ReleaseGetCpvVel ))
+  THEN
+    RunningGetCpvVel := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvAcc"
+  IF (( ExecGetCpvAcc    ) AND
+      ( ReleaseGetCpvAcc ))
+  THEN
+    RunningGetCpvAcc := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvDcc"
+  IF (( ExecGetCpvDcc    ) AND
+      ( ReleaseGetCpvDcc ))
+  THEN
+    RunningGetCpvDcc := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvCv"
+  IF (( ExecGetCpvCv    ) AND
+      ( ReleaseGetCpvCv ))
+  THEN
+    RunningGetCpvCv := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvPp"
+  IF (( ExecGetCpvPp    ) AND
+      ( ReleaseGetCpvPp ))
+  THEN
+    RunningGetCpvPp := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvKp"
+  IF (( ExecGetCpvKp    ) AND
+      ( ReleaseGetCpvKp ))
+  THEN
+    RunningGetCpvKp := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCpvKi"
+  IF (( ExecGetCpvKi    ) AND
+      ( ReleaseGetCpvKi ))
+  THEN
+    RunningGetCpvKi := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetCpvAcc"
+  IF (( ExecSetCpvAcc    ) AND
+      ( ReleaseSetCpvAcc ))
+  THEN
+    RunningSetCpvAcc := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetCpvDcc"
+  IF (( ExecSetCpvDcc    ) AND
+      ( ReleaseSetCpvDcc ))
+  THEN
+    RunningSetCpvDcc := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetCpvCv"
+  IF (( ExecSetCpvCv    ) AND
+      ( ReleaseSetCpvCv ))
+  THEN
+    RunningSetCpvCv := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetCpvPp"
+  IF (( ExecSetCpvPp    ) AND
+      ( ReleaseSetCpvPp ))
+  THEN
+    RunningSetCpvPp := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetCpvKp"
+  IF (( ExecSetCpvKp    ) AND
+      ( ReleaseSetCpvKp ))
+  THEN
+    RunningSetCpvKp := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetCpvKi"
+  IF (( ExecSetCpvKi    ) AND
+      ( ReleaseSetCpvKi ))
+  THEN
+    RunningSetCpvKi := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetJointAngleVelLimits"
+  IF (( ExecGetJointAngleVelLimits    ) AND
+      ( ReleaseGetJointAngleVelLimits ))
+  THEN
+    RunningGetJointAngleVelLimits := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetJointAccLimits"
+  IF (( ExecGetJointAccLimits    ) AND
+      ( ReleaseGetJointAccLimits ))
+  THEN
+    RunningGetJointAccLimits := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetFlangeVelAccLimits"
+  IF (( ExecGetFlangeVelAccLimits    ) AND
+      ( ReleaseGetFlangeVelAccLimits ))
+  THEN
+    RunningGetFlangeVelAccLimits := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "GetCrashProtectionRating"
+  IF (( ExecGetCrashProtectionRating    ) AND
+      ( ReleaseGetCrashProtectionRating ))
+  THEN
+    RunningGetCrashProtectionRating := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "CalibrateJoint"
+  IF (( ExecCalibrateJoint    ) AND
+      ( ReleaseCalibrateJoint ))
+  THEN
+    RunningCalibrateJoint := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "ClearJointError"
+  IF (( ExecClearJointError    ) AND
+      ( ReleaseClearJointError ))
+  THEN
+    RunningClearJointError := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetJointAngleVelLimits"
+  IF (( ExecSetJointAngleVelLimits    ) AND
+      ( ReleaseSetJointAngleVelLimits ))
+  THEN
+    RunningSetJointAngleVelLimits := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetJointAccLimits"
+  IF (( ExecSetJointAccLimits    ) AND
+      ( ReleaseSetJointAccLimits ))
+  THEN
+    RunningSetJointAccLimits := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetFlangeVelAccLimits"
+  IF (( ExecSetFlangeVelAccLimits    ) AND
+      ( ReleaseSetFlangeVelAccLimits ))
+  THEN
+    RunningSetFlangeVelAccLimits := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "SetCrashProtectionRating"
+  IF (( ExecSetCrashProtectionRating    ) AND
+      ( ReleaseSetCrashProtectionRating ))
+  THEN
+    RunningSetCrashProtectionRating := TRUE;
+    OnManStart        := OK;
+  END_IF
+
+  // Start manual function "Jog"
+  IF (( ExecJog    ) AND
+      ( ReleaseJog ))
+  THEN
+    RunningJog  := TRUE;
+    OnManStart  := OK;
+  END_IF
+  
+END_IF
+////<END_OES_CODE>}}}]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

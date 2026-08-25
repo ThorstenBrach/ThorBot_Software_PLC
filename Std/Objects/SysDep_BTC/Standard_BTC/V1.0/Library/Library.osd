@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition>
+	<PlcContentDef>
+		<Library version="3.4.5.0" file="Tc2_Standard.compiled-library-ge33" placeholder="Standard" vendor="Beckhoff Automation GmbH"/>
+		<Library version="3.4.5.0" file="Tc2_Standard.compiled-library-ge33" placeholder="Tc2_Standard" vendor="Beckhoff Automation GmbH"/>
+	</PlcContentDef>
+</OpconStdDefinition>

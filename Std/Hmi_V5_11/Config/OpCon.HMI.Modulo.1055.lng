@@ -1,0 +1,463 @@
+<VisiWinNETProjectFile>
+  <LanguageSwitching>
+    <TextSystem>
+      <Group Name="Application">
+        <Groups>
+          <Group Name="_System">
+            <Groups>
+              <Group Name="StandardTexts">
+                <Texts>
+                  <Text Name="ShowOnlineDataButton" Text="PLC verilerini göster" />
+                  <Text Name="BackButton" Text="Geri" />
+                  <Text Name="SaveButton" Text="Kaydet" />
+                  <Text Name="SaveAsButton" Text="Şuraya kaydet..." />
+                  <Text Name="FileLoadHeader" Text="Veri grubu yükle" />
+                  <Text Name="FileMismatch" Text="Dosya yapılandırmaya uymuyor!" />
+                  <Text Name="FileSaveAsHeader" Text="Veri grubunu şuraya kaydet" />
+                  <Text Name="OpcMismatch" Text="PLC veri grubu yapılandırmaya uymuyor!" />
+                  <Text Name="OverwriteQuestion" Text="Bu dosya zaten mevcut. Üstüne kaydedilsin mi?" />
+                  <Text Name="YesButton" Text="Evet" />
+                  <Text Name="NoButton" Text="Hayır" />
+                  <Text Name="SaveChangesQuestion" Text="Dosya değiştirildi. Kaydet?" />
+                  <Text Name="Cancel" Text="İptal et" />
+                  <Text Name="CancelButton" Text="İptal et" />
+                  <Text Name="DataEditor" Text="Veri editörü" />
+                  <Text Name="OkButton" Text="Tamam" />
+                  <Text Name="ManualMenuHeading" Text="El fonksiyonu seçimi" />
+                  <Text Name="BasPosHeading" Text="Bşlangıç konumu" />
+                  <Text Name="ProfiBusDiagWinHeading" Text="Alan veri yolu teşhisi" />
+                  <Text Name="FieldbusReady" Text="Alan veri yolu hazır" />
+                  <Text Name="MasterReady" Text="Veri yolu master hazır" />
+                  <Text Name="AllSlavesOk" Text="Tüm Slave'ler TAMAM" />
+                  <Text Name="CloseButton" Text="Kapat" />
+                  <Text Name="Running" Text="çalışıyor" />
+                  <Text Name="Fault" Text="Hata" />
+                  <Text Name="Disabled" Text="seçilmedi" />
+                  <Text Name="StartCondition" Text="Başlangıç koşulları" />
+                  <Text Name="NoConfig" Text="Yapılandırma bulunamadı!" />
+                  <Text Name="ReleaseCondition" Text="Onay koşulları" />
+                  <Text Name="Expand" Text="Tümünü\ngöster" />
+                  <Text Name="SmartExpansion" Text="Sadece\neksik olanlar" />
+                  <Text Name="Activate" Text="Etkin kıl" />
+                  <Text Name="IoDiagnostics" Text="EA arıza teşhisi" />
+                  <Text Name="FindButton" Text="Ara..." />
+                  <Text Name="ShowButton" Text="Göster" />
+                  <Text Name="ClearButton" Text="Girişi\ngeri al" />
+                  <Text Name="NotFound" Text="Bulunamadı" />
+                  <Text Name="Diag" Text="Arıza teşhisi" />
+                  <Text Name="ConfigFlt" Text="Konfig-Hatası" />
+                  <Text Name="Error" Text="Hata" />
+                  <Text Name="FltNo" Text="Numara" />
+                  <Text Name="CleanScreenMessage" Text="Ekranı temizle" />
+                  <Text Name="RemainingTime" Text="Kalan süre:" />
+                  <Text Name="Seconds" Text="San." />
+                  <Text Name="UserManagement_NewPassword" Text="Yeni parola" />
+                  <Text Name="UserManagement_OldPassword" Text="Eski parola" />
+                  <Text Name="UserManagement_LogOn" Text="Giriş" />
+                  <Text Name="UserManagement_LogOff" Text="Çıkış" />
+                  <Text Name="UserManagement_Password" Text="Parola" />
+                  <Text Name="UserManagement" Text="Kullanıcıların yönetilmesi" />
+                  <Text Name="UserManagement_ChangePassword" Text="Parolayı değiştir" />
+                  <Text Name="UserManagement_User" Text="Kullanıcı" />
+                  <Text Name="UserManagement_UserName" Text="Kullanıcı adı" />
+                  <Text Name="UserManagement_Twice" Text="(2 kere)" />
+                  <Text Name="UserManagement_ReallyDeleteQuestion" Text="Bu kullanıcıyı gerçekten silmek istiyor musunuz?" />
+                  <Text Name="UserManagement_NewUserHeader" Text="Kullanıcıyı oluştur" />
+                  <Text Name="UserManagement_EditUserHeader" Text="Kullanıcıyı düzenle" />
+                  <Text Name="UserManagement_Rights" Text="Yetkiler" />
+                  <Text Name="UserManagement_DataAccess" Text="Veri editörü erişimi" />
+                  <Text Name="Shift" Text="Vardiya" />
+                  <Text Name="Count" Text="Adet" />
+                  <Text Name="Percent" Text="Yüzde" />
+                  <Text Name="Begin" Text="Başlangıç" />
+                  <Text Name="End" Text="Çıkış" />
+                  <Text Name="Target" Text="Nominal" />
+                  <Text Name="Sum" Text="Toplam" />
+                  <Text Name="Io" Text="TAMAM" />
+                  <Text Name="Nio" Text="Toplam TAMAM OLMAYAN" />
+                  <Text Name="TypesButton" Text="Son\ndonatılan\ntipler" />
+                  <Text Name="TypeNo" Text="Tip numarası" />
+                  <Text Name="TimeSpan" Text="Zaman aralığı" />
+                  <Text Name="ActivateButton" Text="Etkin kıl" />
+                  <Text Name="PanelInactive" Text="Kumanda paneli devre dışı!" />
+                  <Text Name="PanelLocked" Text="Kumanda paneli kilitli!" />
+                  <Text Name="ActivePanel" Text="Aktif panel:" />
+                  <Text Name="RecentTypes" Text="Son donatılan tipler" />
+                  <Text Name="ShiftCounter" Text="Vardiya sayacı" />
+                  <Text Name="DisplayText" Text="Metin" />
+                  <Text Name="Device" Text="Cihaz" />
+                  <Text Name="Source" Text="Kaynak:" />
+                  <Text Name="WaitForOMC" Text="OMC Server'a bağlanıyor..." />
+                  <Text Name="IgnoreButton" Text="İptal et" />
+                  <Text Name="RetryButton" Text="Tekrar et" />
+                  <Text Name="AlarmDetails" Text="Alarm detayları" />
+                  <Text Name="SfcDiagnosticsWinHeading" Text="Ardışık kontrol tanılama" />
+                  <Text Name="EventHistoryWinHeading" Text="Hata geçmişi" />
+                  <Text Name="FilterButton" Text="Filtre" />
+                  <Text Name="UserManagement_AutoLogOffTime" Text="Otomatik oturum kapanışına kadar geçen dakika sayısı (0 = daima açık)" />
+                  <Text Name="Messages" Text="Mesajlar" />
+                  <Text Name="HideSubUnitMessages" Text="Alt düzey objelerden gelen mesajları kapat" />
+                  <Text Name="ShowSubUnitMessages" Text="Alt düzey objelerden gelen mesajları göster" />
+                  <Text Name="InstanceId" Text="Derece ID bilgisi" />
+                  <Text Name="Texts" Text="Metinler" />
+                  <Text Name="General" Text="Sistem metni:" />
+                  <Text Name="InstanceSpecific" Text="Dereceye özel:" />
+                  <Text Name="Enhanced" Text="Kullanıcı metni:" />
+                  <Text Name="SituationSpecific" Text="Duruma özel (örneğin zincir veya adım):" />
+                  <Text Name="MessageDetails" Text="Mesaj ayrıntıları" />
+                  <Text Name="ChainInfo" Text="Adım zinciri bilgileri" />
+                  <Text Name="ChainOwner" Text="Zincir sahibi:" />
+                  <Text Name="ChainNo" Text="Zincir:" />
+                  <Text Name="StepNo" Text="Adım numarası:" />
+                  <Text Name="TimeStamp" Text="Zaman damgası:" />
+                  <Text Name="ObjectType" Text="Obje tipi:" />
+                  <Text Name="EventNo" Text="Etkinlik numarası:" />
+                  <Text Name="TechInfo" Text="Teknik bilgi" />
+                  <Text Name="AdditionalText" Text="İlave metin:" />
+                  <Text Name="UserManagement_LogOnHeader" Text="Bu aksiyon yönetici yetkileri gerektirir. Lütfen şifreyi girin:" />
+                  <Text Name="UserManagement_Users" Text="Kullanıcı" />
+                  <Text Name="UserManagement_DeleteUser" Text="Kullanıcıyı silme" />
+                  <Text Name="MachineOperation" Text="Makine kullanımı" />
+                  <Text Name="VersionInfo" Text="Versiyon bilgisi" />
+                  <Text Name="FileInUse" Text="Şu anda başka bir HMI tarafından kullanıldığından dosya açılamıyor!" />
+                  <Text Name="FileListError" Text="Dosya listesinin yüklenmesinde hata oluştu!" />
+                  <Text Name="CreateArchiveError" Text="Arşiv içinde kopya oluşturmada hata meydana geldi!" />
+                  <Text Name="Online" Text="online" />
+                  <Text Name="FileFormatError" Text="Geçersiz dosya formatı!" />
+                  <Text Name="FileAccessError" Text="Dosyanın yüklenmesinde hata oluştu!" />
+                  <Text Name="NextError" Text="Sonraki hata" />
+                  <Text Name="SearchIO" Text="Bul E/A..." />
+                  <Text Name="SearchPeripheral" Text="Cihaz bul..." />
+                  <Text Name="PeripheralState" Text="Cihaz durumu" />
+                  <Text Name="IOState" Text="E/A durumu­" />
+                  <Text Name="NoComm" Text="İletişim yok" />
+                  <Text Name="MissingLink" Text="Port'taki eksik link" />
+                  <Text Name="LinkWithoutComm" Text="Port'ta komisyonsuz link" />
+                  <Text Name="UnknownLink" Text="Port'ta bilinmeyen link" />
+                  <Text Name="StateCheckActive" Text="Durum denetlemesi aktif" />
+                  <Text Name="Type" Text="Tip:" />
+                  <Text Name="Name" Text="Soyadı:" />
+                  <Text Name="Address" Text="Adres:" />
+                  <Text Name="BusMasterOk" Text="Busmaster OK" />
+                  <Text Name="BusReady" Text="Bus hazır" />
+                  <Text Name="SlavesOk" Text="Slave'ler OK" />
+                  <Text Name="ConfSlaves" Text="Konfigüre edilen Slave'ler:" />
+                  <Text Name="NbrSlaves" Text="Algılanan Slave'ler:" />
+                  <Text Name="Counter" Text="Sayaç" />
+                  <Text Name="NoStateCheck" Text="Durum denetlemesi desteklenmiyor!" />
+                  <Text Name="Cursors" Text="Ölçme" />
+                  <Text Name="Print" Text="Yazdır..." />
+                  <Text Name="Export" Text="Eksport..." />
+                  <Text Name="Reload" Text="Yeniden yükle" />
+                  <Text Name="Localization" Text="Lokalizasyon:" />
+                  <Text Name="OperationReleaseDenied" Text="için talep reddedildi" />
+                  <Text Name="OperationRequest" Text="için kumanda yetkisini bekle" />
+                  <Text Name="OpReleaseReq" Text="için kumanda yetkisi talep edildi" />
+                  <Text Name="Permit" Text="Kabul et" />
+                  <Text Name="Deny" Text="Reddet" />
+                  <Text Name="CurrentUser" Text="Güncel kullanıcı" />
+                  <Text Name="Language" Text="Dil" />
+                  <Text Name="DurationManualFunct" Text="El fonksiyonları süresini göster" />
+                  <Text Name="PrintScreen" Text="Screenshot yazdır" />
+                  <Text Name="SaveScreen" Text="Screenshot kaydet" />
+                  <Text Name="LockScreen" Text="Ekran blokesi" />
+                  <Text Name="EndHmi" Text="HMI kapat" />
+                  <Text Name="Settings" Text="Ayarlar" />
+                  <Text Name="SystemFunctions" Text="Sistem fonksiyonları" />
+                  <Text Name="OpenApps" Text="Yüklenen uygulamaları göster" />
+                  <Text Name="ScreenshotSaved" Text="Screenshot kaydedildi." />
+                  <Text Name="LicenseInfos" Text="Lisans bilgileri" />
+                  <Text Name="Application" Text="Uygulama" />
+                  <Text Name="Objects" Text="Objeler" />
+                  <Text Name="GeneralInfo" Text="Genel" />
+                  <Text Name="Version" Text="Versiyon" />
+                  <Text Name="CloseAll" Text="Tümünü kapat" />
+                  <Text Name="LoadedApps" Text="Yüklenen uygulamalar" />
+                  <Text Name="NoLoadedApps" Text="Herhangi bir uygulama yüklenmedi" />
+                  <Text Name="ShowUserRight" Text="Kullanıcı yetkilerini göster" />
+                  <Text Name="ScreenLocked" Text="Ekran bloke edildi." />
+                  <Text Name="ScreenUnlockedIn" Text="Blokenin kaldırılacağı süre" />
+                  <Text Name="DeleteUser" Text="Gerçekten &quot;{0}&quot; silmek istiyor musunuz?" />
+                  <Text Name="Actions" Text="Aksiyonlar" />
+                  <Text Name="RepeatPassword" Text="Şifreyi tekrarla" />
+                  <Text Name="ShowUser" Text="Kullanıcıyı göster" />
+                  <Text Name="NewUser" Text="Yeni kullanıcı oluştur" />
+                  <Text Name="PwChanged" Text="Şiftre değiştirildi." />
+                  <Text Name="UserAdded" Text="&quot;{0}&quot; başarı ile oluşturuldu." />
+                  <Text Name="NewUserHeader" Text="Yeni kullanıcı" />
+                  <Text Name="UserRights" Text="Kullanıcı yetkileri" />
+                  <Text Name="AppStopsResponding" Text="Uygulama artık tepki vermiyor." />
+                  <Text Name="NoLanguageSelected" Text="Herhangi bir dil seçilmedi" />
+                  <Text Name="SetStartView" Text="Güncel görünümü start görünüm olarak kaydet" />
+                  <Text Name="NoStartViewSet" Text="An itibari ile herhangi bir start görünümü seçilmedi" />
+                  <Text Name="StartView" Text="Start görünümü" />
+                  <Text Name="plcRuntimeInStop" Text="SPS çalışma süresi durduruldu!" />
+                  <Text Name="plcRuntimesInStop" Text="Aşağıdaki SPS çalışma süreleri durduruldu:" />
+                  <Text Name="plcRuntimeDisonnected" Text="SPS çalışma süresi ile bağlantı yok!" />
+                  <Text Name="plcRuntimesDisconnected" Text="Aşağıdaki SPS çalışma süreleri ile bağlantı yok:" />
+                  <Text Name="omcRuntimeDisonnected" Text="OMC serverine bağlantı yok!" />
+                  <Text Name="omcRuntimesDisconnected" Text="Aşağıdaki OMC serverlerine bağlantı yok:" />
+                  <Text Name="Hints" Text="Duyurular &amp; Tüyolar" />
+                  <Text Name="Hint" Text="Duyuru" />
+                  <Text Name="HintsToSolution" Text="Mesaj ile ilgili duyurular" />
+                  <Text Name="HintTitle" Text="Başlık" />
+                  <Text Name="HintComment" Text="Yorum" />
+                  <Text Name="NoHintsFound" Text="Herhangi bir duyuru bulunamadı!" />
+                  <Text Name="DatabaseConnectionFailed" Text="Veri bankasına bağlantıda hata oluştu!" />
+                  <Text Name="SaveHintsOk" Text="Duyurular başarı ile kaydedildi!" />
+                  <Text Name="SaveHintsHeader" Text="Veri bankası" />
+                  <Text Name="SaveHintsFailed" Text="Duyuruların kaydedilmesinde hata oluştu!" />
+                  <Text Name="SaveHintChanges" Text="Değişiklikleri kaydetmek istiyor musunuz?" />
+                  <Text Name="HintTranslation" Text="Duyuru metnini güncel dile tercüme etmek istiyor musunuz?" />
+                  <Text Name="Translation" Text="Tercüme" />
+                  <Text Name="ActiveStep" Text="Aktif adım" />
+                  <Text Name="SubChain" Text="Alt zincir" />
+                  <Text Name="Mode" Text="İşletim türü" />
+                  <Text Name="Command" Text="Komut" />
+                  <Text Name="LastActiveSequence" Text="Son aktif adım zinciri" />
+                  <Text Name="FileIsReadonly" Text="Kaydetme başarısız. Dosya salt okunur!" />
+                  <Text Name="ExitHmi" Text="HMI kapatılsın mı?" />
+                  <Text Name="QuestionExitHmi" Text="HMI'yı kapatmak istiyor musunuz?" />
+                  <Text Name="ScreenshotTool" Text="Ekran görüntüsü aracı" />
+                  <Text Name="Create" Text="Oluştur" />
+                  <Text Name="FrequentlyUsed" Text="Sık kullanılan" />
+                  <Text Name="Operation" Text="Çalıştırma" />
+                  <Text Name="Misc" Text="Çeşitli" />
+                  <Text Name="System" Text="Sistem" />
+                  <Text Name="Apps" Text="Uygulamalar" />
+                  <Text Name="Devices" Text="Cihazlar" />
+                  <Text Name="NoLicense" Text="Control plus için lisans bulunamadı. Lütfen lisans bilgilerini kontrol edin." />
+                  <Text Name="More" Text="Daha fazlası" />
+                  <Text Name="Functions" Text="İşlevler" />
+                  <Text Name="Machine" Text="Makine" />
+                  <Text Name="Status" Text="Durum" />
+                  <Text Name="CloseAppDialog_Header" Text="Uygulama kapatılsın mı?" />
+                  <Text Name="CloseAppDialog" Text="Uygulamadan gerçekten çıkmak istiyor musunuz? Uygulama siz tekrar açana kadar cihazınızda arka planda çalışmaz." />
+                  <Text Name="Administration" Text="Yönetim" />
+                  <Text Name="Station" Text="İstasyon" />
+                  <Text Name="Module" Text="Modül adı" />
+                  <Text Name="PerformanceClass" Text="Performans Sınıfı:" />
+                  <Text Name="HardwareId" Text="Donanım kimliği:" />
+                  <Text Name="FeatureName" Text="Özellik adı" />
+                  <Text Name="ExpirationDate" Text="Bitiş tarihi" />
+                  <Text Name="LicServerUnavailable" Text="Kullanılabilir lisans sunucusu yok!" />
+                  <Text Name="PartsInComparision" Text="Geçerli hedefe" />
+                  <Text Name="Good" Text="İyi" />
+                  <Text Name="Bad" Text="Kötü" />
+                  <Text Name="CommLost" Text="Hizmet bağlantısı yok" />
+                  <Text Name="WaitForData" Text="Veriler bekleniyor" />
+                  <Text Name="CurrentTarget" Text="göre fark" />
+                  <Text Name="Average" Text="Ortalama" />
+                  <Text Name="TargetCycle" Text="Hedef" />
+                  <Text Name="CurrentCycle" Text="Geçerli döngü" />
+                  <Text Name="Minutes" Text="dakikalar" />
+                  <Text Name="TheLast" Text="son" />
+                  <Text Name="CycleTimeOverrunIn" Text="Şurada taşmalar:" />
+                  <Text Name="CycleTime" Text="Döngü Süresi" />
+                  <Text Name="PartCounter" Text="Parça Sayacı" />
+                  <Text Name="CurrentlyNoMessages" Text="Etkin mesaj yok" />
+                  <Text Name="Simulation" Text="Simülasyon" />
+                  <Text Name="SimStateMismatch" Text="HMI yapılandırmasının simülasyon durumu, çalışan PLC programıyla eşleşmiyor" />
+                  <Text Name="SimConfigError" Text="HMI yapılandırması simülasyon modunda ancak PLC'nin simülasyon durumu belirlenemiyor" />
+                  <Text Name="SelectFolder" Text="Klasör seç" />
+                  <Text Name="FallbackOnStatus" Text="İşlem yapılmaması durumunda durum sayfasına geri dön" />
+                  <Text Name="NoLicenseText" Text="Lisans yok" />
+                  <Text Name="NoShiftMode" Text="Vardiya modeli tanımlanmadı!" />
+                  <Text Name="ResetFreqUserData" Text="Geçmişi sıfırla" />
+                  <Text Name="ResetFreqUserDataDialog" Text="Geçmişi gerçekten sıfırlamak istiyor musunuz?" />
+                  <Text Name="Search" Text="Ara" />
+                  <Text Name="SearchInAllCategories" Text="Tüm kategorilerde ara" />
+                  <Text Name="SearchResult" Text="Sonuçlarda ara" />
+                  <Text Name="SelectAll" Text="Tümünü seç" />
+                  <Text Name="Close3DNav" Text="3D Navigasyonu Kapat" />
+                  <Text Name="DeviceTypes" Text="Cihaz türleri" />
+                  <Text Name="PerfClassError" Text="Control plus lisansının performans sınıfı, algılanan donanım için yetersiz!" />
+                  <Text Name="NoCpLicFound" Text="Control plus lisansı bulunamadı!" />
+                  <Text Name="LogFile" Text="Günlük dosyası" />
+                  <Text Name="Designator" Text="Gösterge:" />
+                  <Text Name="Discard" Text="Reddetmek" />
+                  <Text Name="ProjectVersion" Text="Proje versiyonu:" />
+                  <Text Name="VersionMismatch" Text="HMI yapılandırması ve PLC programı arasında sürüm uyuşmazlığı" />
+                  <Text Name="ShowEventHistory" Text="Mesaj Geçmişini Göster" />
+                </Texts>
+              </Group>
+              <Group Name="AlphaPad">
+                <Groups>
+                  <Group Name="KeyCodes">
+                    <Texts>
+                      <Text Name="cmd0_00" Text="192" />
+                      <Text Name="cmd0_01" Text="49" />
+                      <Text Name="cmd0_02" Text="50" />
+                      <Text Name="cmd0_03" Text="51" />
+                      <Text Name="cmd0_04" Text="52" />
+                      <Text Name="cmd0_05" Text="53" />
+                      <Text Name="cmd0_06" Text="54" />
+                      <Text Name="cmd0_07" Text="55" />
+                      <Text Name="cmd0_08" Text="56" />
+                      <Text Name="cmd0_09" Text="57" />
+                      <Text Name="cmd0_10" Text="48" />
+                      <Text Name="cmd0_11" Text="223" />
+                      <Text Name="cmd0_12" Text="189" />
+                      <Text Name="cmd1_00" Text="81" />
+                      <Text Name="cmd1_01" Text="87" />
+                      <Text Name="cmd1_02" Text="69" />
+                      <Text Name="cmd1_03" Text="82" />
+                      <Text Name="cmd1_04" Text="84" />
+                      <Text Name="cmd1_05" Text="89" />
+                      <Text Name="cmd1_06" Text="85" />
+                      <Text Name="cmd1_07" Text="73" />
+                      <Text Name="cmd1_08" Text="79" />
+                      <Text Name="cmd1_09" Text="80" />
+                      <Text Name="cmd1_10" Text="219" />
+                      <Text Name="cmd1_11" Text="221" />
+                      <Text Name="cmd2_00" Text="65" />
+                      <Text Name="cmd2_01" Text="83" />
+                      <Text Name="cmd2_02" Text="68" />
+                      <Text Name="cmd2_03" Text="70" />
+                      <Text Name="cmd2_04" Text="71" />
+                      <Text Name="cmd2_05" Text="72" />
+                      <Text Name="cmd2_06" Text="74" />
+                      <Text Name="cmd2_07" Text="75" />
+                      <Text Name="cmd2_08" Text="76" />
+                      <Text Name="cmd2_09" Text="186" />
+                      <Text Name="cmd2_10" Text="222" />
+                      <Text Name="cmd2_11" Text="188" />
+                      <Text Name="cmd3_00" Text="226" />
+                      <Text Name="cmd3_01" Text="90" />
+                      <Text Name="cmd3_02" Text="88" />
+                      <Text Name="cmd3_03" Text="67" />
+                      <Text Name="cmd3_04" Text="86" />
+                      <Text Name="cmd3_05" Text="66" />
+                      <Text Name="cmd3_06" Text="78" />
+                      <Text Name="cmd3_07" Text="77" />
+                      <Text Name="cmd3_08" Text="191" />
+                      <Text Name="cmd3_09" Text="220" />
+                      <Text Name="cmd3_10" Text="190" />
+                    </Texts>
+                  </Group>
+                </Groups>
+                <Texts>
+                  <Text Name="cmdAlt" Text="Alt" />
+                  <Text Name="cmdAltGr" Text="Alt Gr" />
+                  <Text Name="cmdCtrl" Text="Ctrl" />
+                  <Text Name="cmd0_00" Text="é\n&quot;   &lt;" />
+                  <Text Name="cmd0_01" Text="!\n1   &gt;" />
+                  <Text Name="cmd0_02" Text="'\n2   £" />
+                  <Text Name="cmd0_03" Text="^\n3   #" />
+                  <Text Name="cmd0_04" Text="+\n4   $" />
+                  <Text Name="cmd0_05" Text="%\n5  ½" />
+                  <Text Name="cmd0_06" Text="&amp;\n6" />
+                  <Text Name="cmd0_07" Text="/\n7   {" />
+                  <Text Name="cmd0_08" Text="(\n8   [" />
+                  <Text Name="cmd0_09" Text=")\n9   ]" />
+                  <Text Name="cmd0_10" Text="=\n0   }" />
+                  <Text Name="cmd0_11" Text="?\n*   \" />
+                  <Text Name="cmd0_12" Text="_\n-   |" />
+                  <Text Name="cmd1_00" Text="Q\n    @" />
+                  <Text Name="cmd1_01" Text="W" />
+                  <Text Name="cmd1_02" Text="E\n     €" />
+                  <Text Name="cmd1_03" Text="R" />
+                  <Text Name="cmd1_04" Text="T" />
+                  <Text Name="cmd1_05" Text="Y" />
+                  <Text Name="cmd1_06" Text="U" />
+                  <Text Name="cmd1_07" Text="I   İ" />
+                  <Text Name="cmd1_08" Text="O" />
+                  <Text Name="cmd1_09" Text="P" />
+                  <Text Name="cmd1_10" Text="Ğ\n     ¨" />
+                  <Text Name="cmd1_11" Text="Ü\n     ~" />
+                  <Text Name="cmd2_00" Text="A  Æ" />
+                  <Text Name="cmd2_01" Text="S\n     ß" />
+                  <Text Name="cmd2_02" Text="D" />
+                  <Text Name="cmd2_03" Text="F" />
+                  <Text Name="cmd2_04" Text="G" />
+                  <Text Name="cmd2_05" Text="H" />
+                  <Text Name="cmd2_06" Text="J" />
+                  <Text Name="cmd2_07" Text="K" />
+                  <Text Name="cmd2_08" Text="L" />
+                  <Text Name="cmd2_09" Text="Ş\n     ´" />
+                  <Text Name="cmd2_10" Text="İ" />
+                  <Text Name="cmd2_11" Text=";\n,   `" />
+                  <Text Name="cmd3_00" Text="&gt;\n&lt;   |" />
+                  <Text Name="cmd3_01" Text="Z" />
+                  <Text Name="cmd3_02" Text="X" />
+                  <Text Name="cmd3_03" Text="C" />
+                  <Text Name="cmd3_04" Text="V" />
+                  <Text Name="cmd3_05" Text="B" />
+                  <Text Name="cmd3_06" Text="N" />
+                  <Text Name="cmd3_07" Text="M" />
+                  <Text Name="cmd3_08" Text="Ö" />
+                  <Text Name="cmd3_09" Text="Ç" />
+                  <Text Name="cmd3_10" Text=":\n." />
+                  <Text Name="cmdEnter" Text="Dönüş" />
+                  <Text Name="cmdSpace" Text="Uzay" />
+                  <Text Name="tabDecInput" Text="Sayısal" />
+                  <Text Name="tabDirectInput" Text="Artımlı" />
+                </Texts>
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="Components">
+        <Groups>
+          <Group Name="Time">
+            <Texts>
+              <Text Name="FirstDayOfWeek" Text="2" />
+              <Text Name="FirstWeekOfYear" Text="2" />
+            </Texts>
+            <Groups>
+              <Group Name="DateFormats">
+                <Texts>
+                  <Text Name="ShortDate" Text="dd.MM.yy" />
+                  <Text Name="LongDate" Text="dd.MM.yyyy" />
+                  <Text Name="NamedShortDate" Text="ddd, d. MMM yy" />
+                  <Text Name="NamedLongDate" Text="dddd, d. MMMM yyyy" />
+                  <Text Name="UserDefinedDate" Text="d.M.yy" />
+                </Texts>
+              </Group>
+              <Group Name="TimeFormats">
+                <Texts>
+                  <Text Name="ShortTime" Text="HH:mm" />
+                  <Text Name="LongTime" Text="HH:mm:ss" />
+                  <Text Name="UserDefinedTime" Text="H:m" />
+                </Texts>
+              </Group>
+              <Group Name="MonthName">
+              </Group>
+              <Group Name="ShortMonthName">
+              </Group>
+              <Group Name="WeekdayName">
+              </Group>
+              <Group Name="ShortWeekdayName">
+              </Group>
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="ItemSystem">
+        <Groups>
+          <Group Name="Intern">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="UserSystem">
+        <Groups>
+          <Group Name="UserGroups">
+          </Group>
+          <Group Name="Rights">
+          </Group>
+        </Groups>
+      </Group>
+      <Group Name="AlarmSystem">
+        <Groups>
+          <Group Name="Types">
+            <Groups>
+              <Group Name="ValueAlarms" />
+              <Group Name="BitBlockAlarms" />
+            </Groups>
+          </Group>
+        </Groups>
+      </Group>
+    </TextSystem>
+  </LanguageSwitching>
+</VisiWinNETProjectFile>

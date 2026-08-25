@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrGetKeyValueDint" Id="{5b71615a-061a-41b0-bc66-078eb5595cc8}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION StrGetKeyValueDint
+VAR_INPUT
+  /// content string
+  Str   : STRING(255);
+END_VAR
+
+VAR_OUTPUT
+  /// Key Name
+  Key   : STRING(255);
+  /// Value of the key
+  Value : DINT;
+END_VAR
+
+
+VAR
+  /// temporary value as string
+ _tmpValue : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[StrGetKeyValue(Str, Key => Key, Value => _tmpValue);
+
+Value := STRING_TO_DINT(_tmpValue);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

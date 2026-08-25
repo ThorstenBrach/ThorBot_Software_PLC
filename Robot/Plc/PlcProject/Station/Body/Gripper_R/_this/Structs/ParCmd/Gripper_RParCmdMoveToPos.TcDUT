@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="Gripper_RParCmdMoveToPos" Id="{151d3746-fbd8-472f-bc8e-c9bfa0a5bea1}">
+    <Declaration><![CDATA[/// Fahre zu Position
+////<OES_INFO Mode="OverwriteAll" />
+TYPE Gripper_RParCmdMoveToPos :
+STRUCT
+  /// Position
+  Position : INT;
+  /// Geschwindigkeit
+  Speed    : INT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

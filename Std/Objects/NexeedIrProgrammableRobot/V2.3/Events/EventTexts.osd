@@ -1,0 +1,1688 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+  <EventTextsDef def="1.0">
+    <TypeDef refId="A46802E9-013E-11E1-8619-000423132FC8">
+      <EventText id="1">
+        <Text lcid="1029" value="Rozhraní pro spuštění povelu není připojeno!" />
+        <Text lcid="1031" value="Interface zur Ausführung des Befehls nicht verbunden!" />
+        <Text lcid="1033" value="Interface for command not connected!" />
+        <Text lcid="2070" value="Interface não ligada para executar o comando!" />
+      </EventText>
+      <EventText id="2">
+        <Text lcid="1029" value="Pokus o zavolání povelu během chybějícího připojení k robotu!" />
+        <Text lcid="1031" value="Sendeversuch eines Roboterbefehls, obwohl Verbindung zum Roboter getrennt!" />
+        <Text lcid="1033" value="Try call robot command, when connection wasn't established!" />
+        <Text lcid="2070" value="Tentativa de enviar um comando do robô, embora a ligação ao robô tenha sido desligada!" />
+      </EventText>
+      <EventText id="3">
+        <Text lcid="1029" value="Souřadný systém se nenachází na pevném disku!" />
+        <Text lcid="1031" value="Koordinatensystemdatei auf der Festplatte existiert nicht!" />
+        <Text lcid="1033" value="Coordinate system file doesn't exist on hard disk!" />
+        <Text lcid="2070" value="O ficheiro do sistema de coordenadas no disco rígido não existe!" />
+      </EventText>
+      <EventText id="4">
+        <Text lcid="1029" value="Neplatný vstupní parametr paletizace!" />
+        <Text lcid="1031" value="Ungültige Eingabeparameter für Palletierung!" />
+        <Text lcid="1033" value="Invalid input parameter for palettizing!" />
+        <Text lcid="2070" value="Parâmetros de entrada inválidos para a paletização!" />
+      </EventText>
+      <EventText id="5">
+        <Text lcid="1029" value="Paletka neexistuje!" />
+        <Text lcid="1031" value="Palette existiert nicht!" />
+        <Text lcid="1033" value="Pallet doesn't exist!" />
+        <Text lcid="2070" value="A palete não existe!" />
+      </EventText>
+      <EventText id="6">
+        <Text lcid="1029" value="Seznam bodů robota neexistuje!" />
+        <Text lcid="1031" value="Roboterpunkteliste existiert nicht!" />
+        <Text lcid="1033" value="Robot point list doesn't exist!" />
+        <Text lcid="2070" value="A lista de pontos do robot não existe!" />
+      </EventText>
+      <EventText id="7">
+        <Text lcid="1029" value="Chyba spuštění trasy dle identifikátoru!" />
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Identifier!" />
+        <Text lcid="1033" value="Error path execution by identifier!" />
+        <Text lcid="2070" value="Erro ao percorrer o caminho através do identificador!" />
+      </EventText>
+      <EventText id="8">
+        <Text lcid="1029" value="Chyba spuštění trasy dle identifikátoru!" />
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Identifier!" />
+        <Text lcid="1033" value="Error path execution by identifier!" />
+        <Text lcid="2070" value="Erro ao percorrer o caminho através do identificador!" />
+      </EventText>
+      <EventText id="10">
+        <Text lcid="1029" value="Počáteční index trasy je vyšší než koncový index" />
+        <Text lcid="1031" value="Startindex des abzufahrenden Pfades ist größer als der Endindex!" />
+        <Text lcid="1033" value="Start index of path is higher than end index!" />
+        <Text lcid="2070" value="O índice inicial do caminho a percorrer é maior do que o índice final!" />
+      </EventText>
+      <EventText id="11">
+        <Text lcid="1029" value="Není možné vygenerovat souřadný systém se zvolenými parametry!" />
+        <Text lcid="1031" value="Referenzkoordinatensystem kann mit den gewählten Parametern nicht erstellt werden!" />
+        <Text lcid="1033" value="Can not generate reference coordinate system with set parameters!" />
+        <Text lcid="2070" value="O sistema de coordenadas de referência não pode ser criado com os parâmetros selecionados!" />
+      </EventText>
+      <EventText id="12">
+        <Text lcid="1029" value="Není možné vygenerovat 1-rozměrnou paletku se zvolenými parametry!" />
+        <Text lcid="1031" value="1-dimensionale Palette kann mit den gewählten Parametern nicht erstellt werden!" />
+        <Text lcid="1033" value="Can not generate 1-dim pallet with set parameters!" />
+        <Text lcid="2070" value="não é possível criar uma palete unidimensional com os parâmetros selecionados!" />
+      </EventText>
+      <EventText id="13">
+        <Text lcid="1029" value="Není možné vygenerovat 2-rozměrnou paletku se zvolenými parametry!" />
+        <Text lcid="1031" value="2-dimensionale Palette kann mit den gewählten Parametern nicht erstellt werden!" />
+        <Text lcid="1033" value="Can not generate 2-dim pallet with set parameters!" />
+        <Text lcid="2070" value="não é possível criar uma palete bidimensional com os parâmetros selecionados!" />
+      </EventText>
+      <EventText id="14">
+        <Text lcid="1029" value="Není možné vygenerovat 3-rozměrnou paletku se zvolenými parametry!" />
+        <Text lcid="1031" value="3-dimensionale Palette kann mit den gewählten Parametern nicht erstellt werden!" />
+        <Text lcid="1033" value="Can not generate 3-dim pallet with set parameters!" />
+        <Text lcid="2070" value="não é possível criar uma palete tridimensional com os parâmetros selecionados!" />
+      </EventText>
+      <EventText id="15">
+        <Text lcid="1029" value="Id referenčního souřadného systému je neznámé!" />
+        <Text lcid="1031" value="Id des Koordinatensystems ist nicht bekannt!" />
+        <Text lcid="1033" value="Reference coordinate system Id is unknown!" />
+        <Text lcid="2070" value="O id do sistema de coordenadas não é conhecido!" />
+      </EventText>
+      <EventText id="16">
+        <Text lcid="1029" value="Id paletky je neznámé!" />
+        <Text lcid="1031" value="Id der Palette ist nicht bekannt!" />
+        <Text lcid="1033" value="Pallet Id is unknown!" />
+        <Text lcid="2070" value="A identificação da palete não é conhecida!" />
+      </EventText>
+      <EventText id="17">
+        <Text lcid="1029" value="Chyba při nahrávání paletky!" />
+        <Text lcid="1031" value="Fehler beim Laden der Palette!" />
+        <Text lcid="1033" value="Error loading pallet!" />
+        <Text lcid="2070" value="Erro ao carregar a palete!" />
+      </EventText>
+      <EventText id="18">
+        <Text lcid="1029" value="Chyba při nahrávání referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Laden des Referenzkoordinatensystems!" />
+        <Text lcid="1033" value="Error loading reference coordinate system!" />
+        <Text lcid="2070" value="Erro ao carregar o sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="19">
+        <Text lcid="1029" value="Chyba při nahrávání seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Laden der Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error loading robot point list!" />
+        <Text lcid="2070" value="Erro ao carregar a lista de pontos do robot!" />
+      </EventText>
+      <EventText id="20">
+        <Text lcid="1029" value="Id seznamu bodů robota je neznámé!" />
+        <Text lcid="1031" value="Id der Roboterpunkteliste existiert nicht!" />
+        <Text lcid="1033" value="Id of robot point list is unknown!" />
+        <Text lcid="2070" value="O ID da lista de pontos do robot não existe!" />
+      </EventText>
+      <EventText id="21">
+        <Text lcid="1029" value="Chyba při kopírování paletky!" />
+        <Text lcid="1031" value="Fehler beim Kopieren der Palette!" />
+        <Text lcid="1033" value="Error copy pallet!" />
+        <Text lcid="2070" value="Erro ao copiar a palete!" />
+      </EventText>
+      <EventText id="22">
+        <Text lcid="1029" value="Neplatná hodnota rychlosti pro spuštění pohybu!" />
+        <Text lcid="1031" value="Ungültiger Geschwindigkeitsparameter für Bewegung!" />
+        <Text lcid="1033" value="Invalid velocity value for move execution!" />
+        <Text lcid="2070" value="Parâmetro de velocidade inválido para o movimento!" />
+      </EventText>
+      <EventText id="23">
+        <Text lcid="1029" value="Není možné vygenerovat 1-rozměrnou paletku se zvolenými parametry!" />
+        <Text lcid="1031" value="Ungültiger Beschleunigungswert für Bewegung!" />
+        <Text lcid="1033" value="Invalid acceleration value for move execution!" />
+        <Text lcid="2070" value="Valor de aceleração inválido para o movimento!" />
+      </EventText>
+      <EventText id="24">
+        <Text lcid="1029" value="Neplatný hodnota typu pohybu pro spuštění pohybu." />
+        <Text lcid="1031" value="Ungültiger Bewegungsmodi für Bewegung!" />
+        <Text lcid="1033" value="Invalid move mode value for move execution!" />
+        <Text lcid="2070" value="Modo de movimento inválido para o movimento!" />
+      </EventText>
+      <EventText id="25">
+        <Text lcid="1029" value="Složka se souborem s parametry robota je neplatná. Nemohu spustit robota!" />
+        <Text lcid="1031" value="OES-Parameter für Roboterordner is nicht gültig. Roboter kann nicht hochlaufen!" />
+        <Text lcid="1033" value="Robot file structure folder parameter in OES is invalid! Can not run robot!" />
+        <Text lcid="2070" value="O parâmetro OES para a pasta do robot não é válido. O robô não pode correr para cima!" />
+      </EventText>
+      <EventText id="26">
+        <Text lcid="1029" value="Neplatný parametr pro souvislý kartézský pohyb." />
+        <Text lcid="1031" value="Ungültiger Parameter beim Ausführen einer kontinuierlichen kartesischen Fahrt!" />
+        <Text lcid="1033" value="Invalid parameter continuous cartesian movement!" />
+        <Text lcid="2070" value="Parâmetro inválido aquando da execução de um movimento cartesiano contínuo!" />
+      </EventText>
+      <EventText id="27">
+        <Text lcid="1029" value="Neplatný parametr pro souvislý úhlový pohyb." />
+        <Text lcid="1031" value="Ungültiger Parameter beim Ausführen einer kontinuierlichen achsbasierten Fahrt!" />
+        <Text lcid="1033" value="Invalid parameter continuous joint movement!" />
+        <Text lcid="2070" value="Parâmetro inválido durante a execução de um movimento contínuo baseado num eixo!" />
+      </EventText>
+      <EventText id="28">
+        <Text lcid="1029" value="Chyba během mazání paletky." />
+        <Text lcid="1031" value="Fehler beim Löschen der Palette!" />
+        <Text lcid="1033" value="Error deleting pallet!" />
+        <Text lcid="2070" value="Erro ao apagar a palete!" />
+      </EventText>
+      <EventText id="29">
+        <Text lcid="1029" value="Id nástroje je neznámé." />
+        <Text lcid="1031" value="Id des Tools existiert nicht!" />
+        <Text lcid="1033" value="Id of tool is unknown!" />
+        <Text lcid="2070" value="O ID da ferramenta não existe!" />
+      </EventText>
+      <EventText id="30">
+        <Text lcid="1029" value="Soubor s daty nástroje neexistuje." />
+        <Text lcid="1031" value="Tool-Datei existiert nicht!" />
+        <Text lcid="1033" value="Tool-File does not exist!" />
+        <Text lcid="2070" value="O ficheiro da ferramenta não existe!" />
+      </EventText>
+      <EventText id="31">
+        <Text lcid="1029" value="Chyba během nahrávání nástroje." />
+        <Text lcid="1031" value="Fehler beim Laden des Tools!" />
+        <Text lcid="1033" value="Error during load tool!" />
+        <Text lcid="2070" value="Erro ao carregar a ferramenta!" />
+      </EventText>
+      <EventText id="32">
+        <Text lcid="1029" value="Chyba při vytváření nástroje." />
+        <Text lcid="1031" value="Fehler beim Erstellen des Tools!" />
+        <Text lcid="1033" value="Error creating tool!" />
+        <Text lcid="2070" value="Erro ao criar a ferramenta!" />
+      </EventText>
+      <EventText id="33">
+        <Text lcid="1029" value="Chyba čtení obsahu v souboru! Id: {0} Jméno: {1}!" />
+        <Text lcid="1031" value="Fehler beim Einlesen des Inhaltes einer Datei! Id: {0} Name: {1}!" />
+        <Text lcid="1033" value="Error read in file content! Id: {0} Name: {1}!" />
+        <Text lcid="2070" value="Erro ao ler o conteúdo de um ficheiro! Id: {0} Nome: {1}!" />
+      </EventText>
+      <EventText id="34">
+        <Text lcid="1029" value="Soubor neexistuje!" />
+        <Text lcid="1031" value="Datei existiert nicht!" />
+        <Text lcid="1033" value="File does not exist!" />
+        <Text lcid="2070" value="O ficheiro não existe!" />
+      </EventText>
+      <EventText id="35">
+        <Text lcid="1029" value="Souřadný systém má kruhovou závislost." />
+        <Text lcid="1031" value="Koordinatensystem besitzt zirkuläre Abhängigkeit entdeckt!" />
+        <Text lcid="1033" value="Coordinate system has circular dependency!" />
+        <Text lcid="2070" value="O sistema de coordenadas tem uma dependência circular descoberta!" />
+      </EventText>
+      <EventText id="36">
+        <Text lcid="1029" value="Chyba při spuštění trasy dle struktury seznamu bodů robota." />
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Roboterpunktelistenstruktur!" />
+        <Text lcid="1033" value="Error path execution by robot point list structure!" />
+        <Text lcid="2070" value="Erro ao percorrer a trajetória através da estrutura da lista de pontos do robô!" />
+      </EventText>
+      <EventText id="37">
+        <Text lcid="1029" value="Nemohu odstartovat povel, protože jednotka je řízena správcem!" />
+        <Text lcid="1031" value="Kommando kann nicht ausgeführt werden, da die Unit noch von einem Wizard kontrolliert wird!" />
+        <Text lcid="1033" value="Can not start command because unit is controlled by wizard!" />
+        <Text lcid="2070" value="O comando não pode ser executado porque a unidade ainda está a ser controlada por um assistente!" />
+      </EventText>
+      <EventText id="38">
+        <Text lcid="1029" value="Chyba při ukládání paletky." />
+        <Text lcid="1031" value="Fehler beim Speichern einer Palette!" />
+        <Text lcid="1033" value="Error saving pallet!" />
+        <Text lcid="2070" value="Erro ao guardar uma palete!" />
+      </EventText>
+      <EventText id="39">
+        <Text lcid="1029" value="Chyba při kopírování souřadného systému." />
+        <Text lcid="1031" value="Fehler beim Kopieren eines Referenzkoordinatensystems!" />
+        <Text lcid="1033" value="Error copy reference coordinate system!" />
+        <Text lcid="2070" value="Erro ao copiar um sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="40">
+        <Text lcid="1029" value="Chyba při kopírování souboru!" />
+        <Text lcid="1031" value="Fehler beim Kopieren einer Datei!" />
+        <Text lcid="1033" value="Error copy file!" />
+        <Text lcid="2070" value="Erro ao copiar um ficheiro!" />
+      </EventText>
+      <EventText id="41">
+        <Text lcid="1029" value="Chyba při kopírování seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Kopieren einer Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error copy robot point list!" />
+        <Text lcid="2070" value="Erro ao copiar uma lista de pontos do robot!" />
+      </EventText>
+      <EventText id="42">
+        <Text lcid="1029" value="Chyba při vytváření paletky!" />
+        <Text lcid="1031" value="Fehler beim Erstellen einer Palette!" />
+        <Text lcid="1033" value="Error creating pallet!" />
+        <Text lcid="2070" value="Erro ao criar uma palete!" />
+      </EventText>
+      <EventText id="43">
+        <Text lcid="1029" value="Chyba při vytváření referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Erstellen eines Referenzkoordinatensystems!" />
+        <Text lcid="1033" value="Error creating reference coordinate system!" />
+        <Text lcid="2070" value="Erro ao criar um sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="44">
+        <Text lcid="1029" value="Chyba při vytváření referenčního souřadného systému s pevným Id!" />
+        <Text lcid="1031" value="Fehler beim Erstellen eines Referenzkoordinatensystems mit fester Id!" />
+        <Text lcid="1033" value="Error creating reference coordinate system with fixed Id!" />
+        <Text lcid="2070" value="Erro ao criar um sistema de coordenadas de referência com um Id fixo!" />
+      </EventText>
+      <EventText id="45">
+        <Text lcid="1029" value="Chyba při vytváření seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Erstellen einer Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error create robot point list!" />
+        <Text lcid="2070" value="Erro ao criar uma lista de pontos do robot!" />
+      </EventText>
+      <EventText id="46">
+        <Text lcid="1029" value="Chyba při vytváření nástroje s pevným Id!" />
+        <Text lcid="1031" value="Fehler beim Erstellen eines Tools mit fester Id!" />
+        <Text lcid="1033" value="Error creating tool with fixed Id!" />
+        <Text lcid="2070" value="Erro ao criar uma ferramenta com um ID fixo!" />
+      </EventText>
+      <EventText id="47">
+        <Text lcid="1029" value="Chyba při mazání referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Löschen eines Referenzkoordinatensystems!" />
+        <Text lcid="1033" value="Error deleting reference coordinate system!" />
+        <Text lcid="2070" value="Erro ao apagar um sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="48">
+        <Text lcid="1029" value="Chyba při mazání seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Löschen einer Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error deleting robot point list!" />
+        <Text lcid="2070" value="Erro ao apagar uma lista de pontos do robot!" />
+      </EventText>
+      <EventText id="49">
+        <Text lcid="1029" value="Chyba při spuštění souvislého kartézského pohybu!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer kontinuierlichen kartesischen Bewegung!" />
+        <Text lcid="1033" value="Error executing continuous cartesian movement!" />
+        <Text lcid="2070" value="Erro ao executar um movimento cartesiano contínuo!" />
+      </EventText>
+      <EventText id="50">
+        <Text lcid="1029" value="Chyba při spuštění souvislého úhlového pohybu!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer kontinuierlichen Achsbewegung!" />
+        <Text lcid="1033" value="Error executing continuous joint movement!" />
+        <Text lcid="2070" value="Erro ao executar um movimento de eixo contínuo!" />
+      </EventText>
+      <EventText id="51">
+        <Text lcid="1029" value="Chyba orientace vůči úrovni referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Ausrichten zu einer Referenzkoordinatensystemebene!" />
+        <Text lcid="1033" value="Error orientating to a reference coordinate system level!" />
+        <Text lcid="2070" value="Erro ao alinhar com um plano do sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="52">
+        <Text lcid="1029" value="Chyba při přesunu k počátku referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Anfahren des Referenzkoordinatensystemursprungs!" />
+        <Text lcid="1033" value="Error moving to origin of reference coordinate system!" />
+        <Text lcid="2070" value="Erro ao deslocar-se para a origem do sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="53">
+        <Text lcid="1029" value="Chyba v základní rutině pohybu!" />
+        <Text lcid="1031" value="Fehler in der Basisbewegungsroutine!" />
+        <Text lcid="1033" value="Error in base movement routine!" />
+        <Text lcid="2070" value="Erro na rotina básica de movimentos!" />
+      </EventText>
+      <EventText id="54">
+        <Text lcid="1029" value="Chyba při spuštění cesty!" />
+        <Text lcid="1031" value="Fehler beim Ausführen eines Pfades!" />
+        <Text lcid="1033" value="Error executing path!" />
+        <Text lcid="2070" value="Erro ao executar um caminho!" />
+      </EventText>
+      <EventText id="55">
+        <Text lcid="1029" value="Chyba při spuštění cesty dle seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Ausführen eines Pfades über eine Roboterpunktelistenstruktur!" />
+        <Text lcid="1033" value="Error executing path by robot point list structure!" />
+        <Text lcid="2070" value="Erro ao executar uma trajetória através de uma estrutura de lista de pontos do robô!" />
+      </EventText>
+      <EventText id="56">
+        <Text lcid="1029" value="Chyba při spuštění bodu robota!" />
+        <Text lcid="1031" value="Fehler beim Ausführen eines Roboterpunktes!" />
+        <Text lcid="1033" value="Error executing robot point!" />
+        <Text lcid="2070" value="Erro ao executar um ponto de robot!" />
+      </EventText>
+      <EventText id="57">
+        <Text lcid="1029" value="Chyba při spuštění bodu robota (asynchronně)!" />
+        <Text lcid="1031" value="Fehler beim Ausführen eines Roboterpunktes (asynchron)!" />
+        <Text lcid="1033" value="Error executing robot point (asynchronous)!" />
+        <Text lcid="2070" value="Erro ao executar um ponto de robot (assíncrono)!" />
+      </EventText>
+      <EventText id="58">
+        <Text lcid="1029" value="Chyba při spuštění TCP pohybu!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer TCP-Bewegung!" />
+        <Text lcid="1033" value="Error executing TCP-movement!" />
+        <Text lcid="2070" value="Erro ao executar um movimento TCP!" />
+      </EventText>
+      <EventText id="59">
+        <Text lcid="1029" value="Chyba při ukládání seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Speichern einer Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error saving robot point list!" />
+        <Text lcid="2070" value="Erro ao guardar uma lista de pontos do robô!" />
+      </EventText>
+      <EventText id="60">
+        <Text lcid="1029" value="Chyba při počítání dopředné kinematiky!" />
+        <Text lcid="1031" value="Fehler beim Berechnen der Vorwärtskinematik!" />
+        <Text lcid="1033" value="Error calculating forward kinematics!" />
+        <Text lcid="2070" value="Erro no cálculo da cinemática de avanço!" />
+      </EventText>
+      <EventText id="61">
+        <Text lcid="1029" value="Chyba při počítání reverzní kinematiky!" />
+        <Text lcid="1031" value="Fehler beim Berechnen der Rückwärtskinematik!" />
+        <Text lcid="1033" value="Error calculating inverse kinematics!" />
+        <Text lcid="2070" value="Erro no cálculo da cinemática inversa!" />
+      </EventText>
+      <EventText id="62">
+        <Text lcid="1029" value="Chyba při získávání čísla nástroje!" />
+        <Text lcid="1031" value="Fehler beim Lesen der aktuellen Toolnummer!" />
+        <Text lcid="1033" value="Error get current tool number!" />
+        <Text lcid="2070" value="Erro na leitura do número da ferramenta atual!" />
+      </EventText>
+      <EventText id="63">
+        <Text lcid="1029" value="Chyba při přepočítávání úhlů kloubů v seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler bei der Neuberechnung der Achswinkel der Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error recalculating joint angles in robot point list!" />
+        <Text lcid="2070" value="Erro ao recalcular os ângulos dos eixos da lista de pontos do robô!" />
+      </EventText>
+      <EventText id="64">
+        <Text lcid="1029" value="Referenční souřadný systém není platný!" />
+        <Text lcid="1031" value="Referenzkoordinatensystem ist nicht gültig!" />
+        <Text lcid="1033" value="Reference coordinate system is not valid!" />
+        <Text lcid="2070" value="O sistema de coordenadas de referência não é válido!" />
+      </EventText>
+      <EventText id="65">
+        <Text lcid="1029" value="Chyba při získání propojeného referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der verknüpften Referenzkoordinatensystems!" />
+        <Text lcid="1033" value="Error get linked reference coordinate system!" />
+        <Text lcid="2070" value="Erro na leitura do sistema de coordenadas de referência ligado!" />
+      </EventText>
+      <EventText id="66">
+        <Text lcid="1029" value="Chyba při načítání hodnot nástroje!" />
+        <Text lcid="1031" value="Fehler beim Lesen der Toolwerte!" />
+        <Text lcid="1033" value="Error read tool values!" />
+        <Text lcid="2070" value="Erro na leitura dos valores da ferramenta!" />
+      </EventText>
+      <EventText id="67">
+        <Text lcid="1029" value="Chyba v základní rutině pro přejmenování!" />
+        <Text lcid="1031" value="Fehler in der Basis Umbennenungsroutine!" />
+        <Text lcid="1033" value="Error in base rename routine!" />
+        <Text lcid="2070" value="Erro na rotina de renomeação da base!" />
+      </EventText>
+      <EventText id="68">
+        <Text lcid="1029" value="Chyba při přejmenování souboru!" />
+        <Text lcid="1031" value="Fehler beim Umbenennen einer Datei!" />
+        <Text lcid="1033" value="Error rename file!" />
+        <Text lcid="2070" value="Erro ao renomear um ficheiro!" />
+      </EventText>
+      <EventText id="69">
+        <Text lcid="1029" value="Chyba při přejmenování paletky!" />
+        <Text lcid="1031" value="Fehler beim Umbenennen der Palette!" />
+        <Text lcid="1033" value="Error rename pallet!" />
+        <Text lcid="2070" value="Erro ao mudar o nome da paleta!" />
+      </EventText>
+      <EventText id="70">
+        <Text lcid="1029" value="Chyba při přejmenování referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Umbenennen des Referenzkoordinatensystems!" />
+        <Text lcid="1033" value="Error rename reference coordinate system!" />
+        <Text lcid="2070" value="Erro ao mudar o nome do sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="71">
+        <Text lcid="1029" value="Chyba při přejmenování seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Umbenennen der Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error rename robot point list!" />
+        <Text lcid="2070" value="Erro ao mudar o nome da lista de pontos do robot!" />
+      </EventText>
+      <EventText id="72">
+        <Text lcid="1029" value="Chyba při přejmenování nástroje!" />
+        <Text lcid="1031" value="Fehler beim Umbenennen des Tools!" />
+        <Text lcid="1033" value="Error rename tool!" />
+        <Text lcid="2070" value="Erro ao mudar o nome da ferramenta!" />
+      </EventText>
+      <EventText id="73">
+        <Text lcid="1029" value="Chyba při obnově kartézských souřadnic v seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Wiederherstellen der kartesischen Koordinaten einer Roboterpunkteliste!" />
+        <Text lcid="1033" value="Error restore cartesian coordinates in robot point list!" />
+        <Text lcid="2070" value="Erro ao restaurar as coordenadas cartesianas de uma lista de pontos do robô!" />
+      </EventText>
+      <EventText id="74">
+        <Text lcid="1029" value="Chyba při ukládání referenčního souřadného systému!" />
+        <Text lcid="1031" value="Fehler beim Speichern des Referenzkoordinatensystems!" />
+        <Text lcid="1033" value="Error saving reference coordinate system!" />
+        <Text lcid="2070" value="Erro ao guardar o sistema de coordenadas de referência!" />
+      </EventText>
+      <EventText id="75">
+        <Text lcid="1029" value="Chyba při ukládání nástroje!" />
+        <Text lcid="1031" value="Fehler beim Speichern des Tools!" />
+        <Text lcid="1033" value="Error saving tool!" />
+        <Text lcid="2070" value="Erro ao guardar a ferramenta!" />
+      </EventText>
+      <EventText id="76">
+        <Text lcid="1029" value="Chyba při nastavení nástroje!" />
+        <Text lcid="1031" value="Fehler beim Setzen des Tools!" />
+        <Text lcid="1033" value="Error set tool!" />
+        <Text lcid="2070" value="Erro ao definir a ferramenta!" />
+      </EventText>
+      <EventText id="77">
+        <Text lcid="1029" value="Chyba při zapsání hodnot nástroje!" />
+        <Text lcid="1031" value="Fehler beim Schreiben der Toolwerte!" />
+        <Text lcid="1033" value="Error write tool values!" />
+        <Text lcid="2070" value="Erro ao escrever os valores da ferramenta!" />
+      </EventText>
+      <EventText id="78">
+        <Text lcid="1029" value="Chyba při spuštění cesty dle identifikátoru! Neplatný identifikátor: {1}" />
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Identifier! Ungültiger Identifier: {1}" />
+        <Text lcid="1033" value="Error path execution by identifier! Invalid identifier: {1}" />
+        <Text lcid="2070" value="Erro ao percorrer o caminho através do identificador! Identificador inválido: {1}" />
+      </EventText>
+      <EventText id="79">
+        <Text lcid="1029" value="Chyba při nahrání seznamu bodů robota! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Laden der Roboterpunkteliste! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error loading robot point list! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao carregar a lista de pontos do robot! Identificador inválido!" />
+      </EventText>
+      <EventText id="80">
+        <Text lcid="1029" value="Nelze spustit povel, protože je stále otevřený průvodce!" />
+        <Text lcid="1031" value="Kommandos können nicht gestartet werden, während ein Wizard konfiguriert wird!" />
+        <Text lcid="1033" value="Can't execute command because wizard is open!" />
+        <Text lcid="2070" value="Os comandos não podem ser iniciados enquanto um assistente está a ser configurado!" />
+      </EventText>
+      <EventText id="81">
+        <Text lcid="1029" value="Nelze zkontrolovat seznam bodů robota!" />
+        <Text lcid="1031" value="Prüfen der Roboterpunkteliste nicht möglich!" />
+        <Text lcid="1033" value="Can't check robot point list!" />
+        <Text lcid="2070" value="Não é possível verificar a lista de pontos do robô!" />
+      </EventText>
+      <EventText id="82">
+        <Text lcid="1029" value="Nelze přidat virtuální prvky do sady!" />
+        <Text lcid="1031" value="Fehler beim Hinzufügen von virtuellen Elementen zur Sammlung!" />
+        <Text lcid="1033" value="Can't add virtual elements to collection!" />
+        <Text lcid="2070" value="Erro ao adicionar elementos virtuais à coleção!" />
+      </EventText>
+      <EventText id="83">
+        <Text lcid="1029" value="Chyba při vytváření paletky! Překročen maximální počet prvků! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Erstellen der Palette! Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error creating pallet! Maximum number of elements reached! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao criar a palete! Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="84">
+        <Text lcid="1029" value="Chyba při vytváření seznamu bodů robota! Překročen maximální počet prvků! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Erstellen der Roboterpunkteliste! Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error creating robot point list! Maximum number of elements reached! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao criar a lista de pontos do robô! Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="85">
+        <Text lcid="1029" value="Chyba při vytváření referenčního souřadného systému! Překročen maximální počet prvků! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Erstellen des Referenzkoordinatensystems! Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error creating reference coordinate system! Maximum number of elements reached! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao criar o sistema de coordenadas de referência! Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="86">
+        <Text lcid="1029" value="Chyba při kopírování referenčního souřadného systému! Překročen maximální počet prvků! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Kopieren des Referenzkoordinatensystems! Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error copying reference coordinate system! Maximum number of elements reached! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao copiar o sistema de coordenadas de referência! Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="87">
+        <Text lcid="1029" value="Chyba při kopírování paletky! Překročen maximální počet prvků! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Kopieren der Palette! Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error copying pallet! Maximum number of elements reached! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao copiar a palete! Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="88">
+        <Text lcid="1029" value="Chyba při kopírování seznamu bodů robota! Překročen maximální počet prvků! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Kopieren der Roboterpunkteliste! Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error copying robot point list! Maximum number of elements reached! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao copiar a lista de pontos do robô! Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="89">
+        <Text lcid="1029" value="Chyba výchozí kontroly nástroje!" />
+        <Text lcid="1031" value="Fehler bei der initialen Prüfung der Tools!" />
+        <Text lcid="1033" value="Error initial tool check!" />
+        <Text lcid="2070" value="Erro no controlo inicial das ferramentas!" />
+      </EventText>
+      <EventText id="90">
+        <Text lcid="1029" value="Chyba při vytváření oblasti!" />
+        <Text lcid="1031" value="Fehler beim Erstellen eines Raumes!" />
+        <Text lcid="1033" value="Error creating area!" />
+        <Text lcid="2070" value="Erro ao criar uma divisão!" />
+      </EventText>
+      <EventText id="91">
+        <Text lcid="1029" value="Chyba při vytváření oblasti! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Erstellen eines Raumes!  Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error creating area! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao criar uma divisão!  Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="92">
+        <Text lcid="1029" value="Chyba při vytváření oblasti! Neplatný identifikátor." />
+        <Text lcid="1031" value="Fehler beim Erstellen eines Raumes!  Maximale Anzahl an Elementen erreicht! Ungültiger Identifier." />
+        <Text lcid="1033" value="Error creating area! Invalid identifier." />
+        <Text lcid="2070" value="Erro ao criar uma divisão!  Número máximo de elementos atingido! Identificador inválido." />
+      </EventText>
+      <EventText id="93">
+        <Text lcid="1029" value="Chyba při ukládání oblasti!" />
+        <Text lcid="1031" value="Fehler beim Speichern eines Raumes!" />
+        <Text lcid="1033" value="Error saving area!" />
+        <Text lcid="2070" value="Erro ao guardar uma divisão!" />
+      </EventText>
+      <EventText id="94">
+        <Text lcid="1029" value="Chyba při přejmenování oblasti!" />
+        <Text lcid="1031" value="Fehler beim Umbenennen eines Raumes!" />
+        <Text lcid="1033" value="Error renaming area!" />
+        <Text lcid="2070" value="Erro ao mudar o nome de uma divisão!" />
+      </EventText>
+      <EventText id="95">
+        <Text lcid="1029" value="Chyba při mazání oblasti!" />
+        <Text lcid="1031" value="Fehler beim Löschen eines Raumes!" />
+        <Text lcid="1033" value="Error deleting area!" />
+        <Text lcid="2070" value="Erro ao apagar uma divisão!" />
+      </EventText>
+      <EventText id="96">
+        <Text lcid="1029" value="Chyba během testu brzdy!" />
+        <Text lcid="1031" value="Fehler beim Ausführen des Bremstests!" />
+        <Text lcid="1033" value="Error during brake test!" />
+        <Text lcid="2070" value="Erro na execução do teste dos travões!" />
+      </EventText>
+      <EventText id="97">
+        <Text lcid="1029" value="Chyba během bezpečného referování!" />
+        <Text lcid="1031" value="Fehler beim Ausführen der sicheren Referenzfahrt!" />
+        <Text lcid="1033" value="Error during safe reference!" />
+        <Text lcid="2070" value="Erro ao executar a execução de referência segura!" />
+      </EventText>
+      <EventText id="98">
+        <Text lcid="1029" value="Chyba při ukládání konfiguračních parametrů!" />
+        <Text lcid="1031" value="Fehler beim Speichern der Konfigurationsparameter!" />
+        <Text lcid="1033" value="Error saving configuration parameters!" />
+        <Text lcid="2070" value="Erro ao guardar os parâmetros de configuração!" />
+      </EventText>
+      <EventText id="99">
+        <Text lcid="1029" value="Chyba při spuštění cesty dle identifikátoru! Seznam bodů robota {4} má neplatnou hodnotu rychlosti v bodě {3}." />
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Identifier! Roboterpunkteliste {4} besitzt ungültigen Geschwindigkeitswert in Punkt {3}" />
+        <Text lcid="1033" value="Error path execution by identifier! Robot point list {4} has invalid velocity value in point {3}" />
+        <Text lcid="2070" value="Erro ao percorrer o caminho através do identificador! A lista de pontos do robô {4} tem um valor de velocidade inválido no ponto {3}" />
+      </EventText>
+      <EventText id="100">
+        <Text lcid="1029" value="Chyba při spuštění cesty dle identifikátoru! Seznam bodů robota {4} má neplatnou hodnotu zrychlení v bodě {3}." /><Text lcid="1031" value="Fehler beim Abfahren des Pfades über Identifier! Roboterpunkteliste {4} besitzt ungültiger Beschleunigungswert in Punkt {3}" />
+        <Text lcid="1033" value="Error path execution by identifier! Robot point list {4} has invalid acceleration value in point {3}" />
+        <Text lcid="2070" value="Erro ao percorrer o caminho através do identificador! A lista de pontos do robô {4} tem um valor de aceleração inválido no ponto {3}" />
+      </EventText>
+      <EventText id="101">
+        <Text lcid="1029" value="Chyba při spuštění cesty dle identifikátoru! Seznam bodů robota {4} má neplatnou hodnotu režimu v bodě {3}." />
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Identifier! Roboterpunkteliste {4} besitzt ungültiger Bewegungsmodi in Punkt {3}" />
+        <Text lcid="1033" value="Error path execution by identifier! Robot point list {4} has invalid move mode value in point {3}" />
+        <Text lcid="2070" value="Erro ao percorrer o caminho através do identificador! A lista de pontos do robô {4} tem modos de movimento inválidos no ponto {3}" />
+      </EventText>
+      <EventText id="102">
+        <Text lcid="1029" value="Chyba při spuštění cesty! Seznam bodů robota má neplatnou hodnotu rychlosti v bodě {2}." />
+        <Text lcid="1031" value="Fehler beim Ausführen eines Pfades! Roboterpunkteliste besitzt ungültigen Geschwindigkeitswert in Punkt {2}" />
+        <Text lcid="1033" value="Error path execution! Robot point list has invalid velocity value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um caminho! A lista de pontos do robô tem um valor de velocidade inválido no ponto {2}" />
+      </EventText>
+      <EventText id="103">
+        <Text lcid="1029" value="Chyba při spuštění cesty! Seznam bodů robota má neplatnou hodnotu rychlosti v bodě {2}." />
+        <Text lcid="1031" value="Fehler beim Ausführen eines Pfades! Roboterpunkteliste besitzt ungültiger Beschleunigungswert in Punkt {2}" />
+        <Text lcid="1033" value="Error path execution! Robot point list has invalid acceleration value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um caminho! A lista de pontos do robô tem um valor de aceleração inválido no ponto {2}" />
+      </EventText>
+      <EventText id="104">
+        <Text lcid="1029" value="Chyba při spuštění cesty! Seznam bodů robota má neplatnou hodnotu režimu v bodě {2}." />
+        <Text lcid="1031" value="Fehler beim Ausführen eines Pfades! Roboterpunkteliste besitzt ungültiger Bewegungsmodi in Punkt {2}" />
+        <Text lcid="1033" value="Error path execution! Robot point list has invalid move mode value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um caminho! A lista de pontos do robô tem modos de movimento inválidos no ponto {2}" />
+      </EventText>
+      <EventText id="105">
+        <Text lcid="1029" value="Chyba při vytváření oblasti. Překročen maximální počet prvků! Prosím změňte hodnotu konstanty." />
+        <Text lcid="1031" value="Fehler beim Kopieren eines Raumes! Maximale Anzahl an Elementen erreicht! Bitte Konstante ändern." />
+        <Text lcid="1033" value="Error creating area! Maximum number of elements reached! Please change the value of the constant." />
+        <Text lcid="2070" value="Erro ao copiar uma divisão! Número máximo de elementos atingido! Altere a constante." />
+      </EventText>
+      <EventText id="106">
+        <Text lcid="1029" value="Chyba při vytváření oblasti!" />
+        <Text lcid="1031" value="Fehler beim Kopieren eines Raumes!" />
+        <Text lcid="1033" value="Error creating area!" />
+        <Text lcid="2070" value="Erro ao copiar uma divisão!" />
+      </EventText>
+      <EventText id="107">
+        <Text lcid="1029" value="Chyba při výpočtu pohybu z pozice do pozice pomocí šablony aplikace! Šablona aplikace není dostupná!" />
+        <Text lcid="1031" value="Fehler bei der Berechnung einer Position-zu-Position-Bewegung mit der Applikationsvorlage! Applikationsvorlage nicht verfügbar!" />
+        <Text lcid="1033" value="Error calculating position to position movement with application template! Application template not available!" />
+        <Text lcid="2070" value="Erro ao calcular um movimento de posição para posição com o modelo de aplicação! Modelo de aplicação não existente!" />
+      </EventText>
+      <EventText id="108">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z pozice do pozice pomocí šablony aplikace! Šablona aplikace není dostupná!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Position-zu-Position-Bewegung mit der Applikationsvorlage! Applikationsvorlage nicht verfügbar!" />
+        <Text lcid="1033" value="Error executing position to position movement with application template! Application template not available!" />
+        <Text lcid="2070" value="Erro ao executar um movimento de posição para posição com o modelo de aplicação! Modelo de aplicação não existente!" />
+      </EventText>
+      <EventText id="109">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z pozice do pozice pomocí šablony aplikace! Seznam bodů robota má neplatnou hodnotu rychlosti v bodě {2}!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Position-zu-Position-Bewegung mit der Applikationsvorlage! Roboterpunkteliste besitzt ungültigen Geschwindigkeitswert in Punkt {2}" />
+        <Text lcid="1033" value="Error executing position to position movement with application template! Robot point list has invalid velocity value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um movimento de posição para posição com o modelo de aplicação! A lista de pontos do robô tem um valor de velocidade inválido no ponto {2}" />
+      </EventText>
+      <EventText id="110">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z pozice do pozice pomocí šablony aplikace! Seznam bodů robota má neplatnou hodnotu akcelerace v bodě {2}!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Position-zu-Position-Bewegung mit der Applikationsvorlage! Roboterpunkteliste besitzt ungültiger Beschleunigungswert in Punkt {2}" />
+        <Text lcid="1033" value="Error executing position to position movement with application template! Robot point list has invalid acceleration value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um movimento de posição para posição com o modelo de aplicação! A lista de pontos do robô tem um valor de aceleração inválido no ponto {2}" />
+      </EventText>
+      <EventText id="111">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z pozice do pozice pomocí šablony aplikace! Seznam bodů robota má neplatnou hodnotu režimu v bodě {2}!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Position-zu-Position-Bewegung mit der Applikationsvorlage! Roboterpunkteliste besitzt ungültiger Bewegungsmodi in Punkt {2}" />
+        <Text lcid="1033" value="Error executing position to position movement with application template! Robot point list has invalid move mode value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um movimento de posição para posição com o modelo de aplicação! A lista de pontos do robô tem modos de movimento inválidos no ponto {2}" />
+      </EventText>
+      <EventText id="112">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z pozice do pozice pomocí šablony aplikace!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Position-zu-Position-Bewegung mit der Applikationsvorlage!" />
+        <Text lcid="1033" value="Error executing position to position movement with application template!" />
+        <Text lcid="2070" value="Erro ao executar um movimento de posição para posição com o modelo de aplicação!" />
+      </EventText>
+      <EventText id="113">
+        <Text lcid="1029" value="Chyba při výpočtu pohybu z oblasti do pozice pomocí šablony aplikace! Šablona aplikace není dostupná!" />
+        <Text lcid="1031" value="Fehler bei der Berechnung einer Raum-zu-Position-Bewegung mit der Applikationsvorlage! Applikationsvorlage nicht verfügbar!" />
+        <Text lcid="1033" value="Error calculating area to position movement with application template! Application template not available!" />
+        <Text lcid="2070" value="Erro ao calcular um movimento de divisão para posição com o modelo de aplicação! Modelo de aplicação não existente!" />
+      </EventText>
+      <EventText id="114">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z oblasti do pozice pomocí šablony aplikace! Šablona aplikace není dostupná!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Raum-zu-Position-Bewegung mit der Applikationsvorlage! Applikationsvorlage nicht verfügbar!" />
+        <Text lcid="1033" value="Error executing area to position movement with application template! Application template not available!" />
+        <Text lcid="2070" value="Erro ao executar um movimento de divisão para posição com o modelo de aplicação! Modelo de aplicação não existente!" />
+      </EventText>
+      <EventText id="115">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z oblasti do pozice pomocí šablony aplikace! Seznam bodů robota má neplatnou hodnotu rychlosti v bodě {2}!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Raum-zu-Position-Bewegung mit der Applikationsvorlage! Roboterpunkteliste besitzt ungültigen Geschwindigkeitswert in Punkt {2}" />
+        <Text lcid="1033" value="Error executing area to position movement with application template! Robot point list has invalid velocity value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um movimento de divisão para posição com o modelo de aplicação! A lista de pontos do robô tem um valor de velocidade inválido no ponto {2}" />
+      </EventText>
+      <EventText id="116">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z oblasti do pozice pomocí šablony aplikace! Seznam bodů robota má neplatnou hodnotu akcelerace v bodě {2}!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Raum-zu-Position-Bewegung mit der Applikationsvorlage! Roboterpunkteliste besitzt ungültiger Beschleunigungswert in Punkt {2}" />
+        <Text lcid="1033" value="Error executing area to position movement with application template! Robot point list has invalid acceleration value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um movimento de divisão para posição com o modelo de aplicação! A lista de pontos do robô tem um valor de aceleração inválido no ponto {2}" />
+      </EventText>
+      <EventText id="117">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z oblasti do pozice pomocí šablony aplikace! Seznam bodů robota má neplatnou hodnotu režimu v bodě {2}!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Raum-zu-Position-Bewegung mit der Applikationsvorlage! Roboterpunkteliste besitzt ungültiger Bewegungsmodi in Punkt {2}" />
+        <Text lcid="1033" value="Error executing area to position movement with application template! Robot point list has invalid move mode value in point {2}" />
+        <Text lcid="2070" value="Erro ao executar um movimento de divisão para posição com o modelo de aplicação! A lista de pontos do robô tem modos de movimento inválidos no ponto {2}" />
+      </EventText>
+      <EventText id="118">
+        <Text lcid="1029" value="Chyba při spuštění pohybu z oblasti do pozice pomocí šablony aplikace!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer Raum-zu-Position-Bewegung mit der Applikationsvorlage!" />
+        <Text lcid="1033" value="Error executing area to position movement with application template!" />
+        <Text lcid="2070" value="Erro ao executar um movimento de divisão para posição com o modelo de aplicação!" />
+      </EventText>
+      <EventText id="119">
+        <Text lcid="1029" value="Chyba při nastavení zatížení nástroje" />
+        <Text lcid="1031" value="Fehler beim Setzen der Tool-Lastdaten!" />
+        <Text lcid="1033" value="Error setting tool payload!" />
+        <Text lcid="2070" value="Erro ao definir os dados de carga da ferramenta!" />
+      </EventText>
+      <EventText id="120">
+        <Text lcid="1029" value="Chyba při přepočtu bodů robota po uložení souřadnicového systému! Před dalším pokusem zkontrolujte napájení ramene a případně bezpečnostní obvod!" />
+        <Text lcid="1031" value="Fehler bei der Neuberechnung der Roboterpunkte nach Speichern eines Koordinatensystems. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis vor einem neuen Versuch!" />
+        <Text lcid="1033" value="Error during recalculation of robot points after saving a coordinate system! Please check the arm power and the safety circuit if necessary before you try it again!" />
+        <Text lcid="2070" value="Erro ao recalcular os pontos do robô depois de guardar um sistema de coordenadas. Se necessário, verifique a alimentação do braço e o circuito de segurança antes de tentar novamente!" />
+      </EventText>
+      <EventText id="121">
+        <Text lcid="1029" value="Chyba při přepočtu bodů robota po uložení nástroje! Před dalším pokusem zkontrolujte napájení ramene a případně bezpečnostní obvod!" />
+        <Text lcid="1031" value="Fehler bei der Neuberechnung der Roboterpunkte nach Speichern eines Tools. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis vor einem neuen Versuch!" />
+        <Text lcid="1033" value="Error during recalculation of robot points after saving a tool! Please check the arm power and the safety circuit if necessary before you try it again!" />
+        <Text lcid="2070" value="Erro ao recalcular os pontos do robô depois de guardar uma ferramenta. Se necessário, verifique a alimentação do braço e o circuito de segurança antes de tentar novamente!" />
+      </EventText>
+      <EventText id="122">
+        <Text lcid="1029" value="Chyba během vykonávání souběžného pohybu přídavných os!" />
+        <Text lcid="1031" value="Fehler beim Ausführen einer kontinuierlichen Zusatzachsbewegung!" />
+        <Text lcid="1033" value="Error executing continuous additional axes movement!" />
+        <Text lcid="2070" value="Erro ao executar um movimento contínuo de eixo adicional!" />
+      </EventText>
+      <EventText id="124">
+        <Text lcid="1029" value="Povel nebyl nastaven během spuštění!" />
+        <Text lcid="1031" value="Kommando bei Ausführung nicht gesetzt!" />
+        <Text lcid="1033" value="Command not set during execution!" />
+        <Text lcid="2070" value="Comando não definido quando executado!" />
+      </EventText>
+      <EventText id="125">
+        <Text lcid="1029" value="Chyba při nastavování rychlého vstupu!" />
+        <Text lcid="1031" value="Fehler beim Aktivsetzen des schnellen Eingangs!" />
+        <Text lcid="1033" value="Error setting fast input!" />
+        <Text lcid="2070" value="Erro ao ativar a entrada rápida!" />
+      </EventText>
+      <EventText id="126">
+        <Text lcid="1029" value="Chyba při nastavování rychlého vstupu! Neplatný index vstupu!" />
+        <Text lcid="1031" value="Fehler beim Aktivsetzen des schnellen Eingangs! Üngültiger Eingangsindex!" />
+        <Text lcid="1033" value="Error setting fast input! Invalid input index!" />
+        <Text lcid="2070" value="Erro ao ativar a entrada rápida! Índice de entrada inválido!" />
+      </EventText>
+      <EventText id="127">
+        <Text lcid="1029" value="Cesta ke správě datové sady {0} je již použita jinou instancí robota! Změňte prosím parametr ve vývojovém prostředí!" />
+        <Text lcid="1031" value="Der eingestellte Datenverwaltungspfad {0} wird bereits von einer anderen Roboterinstanz verwendet! Bitte ändern Sie den Parameter in der Engineering-Umgebung!" />
+        <Text lcid="1033" value="The set data management path {0} is already used by another robot instance! Please change the parameter in the engineering environment!" />
+        <Text lcid="2070" value="O caminho de gestão de dados definido {0} já está a ser utilizado por outra instância de robô! Altere o parâmetro no ambiente de engenharia!" />
+      </EventText>
+      <EventText id="128">
+        <Text lcid="1031" value="Der konfigurierte Pfad für die Roboterdateien ist im CpStudio zu lange gewählt." />
+        <Text lcid="1033" value="The configured path for the robot files is too long in CpStudio." />
+      </EventText>
+      <EventText id="129">
+        <Text lcid="1031" value="Die Fahrt zur Nullstellung aller Achsen wurde über die Konfiguration im CpStudio verboten." />
+        <Text lcid="1033" value="Movement to the zero position of all axes was prohibited via the configuration in CpStudio." />
+      </EventText>
+      <EventText id="130">
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Roboterpunkteliste! Roboterpunkteliste {4} besitzt ungültigen Geschwindigkeitswert in Punkt {3}" />
+        <Text lcid="1033" value="Error path execution by robot point list! Robot point list {4} has invalid velocity value in point {3}" />
+      </EventText>
+      <EventText id="131">
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Roboterpunkteliste! Roboterpunkteliste {4} besitzt ungültiger Beschleunigungswert in Punkt {3}" />
+        <Text lcid="1033" value="Error path execution by robot point list! Robot point list {4} has invalid acceleration value in point {3}" />
+      </EventText>
+      <EventText id="132">
+        <Text lcid="1031" value="Fehler beim Abfahren des Pfades über Roboterpunkteliste! Roboterpunkteliste {4} besitzt ungültiger Bewegungsmodi in Punkt {3}" />
+        <Text lcid="1033" value="Error path execution by robot point list! Robot point list {4} has invalid move mode value in point {3}" />
+      </EventText>
+      
+      <EventText id="1000">
+        <Text lcid="1029" value="Metoda UserPosition1() v Extension robota není přepsána. Prosím přepište ji, aby bylo možné využít speciální funkce." />
+        <Text lcid="1031" value="Methode UserPosition1() in Roboter-Extension wurde nicht überschrieben. Bitte überschreiben um Spezialfunktion nutzen zu können." />
+        <Text lcid="1033" value="Method UserPosition1() in Robot extension is not overwritten. Please overwrite to use special function." />
+        <Text lcid="2070" value="O método UserPosition1() na extensão do robô não foi substituído. Substitua para poder utilizar a função especial." />
+      </EventText>
+      <EventText id="1001">
+        <Text lcid="1029" value="Metoda UserPosition2() v Extension robota není přepsána. Prosím přepište ji, aby bylo možné využít speciální funkce." />
+        <Text lcid="1031" value="Methode UserPosition2() in Roboter-Extension wurde nicht überschrieben. Bitte überschreiben um Spezialfunktion nutzen zu können." />
+        <Text lcid="1033" value="Method UserPosition2() in Robot extension is not overwritten. Please overwrite to use special function." />
+        <Text lcid="2070" value="O método UserPosition2() na extensão do robô não foi substituído. Substitua para poder utilizar a função especial." />
+      </EventText>
+      <EventText id="1002">
+        <Text lcid="1029" value="Metoda UserPosition3() v Extension robota není přepsána. Prosím přepište ji, aby bylo možné využít speciální funkce." />
+        <Text lcid="1031" value="Methode UserPosition3() in Roboter-Extension wurde nicht überschrieben. Bitte überschreiben um Spezialfunktion nutzen zu können." />
+        <Text lcid="1033" value="Method UserPosition3() in Robot extension is not overwritten. Please overwrite to use special function." />
+        <Text lcid="2070" value="O método UserPosition3() na extensão do robô não foi substituído. Substitua para poder utilizar a função especial." />
+      </EventText>
+      <EventText id="1003">
+        <Text lcid="1029" value="Prosím spusťte test brzd." />
+        <Text lcid="1031" value="Demnächst bitte Bremstest ausführen." />
+        <Text lcid="1033" value="Please execute brake test." />
+        <Text lcid="2070" value="Efetue brevemente um teste de travões." />
+      </EventText>
+      <EventText id="1004">
+        <Text lcid="1029" value="Prosím spusťte pohyb pro ověření bezpečnostní reference." />
+        <Text lcid="1031" value="Demnächst sichere Referenzfahrt ausführen." />
+        <Text lcid="1033" value="Please execute safe reference movement." />
+        <Text lcid="2070" value="Efetuar em breve uma corrida de referência segura." />
+      </EventText>
+      <EventText id="1005">
+        <Text lcid="1029" value="Hodnoty alespoň jednoho nástroje se odchylují od hodnot v řídicí jednotce robota." />
+        <Text lcid="1031" value="Die Werte von mindestens einem Tool weichen von den Werten in der Robotersteuerung ab." />
+        <Text lcid="1033" value="The values of at least one tool deviate from the values in the robot controller." />
+        <Text lcid="2070" value="Os valores de pelo menos uma ferramenta desviam-se dos valores do controlador do robot." />
+      </EventText>
+      <EventText id="1500">
+        <Text lcid="1029" value="Kontrola oblasti selhala. Deaktivujte danou oblast." />
+        <Text lcid="1031" value="Raumprüfung fehlgeschlagen. Zu prüfender Raum wird inaktiv gesetzt." />
+        <Text lcid="1033" value="Area check failed. Deactivate specific area." />
+        <Text lcid="2070" value="A verificação da divisão falhou. A divisão a ser controlada está definida como inativa." />
+      </EventText>
+      <!-- Helper errors -->
+      <EventText id="2000">
+        <Text lcid="1029" value="Přidání bodu robota do seznamu selhalo! Neplatné hodnoty parametru MergeIndex!" />
+        <Text lcid="1031" value="Einfügen von Roboterpunkt in Liste gescheitert! Übergabe eines ungültigen Wertes für den Parameter MergeIndex!" />
+        <Text lcid="1033" value="Adding robot point into list failed! Invalid values for parameter MergeIndex!" />
+        <Text lcid="2070" value="Falha ao inserir o ponto do robô na lista! Passagem de um valor inválido para o parâmetro MergeIndex!" />
+      </EventText>
+      <EventText id="2001">
+        <Text lcid="1029" value="Přidání bodů robota do seznamu selhalo! Neplatné hodnoty parametru MergeIndex!" />
+        <Text lcid="1031" value="Einfügen von Roboterpunkten in Liste gescheitert! Übergabe eines ungültigen Wertes für den Parameter MergeIndex!" />
+        <Text lcid="1033" value="Adding robot points into list failed! Invalid values for parameter MergeIndex!" />
+        <Text lcid="2070" value="Falha ao inserir os pontos do robô na lista! Passagem de um valor inválido para o parâmetro MergeIndex!" />
+      </EventText>
+      <EventText id="2002">
+        <Text lcid="1029" value="Přidání bodů robota do seznamu selhalo! Neplatné hodnoty parametrů StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Einfügen von Roboterpunkten in Liste gescheitert! Ungültige Wertekombination der Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Adding robot points into list failed! Invalid values for parameter StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Falha ao inserir os pontos do robô na lista! Combinação de valores inválida dos parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2003">
+        <Text lcid="1029" value="Přidání bodů robota do seznamu selhalo! Seznam už nemá dostatek volných položek!" />
+        <Text lcid="1031" value="Einfügen von Roboterpunkten in Liste gescheitert! Liste besitzt nicht genügend freie Einträge!" />
+        <Text lcid="1033" value="Adding robot points into list failed! List hasn't enought free entries!" />
+        <Text lcid="2070" value="Falha ao inserir os pontos do robô na lista! A lista não tem entradas livres suficientes!" />
+      </EventText>
+      <EventText id="2004">
+        <Text lcid="1029" value="Přidání posunu bodu robota v seznamu selhalo! Neplatné hodnoty parametru MergeIndex!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes in Liste gescheitert! Übergabe eines ungültigen Wertes für den Parameter MergeIndex!" />
+        <Text lcid="1033" value="Adding offset robot point into list failed! Invalid values for parameter MergeIndex!" />
+        <Text lcid="2070" value="Falha ao inserir um ponto robô deslocado numa lista! Passagem de um valor inválido para o parâmetro MergeIndex!" />
+      </EventText>
+      <EventText id="2005">
+        <Text lcid="1029" value="Přidání posunu bodu robota v seznamu selhalo! Neplatné hodnoty parametru BaseIndex (Index výchozího bodu robota)!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes in Liste gescheitert! Übergabe eines ungültigen Wertes für den Parameter BaseIndex (Index des Bezugsroboterpunktes)!" />
+        <Text lcid="1033" value="Adding offset robot point into list failed! Invalid values for parameter BaseIndex (Index of base robot point)!" />
+        <Text lcid="2070" value="Falha ao inserir um ponto robô deslocado numa lista! Transferência de um valor inválido para o parâmetro BaseIndex (índice do ponto de referência do robô)!" />
+      </EventText>
+      <EventText id="2006">
+        <Text lcid="1029" value="Přidání bodů robota do seznamu dle identifikátoru selhalo! Neplatná hodnota identifikátoru!" />
+        <Text lcid="1031" value="Einfügen von Roboterpunkten in Liste über Identifer gescheitert!! Übergabe eines ungültigen Wertes für den Identifer!" />
+        <Text lcid="1033" value="Adding robot points into list by identifier failed! Invalid value for identifier!" />
+        <Text lcid="2070" value="A inserção de pontos do robô na lista através do Identifer falhou!!! Transferência de um valor inválido para o identificador!" />
+      </EventText>
+      <EventText id="2007">
+        <Text lcid="1029" value="Přidání bodů robota do seznamu dle identifikátoru selhalo! Neplatné výchozí volání!" />
+        <Text lcid="1031" value="Einfügen von Roboterpunkten in Liste über Identifer gescheitert!! Ungültiger Basisaufruf!" />
+        <Text lcid="1033" value="Adding robot points into list by identifier failed! Invalid base call!" />
+        <Text lcid="2070" value="A inserção de pontos do robô na lista através do Identifer falhou!!! Chamada de base inválida!" />
+      </EventText>
+      <EventText id="2008">
+        <Text lcid="1029" value="Není možné smazat body v seznamu bodů robota! Neplatná kombinace hodnot paremetrů StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Löschen von Roboterpunkten in Liste nicht möglich! Ungültige Wertekombination für die Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Delete of robot points in list not possible! Invalid value combination for parameters StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Não é possível eliminar pontos de robôs da lista! Combinação de valores inválida para os parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2009">
+        <Text lcid="1029" value="Změna režimu pohybu není možná. Neplatná kombinace hodnot paremetrů StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Änderung des Bewegungsmodi einer Roboterpunkteliste nicht möglich! Ungültige Wertekombination für die Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Change of move mode not possible! Invalid value combination for parameters StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Não é possível alterar o modo de movimento de uma lista de pontos do robô! Combinação de valores inválida para os parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2010">
+        <Text lcid="1029" value="Přidání posunu bodu robota v seznamu selhalo! Nejsou další volné položky!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes in Liste gescheitert! Die Roboterpunkteliste besitzt keine freien Einträge mehr!" />
+        <Text lcid="1033" value="Adding offset robot point into list failed! No free entries in list available!" />
+        <Text lcid="2070" value="Falha ao inserir um ponto robô deslocado numa lista! A lista de pontos dos robôs já não tem entradas gratuitas!" />
+      </EventText>
+      <EventText id="2011">
+        <Text lcid="1029" value="Nahrazení bodu robota v seznamu selhalo! Neplatný index!" />
+        <Text lcid="1031" value="Ersetzen eines Roboterpunktes in Liste gescheitert! Ungültiger Index zum Ersetzen gewählt!" />
+        <Text lcid="1033" value="Replacing robot point in list failed! Invalid index!" />
+        <Text lcid="2070" value="A substituição de um ponto de robô na lista falhou! Índice inválido selecionado para substituição!" />
+      </EventText>
+      <EventText id="2012">
+        <Text lcid="1029" value="Nahrazení bodu robota v seznamu selhalo! Neplatný režim pohybu!" />
+        <Text lcid="1031" value="Ersetzen eines Roboterpunktes in Liste gescheitert! Ungültiger Bewegungsmodi gewählt!" />
+        <Text lcid="1033" value="Replacing robot point in list failed! Invalid move mode!" />
+        <Text lcid="2070" value="A substituição de um ponto de robô na lista falhou! Modo de movimento inválido selecionado!" />
+      </EventText>
+      <EventText id="2013">
+        <Text lcid="1029" value="Přidání bodu robota do seznamu selhalo! Seznam nemá žádné volné položky!" />
+        <Text lcid="1031" value="Einfügen von Roboterpunkt in Liste gescheitert! Liste besitzt nicht genügend freie Einträge!" />
+        <Text lcid="1033" value="Adding robot point into list failed! List hasn't enought free entries!" />
+        <Text lcid="2070" value="Falha ao inserir o ponto do robô na lista! A lista não tem entradas livres suficientes!" />
+      </EventText>
+      <EventText id="2014">
+        <Text lcid="1029" value="Přidání posunu bodu robota do seznamu selhalo! Seznam nemá žádné volné položky!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes in Liste gescheitert! Liste besitzt nicht genügend freie Einträge!" />
+        <Text lcid="1033" value="Adding offset robot point into list failed! List hasn't enought free entries!" />
+        <Text lcid="2070" value="Falha ao inserir um ponto robô deslocado numa lista! A lista não tem entradas livres suficientes!" />
+      </EventText>
+      <EventText id="2015">
+        <Text lcid="1029" value="Změna rychlosti není možná! Neplatná kombinace hodnot pro parametry StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Änderung der Geschwindigkeit einer Roboterpunkteliste nicht möglich! Ungültige Wertekombination für die Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Change of velocity not possible! Invalid value combination for parameters StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Não é possível alterar a velocidade de uma lista de pontos do robô! Combinação de valores inválida para os parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2016">
+        <Text lcid="1029" value="Změna akcelerace není možná! Neplatná kombinace hodnot pro parametry StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Änderung der Beschleunigung einer Roboterpunkteliste nicht möglich! Ungültige Wertekombination für die Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Change of acceleration not possible! Invalid value combination for parameters StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Não é possível alterar a aceleração de uma lista de pontos do robô! Combinação de valores inválida para os parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2017">
+        <Text lcid="1029" value="Kopírování bodu robota v seznamu selhalo! Neplatný index!" />
+        <Text lcid="1031" value="Kopieren eines Roboterpunktes in Liste gescheitert! Ungültiger Kopierindex gewählt!" />
+        <Text lcid="1033" value="Copying robot point in list failed! Invalid index!" />
+        <Text lcid="2070" value="A cópia de um ponto de robô para uma lista falhou! Índice de cópia inválido selecionado!" />
+      </EventText>
+      <EventText id="2018">
+        <Text lcid="1029" value="Kopírování bodu robota v seznamu selhalo!" />
+        <Text lcid="1031" value="Kopieren eines Roboterpunktes in Liste gescheitert!" />
+        <Text lcid="1033" value="Copying robot point in list failed!" />
+        <Text lcid="2070" value="A cópia de um ponto de robô para uma lista falhou!" />
+      </EventText>
+      <EventText id="2019">
+        <Text lcid="1029" value="Chyba při výpočtu bodu robota relativního k jinému bodu. Neplatné Id nástroje!" />
+        <Text lcid="1031" value="Fehler beim Berechnen eines Roboterpunktes relativ zu einem anderen! Ungültige Tool Id!" />
+        <Text lcid="1033" value="Error calculating robot point relativ to other. Invalid tool Id!" />
+        <Text lcid="2070" value="Erro ao calcular um ponto do robô em relação a outro! ID de ferramenta inválido!" />
+      </EventText>
+      <EventText id="2020">
+        <Text lcid="1029" value="Chyba při validaci bodu robota. Neplatné Id nástroje!" />
+        <Text lcid="1031" value="Fehler bei der Gültigkeitsprüfung des Roboterpunktes! Ungültige Tool Id!" />
+        <Text lcid="1033" value="Error validation check robot point! Invalid tool Id!" />
+        <Text lcid="2070" value="Erro durante o controlo de validade do ponto do robô! ID de ferramenta inválido!" />
+      </EventText>
+      <EventText id="2021">
+        <Text lcid="1029" value="Změna zakřivení není možná! Neplatná kombinace pro parametry StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Änderung der Überschleifung einer Roboterpunkteliste nicht möglich! Ungültige Wertekombination für die Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Change of blending not possible! Invalid value combination for parameters StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Não é possível alterar o looping de uma lista de pontos do robô! Combinação de valores inválida para os parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2022">
+        <Text lcid="1029" value="Chyba při výpočtu Z-posunu bodu aktuálního TCP! Seznam nemá dostatek volných položek!" />
+        <Text lcid="1031" value="Fehler beim Berechnen eines Z-Offset-Punktes vom aktuellen TCP! Liste besitzt nicht genügend freie Einträge!" />
+        <Text lcid="1033" value="Error calculating Z-offset point from current TCP! List hasn't enought free entries!" />
+        <Text lcid="2070" value="Erro ao calcular um ponto de desvio Z a partir do TCP atual! A lista não tem entradas livres suficientes!" />
+      </EventText>
+      <EventText id="2023">
+        <Text lcid="1029" value="Chyba při výpočtu Z-posunu bodu aktuálního TCP! Neplatné hodnoty pro parametr MergeIndex!" />
+        <Text lcid="1031" value="Fehler beim Berechnen eines Z-Offset-Punktes vom aktuellen TCP! Übergabe eines ungültigen Wertes für den Parameter MergeIndex!" />
+        <Text lcid="1033" value="Error calculating Z-offset point from current TCP! Invalid values for parameter MergeIndex!" />
+        <Text lcid="2070" value="Erro ao calcular um ponto de desvio Z a partir do TCP atual! Passagem de um valor inválido para o parâmetro MergeIndex!" />
+      </EventText>
+      <EventText id="2024">
+        <Text lcid="1029" value="Chyba při výpočtu Z-posunu bodu aktuálního TCP! Neplatné hodnoty pro parametr BaseIndex (Index pro výchozí bod robota)!" />
+        <Text lcid="1031" value="Fehler beim Berechnen eines Z-Offset-Punktes vom aktuellen TCP! Übergabe eines ungültigen Wertes für den Parameter BaseIndex (Index des Bezugsroboterpunktes)!" />
+        <Text lcid="1033" value="Error calculating Z-offset point from current TCP! Invalid values for parameter BaseIndex (Index of base robot point)!" />
+        <Text lcid="2070" value="Erro ao calcular um ponto de desvio Z a partir do TCP atual! Transferência de um valor inválido para o parâmetro BaseIndex (índice do ponto de referência do robô)!" />
+      </EventText>
+      <EventText id="2025">
+        <Text lcid="1029" value="Chyba při výpočtu Z-posunu bodu aktuálního TCP! Nejsou dostupné volné položky v seznamu!" />
+        <Text lcid="1031" value="Fehler beim Berechnen eines Z-Offset-Punktes vom aktuellen TCP! Die Roboterpunkteliste besitzt keine freien Einträge mehr!" />
+        <Text lcid="1033" value="Error calculating Z-offset point from current TCP! No free entries in list available!" />
+        <Text lcid="2070" value="Erro ao calcular um ponto de desvio Z a partir do TCP atual! A lista de pontos dos robôs já não tem entradas gratuitas!" />
+      </EventText>
+      <EventText id="2026">
+        <Text lcid="1029" value="Chyba při výpočtu Z-posunu bodu aktuálního TCP! Neplatný souřadný systém s Id: {0}" />
+        <Text lcid="1031" value="Fehler beim Berechnen eines Z-Offset-Punktes vom aktuellen TCP! Ungültiges Koordinatensystem mit Id: {0}" />
+        <Text lcid="1033" value="Error calculating Z-offset point from current TCP! Invalid coordinate system with id: {0}" />
+        <Text lcid="2070" value="Erro ao calcular um ponto de desvio Z a partir do TCP atual! Sistema de coordenadas inválido com Id: {0}" />
+      </EventText>
+      <EventText id="2027">
+        <Text lcid="1029" value="Chyba při výpočtu Z-posunu bodu aktuálního TCP! Neplatné Id nástroje: {0}" />
+        <Text lcid="1031" value="Fehler beim Berechnen eines Z-Offset-Punktes vom aktuellen TCP! Ungültige Tool Id: {0}!" />
+        <Text lcid="1033" value="Error calculating Z-offset point from current TCP! Invalid tool id: {0}!" />
+        <Text lcid="2070" value="Erro ao calcular um ponto de desvio Z a partir do TCP atual! ID de ferramenta inválido: {0}!" />
+      </EventText>
+      <EventText id="2028">
+        <Text lcid="1029" value="Změna zrychlení není možná! Neplatná kombinace hodnot pro parametry StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Änderung der Verzögerung einer Roboterpunkteliste nicht möglich! Ungültige Wertekombination für die Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Change of deceleration not possible! Invalid value combination for parameters StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Não é possível alterar o atraso de uma lista de pontos do robô! Combinação de valores inválida para os parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2029">
+        <Text lcid="1029" value="Změna následného zakřivení není možná! Neplatná kombinace hodnot pro parametry StartIndex a EndIndex!" />
+        <Text lcid="1031" value="Änderung der Post-Überschleifung einer Roboterpunkteliste nicht möglich! Ungültige Wertekombination für die Parameter StartIndex und EndIndex!" />
+        <Text lcid="1033" value="Change of post blending not possible! Invalid value combination for parameters StartIndex and EndIndex!" />
+        <Text lcid="2070" value="Não é possível alterar o pós-circuito de uma lista de pontos de um robô! Combinação de valores inválida para os parâmetros StartIndex e EndIndex!" />
+      </EventText>
+      <EventText id="2030">
+        <Text lcid="1029" value="Změna Id nástroje není možná! Neplatná kombinace indexů!" />
+        <Text lcid="1031" value="Änderung der Tool-Id einer Roboterpunkteliste nicht möglich! Ungültige Indexkombination!" />
+        <Text lcid="1033" value="Change of tool id not possible! Invalid index combination!" />
+        <Text lcid="2070" value="Não é possível alterar o ID da ferramenta de uma lista de pontos do robô! Combinação de índices inválida!" />
+      </EventText>
+      <EventText id="2031">
+        <Text lcid="1029" value="Změna Id nástroje není možná! Neplatný identifikátor nástroje!" />
+        <Text lcid="1031" value="Änderung der Tool-Id einer Roboterpunkteliste nicht möglich! Ungültiger Tool-Identifier!" />
+        <Text lcid="1033" value="Change of tool id not possible! Invalid tool identifier!" />
+        <Text lcid="2070" value="Não é possível alterar o ID da ferramenta de uma lista de pontos do robô! Identificador de ferramenta inválido!" />
+      </EventText>
+      <EventText id="2032">
+        <Text lcid="1029" value="Změna Id nástroje není možná! Neplatná kombinace indexů!" />
+        <Text lcid="1031" value="Änderung der Koordinatensystem-Id einer Roboterpunkteliste nicht möglich! Ungültige Indexkombination!" />
+        <Text lcid="1033" value="Change of tool id not possible! Invalid index combination!" />
+        <Text lcid="2070" value="Não é possível alterar o ID do sistema de coordenadas de uma lista de pontos do robô! Combinação de índices inválida!" />
+      </EventText>
+      <EventText id="2034">
+        <Text lcid="1029" value="Nebylo možné převést seznam bodů robota do jiného souřadného systému! Neplatná kombinace indexů!" />
+        <Text lcid="1031" value="Transformierung einer Roboterpunkteliste in ein anderes Koordinatensystem nicht möglich! Ungültige Indexkombination!" />
+        <Text lcid="1033" value="Can not transform robot point list into another coordinate system! Invalid index combination!" />
+        <Text lcid="2070" value="Não é possível a transformação de uma lista de pontos do robô noutro sistema de coordenadas! Combinação de índices inválida!" />
+      </EventText>
+      <EventText id="2035">
+        <Text lcid="1029" value="Nebylo možné převést seznam bodů robota do jiného souřadného systému! Neplatný souřadný systém v seznamu bodů robota!" />
+        <Text lcid="1031" value="Transformierung einer Roboterpunkteliste in ein anderes Koordinatensystem nicht möglich! Ungültiges Koordinatensystem innerhalb der Punkteliste!" />
+        <Text lcid="1033" value="Can not transform robot point list into another coordinate system! Invalid coordinate system inside robot point list!" />
+        <Text lcid="2070" value="Não é possível a transformação de uma lista de pontos do robô noutro sistema de coordenadas! Sistema de coordenadas inválido na lista de pontos!" />
+      </EventText>
+      <EventText id="2036">
+        <Text lcid="1029" value="Změna Id nástroje není možná! Neplatná kombinace indexů! Neplatné id souřadného systému!" />
+        <Text lcid="1031" value="Änderung der Koordinatensystem-Id einer Roboterpunkteliste nicht möglich! Ungültige Koordinatensystem-Id!" />
+        <Text lcid="1033" value="Change of tool id not possible! Invalid index combination! Invalid coordinate system id!" />
+        <Text lcid="2070" value="Não é possível alterar o ID do sistema de coordenadas de uma lista de pontos do robô! ID do sistema de coordenadas inválido!" />
+      </EventText>
+      <EventText id="2037">
+        <Text lcid="1029" value="Chyba při posunutí bodů v seznamu bodů robota! Neplatný start index: {0}" />
+        <Text lcid="1031" value="Fehler beim Verschieben der Punkte innerhalb einer Punkteliste! Ungültiger Startindex: {0}" />
+        <Text lcid="1033" value="Error shifting points in robot point list! Invalid start index: {0}" />
+        <Text lcid="2070" value="Erro ao deslocar pontos dentro de uma lista de pontos! Índice de início inválido: {0}" />
+      </EventText>
+      <EventText id="2038">
+        <Text lcid="1029" value="Chyba při posunutí bodů v seznamu bodů robota! Neplatný end index: {0}" />
+        <Text lcid="1031" value="Fehler beim Verschieben der Punkte innerhalb einer Punkteliste! Ungültiger Zielindex: {0}" />
+        <Text lcid="1033" value="Error shifting points in robot point list! Invalid end index: {0}" />
+        <Text lcid="2070" value="Erro ao deslocar pontos dentro de uma lista de pontos! Índice de destino inválido: {0}" />
+      </EventText>
+      <EventText id="2039">
+        <Text lcid="1029" value="Přidání posunu bodu robota (relativně k souřadnému systému) do seznamu selhalo! Seznam nemá dostatek volných položek!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes (relativ zu einem Koordinatensystem) in Liste gescheitert! Liste besitzt nicht genügend freie Einträge!" />
+        <Text lcid="1033" value="Adding offset robot point (relative to coordinate system) into list failed! List hasn't enought free entries!" />
+        <Text lcid="2070" value="A inserção de um ponto do robô deslocado (relativo a um sistema de coordenadas) na lista falhou! A lista não tem entradas livres suficientes!" />
+      </EventText>
+      <EventText id="2040">
+        <Text lcid="1029" value="Přidání posunu bodu robota (relativně k souřadnému systému) do seznamu selhalo! Neplatné hodnoty pro parametr MergeIndex!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes (relativ zu einem Koordinatensystem) in Liste gescheitert! Übergabe eines ungültigen Wertes für den Parameter MergeIndex!" />
+        <Text lcid="1033" value="Adding offset robot point (relative to coordinate system) into list failed! Invalid values for parameter MergeIndex!" />
+        <Text lcid="2070" value="A inserção de um ponto do robô deslocado (relativo a um sistema de coordenadas) na lista falhou! Passagem de um valor inválido para o parâmetro MergeIndex!" />
+      </EventText>
+      <EventText id="2041">
+        <Text lcid="1029" value="Přidání posunu bodu robota (relativně k souřadnému systému) do seznamu selhalo! Neplatné hodnoty pro parametr BaseIndex! (index pro výchozí bod robota)" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes (relativ zu einem Koordinatensystem) in Liste gescheitert! Übergabe eines ungültigen Wertes für den Parameter BaseIndex (Index des Bezugsroboterpunktes)!" />
+        <Text lcid="1033" value="Adding offset robot point (relative to coordinate system) into list failed! Invalid values for parameter BaseIndex (Index of base robot point)!" />
+        <Text lcid="2070" value="A inserção de um ponto do robô deslocado (relativo a um sistema de coordenadas) na lista falhou! Transferência de um valor inválido para o parâmetro BaseIndex (índice do ponto de referência do robô)!" />
+      </EventText>
+      <EventText id="2042">
+        <Text lcid="1029" value="Přidání posunu bodu robota (relativně k souřadnému systému) do seznamu selhalo! Nejsou volné položky v seznamu!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes (relativ zu einem Koordinatensystem) in Liste gescheitert! Die Roboterpunkteliste besitzt keine freien Einträge mehr!" />
+        <Text lcid="1033" value="Adding offset robot point into list (relative to coordinate system) failed! No free entries in list available!" />
+        <Text lcid="2070" value="A inserção de um ponto do robô deslocado (relativo a um sistema de coordenadas) na lista falhou! A lista de pontos dos robôs já não tem entradas gratuitas!" />
+      </EventText>
+      <EventText id="2043">
+        <Text lcid="1029" value="Přidání posunu bodu robota (relativně k souřadnému systému) do seznamu selhalo! Systém souřadnic pro výchozí bod je neplatný!" />
+        <Text lcid="1031" value="Einfügen eines Offset-Roboterpunktes (relativ zu einem Koordinatensystem) in Liste gescheitert! Koordinatensystem des Basispunktes ist ungültig!" />
+        <Text lcid="1033" value="Adding offset robot point into list (relative to coordinate system) failed! Coordinate system of base point is invalid!" />
+        <Text lcid="2070" value="A inserção de um ponto do robô deslocado (relativo a um sistema de coordenadas) na lista falhou! O sistema de coordenadas do ponto de base é inválido!" />
+      </EventText>
+      <EventText id="2044">
+        <Text lcid="1029" value="Chyba během přidávání TCP pozice do seznamu bodů robota. Seznam nemá dostatečný počet volných položek!" />
+        <Text lcid="1031" value="Fehler beim Einfügen der TCP-Position als Roboterpunkt zur Liste! Liste besitzt nicht genügend freie Einträge!" />
+        <Text lcid="1033" value="Error adding TCP position as robot point to list! List hasn't enought free entries!" />
+        <Text lcid="2070" value="Erro ao inserir a posição TCP como ponto do robô na lista! A lista não tem entradas livres suficientes!" />
+      </EventText>
+      <EventText id="2045">
+        <Text lcid="1029" value="Chyba během přidávání TCP pozice do seznamu bodů robota. Neplatné hodnoty parametru MergeIndex!" />
+        <Text lcid="1031" value="Fehler beim Einfügen der TCP-Position als Roboterpunkt zur Liste! bergabe eines ungültigen Wertes für den Parameter MergeIndex!" />
+        <Text lcid="1033" value="Error adding TCP position as robot point to list! Invalid values for parameter MergeIndex!" />
+        <Text lcid="2070" value="Erro ao inserir a posição TCP como ponto do robô na lista! valor inválido para o parâmetro MergeIndex!" />
+      </EventText>
+      <EventText id="2046">
+        <Text lcid="1031" value="Einfügen von Roboterpunkt in Liste gescheitert! Bewegungsmodi nicht definiert!" />
+        <Text lcid="1033" value="Adding robot point into list failed! Move mode not defined!" />
+        <Text lcid="2070" value="Falha ao inserir o ponto do robô na lista! Modos de movimento não definidos!" />
+      </EventText>
+      <EventText id="2100">
+        <Text lcid="1029" value="Chyba při požadavku na konfiguraci osy! Použity záporné hodnoty pro odchylku!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter eine bestimmte Achskonfiguration einnimmt! Negative Parameter für zulässige Abweichung übergeben!" />
+        <Text lcid="1033" value="Error axis configuration request! Negative parameter values for deviation used!" />
+        <Text lcid="2070" value="Erro ao consultar se o robô tem uma determinada configuração de eixos! Transferir parâmetros negativos para o desvio admissível!" />
+      </EventText>
+      <EventText id="2101">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP! Použita záporná hodnota pro odchylku!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader befindet! Negative Parameter für zulässige Abweichung übergeben!" />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP! Negative parameter values for deviation used!" />
+        <Text lcid="2070" value="Erro ao consultar se o robot está localizado num cuboide criado à volta do TCP! Transferir parâmetros negativos para o desvio admissível!" />
+      </EventText>
+      <EventText id="2102">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP! Neplatný parametr pro konfiguraci robota!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader befindet! Ungültiger Parameter für Roboterkonfiguration." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP! Invalid parameter for robot configuration." />
+        <Text lcid="2070" value="Erro ao consultar se o robot está localizado num cuboide criado à volta do TCP! Parâmetro inválido para a configuração do robô." />
+      </EventText>
+      <EventText id="2103">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP (se zarovnáním souřadného systému)! Použita záporná hodnota pro odchylku!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader (mit Koordinatensystemausrichtung) befindet!  Negative Parameter für zulässige Abweichung übergeben!" />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP (with coordinate system alignment)! Negative parameter values for deviation used!" />
+        <Text lcid="2070" value="Erro ao consultar se o robô está localizado num cuboide criado à volta do TCP (com alinhamento do sistema de coordenadas)!  Transferir parâmetros negativos para o desvio admissível!" />
+      </EventText>
+      <EventText id="2104">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP! Neplatné id seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader befindet! Ungültige Roboterpunktelisten-Id." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP! Invalid robot point list id." />
+        <Text lcid="2070" value="Erro ao consultar se o robot está localizado num cuboide criado à volta do TCP! ID da lista de pontos do robô inválido." />
+      </EventText>
+      <EventText id="2105">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP! Neplatný index v seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader befindet! Ungültige Index in Roboterpunkteliste gewählt." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP! Invalid index in robot point list used." />
+        <Text lcid="2070" value="Erro ao consultar se o robot está localizado num cuboide criado à volta do TCP! Índice inválido selecionado na lista de pontuação do robô." />
+      </EventText>
+      <EventText id="2106">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP! Neplatné id nástroje!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader befindet! Ungültige Tool-Id." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP! Invalid tool id." />
+        <Text lcid="2070" value="Erro ao consultar se o robot está localizado num cuboide criado à volta do TCP! ID de ferramenta inválido." />
+      </EventText>
+      <EventText id="2107">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP! Chyba ve výpočtu základny!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader befindet! Fehler in Basisberechnung." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP! Calculation error in base." />
+        <Text lcid="2070" value="Erro ao consultar se o robot está localizado num cuboide criado à volta do TCP! Erro no cálculo da base." />
+      </EventText>
+      <EventText id="2108">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP (se zarovnáním souřadného systému)! Neplatný index v seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader (mit Koordinatensystemausrichtung) befindet! Ungültiger Index in Roboterpunkteliste." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP (with coordinate system alignment)! Invalid index in robot point list." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está localizado num cuboide criado à volta do TCP (com alinhamento do sistema de coordenadas)! Índice inválido na lista de pontos do robô." />
+      </EventText>
+      <EventText id="2109">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP (se zarovnáním souřadného systému)! Neplatný identifikátor nástroje!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader (mit Koordinatensystemausrichtung) befindet! Ungültiger Tool-Identifier." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP (with coordinate system alignment)! Invalid tool identifier." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está localizado num cuboide criado à volta do TCP (com alinhamento do sistema de coordenadas)! Identificador de ferramenta inválido." />
+      </EventText>
+      <EventText id="2110">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP (se zarovnáním souřadného systému)! Neplatný identifikátor seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader (mit Koordinatensystemausrichtung) befindet! Ungültiger Roboterpunktelisten-Identifier." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP (with coordinate system alignment)! Invalid robot point list identifier." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está localizado num cuboide criado à volta do TCP (com alinhamento do sistema de coordenadas)! Identificador de lista de pontos de robô inválido." />
+      </EventText>
+      <EventText id="2111">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP (se zarovnáním souřadného systému)! Chyba ve výpočtu základny!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader (mit Koordinatensystemausrichtung) befindet! Berechnungsfehler in der Basis." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP (with coordinate system alignment)! Calculation error in base." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está localizado num cuboide criado à volta do TCP (com alinhamento do sistema de coordenadas)! Erro de cálculo na base." />
+      </EventText>
+      <EventText id="2112">
+        <Text lcid="1029" value="Chyba v dotazu, zda se robot nachází v kvádru vytvořeném pomocí TCP (se zarovnáním souřadného systému)! Neplatný identifikátor souřadného systému!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader (mit Koordinatensystemausrichtung) befindet! Ungültiger Koordinatensystem-Identifier." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP (with coordinate system alignment)! Invalid coordinate system identifier." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está localizado num cuboide criado à volta do TCP (com alinhamento do sistema de coordenadas)! Identificador de sistema de coordenadas inválido." />
+      </EventText>
+      <EventText id="2113">
+        <Text lcid="1029" value="Chyba v dotazu, zda je robot v pozici! Neplatný index v seznamu bodů!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einer bestimmten Position befindet! Ungültiger Index in Roboterpunkteliste." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a position! Invalid index in robot point list." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está numa determinada posição! Índice inválido na lista de pontos do robô." />
+      </EventText>
+      <EventText id="2114">
+        <Text lcid="1029" value="Chyba v dotazu, zda je robot v pozici! Neplatné id nástroje!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einer bestimmten Position befindet! Ungültige Tool-Id." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a position! Invalid tool id." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está numa determinada posição! ID de ferramenta inválido." />
+      </EventText>
+      <EventText id="2115">
+        <Text lcid="1029" value="Chyba v dotazu, zda je robot v pozici! Neplatné id seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einer bestimmten Position befindet! Ungültige Roboterpunktelisten-Id" />
+        <Text lcid="1033" value="Error in the query whether the robot is in a position! Invalid robot point list id." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está numa determinada posição! ID da lista de pontos do robô inválido" />
+      </EventText>
+      <EventText id="2116">
+        <Text lcid="1029" value="Chyba v dotazu, zda je robot v pozici! Chyba ve výpočtu základny!" />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einer bestimmten Position befindet! Berechnungsfehler in der Basis." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a position! Calculation error in base." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está numa determinada posição! Erro de cálculo na base." />
+      </EventText>
+      <EventText id="2117">
+        <Text lcid="1029" value="Chyba v dotazu, zda je robot v kvádru vytvořeném pomocí TCP! Neplatné PointId v použitém seznamu bodů robota." />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader befindet! Ungültige PointId in Roboterpunkteliste gewählt." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP! Invalid PointId in robot point list used." />
+        <Text lcid="2070" value="Erro ao consultar se o robot está localizado num cuboide criado à volta do TCP! PointId inválido selecionado na lista de pontos do robô." />
+      </EventText>
+      <EventText id="2118">
+        <Text lcid="1029" value="Chyba v dotazu, zda je robot v kvádru vytvořeném pomocí TCP (s přiřazeným souřadným systémem)! Neplatné PointId v seznamu bodů robota." />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einem um den TCP erzeugten Quader (mit Koordinatensystemausrichtung) befindet! Ungültige PointID in Roboterpunkteliste." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a cuboid created by the TCP (with coordinate system alignment)! Invalid PointId in robot point list." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está localizado num cuboide criado à volta do TCP (com alinhamento do sistema de coordenadas)! PointID inválido na lista de pontos do robô." />
+      </EventText>
+      <EventText id="2119">
+        <Text lcid="1029" value="Chyba v dotazu, zda je robot v pozici! Neplatné PointId v seznamu bodů robota." />
+        <Text lcid="1031" value="Fehler bei der Abfrage, ob der Roboter sich in einer bestimmten Position befindet! Ungültige PointId in Roboterpunkteliste." />
+        <Text lcid="1033" value="Error in the query whether the robot is in a position! Invalid PointId in robot point list." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está numa determinada posição! PointId inválido na lista de pontos do robô." />
+      </EventText>
+      <EventText id="2200">
+        <Text lcid="1029" value="Chyba při propojení referenčního souřadného systému! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des verketteten Referenzkoordinatensystems! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get linked reference coordinate system! Invalid identifier!" />
+        <Text lcid="2070" value="Erro na leitura do sistema de coordenadas de referência ligado! Identificador inválido!" />
+      </EventText>
+      <EventText id="2201">
+        <Text lcid="1029" value="Chyba při propojení referenčního souřadného systému! Detekována kruhová závislost!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des verketteten Referenzkoordinatensystems! Zirkulare Abhängigkeit entdeckt!" />
+        <Text lcid="1033" value="Error get linked reference coordinate system! Circular dependency detected!" />
+        <Text lcid="2070" value="Erro na leitura do sistema de coordenadas de referência ligado! Descoberta a dependência circular!" />
+      </EventText>
+      <EventText id="2202">
+        <Text lcid="1029" value="Chyba při získání paletky! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Palette! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get pallet! Invalid identifier!" />
+        <Text lcid="2070" value="Erro na leitura da palete! Identificador inválido!" />
+      </EventText>
+      <EventText id="2203">
+        <Text lcid="1029" value="Chyba při získávání pole indexů paletky v paletce! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Array-Indizes einer Palette in der Palettensammlung der Unit! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get pallet index array in pallet co of unit! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler os índices da matriz de uma palete na coleção de paletes da unidade! Identificador inválido!" />
+      </EventText>
+      <EventText id="2204">
+        <Text lcid="1029" value="Chyba při získávání seznamu bodů robota pro základnu paletky! Neplatný identifikátor paletky!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Basisroboterpunkteliste einer Palette! Ungültiger Paletten-Identifier!" />
+        <Text lcid="1033" value="Error get base robot point list of pallet! Invalid pallet identifier!" />
+        <Text lcid="2070" value="Erro na leitura da lista básica de pontos do robô de uma palete! Identificador de palete inválido!" />
+      </EventText>
+      <EventText id="2205">
+        <Text lcid="1029" value="Chyba při získávání seznamu bodů robota pro základnu paletky! Neplatný identifikátor seznamu bodů!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Basisroboterpunkteliste einer Palette! Ungültiger Roboterpunktelisten-Identifier!" />
+        <Text lcid="1033" value="Error get base robot point list of pallet! Invalid robot point list identifier" />
+        <Text lcid="2070" value="Erro na leitura da lista básica de pontos do robô de uma palete! Identificador de lista de pontos de robô inválido!" />
+      </EventText>
+      <EventText id="2206">
+        <Text lcid="1029" value="Chyba při získávání id prvku paletky! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Id-Elements einer Palette! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get pallet id element! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler o elemento Id de uma palete! Identificador inválido!" />
+      </EventText>
+      <EventText id="2207">
+        <Text lcid="1029" value="Chyba při získávání seznamu bodů robota pro hnízda paletky! Neplatný identifikátor paletky!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Nestroboterpunkteliste einer Palette! Ungültiger Paletten-Identifier!" />
+        <Text lcid="1033" value="Error get nest robot point list of pallet! Invalid pallet identifier!" />
+        <Text lcid="2070" value="Erro ao ler a lista de pontos do robô nest de uma palete! Identificador de palete inválido!" />
+      </EventText>
+      <EventText id="2208">
+        <Text lcid="1029" value="Chyba při získávání seznamu bodů robota pro hnízda paletky! Neplatný identifikátor seznamu bodů robota!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Nestroboterpunkteliste einer Palette! Ungültiger Roboterpunktelisten-Identifier!" />
+        <Text lcid="1033" value="Error get nest robot point list of pallet! Invalid robot point list identifier" />
+        <Text lcid="2070" value="Erro ao ler a lista de pontos do robô nest de uma palete! Identificador de lista de pontos de robô inválido!" />
+      </EventText>
+      <EventText id="2209">
+        <Text lcid="1029" value="Chyba při propojení referenčního systému souřadnic! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler bei der Ausgabe des Referenzkoordinatensystems! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get reference coordinate system! Invalid identifier!" />
+        <Text lcid="2070" value="Erro na saída do sistema de coordenadas de referência! Identificador inválido!" />
+      </EventText>
+      <EventText id="2210">
+        <Text lcid="1029" value="Chyba při získávání id seznamu referenčního souřadného systému z jiného referenčního souřadného systému, kdy stávající systém má závislosti! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler bei der Ausgabe der Liste mit den Id's der Referenzkoordinatensysteme, von denen das übergebene abhängig ist! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get reference coordinate system id list of other reference coordinate systems, the current one has dependency! Invalid identifier! " />
+        <Text lcid="2070" value="Erro na saída da lista com os Id's dos sistemas de coordenadas de referência dos quais o sistema passado é dependente! Identificador inválido!" />
+      </EventText>
+      <EventText id="2211">
+        <Text lcid="1029" value="Chyba při získávání id seznamu referenčního souřadného systému z jiného referenčního souřadného systému, kdy stávající systém má závislosti! Detekována kruhová reference!" />
+        <Text lcid="1031" value="Fehler bei der Ausgabe der Liste mit den Id's der Referenzkoordinatensysteme, von denen das übergebene abhängig ist! Zirkulare Abhängigkeit entdeckt!" />
+        <Text lcid="1033" value="Error get reference coordinate system id list of other reference coordinate systems, the current one has dependency! Circular dependency detected! " />
+        <Text lcid="2070" value="Erro na saída da lista com os Id's dos sistemas de coordenadas de referência dos quais o sistema passado é dependente! Descoberta a dependência circular!" />
+      </EventText>
+      <EventText id="2212">
+        <Text lcid="1029" value="Chyba při získávání pole indexů referenčního souřadného systému v referenčním souřadném systému kolekce jednotky! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Array-Indizes eines Referenzkoordinatensystems in der Referenzkoordinatensystemsammlung der Unit! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get reference coordinate system index array in reference coordinate system collection of unit! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler os índices da matriz de um sistema de coordenadas de referência na coleção do sistema de coordenadas de referência da Unidade! Identificador inválido!" />
+      </EventText>
+      <EventText id="2213">
+        <Text lcid="1029" value="Chyba při získávání id prvku referenčního souřadného systému! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Id-Elements eines Referenzkoordinatensystems! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get reference coordinate system id element! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler o elemento Id de um sistema de coordenadas de referência! Identificador inválido!" />
+      </EventText>
+      <EventText id="2214">
+        <Text lcid="1029" value="Chyba při získávání seznamu bodů robota! Neplatný identifikátor: {0}!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Roboterpunkteliste! Ungültiger Identifier: {0}!" />
+        <Text lcid="1033" value="Error get robot point list! Invalid identifier: {0}!" />
+        <Text lcid="2070" value="Erro na leitura da lista de pontos do robô! Identificador inválido: {0}!" />
+      </EventText>
+      <EventText id="2215">
+        <Text lcid="1029" value="Chyba při získávání seznamu bodů robota! Neplatná kombinace indexů!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Roboterpunkteliste! Ungültige Indexkombination!" />
+        <Text lcid="1033" value="Error get robot point list! Invalid index combination!" />
+        <Text lcid="2070" value="Erro na leitura da lista de pontos do robô! Combinação de índices inválida!" />
+      </EventText>
+      <EventText id="2216">
+        <Text lcid="1029" value="Chyba při získávání pole indexů seznamu bodů robota v kolekci Unit! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Array-Indizes einer Roboterpunkteliste in der Roboterpunktelistensammlung der Unit! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get robot point list index array in robot point list collection of unit! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler os índices da matriz de uma lista de pontos do robô na coleção de listas de pontos do robô da Unidade! Identificador inválido!" />
+      </EventText>
+      <EventText id="2217">
+        <Text lcid="1029" value="Chyba při získávání id prvků seznamu bodů robota v kolekci Unit! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Id-Elements einer Roboterpunkteliste! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get robot point list id element! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler o elemento Id de uma lista de pontos do robô! Identificador inválido!" />
+      </EventText>
+      <EventText id="2218">
+        <Text lcid="1029" value="Chyba při získávání počtu dostupných bodů v seznamu bodů robota! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der gültigen Punkte in einer Roboterpunkteliste! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get number of available robot points in robot point list! Invalid identifer!" />
+        <Text lcid="2070" value="Erro ao ler os pontos válidos numa lista de pontos do robô! Identificador inválido!" />
+      </EventText>
+      <EventText id="2219">
+        <Text lcid="1029" value="Chyba při získávání nástroje! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Tools! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get tool! Invalid identifier!" />
+        <Text lcid="2070" value="Erro na leitura da ferramenta! Identificador inválido!" />
+      </EventText>
+      <EventText id="2220">
+        <Text lcid="1029" value="Chyba při získávání pole indexů nástroje v kolekci jednotky. Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Array-Indizes eines Tools in der Toolsammlung der Unit! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get tool index array in tool collection of unit! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler os índices da matriz de uma ferramenta na coleção de ferramentas da Unidade! Identificador inválido!" />
+      </EventText>
+      <EventText id="2221">
+        <Text lcid="1029" value="Chyba při získávání id nástroje. Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Id-Elements des Tools! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get tool id element! Invalid identifier!" />
+        <Text lcid="2070" value="Erro na leitura do elemento Id da ferramenta! Identificador inválido!" />
+      </EventText>
+      <EventText id="2222">
+        <Text lcid="1029" value="Chyba při získávání čísla nástroje v řízení robota! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Toolnummer im Robotercontroller! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get tool number in robot controller! Invalid identifier!" />
+        <Text lcid="2070" value="Erro na leitura do número da ferramenta no comando do robô! Identificador inválido!" />
+      </EventText>
+      <EventText id="2223">
+        <Text lcid="1029" value="Chyba při získávání pole indexů oblastí v kolekci jednotky! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Array-Indizes eines Raumes in der Raumsammlung der Unit! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get area index array in area collection of unit! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler os índices da matriz de uma divisão na coleção de divisões da unidade! Identificador inválido!" />
+      </EventText>
+      <EventText id="2224">
+        <Text lcid="1029" value="Chyba při získávání pole indexů oblastí v kolekci jednotky!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Array-Indizes eines Raumes in der Raumsammlung der Unit!" />
+        <Text lcid="1033" value="Error get area index array in area collection of unit!" />
+        <Text lcid="2070" value="Erro ao ler os índices da matriz de uma divisão na coleção de divisões da unidade!" />
+      </EventText>
+      <EventText id="2225">
+        <Text lcid="1029" value="Chyba při získávání souřadnic nástroje! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Tool-Koordinaten! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get tool coordinates! Invalid identifier!" />
+        <Text lcid="2070" value="Erro na leitura das coordenadas da ferramenta! Identificador inválido!" />
+      </EventText>
+      <EventText id="2226">
+        <Text lcid="1029" value="Chyba při dotazu, zda se robot nachází v oblasti. Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Abfragen, ob sich der Roboter in einem Raum befindet! Ungültiger Identifier." />
+        <Text lcid="1033" value="Error in the query whether the robot is in an area! Invalid identifier." />
+        <Text lcid="2070" value="Erro ao consultar se o robô está numa divisão! Identificador inválido." />
+      </EventText>
+      <EventText id="2227">
+        <Text lcid="1029" value="Chyba v dotazu na nástroj pomocí čísla v kontroléru robota. Neplatné číslo nástroje!" />
+        <Text lcid="1031" value="Fehler beim Abfragen des Tools über die Nummer in der Robotersteuerung! Ungültige Tool-Nummer!" />
+        <Text lcid="1033" value="Error querying the tool via the number in the robot controller! Invalid tool number!" />
+        <Text lcid="2070" value="Erro ao consultar a ferramenta através do número no comando do robô! Número de ferramenta inválido!" />
+      </EventText>
+      <EventText id="2228">
+        <Text lcid="1029" value="Chyba v dotazu na ID nástroje pomocí čísla v kontroléru robota. Neplatné číslo nástroje!" />
+        <Text lcid="1031" value="Fehler beim Abfragen des Tool-Id-Elementes über die Nummer in der Robotersteuerung! Ungültige Tool-Nummer!" />
+        <Text lcid="1033" value="Error querying the tool id element via the number in the robot controller! Invalid tool number!" />
+        <Text lcid="2070" value="Erro ao consultar o elemento ID da ferramenta através do número no comando do robô! Número de ferramenta inválido!" />
+      </EventText>
+      <EventText id="2229">
+        <Text lcid="1029" value="Chyba při získání bodu robota pomocí komentáře. Neplatný indetifikátor {0}!" />
+        <Text lcid="1031" value="Fehler beim Auslesen eines Roboterpunktes über den Kommentar! Ungültiger Identifier: {0}!" />
+        <Text lcid="1033" value="Error get robot point by comment! Invalid identifier: {0}!" />
+        <Text lcid="2070" value="Erro ao ler um ponto de robô através do comentário! Identificador inválido: {0}!" />
+      </EventText>
+      <EventText id="2230">
+        <Text lcid="1029" value="Chyba při získání bodu robota! Neplatný indetifikátor {0}!" />
+        <Text lcid="1031" value="Fehler beim Auslesen eines Roboterpunktes! Ungültiger Identifier: {0}!" />
+        <Text lcid="1033" value="Error get robot point! Invalid identifier: {0}!" />
+        <Text lcid="2070" value="Erro na leitura de um ponto de robô! Identificador inválido: {0}!" />
+      </EventText>
+      <EventText id="2231">
+        <Text lcid="1029" value="Chyba při získání bodu robota! Neplatný index!" />
+        <Text lcid="1031" value="Fehler beim Auslesen eines Roboterpunktes! Ungültiger Index!" />
+        <Text lcid="1033" value="Error get robot point! Invalid index!" />
+        <Text lcid="2070" value="Erro na leitura de um ponto de robô! Índice inválido!" />
+      </EventText>
+      <EventText id="2232">
+        <Text lcid="1029" value="Chyba při získání bodu robota pomocí PointId! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen eines Roboterpunktes über die PointId! Ungültiger Identifier: {0}!" />
+        <Text lcid="1033" value="Error get robot point by PointId! Invalid identifier: {0}!" />
+        <Text lcid="2070" value="Erro ao ler um ponto do robô através do PointId! Identificador inválido: {0}!" />
+      </EventText>
+      <EventText id="2233">
+        <Text lcid="1029" value="Chyba při získání bodu robota pomocí PointId! Neplatné PointId: {0}!" />
+        <Text lcid="1031" value="Fehler beim Auslesen eines Roboterpunktes über die PointId! Ungültige PointId: {0}!" />
+        <Text lcid="1033" value="Error get robot point by PointId! Invalid PointId: {0}!" />
+        <Text lcid="2070" value="Erro ao ler um ponto do robô através do PointId! PointId inválido: {0}!" />
+      </EventText>
+      <EventText id="2234">
+        <Text lcid="1029" value="Chyba při získání bodu robota pomocí komentáře! Komentář {0} nenalezen!" />
+        <Text lcid="1031" value="Fehler beim Auslesen eines Roboterpunktes über den Kommentar! Kommentar {0} nicht gefunden!" />
+        <Text lcid="1033" value="Error get robot point by comment! Comment {0} not found!" />
+        <Text lcid="2070" value="Erro ao ler um ponto de robô através do comentário! Comentário {0} não encontrado!" />
+      </EventText>
+      <EventText id="2235">
+        <Text lcid="1029" value="Chyba při načítání indexového pole seznamu posunutých bodů robota v kolekci jednotek! Neplatný identifikátor!" />
+        <Text lcid="1031" value="Fehler beim Auslesen des Array-Indizes einer Offset-Roboterpunkteliste in der Roboterpunktelistensammlung der Unit! Ungültiger Identifier!" />
+        <Text lcid="1033" value="Error get robot point list index array in offset robot point list collection of unit! Invalid identifier!" />
+        <Text lcid="2070" value="Erro ao ler os índices da matriz de uma lista de pontos de robôs deslocados da coleção de listas de pontos de robôs do Unity! Identificador inválido!" />
+      </EventText>
+      <EventText id="2236">
+        <Text lcid="1029" value="Chyba při načítání seznamu offsetových bodů robota! Neplatná kombinace indexů!" />
+        <Text lcid="1031" value="Fehler beim Auslesen der Offset-Roboterpunkteliste! Ungültige Indexkombination!" />
+        <Text lcid="1033" value="Error get offset robot point list! Invalid index combination!" />
+        <Text lcid="2070" value="Erro na leitura da lista de pontos de desvio do robô! Combinação de índices inválida!" />
+      </EventText>
+      <EventText id="2300">
+        <Text lcid="1029" value="Chyba během přidávání referenčního souřadného systému. Dosažen maximální možný počet prvků!" />
+        <Text lcid="1031" value="Fehler beim Hinzufügen eines Referenzkoordinatensystems! Maximale Anzahl an Elementen erreicht!" />
+        <Text lcid="1033" value="Error add reference coordinate system. Maximum number of elements reached!" />
+        <Text lcid="2070" value="Erro ao adicionar um sistema de coordenadas de referência! Número máximo de elementos atingido!" />
+      </EventText>
+      <EventText id="2301">
+        <Text lcid="1029" value="Chyba při přidávání seznamu bodů robota. Dosažen maximální možný počet prvků!" />
+        <Text lcid="1031" value="Fehler beim Hinzufügen einer Roboterpunkteliste! Maximale Anzahl an Elementen erreicht!" />
+        <Text lcid="1033" value="Error add robot point list. Maximum number of elements reached!" />
+        <Text lcid="2070" value="Erro ao adicionar uma lista de pontos de robôs! Número máximo de elementos atingido!" />
+      </EventText>
+      <EventText id="2302">
+        <Text lcid="1029" value="Chyba během přidávání paletky. Dosažen maximální možný počet prvků!" />
+        <Text lcid="1031" value="Fehler beim Hinzufügen einer Palette! Maximale Anzahl an Elementen erreicht!" />
+        <Text lcid="1033" value="Error add pallet. Maximum number of elements reached!" />
+        <Text lcid="2070" value="Erro ao adicionar uma palete! Número máximo de elementos atingido!" />
+      </EventText>
+      <EventText id="2303">
+        <Text lcid="1029" value="Chyba během přidávání nástroje. Dosažen maximální možný počet prvků!" />
+        <Text lcid="1031" value="Fehler beim Hinzufügen eines Tools! Maximale Anzahl an Elementen erreicht!" />
+        <Text lcid="1033" value="Error add tool. Maximum number of elements reached!" />
+        <Text lcid="2070" value="Erro ao adicionar uma ferramenta! Número máximo de elementos atingido!" />
+      </EventText>
+      <EventText id="2304">
+        <Text lcid="1029" value="Chyba během přidávání oblasti. Dosažen maximální možný počet prvků!" />
+        <Text lcid="1031" value="Fehler beim Hinzufügen eines Raumes! Maximale Anzahl an Elementen erreicht!" />
+        <Text lcid="1033" value="Error add area. Maximum number of elements reached!" />
+        <Text lcid="2070" value="Erro ao adicionar uma divisão! Número máximo de elementos atingido!" />
+      </EventText>
+      <EventText id="2400">
+        <Text lcid="1029" value="Chyba při transformaci bodu do jiného souřadného systému! Neplatný souřadný systém robota!" />
+        <Text lcid="1031" value="Fehler bei der Transformation eines Punktes in ein anderes Koordinatensystem! Koordinatensystem des zu transformierenden Punktes ist nicht gültig!" />
+        <Text lcid="1033" value="Error when transforming a point into another coordinate system! Coordinate system of robot point is not valid!" />
+        <Text lcid="2070" value="Erro ao transformar um ponto noutro sistema de coordenadas! O sistema de coordenadas do ponto a transformar não é válido!" />
+      </EventText>
+      <EventText id="2401">
+        <Text lcid="1029" value="Chyba při transformaci bodu do jiného souřadného systému! Neplatný identifikátor souřadného systému!" />
+        <Text lcid="1031" value="Fehler bei der Transformation eines Punktes in ein anderes Koordinatensystem! Ungültiger Identifier für das neue Koordinatensystem!" />
+        <Text lcid="1033" value="Error when transforming a point into another coordinate system! Invalid identifier for new coordinate system!" />
+        <Text lcid="2070" value="Erro ao transformar um ponto noutro sistema de coordenadas! Identificador inválido para o novo sistema de coordenadas!" />
+      </EventText>
+      <EventText id="2402">
+        <Text lcid="1029" value="Chyba při transformaci bodu do jiného souřadného systému! Neplatný nový souřadný systém!" />
+        <Text lcid="1031" value="Fehler bei der Transformation eines Punktes in ein anderes Koordinatensystem! Neues Koordinatensystem nicht gültig!" />
+        <Text lcid="1033" value="Error when transforming a point into another coordinate system! New coordinate system is not valid!" />
+        <Text lcid="2070" value="Erro ao transformar um ponto noutro sistema de coordenadas! O novo sistema de coordenadas não é válido!" />
+      </EventText>
+      <EventText id="2403">
+        <Text lcid="1031" value="Fehler bei der Bestimmung der aktuellen TCP-Position für ein bestimmtes Tool und Referenzkoordinatensystem!" />
+        <Text lcid="1033" value="Error when determining the current TCP position for a specific tool and reference coordinate system!" />
+      </EventText>
+      <!-- Wizard errors -->
+      <EventText id="10000">
+        <Text lcid="1029" value="Neplatné přihlašovací jméno! Přečtěte si doplňující text!" />
+        <Text lcid="1031" value="Ungültiges Zeichen im Namen! Siehe Zeichen im Zusatztext!" />
+        <Text lcid="1033" value="Invalid sign in name! See additional text!" />
+        <Text lcid="2070" value="Carácter inválido no nome! Ver caracteres no texto adicional!" />
+      </EventText>
+      <EventText id="10001">
+        <Text lcid="1029" value="Neplatná hodnota parametru pro paletku!" />
+        <Text lcid="1031" value="Ungültiger Wert für Palettenparameter!" />
+        <Text lcid="1033" value="Invalid pallet parameter value!" />
+        <Text lcid="2070" value="Valor inválido para os parâmetros da palete!" />
+      </EventText>
+      <EventText id="10002">
+        <Text lcid="1029" value="Neplatná hodnota parametru pro bod robota!" />
+        <Text lcid="1031" value="Ungültiger Wert für Roboterpunkt!" />
+        <Text lcid="1033" value="Invalid robot point parameter!" />
+        <Text lcid="2070" value="Valor inválido para o ponto do robô!" />
+      </EventText>
+      <EventText id="10003">
+        <Text lcid="1029" value="Změna nástroje není možná pro seznam bodů robota!" />
+        <Text lcid="1031" value="Toolwechsel für Roboterpunkteliste nicht komplett möglich!" />
+        <Text lcid="1033" value="Tool change for robot point list not possible !" />
+        <Text lcid="2070" value="A troca de ferramentas para a lista de pontos do robô não é totalmente possível!" />
+      </EventText>
+      <EventText id="10004">
+        <Text lcid="1029" value="Změna nástroje není možná pro body robota základny paletky!" />
+        <Text lcid="1031" value="Toolwechsel für Palettenbasispunkte nicht möglich!" />
+        <Text lcid="1033" value="Tool change for pallet base robot points not possible !" />
+        <Text lcid="2070" value="Não é possível trocar a ferramenta nos pontos de base das paletes!" />
+      </EventText>
+      <EventText id="10005">
+        <Text lcid="1029" value="Překročena maximální možná velikost paletky!" />
+        <Text lcid="1031" value="Max. Größe der Palette überschritten!" />
+        <Text lcid="1033" value="Max. size of pallet exceeded!" />
+        <Text lcid="2070" value="Máximo. Tamanho da palete excedido!" />
+      </EventText>
+      <EventText id="10006">
+        <Text lcid="1029" value="Změna nástroje není proveditelná. Prosím zkontrolujte výkon ramene a pokud je to nutné tak i bezpečnostní okruh!" />
+        <Text lcid="1031" value="Toolwechsel nicht möglich. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis!" />
+        <Text lcid="1033" value="Tool change not possible. Please check the arm performance and the safety circuit if necessary!" />
+        <Text lcid="2070" value="Não é possível trocar a ferramenta. Se necessário, verifique a alimentação do braço e o circuito de segurança!" />
+      </EventText>
+      <EventText id="10007">
+        <Text lcid="1029" value="Změna nástroje není proveditelná. Prosím zkontrolujte výkon ramene a pokud je to nutné tak i bezpečnostní okruh!" />
+        <Text lcid="1031" value="Toolwechsel nicht möglich. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis!" />
+        <Text lcid="1033" value="Tool change not possible. Please check the arm performance and the safety circuit if necessary!" />
+        <Text lcid="2070" value="Não é possível trocar a ferramenta. Se necessário, verifique a alimentação do braço e o circuito de segurança!" />
+      </EventText>
+      <EventText id="10008">
+        <Text lcid="1029" value="Změna nástroje není proveditelná. Prosím zkontrolujte výkon ramene a pokud je to nutné tak i bezpečnostní okruh!" />
+        <Text lcid="1031" value="Setzen des Tools nicht möglich. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis. !" />
+        <Text lcid="1033" value="Setting of the tool not possible. Please check the arm performance and the safety circuit if necessary!" />
+        <Text lcid="2070" value="Não é possível definir a ferramenta. Se necessário, verifique a alimentação do braço e o circuito de segurança. !" />
+      </EventText>
+      <EventText id="10009">
+        <Text lcid="1029" value="Změna nástroje není proveditelná. Prosím zkontrolujte výkon ramene a pokud je to nutné tak i bezpečnostní okruh!" />
+        <Text lcid="1031" value="Toolwechsel nicht möglich. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis!" />
+        <Text lcid="1033" value="Tool change not possible. Please check the arm performance and the safety circuit if necessary!" />
+        <Text lcid="2070" value="Não é possível trocar a ferramenta. Se necessário, verifique a alimentação do braço e o circuito de segurança!" />
+      </EventText>
+      <EventText id="10010">
+        <Text lcid="1029" value="Změna nástroje není proveditelná. Prosím zkontrolujte výkon ramene a pokud je to nutné tak i bezpečnostní okruh!" />
+        <Text lcid="1031" value="Toolprüfung beim Speichern nicht möglich. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis!" />
+        <Text lcid="1033" value="Tool check during saving not possible. Please check the arm performance and the safety circuit if necessary!" />
+        <Text lcid="2070" value="Não é possível verificar a ferramenta ao guardar. Se necessário, verifique a alimentação do braço e o circuito de segurança!" />
+      </EventText>
+      <!-- Errors in export template -->
+      <EventText id="20000">
+        <Text lcid="1029" value="Chyba v metodě Unit pro výpočet trasy robota! Není definován cíl!" />
+        <Text lcid="1031" value="Fehler in der Pfadbaumethode der Roboter-Unit! Es wurde kein Ziel vorgegeben!" />
+        <Text lcid="1033" value="Error in path build method of robot unit! No target defined!" />
+        <Text lcid="2070" value="Erro no método de construção de trajetória da unidade de robô! Não foi fixado qualquer objetivo!" />
+      </EventText>
+      <EventText id="20001">
+        <Text lcid="1029" value="Chyba v metodě Unit pro výpočet trasy robota! Definován více než jeden cíl!" />
+        <Text lcid="1031" value="Fehler in der Pfadbaumethode der Roboter-Unit! Es wurde mehr als ein Ziel vorgegeben!" />
+        <Text lcid="1033" value="Error in path build method of robot unit! More than one target defined!" />
+        <Text lcid="2070" value="Erro no método de construção de trajetória da unidade de robô! Foi estabelecido mais do que um objetivo!" />
+      </EventText>
+      <EventText id="20002">
+        <Text lcid="1029" value="Chyba v metodě Unit pro výpočet trasy robota! Robot není v platné počáteční pozici nebo v začátku oblasti!" />
+        <Text lcid="1031" value="Fehler in der Pfadbaumethode der Roboter-Unit! Der Roboter befindet sich in einem nicht definierten Raum! Bitte bewegen Sie den Roboter in einen Raum, der in der Applikationsvorlage definiert wurde!" />
+        <Text lcid="1033" value="Error in path build method of robot unit! The robot is located in an undefined area! Please move the robot into an area that has been defined in the application template!" />
+        <Text lcid="2070" value="Erro no método de construção de trajetória da unidade de robô! O robô encontra-se numa divisão indefinida! Desloque o robô para uma divisão que tenha sido definida no modelo de aplicação!" />
+      </EventText>
+      <EventText id="20003">
+        <Text lcid="1031" value="Fehler in der Pfadbaumethode der Roboter-Unit! Es wurde kein Start vorgegeben!" />
+        <Text lcid="1033" value="Error in path build method of robot unit! No start defined!" />
+        <Text lcid="2070" value="Erro no método de construção de trajetória da unidade de robô! Não foi especificado o início!" />
+      </EventText>
+      <EventText id="20004">
+        <Text lcid="1031" value="Fehler in der Pfadbaumethode der Roboter-Unit! Es wurde mehr als ein Start vorgegeben!" />
+        <Text lcid="1033" value="Error in path build method of robot unit! More than one start defined!" />
+        <Text lcid="2070" value="Erro no método de construção de trajetória da unidade de robô! Foi especificado mais do que um início!" />
+      </EventText>
+      <!-- Wizard informations -->
+      <EventText id="30000">
+        <Text lcid="1029" value="Pozor!! Referenční souřadný systém, který byl základem pro body robota, již neexistuje. Všechny body jsou obnoveny do výchozího souřadného systému robota." />
+        <Text lcid="1031" value="Achtung! Das Referenzsystem mit welchem die Punkte eingelernt worden sind ist nicht mehr verfügbar! Alle Punkte wurden im Roboterkoordinatensystem rekonstruiert." />
+        <Text lcid="1033" value="Attention! The reference coordinate system which was base of the robot points does not exist anymore. All robot points are restored in robot coordinate system." />
+        <Text lcid="2070" value="Atenção! O sistema de referência com o qual os pontos foram programados já não está existente! Todos os pontos foram reconstruídos no sistema de coordenadas do robô." />
+      </EventText>
+      <EventText id="30001">
+        <Text lcid="1029" value="Pozor!! Seznam bodů robota byl naučen v referenčním souřadném systému, který není (nebo už není) v seznamu." />
+        <Text lcid="1031" value="Achtung! Die Roboterpunkteliste wurde mit einem Referenzkoordinatensystem eingelernt, welches nicht bzw. nicht mehr in der Liste enthalten ist. " />
+        <Text lcid="1033" value="Attention! The robot point list was teached with a reference coordinate system which is not (or not anymore) in list." />
+        <Text lcid="2070" value="Atenção! A lista de pontos do robô foi introduzida com um sistema de coordenadas de referência que não está ou já não está contido na lista. " />
+      </EventText>
+      <EventText id="30002">
+        <Text lcid="1029" value="Pozor!! Seznam bodů robota byl naučen v referenčním souřadném systému, který není (nebo už není) v seznamu." />
+        <Text lcid="1031" value="Achtung! Die Roboterpunkteliste wurde mit einem Referenzkoordinatensystem eingelernt, welches nicht bzw. nicht mehr in der Liste enthalten ist. " />
+        <Text lcid="1033" value="Attention! The robot point list was teached with a reference coordinate system which is not (or not anymore) in list." />
+        <Text lcid="2070" value="Atenção! A lista de pontos do robô foi introduzida com um sistema de coordenadas de referência que não está ou já não está contido na lista. " />
+      </EventText>
+      <EventText id="30003">
+        <Text lcid="1029" value="Pozor!! Referenční systém, který byl základem pro stávající systém, se již nenachází v seznamu." />
+        <Text lcid="1031" value="Achtung! Das Referenzbasissystem mit welchem das aktuelle Referenzkoordinatensystem eingelernt wurde, ist nicht bzw. nicht mehr in der Liste enthalten!" />
+        <Text lcid="1033" value="Attention! The reference system which is used as base for the current one does not exist in the list." />
+        <Text lcid="2070" value="Atenção! O sistema de base de referência com o qual o atual sistema de coordenadas de referência foi programado não está ou já não está incluído na lista!" />
+      </EventText>
+      <EventText id="30004">
+        <Text lcid="1029" value="Pozor!! Základní souřadný systém není platný! Jako nový základ bude použit souřadný systém robota." />
+        <Text lcid="1031" value="Achtung! Das Basiskoordinatensystem des aktuellen Koordinatensystems, ist nicht gültig! Das Roboterkoordinatensystem wird als neue Basis gesetzt." />
+        <Text lcid="1033" value="Attention! The base coordinate system is not valid! Robot coordinate system is set as new base." />
+        <Text lcid="2070" value="Atenção! O sistema de coordenadas de base do sistema de coordenadas atual não é válido! O sistema de coordenadas do robô é definido como a nova base." />
+      </EventText>
+      <EventText id="30005">
+        <Text lcid="1029" value="Pozor!! Referenční souřadný systém, který byl základem pro paletku, již neexistuje. Všechny body jsou obnoveny do výchoziho souřadného systému robota." />
+        <Text lcid="1031" value="Achtung! Das Basiskoordinatensystem der Palette ist nicht mehr verfügbar! Alle Punkte wurden im Roboterkoordinatensystem rekonstruiert." />
+        <Text lcid="1033" value="Attention! The reference coordinate system which was base of the pallet does not exist anymore. All robot points are restored in robot coordinate system." />
+        <Text lcid="2070" value="Atenção! O sistema de coordenadas de base da palete já não está existente! Todos os pontos foram reconstruídos no sistema de coordenadas do robô." />
+      </EventText>
+      <EventText id="30006">
+        <Text lcid="1029" value="Pozor!! Seznam bodů robota byl naučen v referenčním souřadném systému, který není (nebo už není) v seznamu." />
+        <Text lcid="1031" value="Achtung! Die Roboterpunkteliste wurde mit einem Referenzkoordinatensystem eingelernt, welches nicht bzw. nicht mehr in der Liste enthalten ist. " />
+        <Text lcid="1033" value="Attention! The robot point list was teached with a reference coordinate system which is not (or not anymore) in list." />
+        <Text lcid="2070" value="Atenção! A lista de pontos do robô foi introduzida com um sistema de coordenadas de referência que não está ou já não está contido na lista. " />
+      </EventText>
+      <EventText id="30007">
+        <Text lcid="1029" value="Pozor!! Nástroj není platný." />
+        <Text lcid="1031" value="Achtung! Hinterlegtes Tool ist nicht gültig. " />
+        <Text lcid="1033" value="Attention! Tool is not valid." />
+        <Text lcid="2070" value="Atenção! A ferramenta armazenada não é válida. " />
+      </EventText>
+      <EventText id="30008">
+        <Text lcid="1029" value="Pozor!! Vygenerovaná paletka obsahuje neplatná hnízda." />
+        <Text lcid="1031" value="Achtung! Generierte Palette besitzt ungültige Nester. " />
+        <Text lcid="1033" value="Attention! Generated pallet contains invalid nests." />
+        <Text lcid="2070" value="Atenção! A palete gerada tem nichos inválidos. " />
+      </EventText>
+      <EventText id="30009">
+        <Text lcid="1029" value="Hodnoty parametrů paletky byly změněny. Vygenerujte znovu paletku, nebo obnovte původní hodnoty pro další zpracování!" />
+        <Text lcid="1031" value="Palettenparameter wurden geändert. Um fortzufahren bitte Palette generieren oder Parameter zurücksetzen!" />
+        <Text lcid="1033" value="Pallet parameter values changed. Generate pallet or restore parameter values to proceed!" />
+        <Text lcid="2070" value="Os parâmetros das paletes foram alterados. Para continuar, gere a palete ou reponha os parâmetros!" />
+      </EventText>
+      <EventText id="30010">
+        <Text lcid="1029" value="Prosím nastavte druhý rozměr s hodnotami ve směru X &gt; 1 první!" />
+        <Text lcid="1031" value="Bitte zweite Dimension zuerst über Werte &gt; 1 in X-Richtung vorgeben!" />
+        <Text lcid="1033" value="Please set second dimension with X-Direction values &gt; 1 first!" />
+        <Text lcid="2070" value="Especifique primeiro a segunda dimensão através dos valores &gt; 1 na direção X!" />
+      </EventText>
+      <EventText id="30011">
+        <Text lcid="1029" value="Prosím nastavte druhý rozměr s hodnotami ve směru Y &gt; 1 první!" />
+        <Text lcid="1031" value="Bitte zweite Dimension zuerst über Werte &gt; 1 in Y-Richtung vorgeben!" />
+        <Text lcid="1033" value="Please set second dimension with Y-Direction values &gt; 1 first!" />
+        <Text lcid="2070" value="Especifique primeiro a segunda dimensão através dos valores &gt; 1 na direção Y!" />
+      </EventText>
+      <EventText id="30012">
+        <Text lcid="1029" value="Neplatné Id seznamu bodů robota!" />
+        <Text lcid="1031" value="Roboterpunktelisten Id nicht gültig!" />
+        <Text lcid="1033" value="Robot point list id not valid!" />
+        <Text lcid="2070" value="As listas de pontos dos robôs não são válidas!" />
+      </EventText>
+      <EventText id="30013">
+        <Text lcid="1029" value="Neexistují žádné seznamy bodů robota k referování. Prosím vytvořte nejdříve platný sezam bodů robota!" />
+        <Text lcid="1031" value="Es existieren keine referenzierbaren Roboterpunktelisten. Bitte zunächst eine gültige Roboterpunkteliste anlegen!" />
+        <Text lcid="1033" value="There are no referenceable robot point lists. Please create a valid robot point list first!" />
+        <Text lcid="2070" value="Não existem listas de pontos de robôs que possam ser referenciadas. Primeiro, crie uma lista de pontos de robô válida!" />
+      </EventText>
+      <EventText id="30014">
+        <Text lcid="1029" value="Seznam bodů robota je platný, ale není dostupný v seznamu. Byla vybrána první položka seznamu!" />
+        <Text lcid="1031" value="Roboterpunktelisten Id ist gültig, allerdings nicht in der Auswahl verfügbar. Es wird das erste Element der Liste gewählt!" />
+        <Text lcid="1033" value="Robot point list id valid but not available in list. First list entry will be selected!" />
+        <Text lcid="2070" value="O ID da lista de pontos do robô é válido, mas não está existente na seleção. O primeiro elemento da lista é selecionado!" />
+      </EventText>
+      <EventText id="30015">
+        <Text lcid="1029" value="Odkazovaný bod v seznamu již není dostupný. Byl vybrán první bod!" />
+        <Text lcid="1031" value="Referenzierter Roboterpunkt der Liste nicht mehr verfügbar. Der erste Punkte wurde selektiert!" />
+        <Text lcid="1033" value="Referenced robot point of the list is no longer available. The first point was selected!" />
+        <Text lcid="2070" value="O ponto de robô referenciado na lista já não está existente. O primeiro ponto foi selecionado!" />
+      </EventText>
+      <EventText id="30016">
+        <Text lcid="1029" value="Nástroj v obrazovce ovládání robota nemůže být nastaven. Prosím zkontrolujte výkon ramene a pokud je to nutné tak i bezpečnostní okruh!" />
+        <Text lcid="1031" value="Tool in der Robotersteuerungsansicht kann nicht gesetzt werden. Bitte prüfen Sie ggf. die Armleistung und den Sicherheitskreis!" />
+        <Text lcid="1033" value="Tool in robot control view cannot be set. Please check the arm performance and the safety circuit if necessary!" />
+        <Text lcid="2070" value="A ferramenta na vista de controlo do robô não pode ser definida. Se necessário, verifique a alimentação do braço e o circuito de segurança!" />
+      </EventText>
+    </TypeDef>
+  </EventTextsDef>
+</OpconStdDefinition>

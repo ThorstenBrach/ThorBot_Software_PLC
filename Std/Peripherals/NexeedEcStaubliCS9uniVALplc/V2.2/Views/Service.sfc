@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+	<SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="928, 584" xmlns="http://www.inosoft.com/DTD/SmartForms">
+		<property.Controls>
+			<GroupBox wfml:ID="GroupBox3" Font="Bosch Sans Regular, 9.75pt" Location="18, 396" Size="894, 169" TabIndex="354">
+				<property.Border Style="GroupBox" />
+				<property.LocalizedText Text="RobotSafetyComand" TextGroup="EcStaubliCS9UniValPlc" />
+				<property.PropertyBindings>
+					<VWDigitalItemBinding VWItem="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.CS9Controller" PropertyName="Visible" />
+				</property.PropertyBindings>
+				<property.Controls>
+					<Mod_Label wfml:ID="Mod_Label5" UseItemText="True" Location="153, 118" Size="737, 42" TabIndex="355">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.SafetyCmd.ForceReferencingCheck" />
+						<property.LocalizedText Text="Mod_Label3" />
+						<property.Border Style="None" />
+					</Mod_Label>
+					<Mod_Label wfml:ID="Mod_Label3" UseItemText="True" Location="153, 70" Size="737, 42" TabIndex="354">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.SafetyCmd.ResetReferencing" />
+						<property.LocalizedText Text="Mod_Label3" />
+						<property.Border Style="None" />
+					</Mod_Label>
+					<Mod_Label wfml:ID="Mod_Label4" UseItemText="True" Location="153, 23" Size="737, 42" TabIndex="353">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.SafetyCmd.RestartSafety" />
+						<property.LocalizedText Text="Mod_Label3" />
+						<property.Border Style="None" />
+					</Mod_Label>
+					<Mod_Button wfml:ID="Mod_Button2" SetMode="KeyMode" Location="7, 118" Size="138, 42" TabIndex="352">
+						<property.MonitorLED ColorOff="ControlDark" ColorOn="Lime" />
+						<property.VWItemEnabled Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.EnableSafetyCmds" />
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.SafetyCmd.ForceReferencingCheck" />
+						<property.LocalizedText TextPrefix="ForceReferencingCheck" TextGroup="EcStaubliCS9UniValPlc" Text="ForceReferencingCheck" TextOn="ForceReferencingCheck" />
+					</Mod_Button>
+					<Mod_Button wfml:ID="Mod_Button3" SetMode="KeyMode" Location="7, 70" Size="138, 42" TabIndex="350">
+						<property.MonitorLED ColorOff="ControlDark" ColorOn="Lime" />
+						<property.VWItemEnabled Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.EnableSafetyCmds" />
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.SafetyCmd.ResetReferencing" />
+						<property.LocalizedText TextPrefix="ResetSafeReferencing" TextGroup="EcStaubliCS9UniValPlc" Text="ResetSafeReferencing" TextOn="ResetSafeReferencing" />
+					</Mod_Button>
+					<Mod_Button wfml:ID="Mod_Button4" SetMode="KeyMode" Location="7, 23" Size="138, 42" TabIndex="349">
+						<property.MonitorLED ColorOff="ControlDark" ColorOn="Lime" />
+						<property.VWItemEnabled Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.EnableSafetyCmds" />
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.ParImmSpecialHMI.SafetyCmd.RestartSafety" />
+						<property.LocalizedText TextPrefix="ResetSafety" TextGroup="EcStaubliCS9UniValPlc" Text="ResetSafety" TextOn="ResetSafety" />
+					</Mod_Button>
+				</property.Controls>
+			</GroupBox>
+			<GroupBox wfml:ID="GroupBox2" Font="Bosch Sans Regular, 9.75pt" Location="18, 13" Size="894, 242" TabIndex="25">
+				<property.Border Style="GroupBox" />
+				<property.LocalizedText Text="Diagnosis" TextGroup="EcStaubliCS9UniValPlc" />
+				<property.Controls>
+					<Mod_Label wfml:ID="Mod_Label1" Location="7, 153" Size="163, 24" TabIndex="82">
+						<property.LocalizedText TextPrefix="Robot StateMachine" Text="Robot StateMachine" TextOn="Robot StateMachine" />
+						<property.Border Style="None" />
+					</Mod_Label>
+					<Mod_EnumDisplay wfml:ID="Mod_EnumDisplay1" EnumName="eStateMachine" Location="390, 153" Size="500, 24" TabIndex="78">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.RobotStateMachine" />
+						<property.Border Style="None" />
+					</Mod_EnumDisplay>
+					<Mod_VarOut wfml:ID="Mod_VarOut3" UseItemText="True" TextAlign="Left" RegionLayout="LabelLeft" Location="7, 201" Size="762, 38">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.MovementProgress" />
+						<property.Unit SizeRatio="0.25" TextAlign="Left">
+							<property.Border Style="None" />
+						</property.Unit>
+						<property.Label ForeColor="Black" TextAlign="Left">
+							<property.Border Style="None" />
+						</property.Label>
+						<property.Border Style="None" />
+					</Mod_VarOut>
+					<Mod_VarOut wfml:ID="Mod_VarOut2" UseItemText="True" TextAlign="Left" RegionLayout="LabelLeft" Location="7, 173" Size="762, 37">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.ActualSpeed" />
+						<property.Unit SizeRatio="0.25" TextAlign="Left">
+							<property.Border Style="None" />
+						</property.Unit>
+						<property.Label ForeColor="Black" TextAlign="Left">
+							<property.Border Style="None" />
+						</property.Label>
+						<property.Border Style="None" />
+					</Mod_VarOut>
+					<Mod_Led wfml:ID="Mod_Led10" UseItemText="True" Location="7, 116" Size="478, 32" TabIndex="22">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.ExternalMcp" />
+						<property.LocalizedText Text="Mod_Led1" />
+					</Mod_Led>
+					<Mod_Led wfml:ID="Mod_Led11" UseItemText="True" Location="7, 83" Size="478, 32" TabIndex="21">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.DummyPlug" />
+						<property.LocalizedText Text="Mod_Led1" />
+					</Mod_Led>
+					<Mod_Led wfml:ID="Mod_Led12" UseItemText="True" Location="7, 50" Size="478, 32" TabIndex="20">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.Online" />
+						<property.LocalizedText Text="Mod_Led1" />
+					</Mod_Led>
+					<Mod_Led wfml:ID="Mod_Led14" UseItemText="True" Location="7, 17" Size="510, 32" TabIndex="18">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.InitializedDone" />
+						<property.LocalizedText Text="Mod_Led1" />
+					</Mod_Led>
+				</property.Controls>
+			</GroupBox>
+			<GroupBox wfml:ID="GroupBox1" Font="Bosch Sans Regular, 9.75pt" Location="18, 259" Size="894, 131" TabIndex="17">
+				<property.Border Style="GroupBox" />
+				<property.LocalizedText Text="RobotSafetyInfo" TextGroup="EcStaubliCS9UniValPlc" />
+				<property.PropertyBindings>
+					<VWDigitalItemBinding VWItem="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.Diagnosis.CS9Controller" PropertyName="Visible" />
+				</property.PropertyBindings>
+				<property.Controls>
+					<Mod_Led wfml:ID="Mod_Led3" UseItemText="True" Location="7, 46" Size="465, 32" TabIndex="352">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.SafetyData.SafeReferencingOK" />
+						<property.LocalizedText Text="Mod_Led1" />
+					</Mod_Led>
+					<Mod_EnumDisplay wfml:ID="Mod_EnumDisplay2" EnumName="EcStaubliCS9UniValPlcSafeReferencingStatus" TextAlign="TopLeft" Location="178, 81" Size="712, 46" TabIndex="83">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.SafetyData.SafeReferencingStatus" />
+						<property.Border Style="None" />
+					</Mod_EnumDisplay>
+					<Mod_Label wfml:ID="Mod_Label2" Location="7, 77" Size="623, 24" TabIndex="351">
+						<property.LocalizedText TextPrefix="InArea" Text="Status SafeReferencing" />
+						<property.Border Style="None" />
+					</Mod_Label>
+					<Mod_Led wfml:ID="Mod_Led2" UseItemText="True" Location="480, 19" Size="410, 32" TabIndex="19">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.SafetyData.BrakeTestWarning" />
+						<property.LocalizedText Text="Mod_Led1" />
+					</Mod_Led>
+					<Mod_Led wfml:ID="Mod_Led1" UseItemText="True" Location="7, 19" Size="500, 32" TabIndex="18">
+						<property.VWItem Name="<%=@ownerPeripheral.PeripheralInstance.HmiFullName%>.OutImmSpecial.SafetyData.WaitForRestart" />
+						<property.LocalizedText Text="Mod_Led1" />
+					</Mod_Led>
+				</property.Controls>
+			</GroupBox>
+		</property.Controls>
+	</SmartControl>
+</wfml>

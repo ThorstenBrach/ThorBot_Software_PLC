@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdGripperGetCtrlStates" Id="{d6ee09e9-8d0c-4cdc-a98a-f7ca03e7b589}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGripperGetCtrlStates :
+STRUCT
+  /// gripper ctrl state
+  gripper_ctrl_state : DINT;
+  /// gripper disabled
+  gripper_disabled   : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

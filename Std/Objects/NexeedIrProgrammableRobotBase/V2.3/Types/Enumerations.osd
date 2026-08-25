@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">			
+	<Enum name="ProgrammableRobotMoveMode" varType="INT">
+    <EnumItem name="UNDEFINED" index="0" >
+      <Comment>
+        <Text lcid="1031" value="Nicht gesetzt" />
+        <Text lcid="1033" value="Not defined" />
+        <Text lcid="1029" value="Nedefinován" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="PTP_ABSOLUTE" index="1" >
+      <Comment>
+        <Text lcid="1031" value="PTP absolut" />
+        <Text lcid="1033" value="PTP absolute" />
+          <Text lcid="1029" value="PTP absolutní" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="LINEAR_ABSOLUTE" index="2" >
+      <Comment>
+        <Text lcid="1031" value="Linear absolut" />
+        <Text lcid="1033" value="Linear absolute" />
+          <Text lcid="1029" value="Lineárně absolutní" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="JOINTS_ABSOLUTE" index="3" >
+      <Comment>
+        <Text lcid="1031" value="Achswinkel absolut" />
+        <Text lcid="1033" value="Joints absolute" />
+          <Text lcid="1029" value="Úhlově absolutní" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="PTP_BLENDED" index="4" >
+      <Comment>
+        <Text lcid="1031" value="PTP überschliffen" />
+        <Text lcid="1033" value="PTP blended" />
+          <Text lcid="1029" value="PTP prokládaný" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="LINEAR_BLENDED" index="5" >
+      <Comment>
+        <Text lcid="1031" value="Linear überschliffen" />
+        <Text lcid="1033" value="Linear blended" />
+          <Text lcid="1029" value="Lineárně prokládaný" />
+
+      </Comment>
+    </EnumItem>
+    <EnumItem name="JOINTS_BLENDED" index="6" >
+      <Comment>
+        <Text lcid="1031" value="Achswinkel überschliffen" />
+        <Text lcid="1033" value="Joints blended" />
+          <Text lcid="1029" value="Úhlově prokládaný" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="CIRC_BLENDED" index="7" >
+      <Comment>
+        <Text lcid="1031" value="Kreis überschliffen" />
+        <Text lcid="1033" value="Circ blended" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="CIRC_ABSOLUTE" index="8" >
+      <Comment>
+        <Text lcid="1031" value="Kreis absolut" />
+        <Text lcid="1033" value="Circ absolute" />
+      </Comment>
+    </EnumItem>
+  </Enum>
+    
+  <Enum name="ProgrammableRobotMoveModeShort" varType="INT">
+    <EnumItem name="UNDEFINED" index="0" >
+      <Comment>
+        <Text lcid="1031" value="" />
+        <Text lcid="1033" value="" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="PTP_ABSOLUTE" index="1" >
+      <Comment>
+        <Text lcid="1031" value="PA" />
+        <Text lcid="1033" value="PA" />
+        <Text lcid="1029" value="PA" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="LINEAR_ABSOLUTE" index="2" >
+      <Comment>
+        <Text lcid="1031" value="LA" />
+        <Text lcid="1033" value="LA" />
+        <Text lcid="1029" value="LA" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="JOINTS_ABSOLUTE" index="3" >
+      <Comment>
+        <Text lcid="1031" value="JA" />
+        <Text lcid="1033" value="JA" />
+        <Text lcid="1029" value="JA" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="PTP_BLENDED" index="4" >
+      <Comment>
+        <Text lcid="1031" value="PB" />
+        <Text lcid="1033" value="PB" />
+        <Text lcid="1029" value="PB" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="LINEAR_BLENDED" index="5" >
+      <Comment>
+        <Text lcid="1031" value="LB" />
+        <Text lcid="1033" value="LB" />
+        <Text lcid="1029" value="LB" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="JOINTS_BLENDED" index="6" >
+      <Comment>
+        <Text lcid="1031" value="JB" />
+        <Text lcid="1033" value="JB" />
+        <Text lcid="1029" value="JB" />
+      </Comment>
+    </EnumItem>
+  </Enum>
+    
+  <Enum name="ProgrammableRobotRobotType" varType="INT"  >
+    <EnumItem name="SIX_AXIS" index="0" >
+      <Comment>
+        <Text lcid="1031" value="Sechs-Achs-Roboter" />
+        <Text lcid="1033" value="Six axis robot" />
+        <Text lcid="1029" value="Šestiosý robot" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="SCARA" index="1" >
+      <Comment>
+        <Text lcid="1031" value="Scara-Roboter" />
+        <Text lcid="1033" value="Scara robot" />
+        <Text lcid="1029" value="Scara robot" />
+      </Comment>
+    </EnumItem>
+  </Enum>
+
+  <Enum name="ProgrammableRobotRobotControllerOperationMode" varType="INT"  >
+    <EnumItem name="UNKNOWN"      index="0" >
+      <Comment>
+        <Text lcid="1031" value="Unknown" />
+        <Text lcid="1033" value="Unknown" />
+          <Text lcid="1029" value="Neznámý" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="MANUAL"       index="1" >
+      <Comment>
+        <Text lcid="1031" value="Manual" />
+        <Text lcid="1033" value="Manual" />
+          <Text lcid="1029" value="Manuální" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="MANUAL_FAST"  index="2" >
+      <Comment>
+        <Text lcid="1031" value="Manual Fast" />
+        <Text lcid="1033" value="Manual Fast" />
+          <Text lcid="1029" value="Manuální rychlý" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="AUTO"         index="3" >
+      <Comment>
+        <Text lcid="1031" value="Auto" />
+        <Text lcid="1033" value="Auto" />
+        <Text lcid="1029" value="Auto" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="AUTO_REMOTE"  index="4" >
+      <Comment>
+        <Text lcid="1031" value="Auto Remote" />
+        <Text lcid="1033" value="Auto Remote" />
+          <Text lcid="1029" value="Auto vzdálený" />
+      </Comment>
+    </EnumItem>
+    <EnumItem name="INVALID"      index="5" >
+      <Comment>
+        <Text lcid="1031" value="Invalid" />
+        <Text lcid="1033" value="Invalid" />
+        <Text lcid="1029" value="Neplatný" />
+      </Comment>
+    </EnumItem>
+  </Enum>
+  </TypesDef>
+</OpconStdDefinition>

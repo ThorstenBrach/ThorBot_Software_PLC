@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+	<EventTextsDef def="1.0">
+    <!-- Event OOID does not match object OOID due to backward compatibility of runtime switch (OOID in library is not changed) -->
+		<TypeDef refId="A467FB12-013E-11E1-8619-000423132FC8">
+			<!-- ******************************************** -->
+			<!-- File Stream                                  -->
+			<!-- ******************************************** -->
+			<EventText id="1">
+				<Text lcid="1031" value="Die maximale Anzahl der Instanzen wurde überschritten."/>
+				<Text lcid="1033" value="The maximum count of instances was exceeded."/>
+				<Text lcid="3082" value="El número máximo de instancias excedida."/>
+				<Text lcid="1029" value="Byl překročen maximální povolený počet instancí."/>
+				<Text lcid="1036" value="Le nombre maximal d'instances a été dépassé."/>
+				<Text lcid="1038" value="A példányok maximális száma elérve."/>
+			</EventText>
+			<EventText id="2">
+				<Text lcid="1031" value="Parameterfehler. Der Dateiname ist ungültig. "/>
+				<Text lcid="1033" value="Parameter error. The file name is invalid."/>
+				<Text lcid="3082" value="Error de parámetro. Nombre del archivo no válido."/>
+				<Text lcid="1029" value="Chyba parametru. Neplatné jméno souboru."/>
+				<Text lcid="1036" value="Erreur de paramètre. Le nom de fichier n'est pas valide. "/>
+				<Text lcid="1038" value="Paraméter hiba. A fájlnév érvénytelen."/>
+			</EventText>
+			<EventText id="3">
+				<Text lcid="1031" value="Es wurde versucht, eine schon geöffnete Datei Socket zu öffnen."/>
+				<Text lcid="1033" value="An attempt was made to open an already opened file."/>
+				<Text lcid="3082" value="Se intentó hacer un archivo ya abierto."/>
+				<Text lcid="1029" value="Proveden pokus o otevření již otevřeného souboru."/>
+				<Text lcid="1036" value="Une tentative d'ouverture d'un socket de fichier déjà ouvert a été effectuée."/>
+				<Text lcid="1038" value="Próbálkozás történt egy olyan fájl megnyitására, ami már korábban meg lett nyitva."/>
+			</EventText>
+			<EventText id="4">
+				<Text lcid="1031" value="Es wurde versucht, auf einer schon geschlossenen Datei zu arbeiten."/>
+				<Text lcid="1033" value="An attempt was made to work on an already closed file."/>
+				<Text lcid="3082" value="Se intentó trabajar con un archivo cerrado."/>
+				<Text lcid="1029" value="Proveden pokus o práci s již uzavřeným souborem."/>
+				<Text lcid="1036" value="Une tentative de travail sur un fichier déjà fermé a été effectuée."/>
+				<Text lcid="1038" value="Próbálkozás történt egy olyan fájl használatára, ami már korábban be lett zárva."/>
+			</EventText>
+			<EventText id="5">
+				<Text lcid="1031" value="Beim Schreiben in eine Datei ist eine Zeitüberschreitung aufgetreten."/>
+				<Text lcid="1033" value="A timeout has occurred while writing in a file."/>
+				<Text lcid="3082" value="Se produjo un TimeOut mientras se escribía un archivo."/>
+				<Text lcid="1029" value="Překročen čas pro zápis do souboru."/>
+				<Text lcid="1036" value="Un dépassement de délai est survenu lors de l’écriture dans un fichier."/>
+				<Text lcid="1038" value="Időtúllépés a fájl írása során."/>
+			</EventText>
+			<EventText id="6">
+				<Text lcid="1031" value="Beim Lesen aus einer Datei ist eine Zeitüberschreitung aufgetreten."/>
+				<Text lcid="1033" value="A timeout has occurred while reading from a file."/>
+				<Text lcid="3082" value="Se produjo un TimeOut mientras se leía un archivo."/>
+				<Text lcid="1029" value="Překročen čas pro čtení souboru."/>
+				<Text lcid="1036" value="Dépassement du délai de lecture d'un fichier."/>
+				<Text lcid="1038" value="Időtúllépés a fájl olvasása során."/>
+			</EventText>
+			<!-- ******************************************** -->
+			<!-- File System                                  -->
+			<!-- ******************************************** -->
+			<EventText id="10">
+				<Text lcid="1031" value="Die maximale Anzahl der Instanzen wurde überschritten."/>
+				<Text lcid="1033" value="The maximum count of instances was exceeded."/>
+				<Text lcid="3082" value="El número máximo de instancias excedida."/>
+				<Text lcid="1029" value="Byl překročen maximální povolený počet instancí."/>
+				<Text lcid="1036" value="Le nombre maximal d'instances a été dépassé."/>
+				<Text lcid="1038" value="A példányok maximális száma elérve."/>
+			</EventText>
+			<EventText id="11">
+				<Text lcid="1031" value="Interner Fehler (Erzeugen eines Verzeichnisses)."/>
+				<Text lcid="1033" value="Internal error (creating directory)."/>
+				<Text lcid="3082" value="Error interno (creando directorio)"/>
+				<Text lcid="1029" value="Interní chyba (vytvoření složky),"/>
+				<Text lcid="1036" value="Erreur interne (création d’un répertoire)."/>
+				<Text lcid="1038" value="Belső hiba (mappa létrehozás)."/>
+			</EventText>
+			<EventText id="12">
+				<Text lcid="1031" value="Der Datei- oder Verzeichnisname ist zu kurz."/>
+				<Text lcid="1033" value="The file or directory name is too short."/>
+				<Text lcid="3082" value="El nombre o directorio del archivo es demasiado corto."/>
+				<Text lcid="1029" value="Název souboru nebo složky je příliš krátký."/>
+				<Text lcid="1036" value="Le fichier ou le nom ou de répertoire est trop court."/>
+				<Text lcid="1038" value="A fájl vagy a könyvtár neve túl rövid."/>
+			</EventText>
+			<EventText id="13">
+				<Text lcid="1031" value="Der Datei- oder Verzeichnisname ist zu lang."/>
+				<Text lcid="1033" value="The file or directory name is too long."/>
+				<Text lcid="3082" value="El nombre o directorio del archivo es demasiado largo."/>
+				<Text lcid="1029" value="Název souboru nebo složky je příliš dlouhý."/>
+				<Text lcid="1036" value="Le nom ou le fichier de répertoire est trop long."/>
+				<Text lcid="1038" value="A fájl vagy a könyvtár neve túl hosszú."/>
+			</EventText>
+			<EventText id="14">
+				<Text lcid="1031" value="Das 1. Zeichen im Datei- oder Verzeichnisname ist nicht gültig (erlaubt sind a-z, A-Z)."/>
+				<Text lcid="1033" value="The 1st character in the file or directory name is invalid (allowed are a-z, A-Z)."/>
+				<Text lcid="3082" value="El primer carácter del nombre o directorio del archivo es inválido (permitido a-z, A-Z)"/>
+				<Text lcid="1029" value="První znak v názvu souboru nebo složky je neplatný (povoleny jsou a-z, A-Z)."/>
+				<Text lcid="1036" value="Le 1er signe dans le nom de fichier ou de répertoire n'est pas valide (c'est a-z et A-Z qui sont autorisés)."/>
+				<Text lcid="1038" value="A fájl vagy a könyvtár nevének 1. karaktere érvénytelen (engedélyezett a-z, A-Z)."/>
+			</EventText>
+			<EventText id="15">
+				<Text lcid="1031" value="Das 2. Zeichen im Datei- oder Verzeichnisname ist nicht ':'."/>
+				<Text lcid="1033" value="The 2nd character in the file or directory name is not ':'."/>
+				<Text lcid="3082" value="&quot;El segundo carácter en el nombre o directorio del archivo no es &quot;&quot;:&quot;&quot;.&quot;"/>
+				<Text lcid="1029" value="&quot;Druhý znak v názvu souboru nebo složky není &quot;&quot;:&quot;&quot;.&quot;"/>
+				<Text lcid="1036" value="Le 2e signe dans le nom de fichier ou de répertoire n'est pas ':'."/>
+				<Text lcid="1038" value="A fájl vagy a könyvtár nevének 2. karaktere nem ':'."/>
+			</EventText>
+			<EventText id="16">
+				<Text lcid="1031" value="Das 3. Zeichen im Datei- oder Verzeichnisname ist nicht '\' oder '/'"/>
+				<Text lcid="1033" value="The 3rd character in the file or directory name is not '/' nor '\'"/>
+				<Text lcid="3082" value="&quot;El tercer carácter del nombre o directorio del archivo no es &quot;&quot;/&quot;&quot; sino &quot;&quot;\&quot;&quot;&quot;"/>
+				<Text lcid="1029" value="&quot;Druhý znak v názvu souboru nebo složky není &quot;&quot;/&quot;&quot; ani &quot;&quot;\&quot;&quot;.&quot;"/>
+				<Text lcid="1036" value="Le 3e caractère dans le nom de fichier ou de répertoire n'est pas « \ » ou « / »"/>
+				<Text lcid="1038" value="A fájl vagy a könyvtár nevének 3. karaktere nem '\' vagy '/'"/>
+			</EventText>
+			<EventText id="17">
+				<Text lcid="1031" value="Der Datei- oder Verzeichnisname enthält ungültige Zeichen (:&lt;&gt;| oder 0x00-0x1e)."/>
+				<Text lcid="1033" value="The file or directory name contains invalid characters (:&lt;&gt;| oder 0x00-0x1e)."/>
+				<Text lcid="3082" value="El directorio o nombre del archivo contiene caracteres inválidos (:&lt;&gt;| o 0x00-0x1e)."/>
+				<Text lcid="1029" value="Název souboru nebo složky obsahuje neplatné znaky (:&lt;&gt;| nebo 0x00-0x1e)."/>
+				<Text lcid="1036" value="Le nom du fichier ou du répertoire contient des caractères non autorisés (:&lt;&gt;| ou 0x00-0x1e)."/>
+				<Text lcid="1038" value="A fájl vagy a könyvtár neve érvénytelen karaktereket tartalmaz (:&lt;&gt;| vagy 0x00-0x1e)."/>
+			</EventText>
+			<EventText id="18">
+				<Text lcid="1031" value="Es wurde versucht, ein Verzeichnis zu löschen in dem sich noch Dateien befinden."/>
+				<Text lcid="1033" value="An attempt was made to remove a directory that still contains files."/>
+				<Text lcid="3082" value="Se intentó borrar un directorio que todavía contenía archivos."/>
+				<Text lcid="1029" value="Proveden pokus o smazání složky, která stále obsahuje soubory."/>
+				<Text lcid="1036" value="Il y a eu une tentative de suppression d'un répertoire dans lesquels se trouvaient encore des fichiers."/>
+				<Text lcid="1038" value="Próbálkozás történt egy olyan könyvtár törlésére, ami még tartalmaz fájlokat."/>
+			</EventText>
+			<EventText id="19">
+				<Text lcid="1031" value="Die Datei existiert nicht."/>
+				<Text lcid="1033" value="The file does not exist."/>
+				<Text lcid="3082" value="El archivo no existe."/>
+				<Text lcid="1029" value="Soubor neexistuje."/>
+				<Text lcid="1036" value="Le fichier n'existe pas."/>
+				<Text lcid="1038" value="A fájl nem létezik."/>
+			</EventText>
+		</TypeDef>
+	</EventTextsDef>
+</OpconStdDefinition>

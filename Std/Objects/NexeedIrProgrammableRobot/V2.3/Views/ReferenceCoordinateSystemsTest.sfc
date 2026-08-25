@@ -1,0 +1,38 @@
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompact" Location="320, 0" Size="880, 528" TabIndex="2266">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepTest.PropertyLeftValueOfHostedRobotControlWindow" PropertyName="Left" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Label wfml:ID="Mod_Label2" BackColorOn="White" Font="Bosch Sans Regular, 12pt" BackColor="Transparent" Location="0, 48" Size="305, 84" TabIndex="2334">
+        <property.LocalizedText TextPrefix="DescriptionReferenceCoordinateSystemTest" TextGroup="ProgrammableRobot" Text="DescriptionReferenceCoordinateSystemTest" TextOn="DescriptionReferenceCoordinateSystemTest" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="313, 32" TabIndex="2333">
+        <property.LocalizedText TextPrefix="Test" TextGroup="ProgrammableRobot" Text="Test" TextOn="Test" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="ExecuteRobotPoint" TextMode="Custom" ImageAndTextAligned="True" ImageBorderPadding="32" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_ManualFunctionKey1.Image" TextAlign="MiddleLeft" Location="0, 178" Size="260, 56" TabIndex="2267">
+        <property.CustomText Text="ExecuteTranslationToReferenceOrigin" TextGroup="ProgrammableRobot" />
+        <property.Events>
+          <InputControlEventAgent Event="GotFocus">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="27" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+    </property.Controls>
+  </SmartControl>
+</wfml>

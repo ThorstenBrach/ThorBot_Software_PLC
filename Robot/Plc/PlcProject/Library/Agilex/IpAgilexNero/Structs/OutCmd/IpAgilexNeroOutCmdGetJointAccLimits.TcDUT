@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroOutCmdGetJointAccLimits" Id="{df21a25c-aa68-437f-839c-5b8beb3dc272}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroOutCmdGetJointAccLimits :
+STRUCT
+  /// limits max joint acc
+  limits_max_joint_acc : LREAL;
+  /// Feedback rate in hertz
+  Hz                   : LREAL;
+  /// Message timestamp
+  MsgTs                : LREAL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

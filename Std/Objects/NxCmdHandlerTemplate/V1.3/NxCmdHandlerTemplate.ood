@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Object objectName="Command Handler Template" refId="A467FB1C-013E-11E1-8619-000423132FC8" version="1.3.4.0" formatVersion="1" toolVersions="4.7" hierarchyNodeType="CommandHandler" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\OpconOodObjectSchema_V4_7.xsd">
+  <Misc>
+    <Platform name="Nexeed Automation"/>
+    <Type name="_Basic"/>
+    <Picture path="Common\Picture.png"/>
+    <Author name="Nexeed Automation Team" supportMail="Nexeed.Helpdesk@bosch.com"/>
+    <Vendor name="Nexeed Automation Team"/>
+    <Visibility value="Always"/>
+    <Interface name="None"/>
+    <Description textEn="A CmdHandler has sequences which are executed when commands are started." textDe="Ein CmdHandler hat Abläufe, die abgearbeitet werden, wenn ein Kommando gestartet wird."/>
+    <SupportedPlcTypes>
+      <PlcType name="BTC" supported="Yes"/>
+      <PlcType name="RIL" supported="Yes"/>
+      <PlcType name="CXA" supported="Yes"/>
+    </SupportedPlcTypes>
+  </Misc>
+  <Common>
+    <BaseRefIds>
+      <BaseRefId refLink="A467FB06-013E-11E1-8619-000423132FC8" version="1.0" name="NxCmdHandler"/>
+      <Dependency refLink="A467FB00-013E-11E1-8619-000423132FC8" version="1.0.65" name="NxBase"/>
+    </BaseRefIds>
+    <UseAs>
+      <Unit refLink="XX4E4594-E847-4d51-84D4-A0ABC3475D10"/>
+      <Extension refLink="YY4E4594-E847-4d51-84D4-A0ABC3475D10"/>
+      <SequenceEnum refLink="6E4A599C-7889-41D0-822B-ABF47F98F04A"/>
+    </UseAs>
+  </Common>
+  <Content>
+    <Types>
+      <CodeEntity name="Unit" baseType="OpconCmdHandler" codeTemplate="Export\UnitFb.otd" refId="FCA205F0-94A2-4AAB-B319-DFFE645B2FEA"/>
+      <CodeEntity name="Extension" baseType="OpconCmdHandlerExtension" codeTemplate="Export\ExtensionFb.otd" refId="A3B9EB35-DFC7-4592-AD1D-2C5062CB09EC"/>
+      <Enum name="Cmd" varType="17" refId="6E4A599C-7889-41D0-822B-ABF47F98F04A">
+        <EnumItem name="UNDEFINED" index="0"/>
+      </Enum>
+    </Types>
+    <Variables>
+      <Variable name="Unit" refLink="FCA205F0-94A2-4AAB-B319-DFFE645B2FEA" refId="XX4E4594-E847-4d51-84D4-A0ABC3475D10"/>
+      <Variable name="Extension" refLink="A3B9EB35-DFC7-4592-AD1D-2C5062CB09EC" refId="YY4E4594-E847-4d51-84D4-A0ABC3475D10"/>
+    </Variables>
+    <ManualFunctions allowRemoteAccess="True">
+    </ManualFunctions>
+  </Content>
+  <Parameters>
+    <ParameterValue name="OnUnitOperational" hierarchy="Generated code" refId="D3C8FC3A-EE08-4646-B0F9-238F8E946E0C" varType="11" textDe="Methode OnUnitOperational anlegen?" textEn="Create method OnUnitOperational?"/>
+    <ParameterValue name="OnUnitOperationalEnter" hierarchy="Generated code" refId="AB63EA25-15EF-4446-BD97-900492EE0182" varType="11" textDe="Methode OnUnitOperationalEnter anlegen?" textEn="Create method OnUnitOperationalEnter?"/>
+    <ParameterValue name="OnUnitOperationalLeave" hierarchy="Generated code" refId="080A8D51-2647-4A24-9BFA-EB03FED073EA" varType="11" textDe="Methode OnUnitOperationalLeave anlegen?" textEn="Create method OnUnitOperationalLeave?"/>
+    <ParameterValue name="OnCheckDataConsistency" hierarchy="Generated code" refId="ADE63D87-5E6D-4524-AAB3-BE1FF87CEAC9" varType="11" textDe="Methode OnCheckDataConsistency anlegen?" textEn="Create method OnCheckDataConsistency?"/>
+  </Parameters>
+</Object>

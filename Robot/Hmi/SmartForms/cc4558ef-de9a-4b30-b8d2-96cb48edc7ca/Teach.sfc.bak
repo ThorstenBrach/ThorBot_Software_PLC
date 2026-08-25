@@ -1,0 +1,295 @@
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1065, 624" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey2" ManualFunctionName="MoveJ" Location="708, 564" Size="168, 56" TabIndex="96" />
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="MoveL" Location="532, 564" Size="168, 56" TabIndex="95" />
+      <Mod_ComboBox wfml:ID="Mod_ComboBox1" UseTokenHandling="True" Location="4, 564" Size="168, 56" TabIndex="94">
+        <property.VWItemSelectedIndex Name="Ch1.L1.Arm_R.Extension.TeachIdx" />
+        <property.ContentCollection>
+          <ComboBoxItem Value="1" Text="01" />
+          <ComboBoxItem Value="2" Text="02" />
+          <ComboBoxItem Value="3" Text="03" />
+          <ComboBoxItem Value="4" Text="04" />
+          <ComboBoxItem Value="5" Text="05" />
+          <ComboBoxItem Value="6" Text="06" />
+          <ComboBoxItem Value="7" Text="07" />
+          <ComboBoxItem Value="8" Text="08" />
+          <ComboBoxItem Value="9" Text="09" />
+          <ComboBoxItem Value="10" Text="10" />
+          <ComboBoxItem Value="11" Text="11" />
+          <ComboBoxItem Value="12" Text="12" />
+          <ComboBoxItem Value="13" Text="13" />
+          <ComboBoxItem Value="14" Text="14" />
+          <ComboBoxItem Value="15" Text="15" />
+          <ComboBoxItem Value="16" Text="16" />
+          <ComboBoxItem Value="17" Text="17" />
+          <ComboBoxItem Value="18" Text="18" />
+          <ComboBoxItem Value="19" Text="19" />
+          <ComboBoxItem Value="20" Text="20" />
+        </property.ContentCollection>
+      </Mod_ComboBox>
+      <Mod_Button wfml:ID="Mod_Button2" UseTokenHandling="True" SetMode="BitOn" UseItemText="True" Location="356, 564" Size="168, 56" TabIndex="73">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.Delete" />
+        <property.LocalizedText Text="Delete" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button1" UseTokenHandling="True" SetMode="BitOn" UseItemText="True" Location="180, 564" Size="168, 56" TabIndex="52">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.Teach" />
+        <property.LocalizedText Text="Teach" />
+      </Mod_Button>
+      <Mod_Label wfml:ID="Mod_Label13" ForeColor="White" TextAlign="MiddleCenter" BackColorOn="0, 142, 207" ForeColorOn="White" BackColor="0, 142, 207" Location="4, 314" Size="75, 32" TabIndex="49">
+        <property.LocalizedText Text="10" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut19" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="477, 314" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[10]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut20" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="78, 314" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[10]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label12" TextAlign="MiddleCenter" Location="4, 284" Size="75, 32" TabIndex="44">
+        <property.LocalizedText Text="09" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut17" RegionLayout="LabelLeft" Location="477, 284" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[9]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut18" RegionLayout="LabelLeft" Location="78, 284" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[9]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label11" ForeColor="White" TextAlign="MiddleCenter" BackColorOn="0, 142, 207" ForeColorOn="White" BackColor="0, 142, 207" Location="4, 253" Size="75, 32" TabIndex="39">
+        <property.LocalizedText Text="08" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut15" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="477, 253" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[8]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut16" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="78, 253" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[8]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label10" TextAlign="MiddleCenter" Location="4, 222" Size="75, 32" TabIndex="34">
+        <property.LocalizedText Text="07" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut13" RegionLayout="LabelLeft" Location="477, 222" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[7]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut14" RegionLayout="LabelLeft" Location="78, 222" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[7]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label9" ForeColor="White" TextAlign="MiddleCenter" BackColorOn="0, 142, 207" ForeColorOn="White" BackColor="0, 142, 207" Location="4, 191" Size="75, 32" TabIndex="29">
+        <property.LocalizedText Text="06" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut11" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="477, 191" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[6]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut12" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="78, 191" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[6]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label8" TextAlign="MiddleCenter" Location="4, 160" Size="75, 32" TabIndex="24">
+        <property.LocalizedText Text="05" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut9" RegionLayout="LabelLeft" Location="477, 160" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[5]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut10" RegionLayout="LabelLeft" Location="78, 160" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[5]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label7" ForeColor="White" TextAlign="MiddleCenter" BackColorOn="0, 142, 207" ForeColorOn="White" BackColor="0, 142, 207" Location="4, 129" Size="75, 32" TabIndex="19">
+        <property.LocalizedText Text="04" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut7" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="477, 129" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[4]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut8" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="78, 129" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[4]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label6" TextAlign="MiddleCenter" Location="4, 98" Size="75, 32" TabIndex="14">
+        <property.LocalizedText Text="03" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut5" RegionLayout="LabelLeft" Location="477, 98" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[3]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut6" RegionLayout="LabelLeft" Location="78, 98" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[3]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label5" ForeColor="White" TextAlign="MiddleCenter" BackColorOn="0, 142, 207" ForeColorOn="White" BackColor="0, 142, 207" Location="4, 67" Size="75, 32" TabIndex="9">
+        <property.LocalizedText Text="02" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="477, 67" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[2]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut4" DataBackColor="0, 142, 207" ForeColor="White" RegionLayout="LabelLeft" BackColor="0, 142, 207" Location="78, 67" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[2]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_Label wfml:ID="Mod_Label4" TextAlign="MiddleCenter" BackColorOn="ControlLight" Font="Bosch Sans Bold, 12pt" BackColor="ControlLight" Location="477, 4" Size="400, 32" TabIndex="6">
+        <property.LocalizedText Text="Joint" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" TextAlign="MiddleCenter" BackColorOn="ControlLight" Font="Bosch Sans Bold, 12pt" BackColor="ControlLight" Location="78, 4" Size="400, 32" TabIndex="5">
+        <property.LocalizedText Text="Point" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" TextAlign="MiddleCenter" BackColorOn="ControlLight" Font="Bosch Sans Bold, 12pt" BackColor="ControlLight" Location="4, 4" Size="75, 32" TabIndex="4">
+        <property.LocalizedText Text="Nr" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" TextAlign="MiddleCenter" Location="4, 36" Size="75, 32" TabIndex="3">
+        <property.LocalizedText Text="01" />
+        <property.Border Style="Single" />
+      </Mod_Label>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" RegionLayout="LabelLeft" Location="477, 36" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachJoints[1]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" RegionLayout="LabelLeft" Location="78, 36" Size="400, 32">
+        <property.VWItem Name="Ch1.L1.Arm_R.Extension.TeachPoints[1]" />
+        <property.Unit SizeRatio="0" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0" ForeColor="Black" TextAlign="Left" Visibility="Never">
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="Single" />
+      </Mod_VarOut>
+    </property.Controls>
+  </SmartControl>
+</wfml>

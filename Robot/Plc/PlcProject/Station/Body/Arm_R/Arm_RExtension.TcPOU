@@ -1,0 +1,978 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="Arm_RExtension" Id="{213a950b-740f-4506-b28b-a6590e815e61}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for Arm_R
+FUNCTION_BLOCK Arm_RExtension EXTENDS AgilexNeroExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Override
+  Override     : DINT;
+  ExecSaveFlie : BOOL;
+  ExecLoadFile : BOOL;
+END_VAR
+VAR_OUTPUT
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseSaveFlie  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningSaveFlie  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeSaveFlie : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseLoadFile  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningLoadFile  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeLoadFile : TIME;
+END_VAR
+VAR
+  Teach        : BOOL;
+  /// Löschen
+  Delete       : BOOL;
+  TeachIdx     : DINT;
+  TeachPoints  : ARRAY [1..50] OF STRING(255);
+  TeachJoints  : ARRAY [1..50] OF STRING(255);
+  OverrideLast : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  {attribute 'OPC.UA.DA' := '0'}
+  /// Rising edge of any manual function of this unit
+  _manStartTrigR : R_TRIG;  
+END_VAR
+////<END_OES_CODE>}}}
+VAR
+  /// string split array
+ _keyValues  : ARRAY[1..255] OF STRING(255);
+  Teach_R    : R_TRIG;
+  Delete_R   : R_TRIG;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+]]></ST>
+    </Implementation>
+    <Method Name="GetKeyValueArray" Id="{5e2ad602-ec8f-446d-9686-06f5c38e8bf6}">
+      <Declaration><![CDATA[METHOD GetKeyValueArray
+VAR_INPUT
+  /// String with the response
+  Response    : STRING(IpAgilexNeroConstants.MAX_RECV_DATA_LENGTH);
+  /// Reference to the Key Value array
+  rKeyValues  : REFERENCE TO ARRAY[1..255] OF STRING(255);
+END_VAR
+
+VAR_OUTPUT
+  /// Amount of key values
+  KeyValueCnt : DINT;
+END_VAR
+
+VAR
+  /// byte array  
+ _byteArray   : ARRAY [0..IpAgilexNeroConstants.MAX_RECV_DATA_LENGTH -1] OF BYTE;
+  /// index for loops
+ _idx         : DINT;
+  /// index for start 
+ _idxStart    : DINT;
+  /// index for end
+ _idxEnd      : DINT;
+END_VAR
+
+
+VAR CONSTANT
+  /// ASCII Value for Semicolon ';'
+  SEMICOLON : BYTE := 59; // 59 = ;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF ( __ISVALIDREF(rKeyValues)) AND (Response <> '' )
+THEN
+  // Reset key value array
+  OpconMemSet(ADR(rKeyValues), 0, SIZEOF(rKeyValues));
+  
+  // Copy string to byte array
+  OpconMemCpy(ADR(_byteArray), ADR(Response), SIZEOF(Response));
+
+  FOR _idx := 0 TO SIZEOF(Response) -1
+  DO
+    IF ( _byteArray[_idx] = SEMICOLON ) 
+    THEN
+      // inc index for key values
+      KeyValueCnt := KeyValueCnt + 1;
+      // apply index for end
+     _idxEnd := _idx;
+      // copy sub string to split array
+      OpconMemCpy( pDst    := ADR (rKeyValues[KeyValueCnt]),
+                   pSrc    := ADR (_byteArray[_idxStart]), 
+                   DataLen := _idxEnd - _idxStart);
+      // set new start index
+     _idxStart := _idx +1;
+    END_IF
+  END_FOR
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetLineArray" Id="{a5a41f66-6b64-45fd-a581-5ab78953f279}">
+      <Declaration><![CDATA[METHOD GetLineArray
+VAR_INPUT
+  /// Lines in files
+  rLines      : REFERENCE TO ARRAY [1..50] OF STRING(255);
+  /// String with the text
+  Text        : STRING(IpAgilexNeroConstants.MAX_RECV_DATA_LENGTH);
+END_VAR
+
+VAR_OUTPUT
+  /// Amount of key values
+  LineCnt     : DINT;
+END_VAR
+
+VAR
+  /// byte array  
+ _byteArray   : ARRAY [0..TxtFileHandlerParameters.TEXT_LENGTH -1] OF BYTE;
+  /// index for loops
+ _idx         : DINT;
+  /// index for start 
+ _idxStart    : DINT;
+  /// index for end
+ _idxEnd      : DINT;
+END_VAR
+
+
+VAR CONSTANT
+  /// ASCII Value for CarrageReturn and linefeed
+  CR  : BYTE := 16#0D; 
+  LF  : BYTE := 16#0A; 
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF ( __ISVALIDREF(rLines)) AND (Text <> '' )
+THEN
+  // Reset key value array
+  OpconMemSet(ADR(rLines), 0, SIZEOF(rLines));
+  // Copy string to byte array
+  OpconMemCpy(ADR(_byteArray), ADR(Text), SIZEOF(Text));
+
+  FOR _idx := 0 TO SIZEOF(Text) -2  
+  DO
+    IF ( _byteArray[_idx + 0] = CR ) AND
+       ( _byteArray[_idx + 1] = LF ) 
+    THEN
+      // inc index for lines
+      LineCnt := LineCnt + 1;
+      // apply index for end
+     _idxEnd := _idx;
+     
+      // copy sub string to split array
+      OpconMemCpy( pDst    := ADR (rLines[LineCnt]),
+                   pSrc    := ADR (_byteArray[_idxStart]), 
+                   DataLen := _idxEnd - _idxStart);
+                   
+      // set new start index
+     _idxStart := _idx +2;
+    END_IF
+  END_FOR
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="HandleOverride" Id="{68089377-16f8-4978-a341-f6ed2060fe0d}">
+      <Declaration><![CDATA[METHOD HandleOverride : DINT
+VAR_INST
+  _stepOverride : DINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _stepOverride
+OF
+
+  0 : IF ( Override <> OverrideLast )
+      THEN
+       _stepOverride := _stepOverride + 1;
+      END_IF      
+ 
+  1 : IF ( _rUnit.ExecState = OpconExecState.READY )
+      THEN
+       _rUnit.ParCmd.SetSpeedPercent.Percent := Override;
+       _rUnit.Command := AgilexNeroCmd.SET_SPEED_PERCENT;
+       _rUnit.Execute := TRUE; 
+       _stepOverride := _stepOverride + 1;
+      END_IF
+
+  2 : IF ( _rUnit.ExecState = OpconExecState.DONE )
+      THEN
+        OverrideLast := Override; 
+      END_IF
+        
+      IF ( _rUnit.ExecState <> OpconExecState.RUNNING )
+      THEN
+       _rUnit.Execute := FALSE; 
+       _stepOverride  := 0;
+      END_IF
+      
+END_CASE
+
+
+
+IF ( _rUnit.ExecState = OpconExecState.ERROR )
+THEN
+ _stepOverride := 0;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="HandleTeaching" Id="{29519a96-7a85-4b95-8fe6-338a102e9e7b}">
+      <Declaration><![CDATA[METHOD HandleTeaching : DINT
+VAR
+  /// tmp kex
+ _tmpKey : STRING;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ Teach_R( CLK := Teach );
+Delete_R( CLK := Delete);
+
+
+IF ( Teach_R.Q )
+THEN
+  Teach := FALSE;
+  
+  TeachPoints[TeachIdx] := '';
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], 'X=');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.CartesianPos.X, 3, TRUE));
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], ';');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], 'Y=');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.CartesianPos.Y, 3, TRUE));
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], ';');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], 'Z=');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.CartesianPos.Z, 3, TRUE));
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], ';');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], 'Rx=');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.CartesianPos.Rx, 3, TRUE));
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], ';');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], 'Ry=');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.CartesianPos.Ry, 3, TRUE));
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], ';');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], 'Rz=');
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.CartesianPos.Rz, 3, TRUE));
+  TeachPoints[TeachIdx] := CONCAT( TeachPoints[TeachIdx], ';');
+
+
+  TeachJoints[TeachIdx] := '';
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], 'J1=');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.JointPosition.J1, 3, TRUE));
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], ';');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], 'J2=');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.JointPosition.J2, 3, TRUE));
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], ';');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], 'J3=');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.JointPosition.J3, 3, TRUE));
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], ';');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], 'J4=');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.JointPosition.J4, 3, TRUE));
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], ';');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], 'J5=');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.JointPosition.J5, 3, TRUE));
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], ';');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], 'J6=');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.JointPosition.J6, 3, TRUE));
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], ';');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], 'J7=');
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], LREAL_TO_FMTSTR(_rUnit.OutImm.JointPosition.J7, 3, TRUE));
+  TeachJoints[TeachIdx] := CONCAT( TeachJoints[TeachIdx], ';');
+END_IF
+
+
+IF ( Delete_R.Q )
+THEN
+  Delete := FALSE;
+  
+  TeachPoints[TeachIdx] := ''; 
+  TeachJoints[TeachIdx] := ''; 
+END_IF
+
+
+IF (TeachIdx <> 0 )
+THEN
+  // handler joint values
+  GetKeyValueArray( Response := TeachJoints[TeachIdx], rKeyValues := _keyValues);
+  
+  StrGetKeyValueLREAL(_keyValues[1], Key => _tmpKey, Value => ParCmd.MoveJ.j1);
+  StrGetKeyValueLREAL(_keyValues[2], Key => _tmpKey, Value => ParCmd.MoveJ.j2);
+  StrGetKeyValueLREAL(_keyValues[3], Key => _tmpKey, Value => ParCmd.MoveJ.j3);
+  StrGetKeyValueLREAL(_keyValues[4], Key => _tmpKey, Value => ParCmd.MoveJ.j4);
+  StrGetKeyValueLREAL(_keyValues[5], Key => _tmpKey, Value => ParCmd.MoveJ.j5);
+  StrGetKeyValueLREAL(_keyValues[6], Key => _tmpKey, Value => ParCmd.MoveJ.j6);
+  StrGetKeyValueLREAL(_keyValues[7], Key => _tmpKey, Value => ParCmd.MoveJ.j7);
+
+  // Handle Point values
+  GetKeyValueArray( Response := TeachPoints[TeachIdx], rKeyValues := _keyValues);
+  
+  StrGetKeyValueLREAL(_keyValues[1], Key => _tmpKey, Value => ParCmd.MoveP.X);
+  StrGetKeyValueLREAL(_keyValues[2], Key => _tmpKey, Value => ParCmd.MoveP.Y);
+  StrGetKeyValueLREAL(_keyValues[3], Key => _tmpKey, Value => ParCmd.MoveP.Z);
+  StrGetKeyValueLREAL(_keyValues[4], Key => _tmpKey, Value => ParCmd.MoveP.Rx);
+  StrGetKeyValueLREAL(_keyValues[5], Key => _tmpKey, Value => ParCmd.MoveP.Ry);
+  StrGetKeyValueLREAL(_keyValues[6], Key => _tmpKey, Value => ParCmd.MoveP.Rz);  
+
+  StrGetKeyValueLREAL(_keyValues[1], Key => _tmpKey, Value => ParCmd.MoveL.X);
+  StrGetKeyValueLREAL(_keyValues[2], Key => _tmpKey, Value => ParCmd.MoveL.Y);
+  StrGetKeyValueLREAL(_keyValues[3], Key => _tmpKey, Value => ParCmd.MoveL.Z);
+  StrGetKeyValueLREAL(_keyValues[4], Key => _tmpKey, Value => ParCmd.MoveL.Rx);
+  StrGetKeyValueLREAL(_keyValues[5], Key => _tmpKey, Value => ParCmd.MoveL.Ry);
+  StrGetKeyValueLREAL(_keyValues[6], Key => _tmpKey, Value => ParCmd.MoveL.Rz);  
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManLoadFile" Id="{54ac2a9b-49b0-4679-8957-0b5bee0863f5}">
+      <Declaration><![CDATA[/// Manual function LoadFile sequence
+METHOD PROTECTED ManLoadFile : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+
+VAR
+  /// internal index
+ _idx : DINT;
+END_VAR
+
+VAR_INST
+  /// Lines in files
+  Lines     : ARRAY [1..50] OF STRING(255);
+  /// Amount of lines
+  LineCnt   : DINT;
+  /// temporary string
+  TmpString : STRING(TxtFileHandlerParameters.TEXT_LENGTH);
+  /// tmp key
+  TmpKey    : STRING;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManLoadFile := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+  1: IF ( FileHandlerR.ExecState = OpconExecState.READY )
+     THEN
+       // Set command
+       FileHandlerR.Command := TxtFileHandlerAddonCmd.READ_FILE;
+       // start execution
+       FileHandlerR.Execute := TRUE;
+       // inc stepc counter
+      _step := _step + 1;
+     END_IF
+
+    
+  2: // Wait until finished
+    ExecTimeLoadFile := TIME() - _manStartTime;
+    
+    IF ( FileHandlerR.ExecState <> OpconExecState.RUNNING ) OR( Cancel ) // add your finish condition here
+    THEN
+      // Get Lines from File content
+      GetLineArray( rLines := Lines, Text := FileHandlerR.OutCmd.ReadFile.Text, LineCnt => LineCnt);
+    
+      FOR _idx := 1 TO LineCnt
+      DO
+        // handler joint values
+        GetKeyValueArray( Response := Lines[_idx], rKeyValues := _keyValues);
+        
+        TeachPoints[_idx] := '';
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], _keyValues[1]);
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], ';');
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], _keyValues[2]);
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], ';');
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], _keyValues[3]);
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], ';');
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], _keyValues[4]);
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], ';');
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], _keyValues[5]);
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], ';');
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], _keyValues[6]);
+        TeachPoints[_idx] := CONCAT(TeachPoints[_idx], ';');
+          
+        TeachJoints[_idx] := '';
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], _keyValues[7]);
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], ';');
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], _keyValues[8]);
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], ';');
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], _keyValues[9]);
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], ';');
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], _keyValues[10]);
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], ';');
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], _keyValues[11]);
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], ';');
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], _keyValues[12]);
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], ';');
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], _keyValues[13]);
+        TeachJoints[_idx] := CONCAT(TeachJoints[_idx], ';');
+	      
+        
+			END_FOR
+    
+      // start execution
+      FileHandlerR.Execute := FALSE;
+      // reset step counter
+     _step := 0;
+      // finishedo Okay
+      ManLoadFile := OK;
+    END_IF
+    
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManSaveFlie" Id="{177a84ad-2692-440c-a2ff-7b68608fdb8a}">
+      <Declaration><![CDATA[/// Manual function SaveFlie sequence
+METHOD PROTECTED ManSaveFlie : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+
+VAR
+  /// internal index
+ _idx : DINT;
+END_VAR
+
+VAR_INST
+  /// Lines in files
+  Lines     : ARRAY [1..50] OF STRING(255);
+  /// temporary string
+  TmpString : STRING(TxtFileHandlerParameters.TEXT_LENGTH);
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManSaveFlie := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _manStartTime  := TIME();
+     // inc stepc counter
+    _step := _step + 1;
+    
+  1: // Wait until finished
+     ExecTimeSaveFlie := TIME() - _manStartTime;
+
+     IF ( FileHandlerR.ExecState = OpconExecState.READY )
+     THEN
+       // combine Points and Joints
+       FOR _idx := 1 TO 50
+       DO
+         Lines[_idx] := '';
+         Lines[_idx] := CONCAT( Lines[_idx], TeachPoints[_idx]);
+         Lines[_idx] := CONCAT( Lines[_idx], TeachJoints[_idx]);
+         Lines[_idx] := CONCAT( Lines[_idx], '$R$N');
+       END_FOR 
+       
+       // Copy line array into a single string
+       OpconMemCpy( ADR(TmpString), ADR(Lines[1]), DataLen  := TxtFileHandlerParameters.TEXT_LENGTH);
+       // Apply parameter
+       Body.FileHandlerR.ParCmd.WriteFile.Text           := TmpString;
+       Body.FileHandlerR.ParCmd.WriteFile.TextLength     := TxtFileHandlerParameters.TEXT_LENGTH;
+       Body.FileHandlerR.ParCmd.WriteFile.FileAccessMode := OpconFileAccessMode.WRITE;
+       // Set command
+       FileHandlerR.Command := TxtFileHandlerAddonCmd.WRITE_FILE;
+       // start execution
+       FileHandlerR.Execute := TRUE;
+       // inc stepc counter
+      _step := _step + 1;
+     END_IF
+    
+  2:// Wait until finished
+    ExecTimeSaveFlie := TIME() - _manStartTime;
+    
+    IF ( FileHandlerR.ExecState <> OpconExecState.RUNNING ) OR( Cancel ) // add your finish condition here
+    THEN
+      // start execution
+      FileHandlerR.Execute := FALSE;
+      // reset step counter
+     _step := 0;
+      // finished Okay
+      ManSaveFlie := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{b24b7d2d-1965-4e06-a795-6a688db061eb}">
+      <Declaration><![CDATA[/// Cyclic actions
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO AgilexNeroUnit;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.OnCall(pUnit,CommonManRelease, ActiveToken, OnlineChange);
+
+HandleOverride();
+HandleTeaching();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManFinish" Id="{fa17fa62-3012-4867-9ef5-4ed951f103a5}">
+      <Declaration><![CDATA[/// Finish manual functions
+METHOD PROTECTED OnManFinish
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="ResetFlags">{{{
+_onManFinish := OK;
+
+// Call base
+SUPER^.OnManFinish();
+
+// Reset active flags
+RunningSaveFlie := FALSE;
+RunningLoadFile := FALSE;
+
+// Reset Exec if state delay elapsed
+IF( NOT _stdUnitExtData.ManStateDelayActive )
+THEN
+  ExecSaveFlie := FALSE;
+  ExecLoadFile := FALSE;
+END_IF
+
+// Wait Exec of all functions is reset by external application
+IF( ExecSaveFlie ) OR 
+  ( ExecLoadFile )
+THEN
+  _onManFinish := RUNNING;
+END_IF
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRelease" Id="{14fd0259-0e56-41bf-8fd0-35230366ba42}">
+      <Declaration><![CDATA[/// Release conditions for manual functions of Arm_R
+METHOD PROTECTED OnManRelease
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (TRUE)
+
+// Release condition for manual function "GetVersion"
+ReleaseGetVersion :=                CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "InitCom"
+ReleaseInitCom :=                   CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetConfig"
+ReleaseGetConfig :=                 CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Connect"
+ReleaseConnect :=                   CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Disconnect"
+ReleaseDisconnect :=                CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Enable"
+ReleaseEnable :=                    CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Disable"
+ReleaseDisable :=                   CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "EStop"
+ReleaseEStop :=                     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Reset"
+ReleaseReset :=                     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetSpeedPercent"
+ReleaseSetSpeedPercent :=           CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetMotionMode"
+ReleaseSetMotionMode :=             CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveJ"
+ReleaseMoveJ :=                     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveJs"
+ReleaseMoveJs :=                    CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveP"
+ReleaseMoveP :=                     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveL"
+ReleaseMoveL :=                     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveC"
+ReleaseMoveC :=                     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "WaitMotionDone"
+ReleaseWaitMotionDone :=            CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCommandState"
+ReleaseGetCommandState :=           CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetArmStatus"
+ReleaseGetArmStatus :=              CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetJointAngles"
+ReleaseGetJointAngles :=            CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetFlangePose"
+ReleaseGetFlangePose :=             CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetTcpOffset"
+ReleaseSetTcpOffset :=              CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetTcpPose"
+ReleaseGetTcpPose :=                CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetFirmware"
+ReleaseGetFirmware :=               CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetJointEnableStatus"
+ReleaseGetJointEnableStatus :=      CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetJointsEnableStatusList"
+ReleaseGetJointsEnableStatusList := CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetFps"
+ReleaseGetFps :=                    CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "IsOk"
+ReleaseIsOk :=                      CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetDriverStates"
+ReleaseGetDriverStates :=           CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetMotorStates"
+ReleaseGetMotorStates :=            CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetLeaderJointAngles"
+ReleaseGetLeaderJointAngles :=      CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetFlange2tcpPose"
+ReleaseGetFlange2tcpPose :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetTcp2flangePose"
+ReleaseGetTcp2flangePose :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Fk"
+ReleaseFk :=                        CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveMit"
+ReleaseMoveMit :=                   CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetAutoMotionMode"
+ReleaseSetAutoMotionMode :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetJointLimitsEnabled"
+ReleaseSetJointLimitsEnabled :=     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetNormalMode"
+ReleaseSetNormalMode :=             CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetLeaderMode"
+ReleaseSetLeaderMode :=             CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetFollowerMode"
+ReleaseSetFollowerMode :=           CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "InitEffector"
+ReleaseInitEffector :=              CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperDisable"
+ReleaseGripperDisable :=            CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperCalibrate"
+ReleaseGripperCalibrate :=          CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperMoveM"
+ReleaseGripperMoveM :=              CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperMoveDeg"
+ReleaseGripperMoveDeg :=            CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperGetStatus"
+ReleaseGripperGetStatus :=          CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperGetCtrlStates"
+ReleaseGripperGetCtrlStates :=      CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperSetTeachingParam"
+ReleaseGripperSetTeachingParam :=   CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GripperGetTeachingParam"
+ReleaseGripperGetTeachingParam :=   CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Revo2PositionCtrl"
+ReleaseRevo2PositionCtrl :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Revo2PositionTimeCtrl"
+ReleaseRevo2PositionTimeCtrl :=     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Revo2GetHandStatus"
+ReleaseRevo2GetHandStatus :=        CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Revo2GetFingerPos"
+ReleaseRevo2GetFingerPos :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Revo2GetFingerCurrent"
+ReleaseRevo2GetFingerCurrent :=     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "Revo2GetFingerSpd"
+ReleaseRevo2GetFingerSpd :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveCpvPos"
+ReleaseMoveCpvPos :=                CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "MoveCpvVel"
+ReleaseMoveCpvVel :=                CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvPos"
+ReleaseGetCpvPos :=                 CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvVel"
+ReleaseGetCpvVel :=                 CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvAcc"
+ReleaseGetCpvAcc :=                 CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvDcc"
+ReleaseGetCpvDcc :=                 CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvCv"
+ReleaseGetCpvCv :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvPp"
+ReleaseGetCpvPp :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvKp"
+ReleaseGetCpvKp :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCpvKi"
+ReleaseGetCpvKi :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCpvAcc"
+ReleaseSetCpvAcc :=                 CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCpvDcc"
+ReleaseSetCpvDcc :=                 CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCpvCv"
+ReleaseSetCpvCv :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCpvPp"
+ReleaseSetCpvPp :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCpvKp"
+ReleaseSetCpvKp :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCpvKi"
+ReleaseSetCpvKi :=                  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetJointAngleVelLimits"
+ReleaseGetJointAngleVelLimits :=    CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetJointAccLimits"
+ReleaseGetJointAccLimits :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetFlangeVelAccLimits"
+ReleaseGetFlangeVelAccLimits :=     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "GetCrashProtectionRating"
+ReleaseGetCrashProtectionRating :=  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "CalibrateJoint"
+ReleaseCalibrateJoint :=            CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "ClearJointError"
+ReleaseClearJointError :=           CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetJointAngleVelLimits"
+ReleaseSetJointAngleVelLimits :=    CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetJointAccLimits"
+ReleaseSetJointAccLimits :=         CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetFlangeVelAccLimits"
+ReleaseSetFlangeVelAccLimits :=     CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCrashProtectionRating"
+ReleaseSetCrashProtectionRating :=  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SetCrashProtectionRating"
+ReleaseJog                      :=  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "SaveFile"
+ReleaseSaveFlie                 :=  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+// Release condition for manual function "LoadFile"
+ReleaseLoadFile                 :=  CommonManRelease AND // manual functions generally allowed
+                                    TRUE;               // add your conditions here
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRun" Id="{d57a539d-7744-4fe6-a81f-60eccf13d007}">
+      <Declaration><![CDATA[/// Run manual functions
+METHOD PROTECTED OnManRun : DINT
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnManRun := SUPER^.OnManRun(Cancel);
+
+// Handle cancel or lost connection to external application
+IF( Cancel                           ) OR
+  ( _stdUnitExtData.RemoteCallerLost )
+THEN
+  ExecSaveFlie := FALSE;
+  ExecLoadFile := FALSE;
+END_IF
+
+// Call manual function "SaveFlie"
+IF( RunningSaveFlie )
+THEN
+  OnManRun := ManSaveFlie(Cancel);
+END_IF
+// Call manual function "LoadFile"
+IF( RunningLoadFile )
+THEN
+  OnManRun := ManLoadFile(Cancel);
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManStart" Id="{6291032f-504a-44b0-b475-e1c3ba32e3e2}">
+      <Declaration><![CDATA[/// Start manual functions
+METHOD PROTECTED OnManStart : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="Start manual functions">{{{
+OnManStart := SUPER^.OnManStart();
+
+// Start manual function "SaveFlie"
+IF( ExecSaveFlie    ) AND
+  ( ReleaseSaveFlie )
+THEN
+  RunningSaveFlie := TRUE;
+  OnManStart      := OK;
+END_IF
+
+// Start manual function "LoadFile"
+IF( ExecLoadFile    ) AND
+  ( ReleaseLoadFile )
+THEN
+  RunningLoadFile := TRUE;
+  OnManStart      := OK;
+END_IF
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.1.8.0" date="2022-12-08">
+    <ChangeItem category="Translation" text="Add Portuguese translation" textDe="Füge portugisische Übersetzung hinzu"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.7.0" date="2022-10-11">
+    <ChangeItem category="Bugfix" text="Connection timeout extended to 30s to support slower TCP/IP socket connections" textDe="Verbindungs-Timeout auf 30s erweitert, um langsamere TCP/IP-Socket-Verbindungen zu unterstützen"/>
+    <ChangeItem category="NewFeature" text="Plc type ctrlX set to supported" textDe="Plc-Typ ctrlX auf unterstützt gesetzt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.6.0" date="2022-08-22">
+    <ChangeItem category="NewFeature" text="Configurable number of database entries" textDe="Konfigurierbare Anzahl Datenbankeinträge"/>
+    <ChangeItem category="Bugfix" text="Corrected structure alignment/size OpconEventRecCommStats, OpconEventRecTeleSrvSystemInfo." textDe="Korrigiertes Struktur-Alignment/Grösse OpconEventRecCommStats, OpconEventRecTeleSrvSystemInfo."/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.4.0" date="2021-11-23">
+    <ChangeItem category="Translations" text="Add Chinese translation" textDe="Chinesische Übersetzung hinzugefügt"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.3.0" date="2020-11-20">
+    <ChangeItem category="Translations" text="Improved Czech event texts"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.2.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.1.0" date="2018-01-28">
+    <ChangeItem category="Documentation" text="Updated documentation"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.1.0.0" date="2017-09-08">
+    <ChangeItem category="OOD" text="Adjusted to new interface definition in OpconBase V1.0.27.0"/>
+    <ChangeItem category="OOD" text="Added dependency to OpconBase V1.0.27.0"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.9.0" date="2017-07-05">
+    <ChangeItem category="OOD" text="Adjusted parameter description for port number with a list of reserved standard ports"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.8.0" date="2017-05-10">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.7.0" date="2017-03-07">
+    <ChangeItem category="Translations" text="added French"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.6.0" date="2017-02-06">
+    <ChangeItem category="Translations" text="Completed Czech"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.5.0" date="2016-08-24">
+    <ChangeItem category="Translations" text="added Hungarian"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.4.0" date="2016-05-23">
+    <ChangeItem category="Library" text="Added info message which is displayed on the HMI when the event recorder service is not connected"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.3.0" date="2015-11-25">
+    <ChangeItem category="OOD" text="Marked PortNumber parameter as subtee instance specific. (Relevant in OES 4.3 and later)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.2.0" date="2015-09-09">
+    <ChangeItem category="Translations" text="added Spanish"/>
+    <ChangeItem category="Translations" text="added Czech"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.1.0" date="2015-03-18">
+    <ChangeItem category="" text="English and german documentation added"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.0.0" date="2014-03-28">
+    <ChangeItem category="" text="initial release version"/>
+  </ObjectVersion>
+</ObjectVersionHistory>

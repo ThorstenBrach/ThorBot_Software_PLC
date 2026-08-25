@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+  <TypesDef def="1.0">			
+  <Enum name="OpconLoggerLogLevel" varType="INT">
+    <EnumItem name="DEBUG"                               index="0" />
+    <EnumItem name="INFO"                                index="1" />
+    <EnumItem name="WARNING"                             index="2" />
+    <EnumItem name="ERROR"                               index="3" />
+    <EnumItem name="FATAL"                               index="4" />
+  </Enum>   
+  </TypesDef>
+</OpconStdDefinition>

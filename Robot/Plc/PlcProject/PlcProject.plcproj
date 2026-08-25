@@ -1,0 +1,2240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <FileVersion>1.0.0.0</FileVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>6CAFC0C6-A428-4d30-A9F9-700E829FEA51</ProjectGuid>
+    <Name>PlcProject</Name>
+    <ProgramVersion>3.1.4026.21</ProgramVersion>
+    <Application>{5d9f7ac4-c336-40ee-9311-6ce58d6ebb4c}</Application>
+    <TypeSystem>{b014b49e-90b4-411a-8f32-fd75491f5944}</TypeSystem>
+    <Implicit_Task_Info>{d2a2e992-3032-4162-abe4-8e1be319845f}</Implicit_Task_Info>
+    <Implicit_KindOfTask>{b64942a9-90ed-4da5-9658-c2d7809d6459}</Implicit_KindOfTask>
+    <Implicit_Jitter_Distribution>{5654b195-3af0-4ad9-9f63-1ce65f189b98}</Implicit_Jitter_Distribution>
+    <LibraryReferences>{07d02af7-8703-4762-8ea6-5e43332e506e}</LibraryReferences>
+    <CompilerVersion>3.1.4024.0</CompilerVersion>
+    <Released>false</Released>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CheckBounds.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CheckLibParams.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClientDefines.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="Library\Agilex\AgilexNero\Constants\AgilexNeroConstants.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\AgilexNero\Constants\AgilexNeroyEvents.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\AgilexNero\Enums\AgilexNeroCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\AgilexNero\POUs\AgilexNeroExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\AgilexNero\POUs\AgilexNeroUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\AgilexNero\Structs\AgilexNeroParCfg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Common\AgilexNeroCartesianPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Common\AgilexNeroJointPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Common\AgilexNeroJogCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Constants\AgilexNeroBaseConstants.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Constants\AgilexNeroBaseEvents.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroArmStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroCtrlMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroInstallationPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroMitMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroModeFeedback.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroMotionStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Enums\AgilexNeroTeachingState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\Interfaces\IAgilexNero.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdCalibrateJoint.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdClearJointError.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdConnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdDisconnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdEnable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdEStop.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdFk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetArmStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetArmStatus_New.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCommandState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetConfig.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetDriverStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetFirmware.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetFlange2TcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetFlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetFps.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetJointEnableStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetJointsEnableStatusList.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetLeaderJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetMotorStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetTcp2FlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetTcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetVersion.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperCalibrate.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperGetCtrlStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperGetStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperGetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperMoveDeg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperMoveM.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGripperSetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdInitCom.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdInitEffector.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdIsOk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveC.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveJ.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveJs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveMit.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdMoveP.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdResetRobot.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdRevo2GetFingerCurrent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdRevo2GetFingerPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdRevo2GetFingerSpd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdRevo2GetHandStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdRevo2PositionCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdRevo2PositionTimeCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetAutoMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetFollowerMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetJointLimitsEnabled.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetLeaderMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetNormalMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetSpeedPercent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdSetTcpOffset.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdWaitMotionDone.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutCmd\AgilexNeroOutCmdGetRobotState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\OutImm\AgilexNeroOutImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdCalibrateJoint.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdClearJointError.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdConnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdDisconnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdEnable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdEStop.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdFk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetArmStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCommandState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetConfig.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetDriverStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetFirmware.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetFlange2TcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetFlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetFps.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetJointEnableStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetJointsEnableStatusList.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetLeaderJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetMotorStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetTcp2FlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetTcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetVersion.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperCalibrate.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperGetCtrlStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperGetStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperGetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperMoveDeg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperMoveM.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGripperSetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdInitCom.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdInitEffector.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdIsOk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveC.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveJ.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveJs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveMit.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdMoveP.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdResetRobot.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdRevo2GetFingerCurrent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdRevo2GetFingerPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdRevo2GetFingerSpd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdRevo2GetHandStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdRevo2PositionCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdRevo2PositionTimeCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetAutoMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetFollowerMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetJointLimitsEnabled.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetLeaderMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetNormalMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetSpeedPercent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdSetTcpOffset.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdWaitMotionDone.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParCmd\AgilexNeroParCmdGetRobotState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\Base\ParImm\AgilexNeroParImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Constants\IpAgilexNeroConstants.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Constants\IpAgilexNeroEvents.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Enums\IpAgilexNeroCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\POUs\IpAgilexNero.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\POUs\IpAgilexNeroTask.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetRobotState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdCalibrateJoint.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdClearJointError.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdConnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdDisconnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdEnable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdEStop.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdExample.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdExampleCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdFk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetArmStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCommandState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetConfig.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetDriverStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetFirmware.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetFlange2TcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetFlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetFps.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetJointEnableStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetJointsEnableStatusList.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetLeaderJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetMotorStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetTcp2FlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetTcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGetVersion.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperCalibrate.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperGetCtrlStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperGetStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperGetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperMoveDeg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperMoveM.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdGripperSetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdInitCom.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdInitEffector.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdIsOk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveC.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveJ.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveJs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveMit.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdMoveP.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdResetRobot.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdRevo2GetFingerCurrent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdRevo2GetFingerPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdRevo2GetFingerSpd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdRevo2GetHandStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdRevo2PositionCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdRevo2PositionTimeCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetAutoMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetFollowerMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetJointLimitsEnabled.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetLeaderMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetNormalMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetSpeedPercent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdSetTcpOffset.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutCmd\IpAgilexNeroOutCmdWaitMotionDone.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\OutImm\IpAgilexNeroOutImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCfg\IpAgilexNeroParCfg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdCalibrateJoint.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdClearJointError.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdConnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdDisconnectArm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdEnable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdEStop.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdExampleCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdFk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetArmStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCommandState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetConfig.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetDriverStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetFirmware.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetFlange2TcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetFlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetFps.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetJointEnableStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetJointsEnableStatusList.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetLeaderJointAngles.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetMotorStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetTcp2FlangePose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetTcpPose.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetVersion.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperCalibrate.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperDisable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperGetCtrlStates.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperGetStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperGetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperMoveDeg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperMoveM.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGripperSetTeachingParam.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdInitCom.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdInitEffector.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdIsOk.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveC.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveCpvPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveCpvVel.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveJ.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveJs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveMit.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdMoveP.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdResetRobot.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdRevo2GetFingerCurrent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdRevo2GetFingerPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdRevo2GetFingerSpd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdRevo2GetHandStatus.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdRevo2PositionCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdRevo2PositionTimeCtrl.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetAutoMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetCpvAcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetCpvCv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetCpvDcc.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetCpvKi.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetCpvKp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetCpvPp.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetCrashProtectionRating.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetFlangeVelAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetFollowerMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetJointAccLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetJointAngleVelLimits.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetJointLimitsEnabled.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetLeaderMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetMotionMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetNormalMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetSpeedPercent.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdSetTcpOffset.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdWaitMotionDone.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParCmd\IpAgilexNeroParCmdGetRobotState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\ParImm\IpAgilexNeroParImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\Recv\IpAgilexNeroRecv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Agilex\IpAgilexNero\Structs\Send\IpAgilexNeroSend.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Constants\EcJmcIHSVConstants.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Constants\EcJmcIHSVEvents.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Enums\EcJmcIHSVChannelTimeUnit.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Enums\EcJmcIHSVOpMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Enums\EcJmcIHSVErrorCode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\POUs\EcJmcIHSV.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\POUs\EcJmcIHSVNativeChannel.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Control\EcJmcIHSVControlWord.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Info\EcJmcIHSVInfo.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Inputs\EcJmcIHSVInputs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Outputs\EcJmcIHSVOutputs.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Parameter\EcJmcIHSVParameter.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\ParCfg\EcJmcISHVParCfg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Recv\EcJmcIHSVRecv.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Send\EcJmcIHSVSend.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\JmcDrive\Structs\Status\EcJmcIHSVStatusWord.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Constants\TxtFileHandlerAddonConstants.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Constants\TxtFileHandlerAddonEvents.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Enums\TxtFileHandlerAddonCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Parameter\TxtFileHandlerParameters.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\POU\TxtFileHandlerAddon.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\OutCmd\TxtFileHandlerAddonOutCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\OutCmd\TxtFileHandlerAddonOutCmdReadFile.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\OutImm\TxtFileHandlerAddonOutImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\ParCfg\TxtFileHandlerAddonParCfg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\ParCmd\TxtFileHandlerAddonParCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\ParCmd\TxtFileHandlerAddonParCmdCreateFile.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\ParCmd\TxtFileHandlerAddonParCmdReadFile.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\ParCmd\TxtFileHandlerAddonParCmdWriteFile.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\TxtFileHandler\Structs\ParImm\TxtFileHandlerAddonParImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\Math\Rad2Deg.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\Math\Deg2Rad.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrContains.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrEndsWith.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrEquals.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrFormatPara1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrFormatPara2.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrFormatPara3.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrFormatPara4.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrFormatPara5.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValue.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueDint.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueBool.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueUdint.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueLReal.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueInt.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueLRealPosition.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueLRealAngle.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrGetKeyValueReal.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrIndexOf.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrInsert.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrIsEmpty.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrIsWhiteSpace.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrJoin.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrLastIndexOf.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrPadLeft.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrPadRight.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrRemove.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrReplace.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrSplit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrStartsWith.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrSubString.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrToByteArray.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrToLower.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrToUpper.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrTrim.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrTrimEnd.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Library\Utilities\StringFunctions\StrTrimStart.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Peripherals\BinIo.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Peripherals\PeripheralRoot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Peripherals\Peripherals.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Peripherals\_Device1EcMaster.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Peripherals\_Device2EcMaster.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PlcTask.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Root.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StateOverview.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\_this\Chains\Cmd\SqC_Agv_DrivesOff.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\_this\Chains\Cmd\SqC_Agv_DrivesSpeedOn.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Arm_L\Arm_L.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Arm_L\Arm_LExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Arm_L\Arm_LJog.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Arm_R\Arm_R.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Arm_R\Arm_RExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Chains\Cmd\SqC_Gripper_L_Close.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Chains\Cmd\SqC_Gripper_L_Close_1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Chains\Cmd\SqC_Gripper_L_MoveToPos.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Chains\Cmd\SqC_Gripper_L_Open.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Chains\Cmd\SqC_Gripper_L_Open_1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Chains\Cmd\SqC_Gripper_L_PowerOff.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Chains\Cmd\SqC_Gripper_L_PowerOn.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Enums\Gripper_LCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Gripper_L.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Gripper_LExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Gripper_LUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Structs\OutImm\Gripper_LOutImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Structs\ParCfg\Gripper_LParCfg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Structs\ParCmd\Gripper_LParCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_L\_this\Structs\ParCmd\Gripper_LParCmdMoveToPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Chains\Cmd\SqC_Gripper_R_Close.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Chains\Cmd\SqC_Gripper_R_Close_1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Chains\Cmd\SqC_Gripper_R_MoveToPos.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Chains\Cmd\SqC_Gripper_R_Open.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Chains\Cmd\SqC_Gripper_R_Open_1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Chains\Cmd\SqC_Gripper_R_PowerOff.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Chains\Cmd\SqC_Gripper_R_PowerOn.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Enums\Gripper_RCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Gripper_R.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Gripper_RExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Gripper_RUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Structs\OutImm\Gripper_ROutImm.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Structs\ParCfg\Gripper_RParCfg.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Structs\ParCmd\Gripper_RParCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Gripper_R\_this\Structs\ParCmd\Gripper_RParCmdMoveToPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\DataStream\DataStream.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\DataStream\DataStreamExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\DataStream\DataStreamUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Chains\Cmd\SqC_WaveShareBoard_ReadPresentPosition.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Chains\Cmd\SqC_WaveShareBoard_SyncWriteRawGoalPosition.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Chains\Cmd\SqC_WaveShareBoard_WriteGoalPosition.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Chains\Cmd\SqC_WaveShareBoard_WriteGoalSpeed.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Chains\Cmd\SqC_WaveShareBoard_WriteTorqueEnable.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Enums\WaveShareBoardCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Enums\WaveShareBoardCmdResult.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Enums\WaveShareBoardTorqueMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\OutCmd\WaveShareBoardOutCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\OutCmd\WaveShareBoardOutCmdReadPresentPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\OutCmd\WaveShareBoardOutCmdSyncWriteRawGoalPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\OutCmd\WaveShareBoardOutCmdWriteGoalPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\OutCmd\WaveShareBoardOutCmdWriteGoalSpeed.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\OutCmd\WaveShareBoardOutCmdWriteTorqueEnable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\ParCmd\WaveShareBoardParCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\ParCmd\WaveShareBoardParCmdReadPresentPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\ParCmd\WaveShareBoardParCmdSyncWriteRawGoalPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\ParCmd\WaveShareBoardParCmdWriteGoalPosition.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\ParCmd\WaveShareBoardParCmdWriteGoalSpeed.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\Structures\ParCmd\WaveShareBoardParCmdWriteTorqueEnable.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\WaveShareBoard.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\WaveShareBoardExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\WaveShareBoard\_this\WaveShareBoardUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\Drive_L\Drive_L.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\Drive_L\Drive_LAxisPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\Drive_L\Drive_LExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\Drive_R\Drive_R.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\Drive_R\Drive_RAxisPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\Drive_R\Drive_RExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\_this\Agv.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\_this\AgvCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\_this\AgvExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Agv\_this\AgvUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Drive_Z\Drive_Z.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Drive_Z\Drive_ZAxisPos.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\Drive_Z\Drive_ZExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\Body.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\BodyCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\BodyExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\BodyUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\Chains\Cmd\SqC_Body_Home.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\Chains\Cmd\SqC_Body_Pick.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\Chains\Cmd\SqC_Body_PickAfter.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\Chains\Cmd\SqC_Body_PlaceAfter.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\Chains\Cmd\SqC_Body_Place.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Body\_this\Chains\Cmd\SqC_Body_Test.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Safety\_this\Safety.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Safety\_this\SafetyCmd.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Safety\_this\SafetyExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\Safety\_this\SafetyUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\Addons\GameControllerAddon.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\Chains\SqM_Station_Auto.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\Chains\SqM_Station_Home.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\Chains\SqM_Station_Manual.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\EventListAddon.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\GameControllerState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\GetRobotState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\Station.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\StationExtension.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\StationMode.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Station\_this\StationUnit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PlcProject.tmc">
+      <SubType>Content</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Library" />
+    <Folder Include="Library\Agilex\AgilexNero\Constants" />
+    <Folder Include="Library\Agilex\AgilexNero\Enums" />
+    <Folder Include="Library\Agilex\AgilexNero\POUs" />
+    <Folder Include="Library\Agilex\AgilexNero\Structs" />
+    <Folder Include="Library\Agilex\Base" />
+    <Folder Include="Library\Agilex\Base\Constants" />
+    <Folder Include="Library\Agilex\Base\Enums" />
+    <Folder Include="Library\Agilex\Base\Interfaces" />
+    <Folder Include="Library\Agilex\Base\Common" />
+    <Folder Include="Library\Agilex\Base\OutImm" />
+    <Folder Include="Library\Agilex\Base\ParImm" />
+    <Folder Include="Library\Agilex\Base\ParCmd" />
+    <Folder Include="Library\Agilex\Base\OutCmd" />
+    <Folder Include="Library\Agilex\IpAgilexNero" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Constants" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Enums" />
+    <Folder Include="Library\Agilex\IpAgilexNero\POUs" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs\OutCmd" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs\OutImm" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs\ParCfg" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs\ParCmd" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs\ParImm" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs\Recv" />
+    <Folder Include="Library\Agilex\IpAgilexNero\Structs\Send" />
+    <Folder Include="Library\Agilex\AgilexNero" />
+    <Folder Include="Library\Agilex\Utilities" />
+    <Folder Include="Library\Agilex\Utilities\StringFunctions" />
+    <Folder Include="Library\JmcDrive" />
+    <Folder Include="Library\JmcDrive\Enums" />
+    <Folder Include="Library\JmcDrive\Constants" />
+    <Folder Include="Library\JmcDrive\Structs" />
+    <Folder Include="Library\JmcDrive\POUs" />
+    <Folder Include="Library\JmcDrive\Structs\Inputs" />
+    <Folder Include="Library\JmcDrive\Structs\Control" />
+    <Folder Include="Library\JmcDrive\Structs\Info" />
+    <Folder Include="Library\JmcDrive\Structs\Parameter" />
+    <Folder Include="Library\JmcDrive\Structs\ParCfg" />
+    <Folder Include="Library\JmcDrive\Structs\Status" />
+    <Folder Include="Library\JmcDrive\Structs\Send" />
+    <Folder Include="Library\JmcDrive\Structs\Recv" />
+    <Folder Include="Library\JmcDrive\Structs\Outputs" />
+    <Folder Include="Library\Agilex" />
+    <Folder Include="Library\TxtFileHandler" />
+    <Folder Include="Library\TxtFileHandler\Constants" />
+    <Folder Include="Library\TxtFileHandler\Enums" />
+    <Folder Include="Library\TxtFileHandler\Structs" />
+    <Folder Include="Library\TxtFileHandler\Parameter" />
+    <Folder Include="Library\TxtFileHandler\POU" />
+    <Folder Include="Library\TxtFileHandler\Structs\ParImm" />
+    <Folder Include="Library\TxtFileHandler\Structs\OutImm" />
+    <Folder Include="Library\TxtFileHandler\Structs\ParCfg" />
+    <Folder Include="Library\TxtFileHandler\Structs\OutCmd" />
+    <Folder Include="Library\TxtFileHandler\Structs\ParCmd" />
+    <Folder Include="Library\Utilities" />
+    <Folder Include="Library\Utilities\Math" />
+    <Folder Include="Library\Utilities\StringFunctions" />
+    <Folder Include="Peripherals" />
+    <Folder Include="Station" />
+    <Folder Include="Station\Agv\_this\Chains" />
+    <Folder Include="Station\Agv\_this\Chains\Cmd" />
+    <Folder Include="Station\Body\Arm_L" />
+    <Folder Include="Station\Body\Arm_R" />
+    <Folder Include="Station\Body\Gripper_L" />
+    <Folder Include="Station\Body\Gripper_L\_this" />
+    <Folder Include="Station\Body\Gripper_L\_this\Chains" />
+    <Folder Include="Station\Body\Gripper_L\_this\Chains\Cmd" />
+    <Folder Include="Station\Body\Gripper_L\_this\Enums" />
+    <Folder Include="Station\Body\Gripper_L\_this\Structs" />
+    <Folder Include="Station\Body\Gripper_L\_this\Structs\OutImm" />
+    <Folder Include="Station\Body\Gripper_L\_this\Structs\ParCfg" />
+    <Folder Include="Station\Body\Gripper_L\_this\Structs\ParCmd" />
+    <Folder Include="Station\Body\Gripper_R" />
+    <Folder Include="Station\Body\Gripper_R\_this" />
+    <Folder Include="Station\Body\Gripper_R\_this\Chains" />
+    <Folder Include="Station\Body\Gripper_R\_this\Chains\Cmd" />
+    <Folder Include="Station\Body\Gripper_R\_this\Enums" />
+    <Folder Include="Station\Body\Gripper_R\_this\Structs" />
+    <Folder Include="Station\Body\Gripper_R\_this\Structs\OutImm" />
+    <Folder Include="Station\Body\Gripper_R\_this\Structs\ParCfg" />
+    <Folder Include="Station\Body\Gripper_R\_this\Structs\ParCmd" />
+    <Folder Include="Station\Body\WaveShareBoard" />
+    <Folder Include="Station\Body\WaveShareBoard\DataStream" />
+    <Folder Include="Station\Body\WaveShareBoard\_this" />
+    <Folder Include="Station\Body\WaveShareBoard\_this\Chains" />
+    <Folder Include="Station\Body\WaveShareBoard\_this\Chains\Cmd" />
+    <Folder Include="Station\Body\WaveShareBoard\_this\Enums" />
+    <Folder Include="Station\Body\WaveShareBoard\_this\Structures" />
+    <Folder Include="Station\Body\WaveShareBoard\_this\Structures\OutCmd" />
+    <Folder Include="Station\Body\WaveShareBoard\_this\Structures\ParCmd" />
+    <Folder Include="Station\Agv" />
+    <Folder Include="Station\Agv\Drive_L" />
+    <Folder Include="Station\Agv\Drive_R" />
+    <Folder Include="Station\Agv\_this" />
+    <Folder Include="Station\Body" />
+    <Folder Include="Station\Body\Drive_Z" />
+    <Folder Include="Station\Body\_this" />
+    <Folder Include="Station\Body\_this\Chains" />
+    <Folder Include="Station\Body\_this\Chains\Cmd" />
+    <Folder Include="Station\Safety" />
+    <Folder Include="Station\Safety\_this" />
+    <Folder Include="Station\_this" />
+    <Folder Include="Station\_this\Addons" />
+    <Folder Include="Station\_this\Chains" />
+  </ItemGroup>
+  <ItemGroup>
+    <PlaceholderReference Include="AtmoAxis">
+      <DefaultResolution>AtmoAxis, 1.1.20.0 (Bosch Group)</DefaultResolution>
+      <Namespace>OC_AtmoAxis</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="AtmoAxisBase">
+      <DefaultResolution>AtmoAxisBase, 1.0.13.1 (Bosch Group)</DefaultResolution>
+      <Namespace>OC_AtmoAxisBase</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="AtmoDataStream">
+      <DefaultResolution>AtmoDataStream, 1.0.2.0 (Bosch Group)</DefaultResolution>
+      <Namespace>OC_AtmoDataStream</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="AtmoDataStreamBase">
+      <DefaultResolution>AtmoDataStreamBase, 1.0.1.0 (Bosch Group)</DefaultResolution>
+      <Namespace>OC_AtmoDataStreamBase</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="AtmoIpDataStream">
+      <DefaultResolution>AtmoIpDataStream, 1.0.3.1 (Bosch Group)</DefaultResolution>
+      <Namespace>OC_AtmoIpDataStream</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="AtmoIpPeripheralBase">
+      <DefaultResolution>AtmoIpPeripheralBase, 1.2.16.0 (Bosch Group)</DefaultResolution>
+      <Namespace>OC_AtmoIpPeripheralBase</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="NexeedEcJmcIHSV">
+      <DefaultResolution>NexeedEcJmcIHSV, 2.0.0.0 (Thorsten Brach)</DefaultResolution>
+      <Namespace>NX_NexeedEcJmcIHSV</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="NexeedIpAgilexNero">
+      <DefaultResolution>NexeedIpAgilexNero, 1.0.0.0 (Thorsten Brach)</DefaultResolution>
+      <Namespace>NX_NexeedIpAgilexNero</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="NxBaseUtilities">
+      <DefaultResolution>NxBaseUtilities, 1.0.1.0 (Bosch Group)</DefaultResolution>
+      <Namespace>NX_NxBaseUtilities</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="OpconBase">
+      <DefaultResolution>OpconBase, 1.0.102.0 (Robert Bosch GmbH - OpCon Platform Team)</DefaultResolution>
+      <Namespace>OC_OpconBase</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="OpconBaseCommonDef">
+      <DefaultResolution>OpconBaseCommonDef, 1.0.7.0 (Robert Bosch GmbH - OpCon Platform Team)</DefaultResolution>
+      <Namespace>OC_OpconBaseCommonDef</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="OpconBaseSysDep">
+      <DefaultResolution>OpconBaseSysDep, 1.0.8.0 (Robert Bosch GmbH - OpCon Platform Team)</DefaultResolution>
+      <Namespace>OC_OpconBaseSysDep</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="OpconFbpBase">
+      <DefaultResolution>OpconFbpBase, 1.0.10.0 (Robert Bosch GmbH - OpCon Platform Team)</DefaultResolution>
+      <Namespace>OC_OpconFbpBase</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="OpconFbpEcBase">
+      <DefaultResolution>OpconFbpEcBase, 1.0.63.0 (Bosch Group)</DefaultResolution>
+      <Namespace>OC_OpconFbpEcBase</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="OpconFileSysDep">
+      <DefaultResolution>OpconFileSysDep, * (Robert Bosch GmbH - OpCon Platform Team)</DefaultResolution>
+      <Namespace>OC_OpconFileSysDep</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="OpconSocketSysDep">
+      <DefaultResolution>OpconSocketSysDep, 1.0.6.0 (Robert Bosch GmbH - OpCon Platform Team)</DefaultResolution>
+      <Namespace>OC_OpconSocketSysDep</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Standard">
+      <DefaultResolution>Tc2_Standard, 3.4.5.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_Standard</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_EtherCAT">
+      <DefaultResolution>Tc2_EtherCAT, 3.6.3.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_EtherCAT</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_IoFunctions">
+      <DefaultResolution>Tc2_IoFunctions, 3.4.5.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_IoFunctions</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_Math">
+      <DefaultResolution>Tc2_Math, 3.5.1.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_Math</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_MC2">
+      <DefaultResolution>Tc2_MC2, 3.3.70.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_MC2</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_Standard">
+      <DefaultResolution>Tc2_Standard, 3.4.5.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_Standard</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_System">
+      <DefaultResolution>Tc2_System, 3.9.1.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_System</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_TcpIp">
+      <DefaultResolution>Tc2_TcpIp, 3.4.2.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_TcpIp</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_Utilities">
+      <DefaultResolution>Tc2_Utilities, 3.9.2.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_Utilities</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc3_Interfaces">
+      <DefaultResolution>Tc3_Interfaces, 3.4.3.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc3_Interfaces</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc3_Module">
+      <DefaultResolution>Tc3_Module, 3.4.5.0 (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc3_Module</Namespace>
+    </PlaceholderReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PlaceholderResolution Include="AtmoAxis">
+      <Resolution>AtmoAxis, 1.1.20.0 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="AtmoAxisBase">
+      <Resolution>AtmoAxisBase, 1.0.13.1 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="AtmoDataStream">
+      <Resolution>AtmoDataStream, 1.0.2.0 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="AtmoDataStreamBase">
+      <Resolution>AtmoDataStreamBase, 1.0.1.0 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="AtmoIpDataStream">
+      <Resolution>AtmoIpDataStream, 1.0.3.1 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="AtmoIpPeripheralBase">
+      <Resolution>AtmoIpPeripheralBase, 1.2.16.0 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="NexeedEcJmcIHSV">
+      <Resolution>NexeedEcJmcIHSV, 2.0.0.0 (Thorsten Brach)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="NexeedIpAgilexNero">
+      <Resolution>NexeedIpAgilexNero, 1.0.0.0 (Thorsten Brach)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="NxBaseUtilities">
+      <Resolution>NxBaseUtilities, 1.0.1.0 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="OpconBase">
+      <Resolution>OpconBase, 1.0.102.0 (Robert Bosch GmbH - OpCon Platform Team)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="OpconBaseCommonDef">
+      <Resolution>OpconBaseCommonDef, 1.0.7.0 (Robert Bosch GmbH - OpCon Platform Team)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="OpconBaseSysDep">
+      <Resolution>OpconBaseSysDep, 1.0.8.0 (Robert Bosch GmbH - OpCon Platform Team)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="OpconFbpBase">
+      <Resolution>OpconFbpBase, 1.0.10.0 (Robert Bosch GmbH - OpCon Platform Team)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="OpconFbpEcBase">
+      <Resolution>OpconFbpEcBase, 1.0.63.0 (Bosch Group)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="OpconFileSysDep">
+      <Resolution>OpconFileSysDep, 1.0.6.0 (Robert Bosch GmbH - OpCon Platform Team)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="OpconSocketSysDep">
+      <Resolution>OpconSocketSysDep, 1.0.6.0 (Robert Bosch GmbH - OpCon Platform Team)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Standard">
+      <Resolution>Tc2_Standard, 3.4.5.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_EtherCAT">
+      <Resolution>Tc2_EtherCAT, 3.6.3.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_IoFunctions">
+      <Resolution>Tc2_IoFunctions, 3.4.5.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_Math">
+      <Resolution>Tc2_Math, 3.5.1.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_MC2">
+      <Resolution>Tc2_MC2, 3.3.70.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_Standard">
+      <Resolution>Tc2_Standard, 3.4.5.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_System">
+      <Resolution>Tc2_System, 3.9.1.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_TcpIp">
+      <Resolution>Tc2_TcpIp, 3.4.2.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc2_Utilities">
+      <Resolution>Tc2_Utilities, 3.9.2.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc3_Interfaces">
+      <Resolution>Tc3_Interfaces, 3.4.3.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="Tc3_Module">
+      <Resolution>Tc3_Module, 3.4.5.0 (Beckhoff Automation GmbH)</Resolution>
+    </PlaceholderResolution>
+  </ItemGroup>
+  <ItemGroup>
+    <SubObject Include="IpAgilexNero.CalibrateJoint" />
+    <SubObject Include="IpAgilexNero.ClearJointError" />
+    <SubObject Include="IpAgilexNero.ConnectArm" />
+    <SubObject Include="IpAgilexNero.Disable" />
+    <SubObject Include="IpAgilexNero.DisconnectArm" />
+    <SubObject Include="IpAgilexNero.Enable" />
+    <SubObject Include="IpAgilexNero.EStop" />
+    <SubObject Include="IpAgilexNero.Fk" />
+    <SubObject Include="IpAgilexNero.GetArmStatus" />
+    <SubObject Include="IpAgilexNero.GetCommandState" />
+    <SubObject Include="IpAgilexNero.GetConfig" />
+    <SubObject Include="IpAgilexNero.GetCpvAcc" />
+    <SubObject Include="IpAgilexNero.GetCpvCv" />
+    <SubObject Include="IpAgilexNero.GetCpvDcc" />
+    <SubObject Include="IpAgilexNero.GetCpvKi" />
+    <SubObject Include="IpAgilexNero.GetCpvKp" />
+    <SubObject Include="IpAgilexNero.GetCpvPos" />
+    <SubObject Include="IpAgilexNero.GetCpvPp" />
+    <SubObject Include="IpAgilexNero.GetCpvVel" />
+    <SubObject Include="IpAgilexNero.GetCrashProtectionRating" />
+    <SubObject Include="IpAgilexNero.GetDriverStates" />
+    <SubObject Include="IpAgilexNero.GetFirmware" />
+    <SubObject Include="IpAgilexNero.GetFlange2TcpPose" />
+    <SubObject Include="IpAgilexNero.GetFlangePose" />
+    <SubObject Include="IpAgilexNero.GetFlangeVelAccLimits" />
+    <SubObject Include="IpAgilexNero.GetFps" />
+    <SubObject Include="IpAgilexNero.GetJointAccLimits" />
+    <SubObject Include="IpAgilexNero.GetJointAngles" />
+    <SubObject Include="IpAgilexNero.GetJointAngleVelLimits" />
+    <SubObject Include="IpAgilexNero.GetJointEnableStatus" />
+    <SubObject Include="IpAgilexNero.GetJointsEnableStatusList" />
+    <SubObject Include="IpAgilexNero.GetLeaderJointAngles" />
+    <SubObject Include="IpAgilexNero.GetMotorStates" />
+    <SubObject Include="IpAgilexNero.GetTcp2FlangePose" />
+    <SubObject Include="IpAgilexNero.GetTcpPose" />
+    <SubObject Include="IpAgilexNero.GetVersion" />
+    <SubObject Include="IpAgilexNero.GripperCalibrate" />
+    <SubObject Include="IpAgilexNero.GripperDisable" />
+    <SubObject Include="IpAgilexNero.GripperGetCtrlStates" />
+    <SubObject Include="IpAgilexNero.GripperGetStatus" />
+    <SubObject Include="IpAgilexNero.GripperGetTeachingParam" />
+    <SubObject Include="IpAgilexNero.GripperMoveDeg" />
+    <SubObject Include="IpAgilexNero.GripperMoveM" />
+    <SubObject Include="IpAgilexNero.GripperSetTeachingParam" />
+    <SubObject Include="IpAgilexNero.InitCom" />
+    <SubObject Include="IpAgilexNero.InitEffector" />
+    <SubObject Include="IpAgilexNero.IsOk" />
+    <SubObject Include="IpAgilexNero.MoveC" />
+    <SubObject Include="IpAgilexNero.MoveCpvPos" />
+    <SubObject Include="IpAgilexNero.MoveCpvVel" />
+    <SubObject Include="IpAgilexNero.MoveJ" />
+    <SubObject Include="IpAgilexNero.MoveJs" />
+    <SubObject Include="IpAgilexNero.MoveL" />
+    <SubObject Include="IpAgilexNero.MoveMit" />
+    <SubObject Include="IpAgilexNero.MoveP" />
+    <SubObject Include="IpAgilexNero.OutImm" />
+    <SubObject Include="IpAgilexNero.OutImm.Get" />
+    <SubObject Include="IpAgilexNero.ParImm" />
+    <SubObject Include="IpAgilexNero.ParImm.Get" />
+    <SubObject Include="IpAgilexNero.ParImm.Set" />
+    <SubObject Include="IpAgilexNero.Reset" />
+    <SubObject Include="IpAgilexNero.ResetPeripheral" />
+    <SubObject Include="IpAgilexNero.Revo2GetFingerCurrent" />
+    <SubObject Include="IpAgilexNero.Revo2GetFingerPos" />
+    <SubObject Include="IpAgilexNero.Revo2GetFingerSpd" />
+    <SubObject Include="IpAgilexNero.Revo2GetHandStatus" />
+    <SubObject Include="IpAgilexNero.Revo2PositionCtrl" />
+    <SubObject Include="IpAgilexNero.Revo2PositionTimeCtrl" />
+    <SubObject Include="IpAgilexNero.SetAutoMotionMode" />
+    <SubObject Include="IpAgilexNero.SetCpvAcc" />
+    <SubObject Include="IpAgilexNero.SetCpvCv" />
+    <SubObject Include="IpAgilexNero.SetCpvDcc" />
+    <SubObject Include="IpAgilexNero.SetCpvKi" />
+    <SubObject Include="IpAgilexNero.SetCpvKp" />
+    <SubObject Include="IpAgilexNero.SetCpvPp" />
+    <SubObject Include="IpAgilexNero.SetCrashProtectionRating" />
+    <SubObject Include="IpAgilexNero.SetDeviceErrorDint" />
+    <SubObject Include="IpAgilexNero.SetFlangeVelAccLimits" />
+    <SubObject Include="IpAgilexNero.SetFollowerMode" />
+    <SubObject Include="IpAgilexNero.SetJointAccLimits" />
+    <SubObject Include="IpAgilexNero.SetJointAngleVelLimits" />
+    <SubObject Include="IpAgilexNero.SetJointLimitsEnabled" />
+    <SubObject Include="IpAgilexNero.SetLeaderMode" />
+    <SubObject Include="IpAgilexNero.SetMotionMode" />
+    <SubObject Include="IpAgilexNero.SetNormalMode" />
+    <SubObject Include="IpAgilexNero.SetSpeedPercent" />
+    <SubObject Include="IpAgilexNero.SetTcpOffset" />
+    <SubObject Include="IpAgilexNero.UpdateInputs" />
+    <SubObject Include="IpAgilexNero.WaitMotionDone" />
+    <SubObject Include="IpAgilexNeroTask.CheckAllDataReceived" />
+    <SubObject Include="IpAgilexNeroTask.CreateSendData" />
+    <SubObject Include="IpAgilexNeroTask.ParseRecvData" />
+    <SubObject Include="IpAgilexNeroTask.SetDeviceErrorDint" />
+    <SubObject Include="IpAgilexNeroTask.StrAppendKv" />
+  </ItemGroup>
+  <ProjectExtensions>
+    <PlcProjectOptions>
+      <XmlArchive>
+        <Data>
+          <o xml:space="preserve" t="OptionKey">
+      <v n="Name">"&lt;ProjectRoot&gt;"</v>
+      <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
+        <v>{192FAD59-8248-4824-A8DE-9177C94C195A}</v>
+        <o>
+          <v n="Name">"{192FAD59-8248-4824-A8DE-9177C94C195A}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{246001F4-279D-43AC-B241-948EB31120E1}</v>
+        <o>
+          <v n="Name">"{246001F4-279D-43AC-B241-948EB31120E1}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{29BD8D0C-3586-4548-BB48-497B9A01693F}</v>
+        <o>
+          <v n="Name">"{29BD8D0C-3586-4548-BB48-497B9A01693F}"</v>
+          <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
+            <v>NamingConventions</v>
+            <o>
+              <v n="Name">"NamingConventions"</v>
+              <d n="SubKeys" t="Hashtable" />
+              <d n="Values" t="Hashtable" />
+            </o>
+            <v>Rules</v>
+            <o>
+              <v n="Name">"Rules"</v>
+              <d n="SubKeys" t="Hashtable" />
+              <d n="Values" t="Hashtable" />
+            </o>
+          </d>
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{40450F57-0AA3-4216-96F3-5444ECB29763}</v>
+        <o>
+          <v n="Name">"{40450F57-0AA3-4216-96F3-5444ECB29763}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="String">
+            <v>ActiveVisuProfile</v>
+            <v>IR0whWr8bwfwBwAAiD2qpQAAAABVAgAA37x72QAAAAABAAAAAAAAAAEaUwB5AHMAdABlAG0ALgBTAHQAcgBpAG4AZwACTHsAZgA5ADUAYgBiADQAMgA2AC0ANQA1ADIANAAtADQAYgA0ADUALQA5ADQAMAAwAC0AZgBiADAAZgAyAGUANwA3AGUANQAxAGIAfQADCE4AYQBtAGUABDBUAHcAaQBuAEMAQQBUACAAMwAuADEAIABCAHUAaQBsAGQAIAA0ADAAMgA0AC4ANwAFFlAAcgBvAGYAaQBsAGUARABhAHQAYQAGTHsAMQA2AGUANQA1AGIANgAwAC0ANwAwADQAMwAtADQAYQA2ADMALQBiADYANQBiAC0ANgAxADQANwAxADMAOAA3ADgAZAA0ADIAfQAHEkwAaQBiAHIAYQByAGkAZQBzAAhMewAzAGIAZgBkADUANAA1ADkALQBiADAANwBmAC0ANABkADYAZQAtAGEAZQAxAGEALQBhADgAMwAzADUANgBhADUANQAxADQAMgB9AAlMewA5AGMAOQA1ADgAOQA2ADgALQAyAGMAOAA1AC0ANAAxAGIAYgAtADgAOAA3ADEALQA4ADkANQBmAGYAMQBmAGUAZABlADEAYQB9AAoOVgBlAHIAcwBpAG8AbgALBmkAbgB0AAwKVQBzAGEAZwBlAA0KVABpAHQAbABlAA4aVgBpAHMAdQBFAGwAZQBtAE0AZQB0AGUAcgAPDkMAbwBtAHAAYQBuAHkAEAxTAHkAcwB0AGUAbQARElYAaQBzAHUARQBsAGUAbQBzABIwVgBpAHMAdQBFAGwAZQBtAHMAUwBwAGUAYwBpAGEAbABDAG8AbgB0AHIAbwBsAHMAEyhWAGkAcwB1AEUAbABlAG0AcwBXAGkAbgBDAG8AbgB0AHIAbwBsAHMAFCRWAGkAcwB1AEUAbABlAG0AVABlAHgAdABFAGQAaQB0AG8AcgAVIlYAaQBzAHUATgBhAHQAaQB2AGUAQwBvAG4AdAByAG8AbAAWFHYAaQBzAHUAaQBuAHAAdQB0AHMAFwxzAHkAcwB0AGUAbQAYGFYAaQBzAHUARQBsAGUAbQBCAGEAcwBlABkmRABlAHYAUABsAGEAYwBlAGgAbwBsAGQAZQByAHMAVQBzAGUAZAAaCGIAbwBvAGwAGyJQAGwAdQBnAGkAbgBDAG8AbgBzAHQAcgBhAGkAbgB0AHMAHEx7ADQAMwBkADUAMgBiAGMAZQAtADkANAAyAGMALQA0ADQAZAA3AC0AOQBlADkANAAtADEAYgBmAGQAZgAzADEAMABlADYAMwBjAH0AHRxBAHQATABlAGEAcwB0AFYAZQByAHMAaQBvAG4AHhRQAGwAdQBnAGkAbgBHAHUAaQBkAB8WUwB5AHMAdABlAG0ALgBHAHUAaQBkACBIYQBmAGMAZAA1ADQANAA2AC0ANAA5ADEANAAtADQAZgBlADcALQBiAGIANwA4AC0AOQBiAGYAZgBlAGIANwAwAGYAZAAxADcAIRRVAHAAZABhAHQAZQBJAG4AZgBvACJMewBiADAAMwAzADYANgBhADgALQBiADUAYwAwAC0ANABiADkAYQAtAGEAMAAwAGUALQBlAGIAOAA2ADAAMQAxADEAMAA0AGMAMwB9ACMOVQBwAGQAYQB0AGUAcwAkTHsAMQA4ADYAOABmAGYAYwA5AC0AZQA0AGYAYwAtADQANQAzADIALQBhAGMAMAA2AC0AMQBlADMAOQBiAGIANQA1ADcAYgA2ADkAfQAlTHsAYQA1AGIAZAA0ADgAYwAzAC0AMABkADEANwAtADQAMQBiADUALQBiADEANgA0AC0ANQBmAGMANgBhAGQAMgBiADkANgBiADcAfQAmFk8AYgBqAGUAYwB0AHMAVAB5AHAAZQAnVFUAcABkAGEAdABlAEwAYQBuAGcAdQBhAGcAZQBNAG8AZABlAGwARgBvAHIAQwBvAG4AdgBlAHIAdABpAGIAbABlAEwAaQBiAHIAYQByAGkAZQBzACgQTABpAGIAVABpAHQAbABlACkUTABpAGIAQwBvAG0AcABhAG4AeQAqHlUAcABkAGEAdABlAFAAcgBvAHYAaQBkAGUAcgBzACs4UwB5AHMAdABlAG0ALgBDAG8AbABsAGUAYwB0AGkAbwBuAHMALgBIAGEAcwBoAHQAYQBiAGwAZQAsEnYAaQBzAHUAZQBsAGUAbQBzAC1INgBjAGIAMQBjAGQAZQAxAC0AZAA1AGQAYwAtADQAYQAzAGIALQA5ADAANQA0AC0AMgAxAGYAYQA3ADUANgBhADMAZgBhADQALihJAG4AdABlAHIAZgBhAGMAZQBWAGUAcgBzAGkAbwBuAEkAbgBmAG8AL0x7AGMANgAxADEAZQA0ADAAMAAtADcAZgBiADkALQA0AGMAMwA1AC0AYgA5AGEAYwAtADQAZQAzADEANABiADUAOQA5ADYANAAzAH0AMBhNAGEAagBvAHIAVgBlAHIAcwBpAG8AbgAxGE0AaQBuAG8AcgBWAGUAcgBzAGkAbwBuADIMTABlAGcAYQBjAHkAMzBMAGEAbgBnAHUAYQBnAGUATQBvAGQAZQBsAFYAZQByAHMAaQBvAG4ASQBuAGYAbwA0MEwAbwBhAGQATABpAGIAcgBhAHIAaQBlAHMASQBuAHQAbwBQAHIAbwBqAGUAYwB0ADUaQwBvAG0AcABhAHQAaQBiAGkAbABpAHQAeQDQAAIaA9ADAS0E0AUGGgfQBwgaAUUHCQjQAAkaBEUKCwQDAAAABQAAAA0AAAAAAAAA0AwLrQIAAADQDQEtDtAPAS0Q0AAJGgRFCgsEAwAAAAUAAAANAAAAKAAAANAMC60BAAAA0A0BLRHQDwEtENAACRoERQoLBAMAAAAFAAAADQAAAAAAAADQDAutAgAAANANAS0S0A8BLRDQAAkaBEUKCwQDAAAABQAAAA0AAAAUAAAA0AwLrQIAAADQDQEtE9APAS0Q0AAJGgRFCgsEAwAAAAUAAAANAAAAAAAAANAMC60CAAAA0A0BLRTQDwEtENAACRoERQoLBAMAAAAFAAAADQAAAAAAAADQDAutAgAAANANAS0V0A8BLRDQAAkaBEUKCwQDAAAABQAAAA0AAAAAAAAA0AwLrQIAAADQDQEtFtAPAS0X0AAJGgRFCgsEAwAAAAUAAAANAAAAKAAAANAMC60EAAAA0A0BLRjQDwEtENAZGq0BRRscAdAAHBoCRR0LBAMAAAAFAAAADQAAAAAAAADQHh8tINAhIhoCRSMkAtAAJRoFRQoLBAMAAAADAAAAAAAAAAoAAADQJgutAAAAANADAS0n0CgBLRHQKQEtENAAJRoFRQoLBAMAAAADAAAAAAAAAAoAAADQJgutAQAAANADAS0n0CgBLRHQKQEtEJoqKwFFAAEC0AABLSzQAAEtF9AAHy0t0C4vGgPQMAutAQAAANAxC60XAAAA0DIarQDQMy8aA9AwC60CAAAA0DELrQMAAADQMhqtANA0Gq0A0DUarQA=</v>
+          </d>
+        </o>
+        <v>{535658C0-5AF5-460d-99A4-BFFB984A829A}</v>
+        <o>
+          <v n="Name">"{535658C0-5AF5-460d-99A4-BFFB984A829A}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String">
+            <v>EnableBreakpointLogging</v>
+            <v>false</v>
+            <v>VersionConstraint</v>
+            <o t="ExactVersionConstraintToSave">
+              <v n="TheVersion">"3.1.4024.0"</v>
+            </o>
+          </d>
+        </o>
+        <v>{8A0FB252-96EB-4DCC-A5B4-B4804D05E2D6}</v>
+        <o>
+          <v n="Name">"{8A0FB252-96EB-4DCC-A5B4-B4804D05E2D6}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="Boolean">
+            <v>WriteLineIDs</v>
+            <v>True</v>
+          </d>
+        </o>
+        <v>{8F99A816-E488-41E4-9FA3-846536012284}</v>
+        <o>
+          <v n="Name">"{8F99A816-E488-41E4-9FA3-846536012284}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{E709B08B-B6E4-4966-8EED-D793A13114C6}</v>
+        <o>
+          <v n="Name">"{E709B08B-B6E4-4966-8EED-D793A13114C6}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="Boolean">
+            <v>EnableBreakpointLogging</v>
+            <v>False</v>
+          </d>
+        </o>
+        <v>{eeeeeeee-3909-4298-8022-501ac3238667}</v>
+        <o>
+          <v n="Name">"{eeeeeeee-3909-4298-8022-501ac3238667}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+        <v>{F66C7017-BDD8-4114-926C-81D6D687E35F}</v>
+        <o>
+          <v n="Name">"{F66C7017-BDD8-4114-926C-81D6D687E35F}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="Boolean">
+            <v>CalcActiveTransOnly</v>
+            <v>True</v>
+            <v>FlagDeclareCurrentStep</v>
+            <v>False</v>
+            <v>FlagDeclareEnableLimit</v>
+            <v>False</v>
+            <v>FlagDeclareError</v>
+            <v>False</v>
+            <v>FlagDeclareErrorPOU</v>
+            <v>False</v>
+            <v>FlagDeclareErrorStep</v>
+            <v>False</v>
+            <v>FlagDeclareInit</v>
+            <v>False</v>
+            <v>FlagDeclarePause</v>
+            <v>False</v>
+            <v>FlagDeclareQuitError</v>
+            <v>False</v>
+            <v>FlagDeclareReset</v>
+            <v>False</v>
+            <v>FlagDeclareSFCErrorAnalyzation</v>
+            <v>False</v>
+            <v>FlagDeclareSFCErrorAnalyzationTable</v>
+            <v>False</v>
+            <v>FlagDeclareTip</v>
+            <v>False</v>
+            <v>FlagDeclareTipMode</v>
+            <v>False</v>
+            <v>FlagDeclareTrans</v>
+            <v>False</v>
+            <v>FlagUseCurrentStep</v>
+            <v>True</v>
+            <v>FlagUseEnableLimit</v>
+            <v>False</v>
+            <v>FlagUseError</v>
+            <v>False</v>
+            <v>FlagUseErrorPOU</v>
+            <v>False</v>
+            <v>FlagUseErrorStep</v>
+            <v>False</v>
+            <v>FlagUseInit</v>
+            <v>True</v>
+            <v>FlagUsePause</v>
+            <v>True</v>
+            <v>FlagUseQuitError</v>
+            <v>False</v>
+            <v>FlagUseReset</v>
+            <v>False</v>
+            <v>FlagUseSFCErrorAnalyzation</v>
+            <v>False</v>
+            <v>FlagUseSFCErrorAnalyzationTable</v>
+            <v>False</v>
+            <v>FlagUseTip</v>
+            <v>False</v>
+            <v>FlagUseTipMode</v>
+            <v>False</v>
+            <v>FlagUseTrans</v>
+            <v>False</v>
+          </d>
+        </o>
+      </d>
+      <d n="Values" t="Hashtable" />
+    </o>
+        </Data>
+        <TypeList>
+          <Type n="Boolean">System.Boolean</Type>
+          <Type n="ExactVersionConstraintToSave">{f9079115-a4ba-4f30-bf7c-9e76613146fc}</Type>
+          <Type n="Hashtable">System.Collections.Hashtable</Type>
+          <Type n="OptionKey">{54dd0eac-a6d8-46f2-8c27-2f43c7e49861}</Type>
+          <Type n="String">System.String</Type>
+        </TypeList>
+      </XmlArchive>
+    </PlcProjectOptions>
+  </ProjectExtensions>
+</Project>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+		<!-- profile definition OpconPublicEventList -->
+		<Structure name="OpconEvent">
+			<Item name="InstanceId" varType="23"/>
+			<Item name="ObjectId" varType="17" exportMembers="false" minLim_Dim1="1" maxLim_Dim1="16"/>
+			<Item name="Number" varType="22"/>
+			<Item name="Class" enumRef="OpconEventClass"/>
+			<Item name="StdFlags" varType="23">
+				<Properties>
+					<Property name="ExcludeFromHmi" value="True"/>
+          <Property name="UseInHmi" value="False"/>
+				</Properties>
+			</Item>
+			<Item name="UserFlags" varType="23">
+				<Properties>
+					<Property name="ExcludeFromHmi" value="True"/>
+          <Property name="UseInHmi" value="False"/>
+				</Properties>
+			</Item>
+			<Item name="AddText" varType="8"/>
+			<Item name="EntryOrder" varType="23"/>
+			<Item name="DtEntry" varType="7"/>
+			<Item name="DtClear" varType="7">
+				<Properties>
+					<Property name="ExcludeFromHmi" value="True"/>
+          <Property name="UseInHmi" value="False"/>
+				</Properties>
+			</Item>
+		</Structure>
+	</TypesDef>
+</OpconStdDefinition>

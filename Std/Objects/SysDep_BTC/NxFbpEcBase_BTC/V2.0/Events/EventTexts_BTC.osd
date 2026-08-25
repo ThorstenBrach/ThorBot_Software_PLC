@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpconStdDefinition def="1.0">
+	<EventTextsDef def="1.0">
+		<TypeDef refId="A467FFE8-013E-11E1-8619-000423132FC8">
+			<!-- ******************************************************************* -->
+			<!-- Master errors                                                       -->
+			<!-- ******************************************************************* -->
+			<EventText id="1">
+				<Text lcid="1031" value="I/O sind nach Verbindungsfehler verriegelt (I/O-Reset wird benötigt)."/>
+				<Text lcid="1033" value="I/O locked after link error (I/O reset is required)."/>
+				<Text lcid="1038" value="I/O zárolás kapcsolat hiba miatt (I/O reszet szükséges)."/>
+				<Text lcid="1029" value="I/O jsou zamčeny po chybě spojení (je vyžadován I/O reset)."/>
+				<Text lcid="1036" value="E/S sont verrouillées après erreur de connexion (une réinitialisation E/S est nécessaire)."/>
+				<Text lcid="2074" value="U/I je blokiran nakon greške pri povezivanju (potrebno je resetovanje U/I)."/>
+				<Text lcid="2052" value="I/O 在连接错误后被锁定（需要 I/O 复位）。 " />
+			</EventText>
+			<EventText id="2">
+				<Text lcid="1031" value="Out of send resources (I/O Reset-wird benötigt)."/>
+				<Text lcid="1033" value="Out of send resources (I/O reset required)."/>
+				<Text lcid="1038" value="Elfogyott küldési erőforrás (I/O reszet szükséges)."/>
+				<Text lcid="1029" value="Chybějící zdroje pro odeslání (je vyžadován I/O reset)"/>
+				<Text lcid="1036" value="Out of send resources (ressources Out of send) (I/O Reset est nécessaire)."/>
+				<Text lcid="2074" value="Svi resursi za slanje su zauzeti (potrebno je resetovanje U/I)."/>
+				<Text lcid="2052" value="发送资源不足（需要 I/O 复位）。 " />
+			</EventText>
+			<EventText id="3">
+				<Text lcid="1031" value="Watchdog ist abgelaufen."/>
+				<Text lcid="1033" value="Watchdog triggered."/>
+				<Text lcid="1038" value="Watchdog triggerelve."/>
+				<Text lcid="1029" value="Byl spuštěn Watchdog."/>
+				<Text lcid="1036" value="Watchdog a expiré."/>
+				<Text lcid="2074" value="Istekao je nadzorni tajmer."/>
+				<Text lcid="2052" value="看门狗已过期 " />
+			</EventText>
+			<EventText id="4">
+				<Text lcid="1031" value="Ethernet-Treiber (Miniport) nicht gefunden. Bitte Konfiguration überprüfen."/>
+				<Text lcid="1033" value="Ethernet driver (miniport) not found. Please check configuration."/>
+				<Text lcid="1038" value="Ethernet driver (miniport) nem található. Ellenőrizze a konfigurációt."/>
+				<Text lcid="1029" value="Ethernet driver (Miniport) nebyl nalezen. Prosím zkontrolujte konfiguraci."/>
+				<Text lcid="1036" value="Driver Ethernet (Miniport) non trouvé. Veuillez vérifier la configuration."/>
+				<Text lcid="2074" value="Ethernet upravljački program (Miniport) nije pronađen. Proverite konfiguraciju."/>
+				<Text lcid="2052" value="找不到以太网驱动程序（微型端口）。 请检查配置。 " />
+			</EventText>
+			<EventText id="5">
+				<Text lcid="1031" value="CRC-Prüfung ist durch die Konfiguration ausgeschaltet (EtherCAT/Advanced Settings/Master Settings/Log CRC Counters)."/>
+				<Text lcid="1033" value="CRC check is disabled by configuration (EtherCAT/Advanced Settings/Master Settings/Log CRC Counters)."/>
+				<Text lcid="1038" value="CRC ellenőrzés konfigurációból tiltva van (EtherCAT/Advanced Settings/Master Settings/Log CRC Counters)."/>
+				<Text lcid="1029" value="CRC součet je vypnutý v konfiguraci  (EtherCAT/Advanced Settings/Master Settings/Log CRC Counters)."/>
+				<Text lcid="1036" value="Le contrôle CRC est déconnecté par la configuration (EtherCAT/Paramètres avancés/Paramètres maître/Journal compteurs CRC)."/>
+				<Text lcid="2074" value="CRC provera je isključena konfiguracijom (EtherCAT/Advanced Settings/Master Settings/Log CRC Counters)."/>
+				<Text lcid="2052" value="通过配置（EtherCAT / 高级设置 / 主设置 / 记录 CRC 计数器）关闭 CRC 检查。 " />
+			</EventText>
+			<EventText id="6">
+				<Text lcid="1031" value="Die Anzahl der EtherCAT Master Instanzen überschreitet OCEC_MAX_MASTER. Bitte Bibliotheksparameter OpconEcParam.OCEC_MAX_MASTER in OpconFbpEcBase anpassen."/>
+				<Text lcid="1033" value="The count of EtherCAT master instances exceeds OCEC_MAX_MASTER. Please adjust the library parameter OpconEcParam.OCEC_MAX_MASTER in OpconFbpEcBase."/>
+				<Text lcid="2052" value="EtherCAT 主站实例数超过 OCEC_MAX_MASTER。 请在 OpconFbpEcBase 中调整库参数 OpconEcParam.OCEC_MAX_MASTER。 " />
+			</EventText>
+		</TypeDef>
+	</EventTextsDef>
+</OpconStdDefinition>

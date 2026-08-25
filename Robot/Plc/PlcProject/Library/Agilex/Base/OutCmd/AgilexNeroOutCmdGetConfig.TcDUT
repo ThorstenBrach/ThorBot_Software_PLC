@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="AgilexNeroOutCmdGetConfig" Id="{dec29d98-39ca-4d44-9bcc-441cea9045d7}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE AgilexNeroOutCmdGetConfig :
+STRUCT
+  /// Interface name
+  CanInterface        : STRING(64);
+  /// Channel value
+  Channel             : STRING(32);
+  /// Firmware selection
+  Firmware            : STRING(32);
+  /// Connection state
+  Connected           : BOOL;
+  /// Simulation flag
+  Simulation          : BOOL;
+  /// Effector name
+  Effector            : STRING(32);
+  /// Writable interface flag
+  Writable_Interface  : BOOL;
+  /// Writable channel flag
+  Writable_Channel    : BOOL;
+  /// Writable server port flag
+  Writable_ServerPort : BOOL;
+  /// Writable simulation flag
+  Writable_Simulation : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

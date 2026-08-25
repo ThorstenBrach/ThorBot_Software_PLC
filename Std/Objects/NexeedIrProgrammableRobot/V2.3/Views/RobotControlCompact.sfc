@@ -1,0 +1,37 @@
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;VisiWinNET.Forms.GraphicLayer;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" BackColor="223, 223, 224" Size="880, 516" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Components>
+      <LineShape wfml:ID="LineShape1" LineColor="168, 175, 181" StartPoint="0, 56" EndPoint="880, 56" />
+      <LineShape wfml:ID="LineShape2" LineColor="168, 175, 181" StartPoint="0, 0" EndPoint="0, 528" />
+      <LineShape wfml:ID="LineShape3" LineColor="168, 175, 181" StartPoint="0, 527" EndPoint="880, 527" />
+    </property.Components>
+    <property.Controls>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompactBase" Location="1, 64" Size="880, 450" TabIndex="2369" />
+      <Mod_EnumDisplay wfml:ID="Mod_EnumDisplay1" ForeColor="Black" EnumName="ProgrammableRobotRobotControlControlType" Font="Bosch Sans Bold, 14pt" Location="64, 0" Size="321, 56" TabIndex="2368">
+        <property.VWItem Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.ActiveControlType" />
+        <property.Border Style="None" />
+      </Mod_EnumDisplay>
+      <Mod_Button wfml:ID="Mod_Button7" BoschStyleBackColor="LightGray" ButtonStyle="Standard" BackColorOn="168, 175, 181" ImageOn="@SFCRes:Mod_Button7.ImageOn" Image="@SFCRes:Mod_Button7.Image" BackColor="168, 175, 181" Location="0, 0" Size="56, 56" TabIndex="2365">
+        <property.VWItemMonitor Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControlViewIsExpanded" />
+        <property.Border Style="UserDef" Width="0" />
+        <property.Events>
+          <InputControlEventAgent Event="Click">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.SwitchRobotControlWindowSize" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_Button>
+      <ShapeContainer wfml:ID="ShapeContainer1" Location="0, 0" Size="880, 528">
+        <property.Shapes>
+          <wfml:var Name="LineShape3" />
+          <wfml:var Name="LineShape2" />
+          <wfml:var Name="LineShape1" />
+        </property.Shapes>
+      </ShapeContainer>
+    </property.Controls>
+  </SmartControl>
+</wfml>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="WaveShareBoardOutCmdWriteGoalSpeed" Id="{81be98d5-0f66-4742-9596-79ee72008291}">
+    <Declaration><![CDATA[////<OES_INFO Mode="OverwriteAll" />
+TYPE WaveShareBoardOutCmdWriteGoalSpeed :
+STRUCT
+  /// ServoID
+  ServoID : INT;
+  /// Result
+  Result  : WaveShareBoardCmdResult;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

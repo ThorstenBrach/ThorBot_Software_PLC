@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="AgvExtension" Id="{294a0de5-3ba2-402f-bf40-774c932c6ea3}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Extension for AgvUnit
+FUNCTION_BLOCK AgvExtension EXTENDS OpconCmdHandlerExtension
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  ExecDrivesOff     : BOOL;
+  ExecDrivesSpeedOn : BOOL;
+END_VAR
+VAR_OUTPUT
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseDrivesOff      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningDrivesOff      : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeDrivesOff     : TIME;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ReleaseDrivesSpeedOn  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  RunningDrivesSpeedOn  : BOOL;
+  {attribute 'OPC.UA.DA.Access' := '1'}
+  ExecTimeDrivesSpeedOn : TIME;
+END_VAR
+VAR
+  MainSlider    : DINT;
+  MainSliderTmp : DINT;
+  ButtonApply   : BOOL;
+  ButtonStop    : BOOL;
+  Acc           : LREAL;
+  Speed         : LREAL;
+  Dec           : LREAL;
+END_VAR
+////<END_OES_CODE>}}}
+////<OES_CODE MergeId="LocalVars">{{{
+VAR
+  /// Rising edge of any manual function of this unit
+  {attribute 'OPC.UA.DA' := '0'}
+  _manStartR : R_TRIG;
+  /// Reference to unit of this extension
+  {attribute 'OPC.UA.DA' := '0'}
+  _rUnit     : REFERENCE TO AgvUnit;
+  /// Stepping variable for case chain of manual functions
+  {attribute 'OPC.UA.DA' := '0'}
+  _step      : DWORD;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="ManDrivesOff" Id="{f720d31c-1aac-485c-94da-aa155f0f2e9b}">
+      <Declaration><![CDATA[/// Manual function DrivesOff sequence
+METHOD PROTECTED ManDrivesOff : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManDrivesOff := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := AgvCmd.DRIVES_OFF;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimeDrivesOff := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute  := FALSE;
+      _step           := 0;
+      ManDrivesOff    := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ManDrivesSpeedOn" Id="{e5ac6449-ec5b-452a-b924-9e805b51205a}">
+      <Declaration><![CDATA[/// Manual function DrivesSpeedOn sequence
+METHOD PROTECTED ManDrivesSpeedOn : DINT
+////<OES_INFO Mode="Template" />
+VAR_INPUT
+  // Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ManDrivesSpeedOn := RUNNING;
+
+// Sequence for the manual function
+CASE _step
+OF
+  0: // Start command
+    _rUnit.Command := AgvCmd.DRIVES_SPEED_ON;
+    _rUnit.Execute := TRUE;
+    _manStartTime  := TIME();
+    _step          := _step + 1;
+
+    
+  1: // Wait until finished
+    ExecTimeDrivesSpeedOn := TIME() - _manStartTime;
+    IF( _rUnit.ExecState <> OpconExecState.RUNNING )
+    THEN
+      _rUnit.Execute      := FALSE;
+      _step               := 0;
+      ManDrivesSpeedOn    := OK;
+    END_IF
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnCall" Id="{355a861f-719a-44e3-ad9a-ba2192692b14}">
+      <Declaration><![CDATA[/// Cyclic actions
+METHOD PROTECTED OnCall
+////<OES_INFO Mode="Merge" Areas="2/2" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Reference to corresponding unit
+  pUnit            : POINTER TO OpconUnit;
+  /// Manual movements are activated
+  CommonManRelease : BOOL;
+  /// Token of currently active extension
+  ActiveToken      : BYTE;
+  /// An online change happend in the application
+  OnlineChange     : BOOL;
+END_VAR
+VAR
+  /// Help pointer to convert anonymous unit pointer to typed reference
+  _pHelper : POINTER TO AgvUnit;
+  /// Internal return value
+  _retInt  : DINT;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="CallBase">{{{
+// Create specific type reference out of anonymous unit pointer
+_pHelper  := pUnit;
+_rUnit REF= _pHelper^;
+
+// Call base method
+SUPER^.OnCall(pUnit, CommonManRelease, ActiveToken, OnlineChange);
+////<END_OES_CODE>}}}
+
+// Place any application code here that shall be executed with every cycle of this extension
+// (note: the extension might not be called every PLC cycle!)
+;
+Drive_L.Extension.HmiIn.ParCmd.Speed :=  -1 * GameController.State.Y * 1000;
+Drive_R.Extension.HmiIn.ParCmd.Speed :=  GameController.State.Rz * 1000;
+
+Drive_L.Extension.ParImm.Speed := -1 * GameController.State.Y * 1000;
+Drive_R.Extension.ParImm.Speed := GameController.State.Rz * 1000;
+
+Drive_L.Unit.ParImm.Speed := -1 *  GameController.State.Y * 1000;
+Drive_R.Unit.ParImm.Speed := GameController.State.Rz * 1000;
+
+
+
+IF ( MainSlider <> MainSliderTmp )
+THEN
+  MainSliderTmp                    := MainSlider;
+  Drive_L.Extension.HmiIn.Override := MainSlider;
+  Drive_R.Extension.HmiIn.Override := MainSlider;
+END_IF
+
+IF ( ButtonApply )
+THEN
+  ButtonApply := FALSE;
+
+  Drive_R.Unit.Command      := AxisCmd.POS_SETVELO;
+  Drive_R.Unit.ParCmd.Acc   := Acc;
+  Drive_R.Unit.ParCmd.Speed := Speed;
+  Drive_R.Unit.ParCmd.Dec   := Dec;  
+  Drive_R.Unit.Execute      := TRUE;
+
+
+  Drive_L.Unit.Command      := AxisCmd.POS_SETVELO;
+  Drive_L.Unit.ParCmd.Acc   := Acc;
+  Drive_L.Unit.ParCmd.Speed := -1 * Speed;
+  Drive_L.Unit.ParCmd.Dec   := Dec;  
+  Drive_L.Unit.Execute      := TRUE;
+END_IF
+
+
+IF ( ButtonStop )
+THEN
+  ButtonStop := FALSE;
+  
+  Drive_R.Unit.ParImm.ExitMode := TRUE;
+  Drive_R.Unit.ParImm.Speed    := 0;
+  Drive_R.Unit.Execute         := FALSE;
+
+  Drive_L.Unit.ParImm.ExitMode := TRUE;  
+  Drive_L.Unit.ParImm.Speed    := 0;  
+  Drive_L.Unit.Execute         := FALSE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManFinish" Id="{a9f38137-c6ed-43f5-adfc-56755bf05852}">
+      <Declaration><![CDATA[/// Finish manual functions
+METHOD PROTECTED OnManFinish
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="ResetFlags">{{{
+_onManFinish := OK;
+
+// Call base
+SUPER^.OnManFinish();
+
+// Reset active flags
+RunningDrivesOff     := FALSE;
+RunningDrivesSpeedOn := FALSE;
+
+// Reset Exec if state delay elapsed
+IF( NOT _stdUnitExtData.ManStateDelayActive )
+THEN
+  ExecDrivesOff     := FALSE;
+  ExecDrivesSpeedOn := FALSE;
+END_IF
+
+// Wait Exec of all functions is reset by external application
+IF( ExecDrivesOff     ) OR
+  ( ExecDrivesSpeedOn )
+THEN
+  _onManFinish := RUNNING;
+END_IF
+////<END_OES_CODE>}}}
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRelease" Id="{a9d72724-3775-40fc-9576-b89809a317f8}">
+      <Declaration><![CDATA[/// Release conditions for manual functions of Agv
+METHOD PROTECTED OnManRelease
+////<OES_INFO Mode="Merge" Areas="1/1" />
+////<OES_CODE MergeId="Declaration">{{{
+VAR_INPUT
+  /// Common release condition for this extension (set by mode handler)
+  CommonManRelease : BOOL;
+END_VAR
+////<END_OES_CODE>}}}
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Set the release conditions for each manual function here and
+// return if they are fulfilled (TRUE) or not (FALSE)
+
+// Release condition for manual function "DrivesOff"
+ReleaseDrivesOff :=     CommonManRelease AND // manual functions generally allowed
+                        TRUE;               // add your conditions here
+
+// Release condition for manual function "DrivesSpeedOn"
+ReleaseDrivesSpeedOn := CommonManRelease AND // manual functions generally allowed
+                        TRUE;               // add your conditions here]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManRun" Id="{f6a9ded4-9ae2-41d7-9144-bd3c018b9328}">
+      <Declaration><![CDATA[/// Run manual functions
+METHOD PROTECTED OnManRun : DINT
+////<OES_INFO Mode="OverwriteAll" />
+VAR_INPUT
+  /// Corresponding unit was cancelled
+  Cancel : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnManRun := SUPER^.OnManRun(Cancel);
+
+// Handle cancel or lost connection to external application
+IF( Cancel                           ) OR
+  ( _stdUnitExtData.RemoteCallerLost )
+THEN
+  ExecDrivesOff     := FALSE;
+  ExecDrivesSpeedOn := FALSE;
+END_IF
+
+// Call manual function "DrivesOff"
+IF( RunningDrivesOff )
+THEN
+  OnManRun := ManDrivesOff(Cancel);
+END_IF
+
+// Call manual function "DrivesSpeedOn"
+IF( RunningDrivesSpeedOn )
+THEN
+  OnManRun := ManDrivesSpeedOn(Cancel);
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnManStart" Id="{85e40387-cb38-4351-bc73-08a6be33df75}">
+      <Declaration><![CDATA[/// Start manual functions
+METHOD PROTECTED OnManStart : DINT
+////<OES_INFO Mode="Merge" Areas="1/1" />]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[////<OES_CODE MergeId="Start manual functions">{{{
+OnManStart := RUNNING;
+
+// Start manual function "DrivesOff"
+IF( ExecDrivesOff        ) AND
+  ( ReleaseDrivesOff     )
+THEN
+  RunningDrivesOff     := TRUE;
+  OnManStart           := OK;
+END_IF
+
+// Start manual function "DrivesSpeedOn"
+IF( ExecDrivesSpeedOn    ) AND
+  ( ReleaseDrivesSpeedOn )
+THEN
+  RunningDrivesSpeedOn := TRUE;
+  OnManStart           := OK;
+END_IF
+////<END_OES_CODE>}}}
+
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

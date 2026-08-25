@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="IpAgilexNeroParCmdInitCom" Id="{71d0d0bd-a7fb-46d4-b9e8-551b62f732a8}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE IpAgilexNeroParCmdInitCom :
+STRUCT
+  /// Interface name
+  CanInterface   : STRING(64);
+  /// Channel value
+  Channel        : STRING(32);
+  /// Logging enabled flag
+  LoggingEnabled : BOOL;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

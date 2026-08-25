@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="StrToUpper" Id="{7d6888b4-ea5e-42e9-a9a8-41eaa6119acd}" SpecialFunc="None">
+    <Declaration><![CDATA[/// Returns the given string in upper case
+FUNCTION StrToUpper : STRING(255)
+VAR_INPUT
+  /// content string
+  Str      : STRING(255);
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[Str := StrReplace(Str,'a','A');
+Str := StrReplace(Str,'b','B');
+Str := StrReplace(Str,'c','C');
+Str := StrReplace(Str,'d','D');
+Str := StrReplace(Str,'e','E');
+Str := StrReplace(Str,'f','F');
+Str := StrReplace(Str,'g','G');
+Str := StrReplace(Str,'h','H');
+Str := StrReplace(Str,'i','I');
+Str := StrReplace(Str,'j','J');
+Str := StrReplace(Str,'k','K');
+Str := StrReplace(Str,'l','L');
+Str := StrReplace(Str,'m','M');
+Str := StrReplace(Str,'n','N');
+Str := StrReplace(Str,'o','O');
+Str := StrReplace(Str,'p','P');
+Str := StrReplace(Str,'q','Q');
+Str := StrReplace(Str,'r','R');
+Str := StrReplace(Str,'s','S');
+Str := StrReplace(Str,'t','T');
+Str := StrReplace(Str,'u','U');
+Str := StrReplace(Str,'v','V');
+Str := StrReplace(Str,'w','W');
+Str := StrReplace(Str,'x','X');
+Str := StrReplace(Str,'y','Y');
+Str := StrReplace(Str,'z','Z');
+
+StrToUpper := Str;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

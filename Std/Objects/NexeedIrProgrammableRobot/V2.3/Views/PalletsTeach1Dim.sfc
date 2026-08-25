@@ -1,0 +1,196 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Switch wfml:ID="Mod_Switch1" UnitDisabled="False" TextAlign="MiddleLeft" Location="20, 274" Size="218, 32" TabIndex="3012">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.OpenAndSetOffsetFunction" />
+        <property.LocalizedText TextPrefix="OffsetFunction" TextGroup="ProgrammableRobot" Text="OffsetFunction" TextOn="OffsetFunction" />
+      </Mod_Switch>
+      <Mod_Button wfml:ID="Mod_Button7" ImageAndTextAligned="True" ImageBorderPadding="16" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button7.Image" TextAlign="MiddleLeft" Location="280, 456" Size="184, 56" TabIndex="2409">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.TakeCurrentPosition" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControlViewIsExpanded" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.LocalizedText TextPrefix="Overwrite" TextGroup="ProgrammableRobot" Text="Overwrite" TextOn="Overwrite" />
+      </Mod_Button>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompact" Location="300, 0" Size="880, 528" TabIndex="2410">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PropertyLeftValueOfHostedRobotControlWindow" PropertyName="Left" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Regular, 12pt" Location="62, 330" Size="231, 32" TabIndex="2480">
+        <property.LocalizedText TextPrefix="PalletPointX" TextGroup="ProgrammableRobot" Text="PalletPointX" TextOn="PalletPointX" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint2Selected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Bold, 12pt" Location="19, 330" Size="35, 32" TabIndex="2479">
+        <property.LocalizedText Text="PX " />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint2Selected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label7" Font="Bosch Sans Regular, 12pt" Location="62, 330" Size="231, 32" TabIndex="2478">
+        <property.LocalizedText TextPrefix="PalletPointOrigin" TextGroup="ProgrammableRobot" Text="PalletPointOrigin" TextOn="PalletPointOrigin" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint1Selected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label8" Font="Bosch Sans Regular, 12pt" Location="53, 330" Size="17, 32" TabIndex="2477">
+        <property.LocalizedText Text="|" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label9" Font="Bosch Sans Bold, 12pt" Location="19, 330" Size="35, 32" TabIndex="2476">
+        <property.LocalizedText Text="PO " />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint1Selected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Bold, 12pt" Location="20, 310" Size="186, 25" TabIndex="2447">
+        <property.LocalizedText TextPrefix="SelectedPoint" TextGroup="ProgrammableRobot" Text="SelectedPoint" TextOn="SelectedPoint" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button1" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" ImageDown="@SFCRes:Mod_Button1.ImageDown" Location="84, 371" Size="56, 56" TabIndex="2451">
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.OpenCurrentPointDetails" />
+      </Mod_Button>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="ExecuteRobotPoint" TextMode="Custom" Image="@SFCRes:Mod_ManualFunctionKey1.Image" Location="20, 370" Size="56, 56" TabIndex="2450">
+        <property.VWItemEnabled Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.IsSelectedPalletCreationPointSet" />
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="26" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <GroupBox wfml:ID="GroupBox1" Location="20, 424" Size="224, 102" TabIndex="2452">
+        <property.Border Style="None" />
+        <property.Controls>
+          <Mod_VarOut wfml:ID="Mod_VarOut1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 49" Size="207, 25">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.SelectedPalletCreationPoint.Y" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Y" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut2" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 74" Size="207, 25">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.SelectedPalletCreationPoint.Z" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Z" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+          <Mod_VarOut wfml:ID="Mod_VarOut3" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="0, 24" Size="207, 25">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.SelectedPalletCreationPoint.X" />
+            <property.Unit SizeRatio="0.3" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.2" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="X" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarOut>
+        </property.Controls>
+      </GroupBox>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 16pt" BackColor="Transparent" Location="0, 16" Size="232, 32" TabIndex="2437">
+        <property.LocalizedText TextPrefix="TeachPallet" TextGroup="ProgrammableRobot" Text="TeachPallet" TextOn="TeachPallet" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button4" ForeColor="Black" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="26, 155" Size="56, 56" TabIndex="2416">
+        <property.MonitorLED ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint1Selected" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint1Selected" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="Border.Color1">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint1Set" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color2">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint1Set" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color3">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint1Set" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText Text="PO" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button5" ForeColor="Black" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="160, 155" Size="56, 56" TabIndex="2415">
+        <property.MonitorLED ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint2Selected" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint2Selected" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="Border.Color1">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint2Set" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color2">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint2Set" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color3">
+            <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTeach1Dim.PalletCreationPoint2Set" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText Text="PX" />
+      </Mod_Button>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="15, 146" Size="210, 73" TabIndex="2436">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

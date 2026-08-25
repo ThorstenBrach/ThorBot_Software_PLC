@@ -1,0 +1,49 @@
+<%para F119E000-FA77-48F0-B19B-D18A9FF26CDD; WizardPallet %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="872, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="480, 128" Size="350, 350" TabIndex="2464">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_Label wfml:ID="Mod_Label1" Font="Bosch Sans Regular, 12pt" TextAlign="TopLeft" Location="0, 48" Size="872, 56" TabIndex="2463">
+        <property.LocalizedText TextPrefix="DescriptionChooseTool" TextGroup="ProgrammableRobot" Text="DescriptionChooseTool" TextOn="DescriptionChooseTool" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="872, 32" TabIndex="2462">
+        <property.LocalizedText TextPrefix="Tool" TextGroup="ProgrammableRobot" Text="Tool" TextOn="Tool" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button1" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" ImageAndTextAligned="True" ImageBorderPadding="30" SetMode="BitOn" ImageOn="@SFCRes:Mod_Button1.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" TextAlign="MiddleLeft" Location="0, 128" Size="202, 56" TabIndex="2458">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepTool.UseToolFlange" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTool.UseToolFlange" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="NoTool" TextGroup="ProgrammableRobot" Text="NoTool" TextOn="NoTool" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button2" BoschStyleBackColor="DarkGray" SecondaryBtn="True" ImageAndTextAligned="True" ImageBorderPadding="16" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button2.Image" ImageDown="@SFCRes:Mod_Button2.ImageDown" TextAlign="MiddleLeft" Enabled="False" Location="200, 128" Size="202, 56" TabIndex="2459">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTool.EnableReuseToolButton" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.LocalizedText TextPrefix="UseTool" TextGroup="ProgrammableRobot" Text="UseTool" TextOn="UseTool" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button3" ForeColor="Black" BoschStyleBackColor="DarkGray" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" ImageAndTextAligned="True" ImageBorderPadding="16" SetMode="BitOff" ImageOn="@SFCRes:Mod_Button3.ImageOn" Font="Bosch Sans Regular, 12pt" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button3.Image" TextAlign="MiddleLeft" Location="200, 128" Size="202, 56" TabIndex="2457">
+        <property.MonitorLED ColorOff="Silver" ColorOn="Lime" />
+        <property.VWItemEnabled Name="<%=WizardPallet.HmiFullName%>._stepTool.EnableReuseToolButton" />
+        <property.VWItemVisible Name="<%=WizardPallet.HmiFullName%>._stepTool.EnableReuseToolButton" />
+        <property.VWItemMonitor Name="<%=WizardPallet.HmiFullName%>._stepTool.UseNotToolFlange" />
+        <property.VWItem Name="<%=WizardPallet.HmiFullName%>._stepTool.UseToolFlange" />
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText TextPrefix="UseTool" TextGroup="ProgrammableRobot" Text="UseTool" TextOn="UseTool" />
+      </Mod_Button>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_SelectTool" Location="0, 192" Size="280, 312" TabIndex="0">
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardPallet.HmiFullName%>._stepTool.UseNotToolFlange" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+    </property.Controls>
+  </SmartControl>
+</wfml>

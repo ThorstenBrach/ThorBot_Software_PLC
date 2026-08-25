@@ -1,0 +1,261 @@
+<%para 916BBDC8-A1AA-417F-B544-14D81C93F60C; WizardArea %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Switch wfml:ID="Mod_Switch1" Font="Bosch Sans Bold, 12pt" TextAlign="MiddleLeft" Location="414, 57" Size="462, 32" TabIndex="2463">
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CheckNotTransOnly" />
+        <property.LocalizedText TextPrefix="CheckAdditionallyRotation" TextGroup="ProgrammableRobot" Text="CheckAdditionallyRotation" TextOn="CheckAdditionallyRotation" />
+      </Mod_Switch>
+      <Mod_Switch wfml:ID="Mod_Switch2" Font="Bosch Sans Bold, 12pt" TextAlign="MiddleLeft" Location="424, 288" Size="452, 64" TabIndex="2462">
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CheckNotWholeConfig" />
+        <property.LocalizedText TextPrefix="CheckNotWholeConfiguration" TextGroup="ProgrammableRobot" Text="CheckNotWholeConfiguration" TextOn="CheckNotWholeConfiguration" />
+      </Mod_Switch>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="StretchImage" Location="45, 295" Size="280, 230" TabIndex="2461">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_Label wfml:ID="Mod_Label1" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="387, 32" TabIndex="2459">
+        <property.LocalizedText TextPrefix="AreaEditCheck" TextGroup="ProgrammableRobot" Text="AreaEditCheck" TextOn="AreaEditCheck" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <GroupBox wfml:ID="GroupBox1" Location="414, 348" Size="410, 177" TabIndex="2458">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CheckNotWholeConfig" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label2" TextAlign="MiddleCenter" Font="Bosch Sans Bold, 12pt" Location="257, 1" Size="123, 25" TabIndex="24">
+            <property.LocalizedText TextPrefix="NoCheck" TextGroup="ProgrammableRobot" Text="NoCheck" TextOn="NoCheck" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_Label wfml:ID="Mod_Label3" TextAlign="MiddleCenter" Font="Bosch Sans Bold, 12pt" Location="10, 1" Size="123, 25" TabIndex="23">
+            <property.LocalizedText TextPrefix="Check" TextGroup="ProgrammableRobot" Text="Check" TextOn="Check" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_Button wfml:ID="Mod_Button1" SetMode="BitOn" Image="@SFCRes:Mod_Button1.Image" Location="164, 104" Size="64, 64" TabIndex="22">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.ToAvailableArrayTrigger" />
+          </Mod_Button>
+          <Mod_Button wfml:ID="Mod_Button2" SetMode="BitOn" Image="@SFCRes:Mod_Button2.Image" Location="164, 27" Size="64, 64" TabIndex="21">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.ToCheckArrayTrigger" />
+          </Mod_Button>
+          <Mod_Grid wfml:ID="Mod_Grid1" ScrollBars="Indicators" RowHeight="32" Location="257, 28" Size="124, 140" TabIndex="20">
+            <property.Columns>
+              <GridColumnInfo Width="100" EnumMaxValue="0" EnumMinValue="0">
+                <property.VWItemColumnData Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.ConfigurationAvailableArray" />
+              </GridColumnInfo>
+            </property.Columns>
+            <property.VWItemSelectedRow Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.SelectedAvailableArrayElement" />
+          </Mod_Grid>
+          <Mod_Grid wfml:ID="Mod_Grid2" ScrollBars="Indicators" RowHeight="32" Location="10, 28" Size="124, 140" TabIndex="19">
+            <property.Columns>
+              <GridColumnInfo Width="100" EnumMaxValue="0" EnumMinValue="0">
+                <property.VWItemColumnData Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.ConfigurationCheckArray" />
+              </GridColumnInfo>
+            </property.Columns>
+            <property.VWItemSelectedRow Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.SelectedCheckArrayElement" />
+          </Mod_Grid>
+        </property.Controls>
+      </GroupBox>
+      <GroupBox wfml:ID="GroupBox2" Location="414, 96" Size="350, 188" TabIndex="2457">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CheckNotTransOnly" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.Controls>
+          <Mod_VarIn wfml:ID="Mod_VarIn1" LimitCheck="OnInput" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="0, 1" Size="152, 56" TabIndex="7">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.OrientationDeviation.RX_Plus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RX+" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn2" LimitCheck="OnInput" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="180, 1" Size="152, 56" TabIndex="8">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.OrientationDeviation.RX_Minus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RX-" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn3" LimitCheck="OnInput" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="0, 65" Size="152, 56" TabIndex="9">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.OrientationDeviation.RY_Plus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RY+" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn4" LimitCheck="OnInput" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="180, 65" Size="152, 56" TabIndex="10">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.OrientationDeviation.RY_Minus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RY-" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn5" LimitCheck="OnInput" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="0, 125" Size="152, 56" TabIndex="11">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.OrientationDeviation.RZ_Plus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RZ+" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn6" LimitCheck="OnInput" Font="Bosch Sans Regular, 12pt" RegionLayout="LabelLeft" Location="180, 125" Size="152, 56" TabIndex="12">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.OrientationDeviation.RZ_Minus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="RZ-" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.AnglesUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+        </property.Controls>
+      </GroupBox>
+      <GroupBox wfml:ID="GroupBox3" Location="0, 56" Size="350, 224" TabIndex="2460">
+        <property.Border Style="None" />
+        <property.Controls>
+          <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Bold, 12pt" Location="0, 0" Size="235, 32" TabIndex="19">
+            <property.LocalizedText TextPrefix="CuboidDimensions" TextGroup="ProgrammableRobot" Text="CuboidDimensions" TextOn="CuboidDimensions" />
+            <property.Border Style="None" />
+          </Mod_Label>
+          <Mod_VarIn wfml:ID="Mod_VarIn7" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="0, 40" Size="156, 56" TabIndex="18">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CuboidDimensions.X_Plus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="X+" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn8" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="0, 101" Size="156, 56" TabIndex="16">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CuboidDimensions.Y_Plus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Y+" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn9" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="0, 164" Size="156, 56" TabIndex="5">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CuboidDimensions.Z_Plus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Z+" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn10" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="180, 104" Size="156, 56" TabIndex="15">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CuboidDimensions.Y_Minus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Y-" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn11" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="180, 40" Size="156, 56" TabIndex="17">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CuboidDimensions.X_Minus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="X-" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+          <Mod_VarIn wfml:ID="Mod_VarIn12" LimitCheck="OnInput" RegionLayout="LabelLeft" Location="180, 165" Size="156, 56" TabIndex="4">
+            <property.VWItem Name="<%=WizardArea.HmiFullName%>._stepEditAreaTcp.CuboidDimensions.Z_Minus_Dev" />
+            <property.LimitMax Value="10000" />
+            <property.Unit SizeRatio="0.25" TextAlign="Left">
+              <property.Border Style="None" />
+            </property.Unit>
+            <property.Label SizeRatio="0.3" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+              <property.Text Text="Z-" />
+              <property.Border Style="None" />
+            </property.Label>
+            <property.Border Style="None" />
+            <property.PropertyBindings>
+              <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+            </property.PropertyBindings>
+          </Mod_VarIn>
+        </property.Controls>
+      </GroupBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

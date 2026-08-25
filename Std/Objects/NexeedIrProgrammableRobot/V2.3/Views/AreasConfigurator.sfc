@@ -1,0 +1,30 @@
+<%para 916BBDC8-A1AA-417F-B544-14D81C93F60C; WizardArea %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;System.Drawing;VisiWinNET.Forms;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="1152, 600" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox1" ImageSizeMode="CenterImage" BackColor="239, 239, 240" Location="16, 16" Size="56, 56" TabIndex="12">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox1.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" DataBackColor="239, 239, 240" InnerMargin="6" Font="Bosch Sans Regular, 12pt" TextAlign="Left" BackColor="239, 239, 240" Location="72, 10" Size="176, 72">
+        <property.VWItem Name="<%=WizardArea.HmiFullName%>.AreaCurrentName" />
+        <property.Unit SizeRatio="0.25" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.3" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Area" TextGroup="ProgrammableRobot" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseWizardFrame.WizardStructure.StepListVisible" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="Base_WizardFrame" Location="0, 0" Size="1152, 600" TabIndex="0" />
+    </property.Controls>
+  </SmartControl>
+</wfml>

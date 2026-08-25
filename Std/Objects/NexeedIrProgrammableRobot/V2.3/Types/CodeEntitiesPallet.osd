@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<OpconStdDefinition def="1.0">
+	<TypesDef def="1.0">
+    <CodeEntity name="ProgrammableRobotWizardManagerPallet" baseType="ProgrammableRobotWizardManagerTemplate">
+      <Item name="SelectedPalletComment"                                        varType="STRING"/>
+      <Item name="SelectedPalletDimensionsString"                               varType="STRING"/>
+      <Item name="SelectedPalletNumberOfYElements"                              varType="INT"/>
+      <Item name="SelectedPalletNumberOfZElements"                              varType="INT"/>
+      <Item name="SelectedPalletBaseReferenceCoordinateSystemName"              varType="STRING"/>
+      <Item name="SelectedPalletToolName"                                       varType="STRING"/>
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotWizardPallet">  
+      <Item name="PalletName"              varType="STRING"/>
+      <Item name="PalletCurrentName"       varType="STRING"/>
+      <Item name="_stepRefCoordSystem"     structRef="ProgrammableRobotWizardStepPalletRefCoordSystem"/>   
+      <Item name="_stepTool"               structRef="ProgrammableRobotWizardStepPalletTool"/> 	  
+      <Item name="_stepEditOptions"        structRef="ProgrammableRobotWizardStepPalletEditOptions"/>
+      <Item name="_stepTeach1Dim"          structRef="ProgrammableRobotWizardStepPalletTeach1Dim"/>
+      <Item name="_stepTeach2Dim"          structRef="ProgrammableRobotWizardStepPalletTeach2Dim"/>
+      <Item name="_stepTeach3Dim"          structRef="ProgrammableRobotWizardStepPalletTeach3Dim"/>
+      <Item name="_stepGenerate"           structRef="ProgrammableRobotWizardStepPalletGenerate"/>
+      <Item name="_stepTest"               structRef="ProgrammableRobotWizardStepPalletTest"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepPalletRefCoordSystem">
+      <Item name="TakeSystemFromList"                         varType="BOOL"/>
+      <Item name="UseRcs"                                     varType="BOOL" />
+      <Item name="UseNotRcs"                                  varType="BOOL" />
+      <Item name="EnableReuseRefSystemButton"                 varType="BOOL" />
+      <Item name="NameRobotReferenceCoordinateSystem"         varType="STRING" />
+    </CodeEntity>
+
+	  <CodeEntity name="ProgrammableRobotWizardStepPalletTool">
+      <Item name="UseToolFlange"                                        varType="BOOL" />
+      <Item name="UseNotToolFlange"                                     varType="BOOL" />
+      <Item name="EnableReuseToolButton"                                varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepPalletEditOptions">
+      <Item name="CurrentNumberOfXElements"                                     varType="UDINT"/>
+      <Item name="CurrentNumberOfYElements"                                     varType="UDINT"/>
+      <Item name="CurrentNumberOfZElements"                                     varType="UDINT"/>
+      <Item name="CurrentCalculatePalletRobotPointsInOwnRefSystem"              varType="BOOL"/>
+      <Item name="CurrentCalculatePalletRobotPointsInOwnRefSystemNot"           varType="BOOL"/>
+      <Item name="CurrentPalletPrimeDirectionX"                                 varType="BOOL"/>
+      <Item name="CurrentPalletPrimeDirectionXNot"                              varType="BOOL"/>
+      <Item name="CurrentPalletLowestLayerFirst"                                varType="BOOL"/>
+      <Item name="CurrentPalletLowestLayerFirstNot"                             varType="BOOL"/>
+      <Item name="CurrentPalletPrimeDirectionXVisible"                          varType="BOOL"/>
+      <Item name="CurrentPalletLowestLayerFirstVisible"                         varType="BOOL"/>
+      <Item name="CurrentCalculatePalletRobotPointsInOwnRefSystemVisible"       varType="BOOL"/>
+      <Item name="CurrentPalletIgnoreConfiguration"                             varType="BOOL"/>
+      <Item name="CurrentInvertRowsPrimeDirection"                              varType="BOOL"/>
+      <Item name="CurrentInvertRowsPrimeDirectionVisible"                       varType="BOOL"/>
+      <Item name="ValueVerticalUp"                                              varType="UDINT"/>
+      <Item name="ValueVerticalDown"                                            varType="UDINT"/>
+    </CodeEntity>
+    
+    <CodeEntity name="ProgrammableRobotWizardStepPalletTeach1Dim">
+      <Item name="OpenCurrentPointDetails"                              varType="BOOL"/>
+      <Item name="CloseCurrentPointDetails"                             varType="BOOL"/>
+      <Item name="TakeCurrentPosition"                                  varType="BOOL"/>
+      <Item name="SelectedPalletCreationPoint"                          structRef="ProgrammableRobotPoint"/>
+      <Item name="CurrentPalletCreationPoints"                          structRef="ProgrammableRobotRobotPoint" minLim_Dim1="1" maxLim_Dim1="4" exportMembers="False" />
+      <Item name="PalletCreationPoint1Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint2Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint1Set"                              varType="BOOL"/>
+      <Item name="PalletCreationPoint2Set"                              varType="BOOL"/>
+      <Item name="IsSelectedPalletCreationPointSet"                     varType="BOOL"/>
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"          varType="DINT"/>
+      <Item name="OpenAndSetOffsetFunction"                             varType="BOOL"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepPalletTeach2Dim">
+      <Item name="OpenCurrentPointDetails"                              varType="BOOL"/>
+      <Item name="CloseCurrentPointDetails"                             varType="BOOL"/>
+      <Item name="TakeCurrentPosition"                                  varType="BOOL"/>
+      <Item name="SelectedPalletCreationPoint"                          structRef="ProgrammableRobotPoint"/>
+      <Item name="CurrentPalletCreationPoints"                          structRef="ProgrammableRobotRobotPoint" minLim_Dim1="1" maxLim_Dim1="4" exportMembers="False" />
+      <Item name="PalletCreationPoint1Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint2Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint3Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint1Set"                              varType="BOOL"/>
+      <Item name="PalletCreationPoint2Set"                              varType="BOOL"/>
+      <Item name="PalletCreationPoint3Set"                              varType="BOOL"/>
+      <Item name="IsSelectedPalletCreationPointSet"                     varType="BOOL"/>
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"          varType="DINT"/>
+      <Item name="OpenAndSetOffsetFunction"                             varType="BOOL"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepPalletTeach3Dim">
+      <Item name="OpenCurrentPointDetails"                              varType="BOOL"/>
+      <Item name="CloseCurrentPointDetails"                             varType="BOOL"/>
+      <Item name="TakeCurrentPosition"                                  varType="BOOL"/>
+      <Item name="SelectedPalletCreationPoint"                          structRef="ProgrammableRobotPoint"/>
+      <Item name="CurrentPalletCreationPoints"                          structRef="ProgrammableRobotRobotPoint" minLim_Dim1="1" maxLim_Dim1="4" exportMembers="False" />
+      <Item name="PalletCreationPoint1Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint2Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint3Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint4Selected"                         varType="BOOL"/>
+      <Item name="PalletCreationPoint1Set"                              varType="BOOL"/>
+      <Item name="PalletCreationPoint2Set"                              varType="BOOL"/>
+      <Item name="PalletCreationPoint3Set"                              varType="BOOL"/>
+      <Item name="PalletCreationPoint4Set"                              varType="BOOL"/>
+      <Item name="IsSelectedPalletCreationPointSet"                     varType="BOOL"/>
+      <Item name="PropertyLeftValueOfHostedRobotControlWindow"          varType="DINT"/>
+      <Item name="OpenAndSetOffsetFunction"                             varType="BOOL"/>
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepPalletGenerate">
+      <Item name="GenerateRobotPointList"                                       varType="BOOL"  />
+      <Item name="RobotPointListNotAvailable"                                   varType="BOOL" />
+    </CodeEntity>
+
+    <CodeEntity name="ProgrammableRobotWizardStepPalletTest">
+      <Item name="OpenAndSetOffsetFunction"                                     varType="BOOL"/>
+      <Item name="SelectedPalletIndex"                                          varType="UDINT"/>
+      <Item name="SelectedPalletRobotPointValues"                               structRef="ProgrammableRobotRobotPoint" />
+      <Item name="MoveToSafeHeightTrig"                                        varType="BOOL" />
+      <Item name="MoveToSafeHeightAndNestTrig"                                  varType="BOOL" />
+      <Item name="MoveToSafeHeightAndNestAndBackTrig"                           varType="BOOL" />
+      <Item name="MoveToSafeHeightSet"                                          varType="BOOL" />
+      <Item name="MoveToSafeHeightAndNestSet"                                   varType="BOOL" />
+      <Item name="MoveToSafeHeightAndNestAndBackSet"                            varType="BOOL" />
+      <Item name="IsSelectedRobotPointIndexValid"                               varType="BOOL" /> 
+    </CodeEntity>
+  </TypesDef>
+</OpconStdDefinition>

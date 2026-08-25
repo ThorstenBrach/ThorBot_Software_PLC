@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ObjectVersionHistory xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="..\..\..\ObjectVersionHistorySchema.xsd">
+  <ObjectVersion version="1.0.10.0" date="2022-05-30">
+    <ChangeItem category="NewFeature" text="Renamed all internal variables named 'Class' that do not affect interfaces (new IEC keywords compiler info)" textDe="Alle internen Variablen mit dem Name 'Class' umbenannt (Compiler Info neue IEC Schlüsselworte)"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.9.0" date="2019-09-30">
+    <ChangeItem category="OOD" text="Rename Atmo to Nexeed"/>
+  </ObjectVersion>
+	<ObjectVersion version="1.0.8.0" date="2017-07-10">
+		<ChangeItem category="Library" text="OpconFileSystem : Added ListVolumes(), VolumeExists(), FileSystemType"/>
+	</ObjectVersion>
+  <ObjectVersion version="1.0.7.0" date="2017-04-24">
+    <ChangeItem category="OOD" text="added target system dependency"/>
+  </ObjectVersion>
+  <ObjectVersion version="1.0.6.0" date="2017-04-21">
+		<ChangeItem category="Translations" text="added Hungarian"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.5.0" date="2017-03-07">
+		<ChangeItem category="Translations" text="added French"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.4.0" date="2016-10-27">
+		<ChangeItem category="Library" text="internal optimizations for TwinCAT 3.1.4020"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.3.0" date="2015-09-15">
+		<ChangeItem category="Translations" text="added Czech"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.2.0" date="2015-09-08">
+		<ChangeItem category="Translations" text="added Spanish"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.1.0" date="2014-11-21">
+		<ChangeItem category="Library" text="Library version 1.0.3.0 created"/>
+		<ChangeItem category="Library" text="OpconFileSystem Added support for recusive deletion of directory"/>
+		<ChangeItem category="Library" text="OpconFileSystem.DeleteFile does no longer report error if file does not exist"/>
+		<ChangeItem category="Library" text="Library version 1.0.1.0 created"/>
+		<ChangeItem category="Library" text="Moved instance count and maximum values from constants to parameter list"/>
+		<ChangeItem category="Library" text="Moved parameter list to library folder"/>
+	</ObjectVersion>
+	<ObjectVersion version="1.0.0.0" date="2014-03-28">
+		<ChangeItem category="" text="initial release version"/>
+	</ObjectVersion>
+</ObjectVersionHistory>

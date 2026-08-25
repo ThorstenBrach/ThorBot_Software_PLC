@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <DUT Name="Gripper_LCmd" Id="{51c50100-a7ca-452c-8087-bfc74e717c13}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+////<OES_INFO Mode="OverwriteAll" />
+TYPE Gripper_LCmd :
+(
+  UNDEFINED := 0,
+  POWER_ON,
+  POWER_OFF,
+  OPEN,
+  CLOSE,
+  MOVE_TO_POS
+) BYTE;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

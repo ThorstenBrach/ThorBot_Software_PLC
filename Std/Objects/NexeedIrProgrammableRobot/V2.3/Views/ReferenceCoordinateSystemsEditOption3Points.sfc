@@ -1,0 +1,250 @@
+<%para ECDD8E10-593E-4536-9A19-2E7CA1AA6341; WizardRefCoordSystem %>
+<%para ED20D123-45E4-41FD-A182-81D90A16D34F; WizardBaseElements %>
+<?xml version="1.0"?>
+<?mapping xmlns="http://www.inosoft.com/DTD/SmartForms" namespace="Bosch.OpCon.HMI.Modulo.Shared;Bosch.OpCon.HMI.Modulo.Forms;VisiWinNET.Forms;VisiWinNET.Forms.Commands;System.Drawing;"?>
+<wfml xmlns="http://www.inosoft.com/DTD/SmartForms" xmlns:wfml="http://www.inosoft.com/DTD/WFML">
+  <SmartControl wfml:ID="View" Font="Bosch Sans Regular, 12pt" Size="880, 528" xmlns="http://www.inosoft.com/DTD/SmartForms">
+    <property.Controls>
+      <Mod_Label wfml:ID="Mod_Label11" ForeColor="White" BackColor="White" Location="97, 148" Size="166, 78" TabIndex="3017">
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.CurrentSystemValidVisible" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label10" ForeColor="White" TextAlign="MiddleCenter" BackColor="Red" Location="97, 159" Size="151, 56" TabIndex="3016">
+        <property.LocalizedText TextPrefix="CurrentSystemNotValid" TextGroup="ProgrammableRobot" Text="CurrentSystemNotValid" TextOn="CurrentSystemNotValid" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.CurrentSystemValid" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Switch wfml:ID="Mod_Switch1" TextAlign="MiddleLeft" Location="21, 488" Size="218, 32" TabIndex="3012">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.OpenAndSetOffsetFunction" />
+        <property.LocalizedText TextPrefix="OffsetFunction" TextGroup="ProgrammableRobot" Text="OffsetFunction" TextOn="OffsetFunction" />
+      </Mod_Switch>
+      <Mod_Button wfml:ID="Mod_Button5" ImageAndTextAligned="True" ImageBorderPadding="16" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button5.Image" TextAlign="MiddleLeft" Location="280, 460" Size="184, 56" TabIndex="2422">
+        <property.VWItemEnabled Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.EditButtonsEnabled" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.TakeCurrentPosition" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.RobotControlViewIsExpanded" Invert="True" PropertyName="Visible" />
+        </property.PropertyBindings>
+        <property.LocalizedText TextPrefix="OverwritePoint" TextGroup="ProgrammableRobot" Text="Overwrite" TextOn="Overwrite" />
+      </Mod_Button>
+      <Mod_SmartControlHost wfml:ID="Mod_SmartControlHost1" SmartControlName="RobotControlCompact" Location="300, 0" Size="880, 528" TabIndex="2395">
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PropertyLeftValueOfHostedRobotControlWindow" PropertyName="Left" />
+        </property.PropertyBindings>
+      </Mod_SmartControlHost>
+      <Mod_Label wfml:ID="Mod_Label8" Font="Bosch Sans Regular, 12pt" Location="60, 294" Size="240, 32" TabIndex="2472">
+        <property.LocalizedText TextPrefix="ReferenceYPoint" TextGroup="ProgrammableRobot" Text="ReferenceYPoint" TextOn="ReferenceYPoint" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointYSelected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label9" Font="Bosch Sans Bold, 12pt" Location="21, 294" Size="35, 32" TabIndex="2471">
+        <property.LocalizedText Text="CY " />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointYSelected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label6" Font="Bosch Sans Regular, 12pt" Location="60, 294" Size="240, 32" TabIndex="2470">
+        <property.LocalizedText TextPrefix="ReferenceXPoint" TextGroup="ProgrammableRobot" Text="ReferenceXPoint" TextOn="ReferenceXPoint" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointXSelected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label7" Font="Bosch Sans Bold, 12pt" Location="17, 294" Size="35, 32" TabIndex="2469">
+        <property.LocalizedText Text="CX " />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointXSelected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label5" Font="Bosch Sans Regular, 12pt" Location="60, 294" Size="240, 32" TabIndex="2468">
+        <property.LocalizedText TextPrefix="ReferenceOriginPoint" TextGroup="ProgrammableRobot" Text="ReferenceOriginPoint" TextOn="ReferenceOriginPoint" />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointOriginSelected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label4" Font="Bosch Sans Regular, 12pt" Location="51, 294" Size="17, 32" TabIndex="2467">
+        <property.LocalizedText Text="|" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label3" Font="Bosch Sans Bold, 12pt" Location="17, 294" Size="35, 32" TabIndex="2466">
+        <property.LocalizedText Text="CO " />
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWDigitalItemBinding VWItem="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointOriginSelected" PropertyName="Visible" />
+        </property.PropertyBindings>
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label2" Font="Bosch Sans Bold, 12pt" Location="17, 270" Size="219, 25" TabIndex="2462">
+        <property.LocalizedText TextPrefix="SelectedPoint" TextGroup="ProgrammableRobot" Text="SelectedPoint" TextOn="SelectedPoint" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Label wfml:ID="Mod_Label1" BackColorOn="ControlDark" Font="Bosch Sans Regular, 16pt" Location="0, 16" Size="280, 32" TabIndex="2461">
+        <property.LocalizedText TextPrefix="Teach" TextGroup="ProgrammableRobot" Text="Teach" TextOn="Teach" />
+        <property.Border Style="None" />
+      </Mod_Label>
+      <Mod_Button wfml:ID="Mod_Button1" SecondaryBtn="True" SetMode="BitOn" ImageAlign="MiddleLeft" Image="@SFCRes:Mod_Button1.Image" ImageDown="@SFCRes:Mod_Button1.ImageDown" Location="81, 332" Size="56, 56" TabIndex="2423">
+        <property.VWItemEnabled Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.EditButtonsEnabled" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.OpenCurrentPointDetails" />
+      </Mod_Button>
+      <Mod_VarOut wfml:ID="Mod_VarOut1" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="17, 425" Size="156, 32">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.SelectedReferenceCoordinateSystemCreationPoint.Y" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.1" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Y" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut2" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="17, 455" Size="156, 32">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.SelectedReferenceCoordinateSystemCreationPoint.Z" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.1" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="Z" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+      <Mod_VarOut wfml:ID="Mod_VarOut3" NumericFormat="{0:F2}" RegionLayout="LabelLeft" Location="17, 396" Size="156, 32">
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.SelectedReferenceCoordinateSystemCreationPoint.X" />
+        <property.Unit SizeRatio="0.3" TextAlign="Left">
+          <property.Border Style="None" />
+        </property.Unit>
+        <property.Label SizeRatio="0.1" ForeColor="Black" TextAlign="Left" Font="Bosch Sans Bold, 12pt">
+          <property.Text Text="X" />
+          <property.Border Style="None" />
+        </property.Label>
+        <property.Border Style="None" />
+        <property.PropertyBindings>
+          <VWItemBinding VWItem="<%=ownerObject.ExtensionInstance.HmiFullName%>.SpecificRobotInformations.PositionUnit" PropertyName="Unit.Text.Text" />
+        </property.PropertyBindings>
+      </Mod_VarOut>
+      <Mod_ManualFunctionKey wfml:ID="Mod_ManualFunctionKey1" ManualFunctionName="ExecuteRobotPoint" TextMode="Custom" Image="@SFCRes:Mod_ManualFunctionKey1.Image" Location="17, 332" Size="56, 56" TabIndex="2421">
+        <property.VWItemEnabled Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.SelectedRobotPointSet" />
+        <property.Events>
+          <InputControlEventAgent Event="MouseDown">
+            <property.Commands>
+              <SetVariable Name="<%=WizardBaseElements.HmiFullName%>.ViewBaseRobotControl.MoveDirection" Value="26" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+          <InputControlEventAgent Event="MouseUp">
+            <property.Commands>
+              <SetVariable Name="<%=ownerObject.ExtensionInstance.HmiFullName%>.AbortMovement" Value="1" Depth="0" />
+            </property.Commands>
+          </InputControlEventAgent>
+        </property.Events>
+      </Mod_ManualFunctionKey>
+      <Mod_Button wfml:ID="Mod_Button7" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="13, 194" Size="56, 56" TabIndex="2401">
+        <property.MonitorLED ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointYSelected" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointYSelected" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="Border.Color1">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointYSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color2">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointYSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color3">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointYSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText Text="CY" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button6" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="13, 67" Size="56, 56" TabIndex="2400">
+        <property.MonitorLED ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointOriginSelected" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointOriginSelected" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="Border.Color1">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointOriginSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color2">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointOriginSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color3">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointOriginSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText Text="CO" />
+      </Mod_Button>
+      <Mod_Button wfml:ID="Mod_Button4" ForeColor="Black" BoschStyleBackColorOn="LightBlue" ButtonStyle="Standard" BackColorOn="0, 142, 207" SetMode="BitOn" Location="144, 67" Size="56, 56" TabIndex="2399">
+        <property.MonitorLED ColorOn="Lime" />
+        <property.VWItemMonitor Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointXSelected" />
+        <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointXSelected" />
+        <property.PropertyBindings>
+          <ColorBinding PropertyName="Border.Color1">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointXSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color2">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointXSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+          <ColorBinding PropertyName="Border.Color3">
+            <property.VWItem Name="<%=WizardRefCoordSystem.HmiFullName%>._stepEdit3Points.PointXSet" />
+            <property.Colors>
+              <Color wfml:argument="82, 95, 107" />
+              <Color wfml:argument="120, 190, 32" />
+            </property.Colors>
+          </ColorBinding>
+        </property.PropertyBindings>
+        <property.Border Style="UserDef" Color1="82, 95, 107" Color2="82, 95, 107" Color3="82, 95, 107" />
+        <property.LocalizedText Text="CX" />
+      </Mod_Button>
+      <Mod_PictureBox wfml:ID="Mod_PictureBox2" ImageSizeMode="StretchImage" Location="21, 73" Size="120, 120" TabIndex="2408">
+        <property.Images>
+          <Bitmap wfml:resource="Mod_PictureBox2.Images.0" />
+        </property.Images>
+      </Mod_PictureBox>
+    </property.Controls>
+  </SmartControl>
+</wfml>

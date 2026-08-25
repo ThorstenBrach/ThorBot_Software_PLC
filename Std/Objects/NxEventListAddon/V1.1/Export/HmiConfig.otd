@@ -1,0 +1,1 @@
+﻿<EventList varEventListFb="<%= @this.UnitInstance.HmiFullName%>" varAcknowledge="<%= @this.AddOnHost.ExtensionInstance.HmiFullName%>.EventClear" />
